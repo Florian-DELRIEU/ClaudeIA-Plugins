@@ -18,7 +18,7 @@ Ordre des sources quand elles divergent : code de FMG (relevés dans `references
 
 ## 2. Version
 
-La copie du wiki correspond à FMG **1.159.0**. Si Florian dit utiliser une version plus récente, ou si une carte jointe est plus récente (`python3 scripts/fmg_info.py "CARTE"`) : réponds avec le wiki présent en le signalant (« d'après le wiki de la 1.159.0 ») et propose `azgaars-version` pour mettre le plugin à jour.
+La copie du wiki correspond à FMG **1.159.0**. Si Florian dit utiliser une version plus récente, ou si une carte jointe est plus récente (`python3 scripts/fmg_info.py "CARTE"`) : réponds avec le wiki présent en le signalant (« d'après le wiki de la 1.159.0 »). Ne propose `azgaars-version` que si Florian le demande ou si l'écart est notable (structure de carte non reconnue, ou Changelog touchant le format de sauvegarde) ; sinon ne parle pas de mise à jour du plugin.
 
 ## 3. Index : quelle page pour quelle question
 

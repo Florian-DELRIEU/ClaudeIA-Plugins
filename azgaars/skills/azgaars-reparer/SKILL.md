@@ -71,7 +71,7 @@ Après le chargement dans FMG, fais ré-enregistrer la carte puis relance le dia
 ## 4. Ancienne version ou version plus récente
 
 - **Plus ancienne** que 1.159.0 : le plugin la lit pour un diagnostic seulement. FMG la met au format quand il l'ouvre : « Ouvre-la dans FMG, puis ré-enregistre-la et renvoie-la-moi. » Rien d'autre n'est à réparer avant.
-- **Plus récente** : propose `azgaars-version` pour mettre le plugin à jour.
+- **Plus récente** : silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.159.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition.
 
 ## 5. Pièges
 
@@ -83,7 +83,7 @@ Après le chargement dans FMG, fais ré-enregistrer la carte puis relance le dia
 | Demande | Skill |
 |---|---|
 | Carte en bonne santé ? erreurs ? « sans rien toucher », « sans écrire de fichier » | `azgaars-lire` (`fmg_check.py`) |
-| Carte d'une version plus récente que le plugin, lecture seule, FMG refuse certaines choses | `azgaars-version` |
+| Carte d'une version plus récente dont l'écart est notable (structure non reconnue, FMG refuse certaines choses) | `azgaars-version` |
 | Modifier la carte | `azgaars-editer`, `azgaars-annotations`, `azgaars-militaire`, `azgaars-economie` |
 | Comment faire dans FMG, sans carte | `azgaars-guide` |
 

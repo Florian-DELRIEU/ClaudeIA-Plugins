@@ -18,7 +18,7 @@
       "name": "azgaars",
       "source": "./azgaars",
       "description": "Lit, édite et répare les sauvegardes .map d'Azgaar's Fantasy Map Generator (FMG 1.159.0) : entités, diplomatie, armées, économie, batailles, notes et lore.",
-      "version": "1.10.0"
+      "version": "1.10.1"
     },
     {
       "name": "orbat-tools",

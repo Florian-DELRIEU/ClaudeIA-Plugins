@@ -29,7 +29,7 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
    |---|---|
    | 1.159.0 (supportée) | Toutes les commandes de ce skill |
    | Plus ancienne | Seuls `fmg_info.py` et `fmg_check.py` répondent ; les autres outils refusent la carte. Dis : « Ouvre-la dans FMG, qui la met au format, puis ré-enregistre-la et renvoie-la-moi. » N'essaie pas de lire les blocs à la main : leur ordre et leurs unités ont changé (régiments en hommes avant 1.157) |
-   | Plus récente | La lecture fonctionne si la carte a 57 blocs. Préviens que le sens d'un champ a pu changer et propose `azgaars-version` pour mettre le plugin à jour |
+   | Plus récente | La lecture fonctionne si la carte a 57 blocs. Silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.159.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition |
 
 4. Si `fmg_info.py` rend « ILLISIBLE » ou si le diagnostic signale une **erreur**, arrête-toi : propose `azgaars-reparer` s'il est installé ; sinon, explique le diagnostic et conseille de charger la carte dans FMG (qui répare ce qu'il peut au chargement), puis de la ré-enregistrer.
 
@@ -127,7 +127,7 @@ En bref :
 | Carte qui ne charge plus dans FMG, réparation demandée | `azgaars-reparer` (tu peux faire le diagnostic) |
 | « Comment faire X dans Azgaar ? » | `azgaars-guide` |
 | Après une modification : quelles notes ne sont plus à jour, les corriger | `azgaars-maj` (tu peux montrer la comparaison brute) |
-| Carte plus récente que le plugin, mettre le plugin à jour | `azgaars-version` |
+| Mettre le plugin à jour pour une nouvelle version de FMG (à la demande de Florian, ou si l'écart est notable) | `azgaars-version` |
 | Faire parler un personnage | `gm-caractere` |
 | Campagne de JDR, faire avancer le monde par tours | `gm-worlds` |
 
