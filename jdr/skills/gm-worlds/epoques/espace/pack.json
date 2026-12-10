@@ -1,0 +1,63 @@
+{
+  "id": "espace",
+  "nom": "Espace",
+  "herite": "socle",
+  "inspiration": "Stellaris",
+  "fenetre": "futur, ère spatiale",
+  "ordre": 7,
+  "description": "Empires stellaires séparés par la distance : premiers contacts, reliques, mégastructures et crises galactiques.",
+  "reglages_defaut": {
+    "difficulte": 2,
+    "chaos": 1.1
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 1.2
+    },
+    "guerre": {
+      "poids": 1.0
+    },
+    "economie": {
+      "poids": 1.0
+    },
+    "politique": {
+      "poids": 0.9
+    },
+    "societe": {
+      "poids": 0.8,
+      "listes": [
+        "themes/vaisseau"
+      ]
+    },
+    "religion": {
+      "poids": 0.5
+    },
+    "savoir": {
+      "poids": 1.4
+    },
+    "catastrophes": {
+      "poids": 1.1
+    },
+    "expansion": {
+      "poids": 1.5,
+      "listes": [
+        "themes/vaisseau"
+      ]
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

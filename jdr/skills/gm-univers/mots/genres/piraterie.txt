@@ -1,0 +1,68 @@
+#! nom: Piraterie
+#! type: genre
+
+[concret]
+galion
+brick
+pavillon noir
+sabre d'abordage
+coffre au trésor
+carte au trésor
+perroquet
+rhum
+canon
+île déserte
+boucanier
+quartier-maître
+longue-vue
+baril de poudre
+planche
+crique
+gouverneur colonial
+lettre de course
+boulet
+marine royale
+
+[dynamique]
+lancer l'abordage
+enterrer un trésor
+hisser le pavillon noir
+abandonner sur une île
+partager le butin
+caréner
+piller un port
+faire la course
+élire un capitaine
+jeter l'ancre
+tirer une bordée
+faire naufrage
+rançonner un navire
+chasser une voile
+fuir vent arrière
+pendre au grand mât
+signer la charte du bord
+compter les doublons
+graver une carte
+boire à la santé du mort
+
+[abstrait]
+liberté des mers
+code des pirates
+butin
+amnistie du roi
+gibet
+légende du capitaine
+mal de terre
+fortune de mer
+âge d'or des pirates
+vent favorable
+malédiction du trésor
+loyauté d'équipage
+démocratie pirate
+dette de sang
+solitude du large
+réputation sanglante
+prime sur la tête
+cap sur l'inconnu
+parole de pirate
+horizon

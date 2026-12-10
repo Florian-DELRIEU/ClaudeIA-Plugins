@@ -1,0 +1,27 @@
+{
+  "largeur_km": 10,
+  "hauteur_km": 13,
+  "theme": "ocre",
+  "graine": 1848,
+  "calage_lonlat": [6.10, -29.10, 0.024687, 0.024698],
+  "m_par_px_fmg": 620,
+  "riviere": {"geojson": "Aganland_Rivers.geojson", "id": 126, "nom": "Hirvinikmo"},
+  "centre_px": [1134, 606],
+  "ville": {"nom": "Velca", "x_px": 1137, "y_px": 606, "taille": 230},
+  "villages": ["Campano", "Rivalto", "Casalfosco", "Torrano", "Boscarello", "Valdesso", "Ponteverde", "Mulino Rosso", "Serracchio"],
+  "collines": ["Colle Alto", "Poggio Rotondo", "Monte Cresto", "Colle Sasso", "Poggio del Molino"],
+  "crete": [4900, 5300, 650, 2200, 34],
+  "bois": ["Bosco Grande", "Selva Vecchia", "Bosco Nero", "Macchia Lunga"],
+  "hors_carte": [
+    {"nom": "Cerviliapen", "cap": 341, "km": 81},
+    {"nom": "Bolca", "cap": 108, "km": 103},
+    {"nom": "Keldiskikaa", "cap": 197, "km": 89},
+    {"nom": "Fiupi", "cap": 272, "km": 165}
+  ],
+  "cartouche": {
+    "titre": "Velca",
+    "sous_titre": "Vallée du Hirvinikmo — Royaume de Fiupia, 1848",
+    "situation": "Terrain",
+    "credit": "Carte originale — terrain reconstitué d'après la carte Aganland (FMG)."
+  }
+}

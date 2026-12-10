@@ -1,0 +1,57 @@
+{
+  "id": "moyen-age",
+  "nom": "Moyen Âge",
+  "herite": "socle",
+  "inspiration": "Crusader Kings",
+  "fenetre": "env. IXe–XVe siècle (indicatif)",
+  "ordre": 2,
+  "description": "Dynasties, vassaux, successions, Église et croisades : le pouvoir se négocie, rien n'est centralisé.",
+  "reglages_defaut": {
+    "difficulte": 2,
+    "chaos": 1.0
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 1.2
+    },
+    "guerre": {
+      "poids": 1.2
+    },
+    "economie": {
+      "poids": 0.8
+    },
+    "politique": {
+      "poids": 1.4
+    },
+    "societe": {
+      "poids": 0.9
+    },
+    "religion": {
+      "poids": 1.3
+    },
+    "savoir": {
+      "poids": 0.5
+    },
+    "catastrophes": {
+      "poids": 1.0
+    },
+    "expansion": {
+      "poids": 0.7
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

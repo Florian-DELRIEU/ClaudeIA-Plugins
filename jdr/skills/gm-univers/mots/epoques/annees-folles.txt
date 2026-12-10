@@ -1,0 +1,68 @@
+#! nom: Années folles (1920)
+#! type: epoque
+
+[concret]
+bar clandestin
+gramophone
+automobile décapotable
+mitraillette à camembert
+flasque de whisky
+robe à franges
+cabaret
+orchestre de jazz
+téléphone à manivelle
+paquebot
+hydravion
+journal à scandale
+gangster
+contrebandier d'alcool
+chapeau cloche
+fume-cigarette
+cinéma muet
+télégramme
+carte postale
+appareil photo à soufflet
+
+[dynamique]
+danser le charleston
+miser gros
+trinquer en douce
+faire une descente
+semer la police
+jouer en Bourse
+s'encanailler
+monter une expédition
+traverser l'Atlantique
+publier un scoop
+soudoyer un agent
+passer de l'alcool en fraude
+abattre un rival
+se ruiner
+piloter un avion
+rechercher un disparu
+fouiller des archives
+interviewer un témoin
+faire la fête jusqu'à l'aube
+partir en safari
+
+[abstrait]
+prohibition
+insouciance
+krach
+génération perdue
+modernité
+émancipation
+frénésie
+après-guerre
+rumeur mondaine
+fortune rapide
+goût de la vitesse
+mémoire de la Grande Guerre
+corruption municipale
+occultisme mondain
+avant-garde
+exotisme
+liberté nouvelle
+fièvre du jazz
+crise imminente
+mode

@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "schema": "gm-memoire/1.1",
+    "slug": "",
+    "titre": "",
+    "univers": "",
+    "pack_univers": "generique",
+    "systeme": "",
+    "langue": "fr",
+    "joueur": "",
+    "cree_le": "",
+    "derniere_sauvegarde": "",
+    "revision": 1,
+    "sessions_jouees": 0,
+    "table_associee": "gm-basic",
+    "note_reprise": "Sauvegarde de reprise. Charger AVANT toute narration. En cas de conflit avec le contexte de conversation, ce fichier fait foi sauf mention explicite du joueur."
+  },
+  "temps": {
+    "unite": "",
+    "jour_courant": 0,
+    "moment_courant": "",
+    "date_in_fiction": "",
+    "position": "",
+    "prochaine_echeance_narrative": null,
+    "compte_a_rebours": []
+  },
+  "regles_maison": {
+    "des": "Le joueur lance tous les dés et communique les résultats. Le MJ interprète et narre.",
+    "jets": "joueur",
+    "focale": "auto",
+    "fermete": 2,
+    "prose": "standard",
+    "proposition_save": "oui",
+    "format_demande_de_jet": "Annoncer la ou les caractéristiques testées, puis chaque avantage et désavantage avec sa justification narrative, puis le seuil final. Ne jamais annoncer à l'avance l'interprétation des paliers de résultat.",
+    "bonus_rp": "Accorder de petits bonus ou malus pour la qualité et la pertinence du roleplay.",
+    "ressource_narrative": "",
+    "compartimentation": "Un PNJ ne connaît QUE ce qui lui a été dit explicitement en scène. Vérifier le registre 'information_compartimentee' avant toute réplique de PNJ.",
+    "style_narration": [],
+    "avance_rapide": "La formule 'je fais une avance rapide jusqu'à X' fait sauter directement au moment X, sauf si le MJ insère délibérément un événement en chemin.",
+    "commandes_actives": [
+      "/pnj",
+      "/narrateur",
+      "/horizon",
+      "/passif",
+      "/tirage",
+      "/focale",
+      "/recul",
+      "/parametres",
+      "/univers",
+      "/save",
+      "/load",
+      "/etat"
+    ]
+  },
+  "personnage_joueur": {
+    "nom": "",
+    "titre": "",
+    "concept": "",
+    "caracteristiques": {},
+    "blessures": {
+      "max": 0,
+      "actuelles": 0
+    },
+    "ressource_narrative": {
+      "libelle": "",
+      "max": 0,
+      "actuels": 0,
+      "historique_depenses": []
+    },
+    "competences": [],
+    "talents": [],
+    "equipement": [],
+    "equipement_dissimule": null,
+    "signes_distinctifs": "",
+    "manierismes": "",
+    "ameliorations_en_suspens": []
+  },
+  "vaisseaux": [],
+  "ressources": {
+    "tresorerie": 0,
+    "unite_monetaire": "",
+    "historique_tresorerie": [],
+    "dettes": [],
+    "revenus_attendus": [],
+    "cargo": {},
+    "budgets_attendus": [],
+    "depenses_recurrentes": []
+  },
+  "narrateur": {
+    "_note": "Section jamais révélée spontanément au joueur. Accessible via /narrateur et /horizon selon les formats définis dans gm-basic. 'dynamique' est recopiée telle quelle depuis 'etat_suivant' du dernier tirage, jamais recalculée de tête.",
+    "archetype": "",
+    "justification_choix": "",
+    "difficulte_evenements": 0,
+    "difficulte_libelle": "",
+    "horizon": {
+      "_note": "X et pas à null = réglage conseillé du pack d'univers, appliqué par le script au premier tirage (qui renvoie horizon_suivant).",
+      "X": null,
+      "pas": null,
+      "etat": "actif",
+      "fenetre_active": null,
+      "dernier_tirage": 0,
+      "prochain_tirage": 1
+    },
+    "evenements_programmes": [],
+    "evenements_non_resolus_a_reporter": [],
+    "dynamique": {
+      "numero_tirage": 0,
+      "cycle_position": 0,
+      "adaptation": 0,
+      "tirages_depuis_majeur": 99,
+      "derniere_gravite_max": 0,
+      "karma": 0,
+      "historique_domaines": [],
+      "historique_ancrages": [],
+      "historique_mots": [],
+      "historique_seeds": [],
+      "mode_tirage": "cache"
+    },
+    "mots": {}
+  },
+  "monde_passif": {
+    "niveau": 0,
+    "libelle": "",
+    "dispositions_pnj": "",
+    "economie": "",
+    "consequences": "",
+    "menaces_de_fond": "",
+    "autorites": ""
+  },
+  "pnj": [],
+  "conseils": {},
+  "information_compartimentee": {
+    "_note": "REGISTRE CRITIQUE. Avant toute réplique de PNJ, vérifier ici ce que ce PNJ peut légitimement savoir. Adapter les noms de cercles à la structure sociale de la campagne.",
+    "connu_du_personnage_joueur_seul": [],
+    "connu_du_cercle_restreint": [],
+    "connu_du_cercle_large": [],
+    "connu_de_tous": [],
+    "ne_doit_JAMAIS_etre_su_par": {}
+  },
+  "factions": [],
+  "lieux": [],
+  "chronologie_verrouillee": [],
+  "intrigues": [],
+  "secrets_mj": {
+    "_avertissement": "SECTION MJ UNIQUEMENT. Ne jamais afficher au joueur, ne jamais restituer dans /pnj, ne jamais laisser transparaître dans une réplique de PNJ, ne jamais inclure dans le digest Markdown. Le joueur peut supprimer cette section de son fichier sans casser la sauvegarde.",
+    "verites_etablies_non_revelees": [],
+    "erreurs_de_mj_corrigees_par_le_joueur": [],
+    "levier_narratif_disponible": [],
+    "journal_tirages": [],
+    "voix_cachee": {}
+  },
+  "journal_sessions": []
+}

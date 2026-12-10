@@ -1,0 +1,26 @@
+{
+  "id": "socle",
+  "nom": "Socle monde",
+  "herite": null,
+  "description": "Domaines, ancrages, seeds et réglages communs à toutes les époques. Une époque (epoques/<id>/) hérite du socle et n'en change que les poids, les listes de mots et quelques seeds.",
+  "reglages_defaut": {"difficulte": 2, "chaos": 1.0, "n": 2},
+  "domaines": {
+    "diplomatie":   {"libelle": "Diplomatie & Relations",       "poids": 1.0, "ancrages": ["etat", "region", "evenement"], "listes": []},
+    "guerre":       {"libelle": "Guerre & Armées",              "poids": 1.0, "ancrages": ["etat", "province", "ville", "armee", "evenement"], "listes": []},
+    "economie":     {"libelle": "Économie & Commerce",          "poids": 1.0, "ancrages": ["marche", "bien", "ville", "etat", "province"], "listes": []},
+    "politique":    {"libelle": "Politique intérieure",         "poids": 1.0, "ancrages": ["etat", "province", "ville", "culture", "evenement"], "listes": ["themes/cour"]},
+    "societe":      {"libelle": "Société & Population",         "poids": 1.0, "ancrages": ["ville", "province", "culture", "etat", "religion"], "listes": ["themes/ville"]},
+    "religion":     {"libelle": "Religion & Culture",           "poids": 1.0, "ancrages": ["religion", "culture", "ville", "etat"], "listes": []},
+    "savoir":       {"libelle": "Savoir & Technique",           "poids": 0.8, "ancrages": ["ville", "etat", "culture", "bien"], "listes": []},
+    "catastrophes": {"libelle": "Catastrophes & Environnement", "poids": 0.8, "ancrages": ["province", "ville", "region", "etat", "bien"], "listes": ["themes/nature"]},
+    "expansion":    {"libelle": "Expansion & Exploration",      "poids": 0.9, "ancrages": ["region", "province", "etat", "culture", "bien"], "listes": ["themes/nature"]}
+  },
+  "mots": {
+    "listes": [
+      {"ref": "generique", "poids": 3}
+    ],
+    "plafonds": {"monde": 2, "univers": 1, "genre": 1, "epoque": 1, "theme": 1},
+    "minimum": {"generique": 1}
+  },
+  "seeds": {"probabilite": 0.3}
+}

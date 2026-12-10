@@ -1,0 +1,21 @@
+{
+  "id": "mon-univers",
+  "nom": "Nom lisible",
+  "herite": "generique",
+  "description": "Une phrase : l'univers, le système, la situation de départ.",
+  "reglages_defaut": {"archetype": "Chroniqueur", "difficulte": 2, "X": 8},
+  "domaines": {
+    "domaine_a": {"libelle": "Libellé affiché", "poids": 1.0, "ancrages": ["pnj", "faction", "lieu", "intrigue", "possession", "evenement"], "listes": []},
+    "domaine_b": {"libelle": "Libellé affiché", "poids": 1.0, "ancrages": ["pnj", "evenement"], "listes": ["themes/ville"]}
+  },
+  "mots": {
+    "listes": [
+      {"ref": "generique", "poids": 4},
+      {"ref": "genres/sci-fi", "poids": 1}
+    ],
+    "plafonds": {"univers": 1, "genre": 1, "epoque": 1, "theme": 1},
+    "minimum": {"generique": 1}
+  },
+  "seeds": {"probabilite": 0.25},
+  "categorie_mult": {}
+}

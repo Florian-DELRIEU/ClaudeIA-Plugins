@@ -1,0 +1,68 @@
+#! nom: Post-apocalyptique
+#! type: genre
+
+[concret]
+abri
+jerrican
+masque à gaz
+conserve
+barricade
+carcasse de voiture
+talkie-walkie
+groupe électrogène
+pillard
+infecté
+barbelé
+panneau
+réservoir
+cartouche
+fusée éclairante
+tente
+décharge
+silo
+convoi
+sentinelle
+
+[dynamique]
+récupérer
+troquer
+fouiller
+siphonner
+fortifier
+évacuer
+cultiver
+économiser
+filtrer
+bricoler
+décontaminer
+patrouiller
+rôder
+migrer
+dépouiller
+s'abriter
+désinfecter
+survivre
+recoudre
+détaler
+
+[abstrait]
+survie
+effondrement
+disette
+anarchie
+contamination
+nomadisme
+loi du plus fort
+monde d'avant
+entraide
+communauté
+territoire
+ravitaillement
+sauf-conduit
+suspicion
+épuisement
+résilience
+fin du monde
+statu quo
+dernier espoir
+zone morte

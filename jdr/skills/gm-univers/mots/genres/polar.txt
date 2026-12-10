@@ -1,0 +1,68 @@
+#! nom: Polar / noir
+#! type: genre
+
+[concret]
+inspecteur
+détective privé
+imperméable
+indic
+dossier d'enquête
+scène de crime
+empreinte
+mégot
+commissariat
+témoin
+photo compromettante
+carnet de rendez-vous
+cabine téléphonique
+parking souterrain
+boîte de nuit
+médecin légiste
+voiture banalisée
+valise de billets
+chambre d'hôtel
+arme du crime
+
+[dynamique]
+enquêter
+filer
+cuisiner un suspect
+planquer
+relever des empreintes
+recouper
+faire chanter
+étouffer une affaire
+maquiller un meurtre
+acheter un flic
+suborner un témoin
+se mettre au vert
+coffrer
+classer l'affaire
+rouvrir un dossier
+suivre l'argent
+tendre une souricière
+balancer
+passer aux aveux
+brouiller les pistes
+
+[abstrait]
+mobile
+faux alibi
+corruption policière
+doute raisonnable
+omerta
+présomption
+pègre
+ville pourrie
+vérité cachée
+piste froide
+intuition de flic
+secret d'alcôve
+dette de jeu
+chantage
+justice privée
+cynisme
+affaire classée
+réputation brisée
+fatigue morale
+double jeu

@@ -1,0 +1,68 @@
+#! nom: Fantasy médiévale
+#! type: genre
+
+[concret]
+rune
+grimoire
+potion
+amulette
+bâton
+armure
+écu
+donjon
+taverne
+citadelle
+griffon
+troll
+sorcière
+druide
+chaudron
+baguette
+relique
+dague
+sanctuaire
+dragon
+
+[dynamique]
+ensorceler
+invoquer
+conjurer
+enchanter
+transmuter
+exorciser
+métamorphoser
+prophétiser
+adouber
+chevaucher
+envoûter
+pétrifier
+ressusciter
+déchaîner
+festoyer
+jouter
+guerroyer
+occulter
+bannir d'un royaume
+lancer un sort
+
+[abstrait]
+magie
+quête
+prophétie
+suzeraineté
+chevalerie
+arcane
+enchantement
+sortilège
+royaume
+allégeance
+destinée
+légende
+mythe
+âge d'or
+sacre
+fief
+élu
+ancienne alliance
+geste héroïque
+oracle

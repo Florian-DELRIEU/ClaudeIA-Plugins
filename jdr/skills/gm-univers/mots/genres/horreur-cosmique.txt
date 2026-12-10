@@ -1,0 +1,68 @@
+#! nom: Horreur cosmique
+#! type: genre
+
+[concret]
+livre interdit
+idole
+monolithe
+statuette
+tentacule
+manuscrit
+observatoire
+temple englouti
+carnet d'explorateur
+relevé astronomique
+fresque
+sectateur
+professeur
+marin rescapé
+cristal noir
+phonographe
+pierre gravée
+cratère
+village côtier
+bibliothèque universitaire
+
+[dynamique]
+déchiffrer
+réveiller ce qui dort
+perdre la raison
+traduire
+chanter dans une langue morte
+contempler
+noter avant d'oublier
+fuir la côte
+brûler les notes
+observer une étoile
+sombrer dans l'abîme
+s'éveiller ailleurs
+entendre un appel
+dessiner sans le vouloir
+se souvenir de trop
+ouvrir le passage
+disparaître en mer
+creuser plus profond
+aligner les astres
+comprendre enfin
+
+[abstrait]
+indicible
+insignifiance
+abîme
+éternité
+santé mentale
+ancien savoir
+vérité insoutenable
+temps profond
+rêve partagé
+géométrie impossible
+étrangeté
+dégénérescence
+héritage maudit
+étoiles propices
+vide cosmique
+culte secret
+sommeil des dieux
+savoir interdit
+dissonance
+fatalité

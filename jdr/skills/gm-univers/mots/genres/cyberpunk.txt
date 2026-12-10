@@ -1,0 +1,68 @@
+#! nom: Cyberpunk
+#! type: genre
+
+[concret]
+néon
+mégacorporation
+netrunner
+fixer
+ripperdoc
+cyberbras
+puce de crédit
+badge corporatiste
+datapad
+œil cybernétique
+enseigne holographique
+gratte-ciel
+capsule-hôtel
+moto électrique
+fusil intelligent
+pluie acide
+salle des serveurs
+drone de sécurité
+alcool synthétique
+chrome
+
+[dynamique]
+plonger dans le réseau
+griller un implant
+exfiltrer des données
+effacer une identité
+doubler un fixer
+installer du chrome
+rebooter
+tracer une connexion
+dupliquer une puce
+infiltrer une tour
+vendre ses organes
+acheter le silence
+patcher
+crasher un système
+craquer un code
+glisser entre les caméras
+monter un coup
+se débrancher
+blanchir de l'argent
+liquider un témoin
+
+[abstrait]
+cyberpsychose
+contrat corporatiste
+réputation de rue
+identité numérique
+pseudonyme
+dette médicale
+privatisation
+pouvoir des corpos
+humanité perdue
+réalité virtuelle
+flux de données
+nuit sans fin
+liberté numérique
+loyauté à vendre
+code de la rue
+propriété du corps
+bruit blanc
+addiction aux implants
+haute technologie et misère
+ville verticale

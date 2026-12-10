@@ -1,0 +1,57 @@
+{
+  "id": "age-moderne",
+  "nom": "Âge moderne",
+  "herite": "socle",
+  "inspiration": "Europa Universalis",
+  "fenetre": "env. XIVe–début XIXe siècle (indicatif)",
+  "ordre": 3,
+  "description": "Couronnes qui centralisent, compagnies qui commercent, Réforme, colonies et équilibre des puissances.",
+  "reglages_defaut": {
+    "difficulte": 2,
+    "chaos": 1.0
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 1.2
+    },
+    "guerre": {
+      "poids": 1.1
+    },
+    "economie": {
+      "poids": 1.2
+    },
+    "politique": {
+      "poids": 1.0
+    },
+    "societe": {
+      "poids": 0.8
+    },
+    "religion": {
+      "poids": 1.1
+    },
+    "savoir": {
+      "poids": 0.8
+    },
+    "catastrophes": {
+      "poids": 0.8
+    },
+    "expansion": {
+      "poids": 1.3
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

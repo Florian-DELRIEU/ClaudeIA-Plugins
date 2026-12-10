@@ -1,0 +1,26 @@
+{
+  "id": "rogue-trader",
+  "nom": "Rogue Trader",
+  "herite": "generique",
+  "description": "Rogue Trader (FFG, Warhammer 40,000) : une dynastie marchande, son vaisseau, l'Expanse de Koronus.",
+  "reglages_defaut": {"archetype": "Juge", "difficulte": 3, "X": 8},
+  "domaines": {
+    "vaisseau":    {"libelle": "Vaisseau & Équipage", "poids": 1.2, "ancrages": ["pnj", "possession", "intrigue", "evenement"], "listes": ["themes/vaisseau"]},
+    "commerce":    {"libelle": "Commerce & Politique","poids": 1.0, "ancrages": ["faction", "pnj", "intrigue", "lieu", "evenement"], "listes": ["themes/ville"]},
+    "exploration": {"libelle": "Exploration",         "poids": 0.9, "ancrages": ["lieu", "intrigue", "possession", "evenement"], "listes": ["themes/nature"]},
+    "menaces":     {"libelle": "Menaces extérieures", "poids": 1.0, "ancrages": ["faction", "lieu", "possession", "intrigue", "evenement"], "listes": []},
+    "imperium":    {"libelle": "Imperium",            "poids": 0.9, "ancrages": ["faction", "pnj", "intrigue", "evenement"], "listes": ["themes/cour"]},
+    "warp":        {"libelle": "Warp & Occulte",      "poids": 0.7, "ancrages": ["pnj", "possession", "lieu", "intrigue", "evenement"], "listes": ["genres/horreur"]}
+  },
+  "mots": {
+    "listes": [
+      {"ref": "generique",             "poids": 4},
+      {"ref": "genres/sci-fi",         "poids": 1},
+      {"ref": "univers/warhammer-40k", "poids": 1},
+      {"ref": "univers/rogue-trader",  "poids": 1.2}
+    ],
+    "plafonds": {"univers": 1, "genre": 1, "epoque": 1, "theme": 1},
+    "minimum": {"generique": 1}
+  },
+  "seeds": {"probabilite": 0.3}
+}

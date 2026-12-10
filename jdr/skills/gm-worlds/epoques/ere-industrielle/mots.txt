@@ -1,0 +1,147 @@
+#! id: monde-ere-industrielle
+#! nom: Monde — Ère industrielle
+#! type: monde
+#
+# Fiche de mots clés — ÈRE INDUSTRIELLE (inspiration : Victoria ; industrialisation, réformes, nationalismes, empires).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+conférence des puissances
+télégramme chiffré
+canonnière
+consulat
+# Guerre
+cuirassé
+fusil à répétition
+caserne
+voie ferrée stratégique
+# Économie
+usine
+mine de charbon
+bourse des valeurs
+haut fourneau
+# Politique
+isoloir
+chambre des députés
+journal d'opinion
+banque centrale
+# Société
+taudis
+syndicat
+école communale
+ouvrière
+# Religion & culture
+musée national
+opéra
+académie
+drapeau national
+# Savoir & technique
+laboratoire
+télégraphe
+locomotive
+observatoire
+# Catastrophes & environnement
+brouillard de suie
+mine effondrée
+typhus
+incendie d'usine
+# Expansion
+concession ferroviaire
+canal
+paquebot
+protectorat
+
+[dynamique]
+# Diplomatie
+partager les zones d'influence
+reconnaître l'indépendance
+signer l'accord naval
+envoyer la canonnière
+# Guerre
+mobiliser
+lever la conscription
+moderniser l'armée
+bombarder
+# Économie
+industrialiser
+déréguler
+protéger le marché
+financer
+# Politique
+élargir le suffrage
+amender la constitution
+dissoudre la chambre
+censurer la presse
+# Société
+faire grève
+migrer vers la ville
+alphabétiser
+organiser le syndicat
+# Religion & culture
+séparer l'Église et l'État
+célébrer la nation
+exposer au musée
+unifier la langue
+# Savoir & technique
+breveter
+électrifier
+vacciner
+cartographier l'empire
+# Catastrophes & environnement
+épuiser les mines
+enfumer
+s'effondrer
+ravager par le choléra
+# Expansion
+établir un comptoir
+percer le canal
+émigrer outre-mer
+annexer
+
+[abstrait]
+# Diplomatie
+concert des nations
+isolement splendide
+équilibre naval
+casus belli
+# Guerre
+course aux armements
+militarisme
+mobilisation générale
+honneur du drapeau
+# Économie
+libre-échange
+prolétariat
+dépression
+capital
+# Politique
+suffrage
+radicalisme
+réformisme
+conservatisme
+# Société
+question sociale
+progrès
+paupérisme
+émancipation
+# Religion & culture
+laïcité
+nationalisme
+romantisme
+identité nationale
+# Savoir & technique
+positivisme
+modernité
+rationalisation
+vapeur
+# Catastrophes & environnement
+choléra
+krach
+smog
+exode rural
+# Expansion
+impérialisme
+mission civilisatrice
+partage du monde
+émigration

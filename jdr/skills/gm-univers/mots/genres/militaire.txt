@@ -1,0 +1,68 @@
+#! nom: Militaire moderne
+#! type: genre
+
+[concret]
+base avancée
+blindé
+hélicoptère
+drone armé
+gilet pare-balles
+radio tactique
+carte d'état-major
+fusil d'assaut
+mortier
+bunker
+poste de commandement
+infirmier de combat
+sergent
+tireur d'élite
+mine antipersonnel
+jumelles de vision nocturne
+ration de combat
+plaque d'identité
+zone d'atterrissage
+char
+
+[dynamique]
+partir en patrouille
+sécuriser une zone
+appeler un appui-feu
+évacuer un blessé
+reconnaître le terrain
+tendre une embuscade
+décrocher
+se replier
+flanquer
+nettoyer un bâtiment
+désamorcer
+faire sauter un pont
+transmettre des coordonnées
+tenir la position
+relever une unité
+désobéir à un ordre
+briefer
+abattre un drone
+parachuter
+exécuter un ordre
+
+[abstrait]
+chaîne de commandement
+règles d'engagement
+tir ami
+moral des troupes
+brouillard de guerre
+camaraderie
+sens du devoir
+dommage collatéral
+permission
+fatigue de combat
+mission
+objectif
+supériorité aérienne
+logistique
+attrition
+honneur du régiment
+ennemi invisible
+cessez-le-feu
+heure H
+renseignement

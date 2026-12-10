@@ -1,0 +1,68 @@
+#! nom: Rogue Trader
+#! type: univers
+
+[concret]
+Warrant de Commerce
+frégate
+Porte de Koronus
+Port Errant
+cargo
+épave de croiseur
+sénéchal
+Navigateur
+Explorator
+xéno-artefact
+carte stellaire
+prince marchand
+corsaire
+Kroot
+pont de commandement
+coffre de lignée
+dynaste
+monde-frontière
+sceau de la Maison
+vaisseau-lige
+
+[dynamique]
+commercer
+explorer
+cartographier
+revendiquer
+coloniser
+monopoliser
+armer
+affréter
+aborder un navire
+spolier
+investir
+prospecter
+transiter
+contracter
+décréter
+négocier une charte
+doubler un rival
+solder une dette
+lever un équipage
+marquer un monde
+
+[abstrait]
+Profit Factor
+prérogative
+dynastie
+fortune
+concurrence
+monopole
+contrat
+confins
+faveur
+prestige
+risque
+endettement
+souveraineté
+charte
+lignée marchande
+terra incognita
+rivalité dynastique
+rendement
+Expanse de Koronus
+mandat

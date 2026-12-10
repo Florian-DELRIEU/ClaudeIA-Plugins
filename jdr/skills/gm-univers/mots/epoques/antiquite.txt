@@ -1,0 +1,68 @@
+#! nom: Antiquité
+#! type: epoque
+
+[concret]
+amphore
+colonne
+temple
+forum
+légionnaire
+gladiateur
+arène
+trirème
+toge
+sénateur
+esclave
+aqueduc
+mosaïque
+couronne de laurier
+papyrus
+char de course
+glaive
+thermes
+villa
+buste de marbre
+
+[dynamique]
+consulter l'oracle
+acheter sa liberté
+célébrer un triomphe
+proscrire
+voter au sénat
+enrôler une légion
+ramer en cadence
+lire les augures
+corrompre un sénateur
+organiser des jeux
+combattre dans l'arène
+fonder une colonie
+empoisonner un héritier
+poignarder au sénat
+reléguer sur une île
+bâtir un temple
+mettre une cité à sac
+philosopher
+déclamer
+adopter un héritier
+
+[abstrait]
+république
+tyrannie
+volonté des dieux
+hubris
+piété filiale
+citoyenneté
+grandeur de l'empire
+barbarie
+éloquence
+vertu civique
+mémoire des ancêtres
+paix imposée
+fatum
+bon augure
+patronage
+sacrilège
+démocratie
+philosophie
+pain et jeux
+colère divine

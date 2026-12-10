@@ -1,0 +1,82 @@
+{
+  "_note": "Poids lus par scripts/preparer_tirage.py. Règles pour Claude : difficulte.md.",
+  "1": {
+    "nom": "Bienveillant",
+    "passif": "Sanctuaire",
+    "categories": {
+      "opportunite": 35,
+      "neutre": 20,
+      "revelation": 10,
+      "complication": 25,
+      "menace": 10
+    },
+    "centre_gravite": 1.6,
+    "mult_adaptation": 1.0,
+    "delai_mod": 0,
+    "consignes": {}
+  },
+  "2": {
+    "nom": "Standard",
+    "passif": "Stable",
+    "categories": {
+      "opportunite": 25,
+      "neutre": 15,
+      "revelation": 10,
+      "complication": 25,
+      "menace": 25
+    },
+    "centre_gravite": 2.2,
+    "mult_adaptation": 1.0,
+    "delai_mod": 0,
+    "consignes": {}
+  },
+  "3": {
+    "nom": "Hostile",
+    "passif": "Tendu",
+    "categories": {
+      "opportunite": 10,
+      "neutre": 5,
+      "revelation": 10,
+      "complication": 30,
+      "menace": 45
+    },
+    "centre_gravite": 2.8,
+    "mult_adaptation": 1.0,
+    "delai_mod": 0,
+    "consignes": {}
+  },
+  "4": {
+    "nom": "Implacable",
+    "passif": "Hostile",
+    "categories": {
+      "opportunite": 5,
+      "neutre": 0,
+      "revelation": 5,
+      "complication": 25,
+      "menace": 65
+    },
+    "centre_gravite": 3.4,
+    "mult_adaptation": 0.75,
+    "delai_mod": 0,
+    "consignes": {
+      "opportunite": "Difficulté 4 : cette opportunité a toujours un coût, visible ou caché."
+    }
+  },
+  "5": {
+    "nom": "Mortel",
+    "passif": "Condamné",
+    "categories": {
+      "opportunite": 3,
+      "neutre": 0,
+      "revelation": 5,
+      "complication": 20,
+      "menace": 72
+    },
+    "centre_gravite": 4.0,
+    "mult_adaptation": 0.5,
+    "delai_mod": -1,
+    "consignes": {
+      "opportunite": "Difficulté 5 : cette « opportunité » est un piège. Aucune bonne nouvelle pure."
+    }
+  }
+}

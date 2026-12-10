@@ -1,0 +1,147 @@
+#! id: monde-age-moderne
+#! nom: Monde — Âge moderne
+#! type: monde
+#
+# Fiche de mots clés — ÂGE MODERNE (inspiration : Europa Universalis ; couronnes, commerce, colonies, Réforme, équilibre des puissances).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+congrès
+ambassade permanente
+carte des frontières
+portrait du roi
+# Guerre
+galion
+mousquet
+arsenal
+forteresse bastionnée
+# Économie
+comptoir
+lingot d'argent
+compagnie à charte
+bourse
+# Politique
+cour
+parlement
+favori du roi
+archives d'État
+# Société
+imprimerie
+manufacture
+port marchand
+salon
+# Religion & culture
+temple réformé
+bible en langue vulgaire
+couvent
+bûcher
+# Savoir & technique
+lunette astronomique
+carte marine
+globe
+cabinet de curiosités
+# Catastrophes & environnement
+navire pestiféré
+mauvaise récolte
+naufrage
+hiver glacial
+# Expansion
+vice-royauté
+fort côtier
+cargaison d'or
+route des épices
+
+[dynamique]
+# Diplomatie
+signer la paix
+marier les couronnes
+former une ligue
+trahir l'alliance
+# Guerre
+lever des mercenaires
+bloquer un port
+assiéger la forteresse
+capturer la flotte
+# Économie
+accumuler l'or
+fonder une banque
+imposer le monopole
+affermer l'impôt
+# Politique
+centraliser
+réunir les états
+dissoudre le parlement
+nommer un favori
+# Société
+imprimer
+enclore les terres
+émigrer en masse
+bannir la minorité
+# Religion & culture
+protester
+convertir
+réformer
+brûler les livres
+# Savoir & technique
+cartographier
+mesurer les longitudes
+observer le ciel
+expérimenter
+# Catastrophes & environnement
+ravager les récoltes
+faire naufrage
+déborder
+décimer l'équipage
+# Expansion
+découvrir
+coloniser
+évangéliser
+armer des corsaires
+
+[abstrait]
+# Diplomatie
+équilibre des puissances
+raison d'État
+neutralité
+prétention au trône
+# Guerre
+guerre de succession
+guerre de religion
+blocus
+course
+# Économie
+mercantilisme
+inflation de l'or
+spéculation
+dette souveraine
+# Politique
+absolutisme
+droit divin
+fronde
+favoritisme
+# Société
+tolérance
+persécution
+ascension bourgeoise
+vagabondage
+# Religion & culture
+Réforme
+contre-réforme
+confession
+dissidence
+# Savoir & technique
+humanisme
+raison
+censure
+libre examen
+# Catastrophes & environnement
+petit âge glaciaire
+épidémie
+banqueroute
+misère
+# Expansion
+exploitation
+empire d'outre-mer
+mission
+découverte

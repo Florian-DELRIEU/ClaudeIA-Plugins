@@ -1,0 +1,21 @@
+{
+  "id": "generique",
+  "nom": "Générique",
+  "herite": null,
+  "description": "Pack par défaut, sans couleur d'univers. Sert quand aucun pack spécialisé n'existe.",
+  "reglages_defaut": {"archetype": "Chroniqueur", "difficulte": 2, "X": 8},
+  "domaines": {
+    "factions":    {"libelle": "Factions & Relations",     "poids": 1.0, "ancrages": ["faction", "pnj", "intrigue", "evenement"], "listes": []},
+    "ressources":  {"libelle": "Ressources & Économie",    "poids": 1.0, "ancrages": ["possession", "pnj", "faction", "lieu", "evenement"], "listes": []},
+    "groupe":      {"libelle": "Groupe & Alliés",          "poids": 1.0, "ancrages": ["pnj", "intrigue", "evenement"], "listes": []},
+    "menaces":     {"libelle": "Menaces extérieures",      "poids": 1.0, "ancrages": ["faction", "lieu", "possession", "intrigue", "evenement"], "listes": []},
+    "information": {"libelle": "Information & Révélations","poids": 0.8, "ancrages": ["pnj", "faction", "intrigue", "evenement"], "listes": []},
+    "lieu":        {"libelle": "Environnement & Lieu",     "poids": 0.9, "ancrages": ["lieu", "possession", "evenement"], "listes": []}
+  },
+  "mots": {
+    "listes": [{"ref": "generique", "poids": 1}],
+    "plafonds": {"univers": 1, "genre": 1, "epoque": 1, "theme": 1},
+    "minimum": {"generique": 1}
+  },
+  "seeds": {"probabilite": 0.25}
+}

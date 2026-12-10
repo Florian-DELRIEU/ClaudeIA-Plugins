@@ -1,0 +1,68 @@
+#! nom: Ville
+#! type: theme
+
+[concret]
+ruelle
+réverbère
+caniveau
+taudis
+beffroi
+halles
+pavé
+façade
+balcon
+impasse
+octroi
+lavoir
+enseigne
+carrefour
+tripot
+boutique
+pigeonnier
+cour intérieure
+terrasse
+palissade
+
+[dynamique]
+rafler
+colporter
+cambrioler
+expulser
+s'insurger
+racketter
+graisser la patte
+manifester
+placarder
+arpenter
+spéculer
+quadriller
+recenser
+taxer
+corrompre
+prêter sur gage
+faire la queue
+squatter
+rénover
+démolir
+
+[abstrait]
+voisinage
+insalubrité
+commérage
+couvre-feu
+loyer
+quartier
+notoriété
+clientélisme
+émeute
+pot-de-vin
+embouteillage
+bruit
+cosmopolitisme
+bas-fonds
+spéculation
+entassement
+anonymat urbain
+pénombre
+marché noir
+vacarme nocturne

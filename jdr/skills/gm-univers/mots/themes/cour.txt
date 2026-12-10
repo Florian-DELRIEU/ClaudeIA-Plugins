@@ -1,0 +1,68 @@
+#! nom: Cour et politique
+#! type: theme
+
+[concret]
+blason
+éventail
+banquet
+chambellan
+favorite
+courtisan
+héraut
+ambassadeur
+dot
+acte notarié
+salle d'audience
+loge
+bal
+page
+carrosse
+antichambre
+régent
+chevalière
+tabouret
+lettre de cachet
+
+[dynamique]
+intriguer
+flatter
+éconduire
+fiancer
+anoblir
+déchoir
+comploter
+calomnier
+médire
+quémander
+parrainer
+évincer
+abdiquer
+régner
+succéder
+convoquer
+recevoir
+déroger
+faire allégeance
+marier par intérêt
+
+[abstrait]
+préséance
+étiquette
+disgrâce
+succession
+régence
+galanterie
+intrigue
+scandale
+mésalliance
+ascendance
+bienséance
+cabale
+titre
+apanage
+influence
+sinécure
+faveur royale
+raison d'État
+bâtardise
+protocole de cour

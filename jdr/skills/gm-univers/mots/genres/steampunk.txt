@@ -1,0 +1,68 @@
+#! nom: Steampunk
+#! type: genre
+
+[concret]
+dirigeable
+automate
+engrenage
+manomètre
+monocle
+haut-de-forme
+lunettes d'aviateur
+valve
+piston
+rivet
+chronomètre
+télescope
+tube pneumatique
+ornithoptère
+machine à différences
+gyroscope
+bras mécanique
+lampe à arc
+scaphandre de cuivre
+fiacre à vapeur
+
+[dynamique]
+breveter
+inventer
+remonter un mécanisme
+surchauffer
+lâcher la vapeur
+régler au micromètre
+huiler
+riveter
+faire sauter une chaudière
+désassembler un automate
+gonfler le ballon
+court-circuiter
+graisser les rouages
+plagier un brevet
+fondre du laiton
+perforer une carte
+accélérer la cadence
+faire grève
+électrifier
+dérégler
+
+[abstrait]
+révolution industrielle
+éther
+haute pression
+mécanisation
+génie inventif
+rivalité de savants
+exposition universelle
+smog
+lutte des classes
+chronométrie
+foi dans la science
+machine contre l'homme
+rythme des usines
+rouille
+précision horlogère
+course au brevet
+utopie mécanique
+cadence infernale
+alchimie industrielle
+âge de la vapeur

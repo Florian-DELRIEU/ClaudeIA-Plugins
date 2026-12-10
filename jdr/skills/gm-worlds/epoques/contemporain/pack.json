@@ -1,0 +1,57 @@
+{
+  "id": "contemporain",
+  "nom": "Contemporain",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron moderne (ex. Millennium Dawn)",
+  "fenetre": "de 1990 à aujourd'hui (indicatif)",
+  "ordre": 6,
+  "description": "États, marchés, réseaux, milices et opinions instantanées : sanctions, guerres hybrides, dépendances.",
+  "reglages_defaut": {
+    "difficulte": 2,
+    "chaos": 1.0
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 1.3
+    },
+    "guerre": {
+      "poids": 0.9
+    },
+    "economie": {
+      "poids": 1.3
+    },
+    "politique": {
+      "poids": 1.1
+    },
+    "societe": {
+      "poids": 1.2
+    },
+    "religion": {
+      "poids": 0.6
+    },
+    "savoir": {
+      "poids": 1.2
+    },
+    "catastrophes": {
+      "poids": 1.0
+    },
+    "expansion": {
+      "poids": 0.4
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

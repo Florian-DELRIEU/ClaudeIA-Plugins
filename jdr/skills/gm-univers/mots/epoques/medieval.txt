@@ -1,0 +1,68 @@
+#! nom: Médiéval (historique)
+#! type: epoque
+
+[concret]
+château fort
+seigneur
+serf
+moine
+abbaye
+cathédrale
+pont-levis
+douve
+arbalète
+cotte de mailles
+bannière
+foire
+moulin banal
+croisé
+lépreux
+chevalier
+écuyer
+bûcher
+cloître
+bailli
+
+[dynamique]
+lever le siège
+prêter serment
+lever l'impôt
+défricher
+faire pénitence
+juger par ordalie
+piller un village
+partir en croisade
+rendre hommage
+affranchir un serf
+moissonner
+lever une armée
+prêcher
+copier un manuscrit
+pendre un braconnier
+payer la rançon
+chasser sur les terres du seigneur
+contester un héritage
+se réfugier au monastère
+sonner le tocsin
+
+[abstrait]
+féodalité
+vassalité
+corvée
+famine
+peste
+croisade
+honneur chevaleresque
+excommunication
+jugement de Dieu
+servage
+ban seigneurial
+piété
+fin des temps
+droit du sang
+guerre privée
+trêve de Dieu
+lignage
+chrétienté
+bonne récolte
+vœu de pauvreté

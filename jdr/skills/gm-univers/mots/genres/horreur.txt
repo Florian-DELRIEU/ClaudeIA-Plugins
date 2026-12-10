@@ -1,0 +1,68 @@
+#! nom: Horreur
+#! type: genre
+
+[concret]
+cadavre
+pantin
+asile
+crochet
+cercueil
+sous-sol
+bocal
+ongle
+chair
+vermine
+lucarne
+placard
+boîte à musique
+mannequin
+mouche
+fosse
+scie
+chambre close
+photo jaunie
+berceuse
+
+[dynamique]
+hanter
+posséder
+murmurer
+gratter
+ricaner
+disparaître
+réapparaître
+déchiqueter
+épier
+suinter
+pourchasser
+emmurer
+dépecer
+se tapir
+suffoquer
+convulser
+défigurer
+grincer
+s'ouvrir seul
+se répéter
+
+[abstrait]
+angoisse
+terreur
+présence
+malaise
+démence
+possession
+perte
+souillure
+abomination
+pressentiment
+paranoïa
+claustrophobie
+macabre
+ténèbres
+hallucination
+mutisme
+secret de famille
+insomnie
+aliénation
+monstruosité

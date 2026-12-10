@@ -1,0 +1,68 @@
+#! nom: Victorien
+#! type: epoque
+
+[concret]
+fiacre
+réverbère à gaz
+corset
+canne à pommeau
+salon de thé
+fumerie d'opium
+usine textile
+maison de travail
+gentleman
+majordome
+gouvernante
+lettre cachetée
+gazette
+omnibus
+club privé
+théâtre
+cabinet de curiosités
+table de spiritisme
+jardin d'hiver
+gare de chemin de fer
+
+[dynamique]
+faire une visite
+laisser sa carte
+compromettre une réputation
+demander une main
+déshériter
+tenir salon
+émigrer
+faire faillite
+spéculer en bourse
+convoquer un médium
+révéler un scandale
+se battre en duel
+partir aux colonies
+alerter Scotland Yard
+trimer à l'usine
+ouvrir le bal
+écrire ses mémoires
+renvoyer un domestique
+chaperonner
+s'enfuir à l'aube
+
+[abstrait]
+respectabilité
+convenances
+empire colonial
+classe sociale
+hypocrisie
+progrès scientifique
+spiritisme
+honorabilité
+morale victorienne
+misère ouvrière
+héritage familial
+mariage arrangé
+darwinisme
+colonialisme
+philanthropie
+pudibonderie
+décadence
+règne de la reine
+fortune d'outre-mer
+devoir de rang

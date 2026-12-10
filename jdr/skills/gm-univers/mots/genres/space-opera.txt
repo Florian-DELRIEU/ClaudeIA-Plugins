@@ -1,0 +1,68 @@
+#! nom: Space opera
+#! type: genre
+
+[concret]
+croiseur stellaire
+vaisseau amiral
+chasseur spatial
+porte hyperspatiale
+planète-capitale
+lune minière
+nébuleuse
+anneau planétaire
+étoile mourante
+trône impérial
+sénat galactique
+ambassadeur extraterrestre
+garde prétorienne
+pilote d'escadrille
+contrebandier stellaire
+transporteur
+cristal d'énergie
+armada
+base rebelle
+relique précurseur
+
+[dynamique]
+sauter en hyperespace
+bombarder depuis l'orbite
+arraisonner
+déclarer la guerre
+signer un traité
+sacrer un empereur
+fomenter une rébellion
+évacuer une planète
+esquiver des astéroïdes
+négocier une alliance
+envahir un système
+désintégrer
+atterrir en catastrophe
+ravitailler la flotte
+proclamer l'indépendance
+réveiller une IA ancienne
+annexer
+voler en formation
+abandonner un avant-poste
+prêter allégeance
+
+[abstrait]
+empire galactique
+rébellion
+diplomatie interstellaire
+guerre galactique
+dynastie impériale
+premier contact
+frontière stellaire
+civilisation disparue
+hégémonie
+liberté des mondes
+crise de succession
+héroïsme
+propagande
+embargo
+neutralité armée
+exil galactique
+solitude du vide
+vitesse lumière
+équilibre des puissances
+destin des étoiles

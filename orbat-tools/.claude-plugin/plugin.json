@@ -1,0 +1,8 @@
+{
+  "name": "orbat-tools",
+  "version": "1.3.0",
+  "description": "Outils ORBAT de Florian : nomenclature /acronyme, nommage des formations réelles (orbat-nommage), ORBAT et scénarios au format JSON orbat-mapper (orbat-json) et xlsx ODIN/JTDS (orbat-xlsx), conversion acronymes/noms réels (orbat-acronymize), usage du site orbat-mapper.app (orbat-app), packs de symboles personnalisés depuis symbol.army (orbat-symboles), organisation militaire historique (orbat-historique).",
+  "author": {
+    "name": "Florian"
+  }
+}

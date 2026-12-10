@@ -1,0 +1,215 @@
+{
+  "_note": "Registre unique des paramètres de partie. Lu par scripts/parametres.py pour /parametres. Règles d'usage : parametres.md. Ajouter un paramètre = ajouter une entrée ici, puis la règle qui l'applique dans le fichier indiqué par 'regle'.",
+  "groupes": [
+    {
+      "id": "mj",
+      "libelle": "MJ & narration",
+      "parametres": [
+        {
+          "id": "focale",
+          "emplacement": "regles_maison.focale",
+          "defaut": "auto",
+          "accepte": ["auto", 1, 2, 3, 4, 5],
+          "accepte_texte": "auto · 1 Pas à pas · 2 Serré · 3 Standard · 4 Ellipse · 5 Montage",
+          "description": "Jusqu'où le MJ fait agir ton personnage et où il s'arrête. 1 : il s'arrête au moindre changement ; 5 : il fait défiler les jours. Auto : suit la situation (combat 1, tension 2, exploration 3, trajet 4).",
+          "commande": "/focale(n)",
+          "regle": "narration.md, section Focale"
+        },
+        {
+          "id": "prose",
+          "emplacement": "regles_maison.prose",
+          "defaut": "standard",
+          "accepte": ["sobre", "standard", "immersive"],
+          "accepte_texte": "sobre · standard · immersive",
+          "description": "Densité des descriptions du monde, indépendante de la focale. Immersive = longues descriptions cinématiques du décor et des PNJ, jamais d'actes du personnage.",
+          "commande": "/parametres(prose=…)",
+          "regle": "narration.md, section Prose"
+        },
+        {
+          "id": "jets",
+          "emplacement": "regles_maison.jets",
+          "defaut": "joueur",
+          "accepte": ["joueur", "mj"],
+          "accepte_texte": "joueur · mj",
+          "description": "Qui lance les dés de compétence. Joueur : le MJ annonce le test, tu lances tes dés et donnes le résultat. MJ : tirage par script, annoncé avec son résultat.",
+          "commande": "/parametres(jets=…)",
+          "regle": "mecanique.md"
+        },
+        {
+          "id": "fermete",
+          "emplacement": "regles_maison.fermete",
+          "defaut": 2,
+          "accepte": [1, 2, 3],
+          "accepte_texte": "1 Souple · 2 Naturel · 3 Intransigeant",
+          "description": "Jusqu'où les PNJ résistent. 1 : ils cèdent sur un argument raisonnable. 2 : leur caractère et l'enjeu décident. 3 : ils ne cèdent ni à l'insistance ni au charme, seulement à un levier réel ou à un jet. Surcharge possible par personnage.",
+          "commande": "/fermete(n) · /fermete(nom, n)",
+          "regle": "gm-caractere, references/fermete-derive.md"
+        },
+        {
+          "id": "systeme",
+          "emplacement": "meta.systeme",
+          "defaut": "non établi",
+          "accepte_texte": "texte libre (ex. d100 maison, Rogue Trader FFG, D&D 5e)",
+          "description": "Système de règles utilisé pour les tests et la nomenclature des jets.",
+          "commande": "/parametres(systeme=…)",
+          "regle": "mecanique.md, section Adaptabilité"
+        },
+        {
+          "id": "langue",
+          "emplacement": "meta.langue",
+          "defaut": "fr",
+          "accepte_texte": "code de langue (fr, en…)",
+          "description": "Langue de narration et des PNJ.",
+          "commande": "/parametres(langue=…)",
+          "regle": "SKILL.md, Style de narration"
+        },
+        {
+          "id": "proposition_save",
+          "emplacement": "regles_maison.proposition_save",
+          "defaut": "oui",
+          "accepte": ["oui", "non"],
+          "accepte_texte": "oui · non",
+          "description": "Le MJ propose un /save en une ligne aux moments clés. Non : il ne le propose plus, tu sauvegardes quand tu veux.",
+          "commande": "/parametres(proposition_save=…)",
+          "regle": "gm-memoire, cycle-sauvegarde.md"
+        }
+      ]
+    },
+    {
+      "id": "narrateur",
+      "libelle": "Narrateur",
+      "parametres": [
+        {
+          "id": "archetype",
+          "emplacement": "narrateur.archetype",
+          "defaut": "@pack.archetype",
+          "accepte": ["Chroniqueur", "Aléa", "Impitoyable", "Barde", "Juge"],
+          "accepte_texte": "Chroniqueur · Aléa · Impitoyable · Barde · Juge",
+          "description": "La forme de la pression du monde : escalade puis répit (Chroniqueur), hasard pur (Aléa), pression constante (Impitoyable), drame et dilemmes (Barde), retour de bâton moral (Juge).",
+          "commande": "/narrateur(Nom, D)",
+          "regle": "narrateur/archetypes.md"
+        },
+        {
+          "id": "difficulte",
+          "emplacement": "narrateur.difficulte_evenements",
+          "defaut": "@pack.difficulte",
+          "accepte": [1, 2, 3, 4, 5],
+          "accepte_texte": "1 Bienveillant · 2 Standard · 3 Hostile · 4 Implacable · 5 Mortel",
+          "description": "Répartition et gravité des événements du Narrateur. À 4, une opportunité a toujours un coût ; à 5, c'est un piège.",
+          "commande": "/narrateur(Nom, D)",
+          "regle": "narrateur/difficulte.md, couche 1"
+        },
+        {
+          "id": "passif",
+          "emplacement": "monde_passif.niveau",
+          "defaut": "@difficulte",
+          "accepte": [1, 2, 3, 4, 5],
+          "accepte_texte": "1 Sanctuaire · 2 Stable · 3 Tendu · 4 Hostile · 5 Condamné",
+          "description": "Hostilité de fond du monde, hors événements : dispositions des PNJ, prix, poids des conséquences, autorités. Suit la difficulté sauf réglage contraire.",
+          "commande": "/parametres(passif=…)",
+          "regle": "narrateur/difficulte.md, couche 2"
+        },
+        {
+          "id": "horizon_x",
+          "emplacement": "narrateur.horizon.X",
+          "defaut": "@pack.X",
+          "accepte_texte": "entier pair ≥ 4 (4 intense · 6 actif · 8 normal · 12 étendu · 16 long)",
+          "description": "Fenêtre du Narrateur en jours : un tirage tous les X/2 jours de jeu.",
+          "commande": "/horizon(x=X)",
+          "regle": "narrateur/horizon.md"
+        },
+        {
+          "id": "horizon_etat",
+          "emplacement": "narrateur.horizon.etat",
+          "defaut": "actif",
+          "accepte": ["actif", "suspendu"],
+          "accepte_texte": "actif · suspendu",
+          "description": "Suspendu : le Narrateur ne tire plus (voyage sans enjeu). /horizon(retrospectif) rattrape la période au réveil.",
+          "commande": "/horizon(pause) · /horizon(reprise)",
+          "regle": "narrateur/horizon.md"
+        },
+        {
+          "id": "karma",
+          "emplacement": "narrateur.dynamique.karma",
+          "defaut": 0,
+          "accepte": [-2, -1, 0, 1, 2],
+          "accepte_texte": "−2 à +2 (Juge uniquement)",
+          "description": "Bilan moral de tes actions récentes, évalué par le MJ à chaque tirage du Juge. Négatif : le mal revient fort. Positif : le bien revient, peu.",
+          "commande": "évalué par le MJ (forçable : /parametres(karma=…))",
+          "regle": "narrateur/archetypes.md, barème du karma"
+        },
+        {
+          "id": "mode_tirage",
+          "emplacement": "narrateur.dynamique.mode_tirage",
+          "defaut": "cache",
+          "accepte": ["cache", "visible"],
+          "accepte_texte": "cache · visible",
+          "description": "Visible : chaque tirage affiche le brut et les lectures envisagées, pour tester et calibrer. Caché : rien n'est montré.",
+          "commande": "/tirage(voir) · /tirage(cacher)",
+          "regle": "commandes.md, /tirage"
+        }
+      ]
+    },
+    {
+      "id": "univers",
+      "libelle": "Univers & mots",
+      "parametres": [
+        {
+          "id": "pack",
+          "emplacement": "meta.pack_univers",
+          "defaut": "@deduit",
+          "accepte_texte": "@packs",
+          "description": "Pack d'univers actif : domaines d'événements, seeds, ton, clichés à éviter, pile de listes de mots par défaut.",
+          "commande": "/univers(id)",
+          "regle": "gm-univers"
+        },
+        {
+          "id": "listes",
+          "emplacement": "narrateur.mots.ajouter / retirer",
+          "defaut": "@pile",
+          "accepte_texte": "@listes",
+          "description": "Listes de mots où l'oracle pioche, avec leur poids. Part de la pile du pack ; la campagne peut en ajouter, en retirer ou changer un poids.",
+          "commande": "/parametres(listes+=ref:poids) · /parametres(listes-=ref)",
+          "regle": "gm-oracle, Listes de mots"
+        },
+        {
+          "id": "listes_domaines",
+          "emplacement": "pack.json → domaines.<id>.listes",
+          "defaut": "@domaines",
+          "accepte_texte": "réglé dans le pack (lecture seule ici)",
+          "description": "Listes ajoutées seulement quand un domaine précis est tiré (ex. la liste vaisseau pour le domaine Vaisseau).",
+          "commande": "modifier le pack (gm-univers)",
+          "regle": "gm-univers, pack.json"
+        },
+        {
+          "id": "listes_projet",
+          "emplacement": "narrateur.mots.listes_projet",
+          "defaut": "oui",
+          "accepte": ["oui", "non"],
+          "accepte_texte": "oui · non",
+          "description": "Ajoute automatiquement les fichiers mots-*.txt déposés dans le projet de la campagne.",
+          "commande": "/parametres(listes_projet=…)",
+          "regle": "gm-univers, Listes de la campagne"
+        },
+        {
+          "id": "plafonds",
+          "emplacement": "narrateur.mots.plafonds",
+          "defaut": "@pack.plafonds",
+          "accepte_texte": "univers / genre / epoque / theme : 0 à 3 mots chacun par événement",
+          "description": "Nombre maximum de mots d'univers, de genre et de thème par événement. Au-delà de 1, le risque de cliché monte vite.",
+          "commande": "/parametres(plafonds.univers=…)",
+          "regle": "gm-oracle, Listes de mots"
+        },
+        {
+          "id": "seeds",
+          "emplacement": "narrateur.mots.seeds_probabilite",
+          "defaut": "@pack.seeds",
+          "accepte_texte": "0 à 1 (0 = jamais de seed, 1 = toujours)",
+          "description": "Probabilité qu'un événement reçoive aussi une amorce tirée des tables du pack, en plus des mots.",
+          "commande": "/parametres(seeds=…)",
+          "regle": "gm-oracle, Le seed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+#! nom: Vaisseau
+#! type: theme
+
+[concret]
+cloison
+coursive
+hublot
+passerelle
+salle des machines
+cale
+écoutille
+mât
+proue
+poupe
+coque
+torpille
+capsule de sauvetage
+sabord
+carré des officiers
+infirmerie
+cambuse
+dortoir
+timonerie
+ballast
+
+[dynamique]
+dépressuriser
+écoper
+appareiller
+virer de bord
+saborder
+aborder
+ravitailler
+consigner à bord
+se mutiner
+jeter par-dessus bord
+chavirer
+embarquer
+débarquer
+relever le quart
+hisser
+sonder
+manœuvrer
+rationner l'air
+dériver au large
+mouiller
+
+[abstrait]
+confinement
+quart
+promiscuité
+mal du pays
+cap
+traversée
+escale
+huis clos
+rumeur de pont
+mutinerie
+solde
+mal de mer
+ancienneté
+port d'attache
+sillage
+tirant d'eau
+longue absence
+loi de bord
+superstition de marin
+cargaison

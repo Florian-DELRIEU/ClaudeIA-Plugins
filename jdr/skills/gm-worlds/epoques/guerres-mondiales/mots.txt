@@ -1,0 +1,147 @@
+#! id: monde-guerres-mondiales
+#! nom: Monde — Guerres mondiales
+#! type: monde
+#
+# Fiche de mots clés — GUERRES MONDIALES (inspiration : Hearts of Iron ; idéologies, mobilisation, fronts, ressources stratégiques).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+pacte de non-agression
+valise diplomatique
+frontière contestée
+ligne rouge
+# Guerre
+char
+bombardier
+sous-marin
+ligne fortifiée
+# Économie
+usine de guerre
+carte de rationnement
+puits de pétrole
+réserve d'or
+# Politique
+parti unique
+bunker gouvernemental
+affiche de propagande
+tribunal d'exception
+# Société
+refuge
+camp d'internement
+ration
+maquis
+# Religion & culture
+cinéma
+poste de radio
+drapeau
+monument
+# Savoir & technique
+radar
+laboratoire secret
+code chiffré
+avion à réaction
+# Catastrophes & environnement
+ville en ruines
+convoi coulé
+hiver rigoureux
+train de réfugiés
+# Expansion
+corridor
+tête de pont
+zone d'occupation
+ligne de démarcation
+
+[dynamique]
+# Diplomatie
+signer l'armistice
+annexer sans guerre
+rompre le pacte
+reconnaître le gouvernement en exil
+# Guerre
+percer le front
+encercler
+parachuter
+débarquer
+# Économie
+rationner
+reconvertir l'industrie
+piller les ressources
+financer l'effort de guerre
+# Politique
+purger
+proclamer l'état d'urgence
+nationaliser
+truquer l'élection
+# Société
+résister
+évacuer
+déporter
+mobiliser la jeunesse
+# Religion & culture
+propager
+censurer
+endoctriner
+commémorer
+# Savoir & technique
+espionner
+déchiffrer
+expérimenter l'arme secrète
+inventer
+# Catastrophes & environnement
+bombarder la ville
+affamer
+raser
+sombrer dans le chaos
+# Expansion
+occuper
+réclamer
+envahir
+démanteler
+
+[abstrait]
+# Diplomatie
+politique d'apaisement
+non-belligérance
+alliance de revers
+pacte
+# Guerre
+guerre totale
+guerre éclair
+attrition
+guerre de position
+# Économie
+économie de guerre
+autarcie
+reconstruction
+pénurie
+# Politique
+totalitarisme
+collaboration
+dictature
+légitimité en exil
+# Société
+résistance
+propagande
+exode
+deuil
+# Religion & culture
+patriotisme
+fanatisme
+culte du chef
+mémoire
+# Savoir & technique
+secret
+course à l'arme absolue
+espionnage
+supériorité technique
+# Catastrophes & environnement
+crime de guerre
+ruine
+terre brûlée
+ville martyre
+# Expansion
+espace vital
+occupation
+revendication
+partage

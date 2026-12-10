@@ -1,0 +1,57 @@
+{
+  "id": "antiquite",
+  "nom": "Antiquité",
+  "herite": "socle",
+  "inspiration": "Imperator: Rome",
+  "fenetre": "env. IVe–Ier siècle av. J.-C. (indicatif)",
+  "ordre": 1,
+  "description": "Cités, tribus, royaumes hellénistiques et républiques : le divin est une force politique, la loyauté vaut une frontière.",
+  "reglages_defaut": {
+    "difficulte": 2,
+    "chaos": 1.0
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 0.9
+    },
+    "guerre": {
+      "poids": 1.3
+    },
+    "economie": {
+      "poids": 0.9
+    },
+    "politique": {
+      "poids": 1.1
+    },
+    "societe": {
+      "poids": 0.9
+    },
+    "religion": {
+      "poids": 1.3
+    },
+    "savoir": {
+      "poids": 0.6
+    },
+    "catastrophes": {
+      "poids": 1.0
+    },
+    "expansion": {
+      "poids": 1.1
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

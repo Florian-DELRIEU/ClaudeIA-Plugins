@@ -1,0 +1,82 @@
+#! nom: Hunt: Showdown 1896
+#! type: univers
+# Aligné sur le dossier HUNT de /lore-perso (README, lore-*.md, jeu-*.md).
+# Les commentaires reprennent ses étiquettes de source : jeu · mon lore · ajout personnel.
+# Le script ignore ces commentaires ; ils servent à reclasser ou retirer un mot à la main.
+# 20 mots par nature.
+
+[concret]
+# jeu — boss (jeu-boss.md)
+Butcher
+Spider
+Assassin
+Scrapbeak
+Rotjaw
+Hellborn
+# jeu — créatures (jeu-creatures.md)
+Hive
+Meathead
+Immolator
+Water Devil
+Grunt
+# jeu — terrain, chasse, armes
+Lawson Delta
+Stillwater Bayou
+DeSalle
+jeton de prime
+indice
+Romero 77
+# mon lore
+courtier en artefacts
+artefact occulte
+lieu sacré profané
+
+[dynamique]
+# jeu
+bannir la cible
+extraire la prime
+suivre les indices
+fouiller un chasseur mort
+traverser le marais
+éclater un sac d'œufs
+marcher accroupi
+éteindre les flammes
+se mouiller pour ne pas brûler
+voler la prime
+porter le jeton de prime
+# mon lore
+refermer la zone
+ancrer la corruption
+basculer dans la corruption
+signer un contrat
+revendre une relique
+contester la prime
+frapper après le bannissement
+# ajout personnel
+cacher sa corruption
+abattre un ancien équipier
+
+[abstrait]
+# jeu
+Vision occulte
+trait
+chasse à la prime
+chuchotement de la cible
+# mon lore
+zone ancrée
+zone flottante
+réceptivité occulte
+jauge de corruption
+point de bascule
+contrat à gagnant unique
+preuve du bannissement
+violence de la conquête
+rituel détourné
+avant la bascule
+valeur des reliques
+rivalité mortelle
+dernière trace d'un peuple
+# ajout personnel
+code entre chasseurs
+déni du public
+exploitation en coulisses

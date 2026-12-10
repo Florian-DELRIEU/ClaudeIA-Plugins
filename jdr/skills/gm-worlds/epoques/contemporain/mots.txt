@@ -1,0 +1,147 @@
+#! id: monde-contemporain
+#! nom: Monde — Contemporain
+#! type: monde
+#
+# Fiche de mots clés — CONTEMPORAIN (inspiration : Hearts of Iron moderne, ex. Millennium Dawn ; blocs, sanctions, médias, crises).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+sommet
+résolution du conseil de sécurité
+ambassade assiégée
+câble diplomatique
+# Guerre
+drone
+missile balistique
+base avancée
+frégate
+# Économie
+oléoduc
+conteneur
+fonds souverain
+paradis fiscal
+# Politique
+bureau de vote
+réseau social
+palais présidentiel
+tribunal constitutionnel
+# Société
+bidonville
+caméra de surveillance
+manifestation
+camp de réfugiés
+# Religion & culture
+chaîne d'information
+lieu de culte
+stade
+série télévisée
+# Savoir & technique
+centre de données
+satellite
+laboratoire pharmaceutique
+puce électronique
+# Catastrophes & environnement
+canicule
+incendie de forêt
+centrale à l'arrêt
+virus
+# Expansion
+base arctique
+île artificielle
+zone économique exclusive
+route maritime arctique
+
+[dynamique]
+# Diplomatie
+sanctionner
+négocier à huis clos
+suspendre les relations
+expulser l'ambassadeur
+# Guerre
+frapper à distance
+infiltrer
+bloquer un détroit
+pirater
+# Économie
+dévaluer
+délocaliser
+privatiser
+spéculer sur les devises
+# Politique
+contester le scrutin
+destituer
+fuiter
+réprimer
+# Société
+manifester
+censurer le réseau
+migrer
+radicaliser
+# Religion & culture
+polariser
+viraliser
+diffuser
+boycotter
+# Savoir & technique
+automatiser
+séquencer
+lancer un satellite
+chiffrer
+# Catastrophes & environnement
+inonder
+assécher
+contaminer
+confiner
+# Expansion
+revendiquer
+construire une base
+occuper un îlot
+exploiter les fonds marins
+
+[abstrait]
+# Diplomatie
+multilatéralisme
+sanctions
+non-alignement
+soft power
+# Guerre
+guerre hybride
+dissuasion
+guerre par procuration
+escalade
+# Économie
+mondialisation
+dette
+inflation
+dépendance énergétique
+# Politique
+populisme
+corruption
+autoritarisme
+polarisation
+# Société
+inégalités
+fracture
+surveillance
+défiance
+# Religion & culture
+extrémisme
+identité
+fondamentalisme
+sécularisation
+# Savoir & technique
+intelligence artificielle
+fuite des cerveaux
+propriété intellectuelle
+fossé numérique
+# Catastrophes & environnement
+dérèglement climatique
+pandémie
+pénurie d'eau
+extinction
+# Expansion
+ressources rares
+course à l'espace
+enclave
+zone grise

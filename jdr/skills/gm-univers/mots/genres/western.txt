@@ -1,0 +1,68 @@
+#! nom: Western / Far West
+#! type: genre
+
+[concret]
+saloon
+diligence
+six-coups
+carabine à levier
+étoile de shérif
+lasso
+éperon
+selle
+ranch
+enclos
+abreuvoir
+prospecteur
+pépite
+chariot bâché
+locomotive
+télégraphe
+avis de recherche
+potence
+canyon
+cartouchière
+
+[dynamique]
+dégainer
+braquer
+détrousser
+convoyer
+marquer au fer
+pendre
+lyncher
+orpailler
+jalonner une concession
+galoper
+bluffer
+provoquer en duel
+dynamiter
+dérailler
+seller
+désarçonner
+faire la loi
+mettre à prix
+tirer à vue
+passer la frontière
+
+[abstrait]
+ruée vers l'or
+loi du colt
+justice expéditive
+prime
+hors-la-loi
+concession minière
+destinée manifeste
+terre promise
+fièvre de l'or
+code d'honneur
+conquête de l'Ouest
+spoliation
+mirage
+grands espaces
+aridité
+règlement de comptes
+légende de l'Ouest
+seconde chance
+isolement des plaines
+progrès

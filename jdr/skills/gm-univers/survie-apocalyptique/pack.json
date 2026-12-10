@@ -1,0 +1,26 @@
+{
+  "id": "survie-apocalyptique",
+  "nom": "Survie apocalyptique",
+  "herite": "generique",
+  "description": "Survie après une épidémie d'infectés, au jour le jour, à hauteur d'homme (esprit DayZ, Project Zomboid).",
+  "reglages_defaut": {"archetype": "Chroniqueur", "difficulte": 3, "X": 4},
+  "domaines": {
+    "survivants": {"libelle": "Survivants & Alliés",      "poids": 1.0, "ancrages": ["pnj", "intrigue", "evenement"], "listes": ["themes/foyer"]},
+    "vivres":     {"libelle": "Vivres, eau, médicaments", "poids": 1.2, "ancrages": ["lieu", "possession", "pnj", "evenement"], "listes": ["themes/foyer"]},
+    "infectes":   {"libelle": "Infectés",                 "poids": 1.1, "ancrages": ["lieu", "pnj", "evenement"], "listes": ["genres/horreur"]},
+    "humains":    {"libelle": "Autres groupes humains",   "poids": 0.9, "ancrages": ["faction", "pnj", "lieu", "intrigue", "evenement"], "listes": ["themes/ville"]},
+    "terrain":    {"libelle": "Terrain, abris, météo",    "poids": 1.0, "ancrages": ["lieu", "possession", "evenement"], "listes": ["themes/nature", "themes/ville"]},
+    "corps":      {"libelle": "Corps & Moral",            "poids": 0.8, "ancrages": ["pnj", "evenement"], "listes": []},
+    "mecanique":  {"libelle": "Mécanique & Énergie",      "poids": 0.9, "ancrages": ["possession", "lieu", "pnj", "evenement"], "listes": ["themes/foyer"]},
+    "signaux":    {"libelle": "Signaux & Rumeurs",        "poids": 0.7, "ancrages": ["faction", "lieu", "intrigue", "evenement"], "listes": []}
+  },
+  "mots": {
+    "listes": [
+      {"ref": "generique",       "poids": 4},
+      {"ref": "genres/post-apo", "poids": 1.2}
+    ],
+    "plafonds": {"univers": 1, "genre": 1, "epoque": 1, "theme": 1},
+    "minimum": {"generique": 1}
+  },
+  "seeds": {"probabilite": 0.3}
+}

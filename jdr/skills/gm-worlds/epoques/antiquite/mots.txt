@@ -1,0 +1,147 @@
+#! id: monde-antiquite
+#! nom: Monde — Antiquité
+#! type: monde
+#
+# Fiche de mots clés — ANTIQUITÉ (inspiration : Imperator: Rome ; cités, tribus, royaumes hellénistiques, républiques).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+otage princier
+tablette d'alliance
+ambassade
+sceau royal
+# Guerre
+phalange
+trirème
+éléphant de guerre
+rempart
+# Économie
+amphore
+drachme
+grenier public
+mine d'argent
+# Politique
+couronne de laurier
+tribune
+urne de vote
+tyran
+# Société
+esclave affranchi
+agora
+banquet
+gymnase
+# Religion & culture
+oracle
+sanctuaire
+statue colossale
+bûcher votif
+# Savoir & technique
+aqueduc
+bibliothèque
+clepsydre
+machine de siège
+# Catastrophes & environnement
+nuée de sauterelles
+champ de cendres
+puits tari
+comète
+# Expansion
+colonie
+route royale
+port franc
+terre vierge
+
+[dynamique]
+# Diplomatie
+sceller une alliance
+livrer un otage
+rompre un serment
+marier une princesse
+# Guerre
+mettre en déroute
+investir une cité
+enrôler les citoyens
+raser une cité
+# Économie
+battre monnaie
+lever le tribut
+spéculer sur le blé
+monopoliser le sel
+# Politique
+renverser le tyran
+tirer au sort
+bannir par ostracisme
+acclamer un général
+# Société
+asservir les vaincus
+émigrer
+décréter l'amnistie
+affranchir
+# Religion & culture
+consulter l'oracle
+sacrifier
+helléniser
+fonder un culte
+# Savoir & technique
+mesurer le monde
+creuser un canal
+copier les rouleaux
+fortifier
+# Catastrophes & environnement
+ravager la plaine
+engloutir
+tarir
+se déchaîner
+# Expansion
+fonder une cité
+traverser le détroit
+soumettre les tribus
+tracer la frontière
+
+[abstrait]
+# Diplomatie
+hégémonie
+parjure
+concorde
+suzeraineté
+# Guerre
+gloire
+butin
+paix humiliante
+désertion
+# Économie
+tribut
+dette de la cité
+disette
+monopole
+# Politique
+tyrannie
+démocratie
+discorde civique
+ambition
+# Société
+citoyenneté
+hospitalité
+esclavage
+exil
+# Religion & culture
+colère des dieux
+présage
+sacrilège
+syncrétisme
+# Savoir & technique
+sagesse
+hellénisation
+ingéniosité
+curiosité
+# Catastrophes & environnement
+fléau
+famine
+contagion
+déluge
+# Expansion
+colonisation
+conquête
+essaimage
+horizons lointains

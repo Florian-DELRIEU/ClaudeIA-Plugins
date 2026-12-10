@@ -1,0 +1,147 @@
+#! id: monde-espace
+#! nom: Monde — Espace
+#! type: monde
+#
+# Fiche de mots clés — ESPACE (inspiration : Stellaris ; empires stellaires, premiers contacts, mégastructures, crises galactiques).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+ambassade stellaire
+relais de communication
+balise de contact
+délégation xénos
+# Guerre
+flotte
+chantier orbital
+mine spatiale
+essaim de drones
+# Économie
+convoi de minerai
+station minière
+anneau industriel
+réserve de cristaux
+# Politique
+assemblée de mondes
+capitale orbitale
+ambassadeur
+siège du gouverneur
+# Société
+ville-vaisseau
+citoyen augmenté
+androïde
+quarantaine
+# Religion & culture
+culte du vide
+artefact ancien
+archive vivante
+monument orbital
+# Savoir & technique
+sonde
+mégastructure
+relique précurseuse
+ordinateur quantique
+# Catastrophes & environnement
+supernova
+tempête solaire
+planète morte
+brèche dimensionnelle
+# Expansion
+vaisseau-colonie
+avant-poste
+porte stellaire
+anneau-monde
+
+[dynamique]
+# Diplomatie
+établir le contact
+négocier un cessez-le-feu
+fédérer
+isoler un empire
+# Guerre
+bloquer un système
+bombarder depuis l'orbite
+saboter une flotte
+envahir une planète
+# Économie
+exploiter l'astéroïde
+spéculer sur les cristaux
+rationner l'énergie
+monopoliser la route
+# Politique
+dissoudre l'assemblée
+trahir la fédération
+usurper la capitale
+proclamer l'indépendance
+# Société
+émigrer vers les étoiles
+réveiller les dormeurs
+cloner
+évacuer une planète
+# Religion & culture
+vénérer
+profaner une relique
+déchiffrer l'archive
+sceller un monument
+# Savoir & technique
+cartographier un secteur
+sonder
+décrypter
+assembler une mégastructure
+# Catastrophes & environnement
+s'éteindre
+irradier
+dévaster un monde
+dériver
+# Expansion
+terraformer
+coloniser un monde
+franchir la porte
+revendiquer un secteur
+
+[abstrait]
+# Diplomatie
+premier contact
+non-ingérence
+fédération
+isolationnisme
+# Guerre
+crise galactique
+conquête stellaire
+balance de la terreur
+armistice
+# Économie
+monopole énergétique
+économie de rareté
+commerce interstellaire
+dépendance
+# Politique
+sécession
+empire
+technocratie
+anarchie
+# Société
+transhumanisme
+xénophobie
+assimilation
+diaspora
+# Religion & culture
+éthique
+foi
+héritage
+transcendance
+# Savoir & technique
+singularité
+savoir interdit
+émergence
+obsolescence
+# Catastrophes & environnement
+fin de cycle
+vide
+entropie
+effondrement
+# Expansion
+frontière finale
+mondes vierges
+expansion
+souveraineté orbitale

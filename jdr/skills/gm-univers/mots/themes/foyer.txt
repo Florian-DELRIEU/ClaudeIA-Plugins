@@ -1,0 +1,68 @@
+#! nom: Foyer et quartier résidentiel
+#! type: theme
+
+[concret]
+garage
+cuisine
+salle de bains
+buanderie
+pavillon
+clôture
+boîte aux lettres
+tondeuse
+congélateur
+chaudière
+véranda
+cabanon
+étagère
+album photo
+réfrigérateur
+canapé
+volet
+trousse de secours
+barbecue
+baignoire
+
+[dynamique]
+emménager
+déménager
+cuisiner
+ranger
+calfeutrer
+border
+inviter
+sonner à la porte
+fouiller les tiroirs
+repeindre
+débrancher
+vider les placards
+laisser un mot
+fermer à clé
+tondre
+partager un repas
+se disputer
+garder les enfants
+se réconcilier
+faire le plein
+
+[abstrait]
+chez-soi
+souvenir
+famille
+normalité
+confort
+quotidien
+propriété
+patrimoine
+solidarité
+dispute
+vie de famille
+vacances
+anniversaire
+voisins
+crédit immobilier
+fin de mois
+week-end
+nostalgie du dimanche
+sécurité
+vie d'avant

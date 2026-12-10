@@ -1,0 +1,68 @@
+#! nom: Seconde Guerre mondiale
+#! type: epoque
+
+[concret]
+parachute
+planeur
+maquisard
+poste de TSF
+laissez-passer
+ticket de rationnement
+blockhaus
+barge de débarquement
+jeep
+tract
+faux papiers
+collaborateur
+officier allemand
+chasseur-bombardier
+abri antiaérien
+train de munitions
+pont stratégique
+grenade à manche
+village occupé
+sirène d'alerte
+
+[dynamique]
+débarquer sur une plage
+saboter une voie ferrée
+larguer des containers
+cacher un aviateur
+dénoncer un voisin
+passer la ligne de démarcation
+écouter Radio Londres
+fusiller
+libérer un village
+bombarder une usine
+tenir une tête de pont
+franchir une rivière
+rejoindre le maquis
+transmettre un message codé
+fuir l'occupant
+percer le front
+creuser un trou d'homme
+attendre le signal
+faire prisonnier
+encercler une poche
+
+[abstrait]
+occupation
+résistance
+collaboration
+libération
+jour J
+ligne de front
+rationnement
+exode
+épuration
+attentisme
+armistice
+délation
+victoire
+défaite
+fraternité d'armes
+mobilisation
+zone libre
+effort de guerre
+guerre totale
+espoir de paix

@@ -1,0 +1,57 @@
+{
+  "id": "guerres-mondiales",
+  "nom": "Guerres mondiales",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron",
+  "fenetre": "env. 1914–1948 (indicatif)",
+  "ordre": 5,
+  "description": "Idéologies devenues États, économies de guerre, fronts, occupations et ressources stratégiques.",
+  "reglages_defaut": {
+    "difficulte": 3,
+    "chaos": 1.2
+  },
+  "domaines": {
+    "diplomatie": {
+      "poids": 1.0
+    },
+    "guerre": {
+      "poids": 1.5
+    },
+    "economie": {
+      "poids": 1.1
+    },
+    "politique": {
+      "poids": 1.1
+    },
+    "societe": {
+      "poids": 0.9
+    },
+    "religion": {
+      "poids": 0.4
+    },
+    "savoir": {
+      "poids": 1.0
+    },
+    "catastrophes": {
+      "poids": 0.6
+    },
+    "expansion": {
+      "poids": 0.7
+    }
+  },
+  "mots": {
+    "listes": [
+      {
+        "ref": "generique",
+        "poids": 2
+      },
+      {
+        "ref": "./mots.txt",
+        "poids": 4
+      }
+    ]
+  },
+  "seeds": {
+    "probabilite": 0.3
+  }
+}

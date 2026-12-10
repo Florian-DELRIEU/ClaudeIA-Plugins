@@ -1,0 +1,147 @@
+#! id: monde-moyen-age
+#! nom: Monde — Moyen Âge
+#! type: monde
+#
+# Fiche de mots clés — MOYEN ÂGE (inspiration : Crusader Kings ; dynasties, vassaux, successions, hérésies, croisades).
+# Les lignes « # … » ne servent qu'à lire la fiche par domaine : le script les ignore.
+
+[concret]
+# Diplomatie
+contrat de mariage
+héraut
+fils en otage
+bulle papale
+# Guerre
+château fort
+compagnie franche
+bannière
+trébuchet
+# Économie
+foire
+péage
+moulin banal
+coffre du trésor
+# Politique
+couronne
+trône vacant
+sceau de chancellerie
+conseil des barons
+# Société
+serf
+guilde
+bourg franc
+léproserie
+# Religion & culture
+reliquaire
+cathédrale en chantier
+scriptorium
+inquisiteur
+# Savoir & technique
+université naissante
+moulin à eau
+manuscrit enluminé
+cloche du beffroi
+# Catastrophes & environnement
+charnier
+récolte gelée
+rat noir
+digue rompue
+# Expansion
+défrichement
+bastide
+pèlerin
+chemin de pèlerinage
+
+[dynamique]
+# Diplomatie
+promettre une fille
+rendre hommage
+rompre une trêve
+négocier la rançon
+# Guerre
+lever le ban
+assiéger
+ravager les terres
+capituler
+# Économie
+lever la taille
+altérer la monnaie
+emprunter aux banquiers
+affranchir contre rente
+# Politique
+contester la succession
+comploter
+usurper
+confisquer le fief
+# Société
+fuir vers la ville
+soulever les paysans
+accuser de sorcellerie
+jurer la commune
+# Religion & culture
+excommunier
+prêcher la croisade
+brûler l'hérétique
+fonder un monastère
+# Savoir & technique
+traduire les anciens
+enluminer
+bâtir la flèche
+fonder une université
+# Catastrophes & environnement
+décimer
+affamer le peuple
+fuir la peste
+incendier la ville
+# Expansion
+repeupler
+fonder une bastide
+reconquérir
+peupler la frontière
+
+[abstrait]
+# Diplomatie
+alliance matrimoniale
+trêve de Dieu
+hommage lige
+paix séparée
+# Guerre
+chevalerie
+guerre privée
+croisade
+rançon
+# Économie
+usure
+corvée
+banalité
+droit de péage
+# Politique
+légitimité
+bâtardise
+primogéniture
+régence
+# Société
+servage
+honneur
+trois ordres
+charité
+# Religion & culture
+hérésie
+schisme
+indulgence
+piété
+# Savoir & technique
+scolastique
+glose
+autorité des anciens
+savoir des clercs
+# Catastrophes & environnement
+peste
+mortalité
+fin des temps
+année de misère
+# Expansion
+terres nouvelles
+outre-mer
+repeuplement
+marche frontière

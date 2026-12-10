@@ -1,0 +1,68 @@
+#! nom: Science-fiction
+#! type: genre
+
+[concret]
+station
+hologramme
+combinaison
+satellite
+drone
+implant
+navette
+astéroïde
+balise
+câble
+écran
+androïde
+cryocuve
+terminal
+antenne
+module
+scaphandre
+console
+rover
+nanomachine
+
+[dynamique]
+transmettre
+décrypter
+téléverser
+pirater
+cloner
+irradier
+synchroniser
+scanner
+amarrer
+éjecter
+calibrer
+reprogrammer
+brouiller
+surcharger
+désactiver
+verrouiller
+décoller
+transférer
+numériser
+télécommander
+
+[abstrait]
+apesanteur
+obsolescence
+algorithme
+colonisation
+terraformation
+automatisation
+simulation
+latence
+radiation
+conscience artificielle
+interférence
+signal perdu
+dérive orbitale
+mémoire effacée
+singularité
+vide spatial
+transhumanisme
+surveillance
+panne générale
+distorsion

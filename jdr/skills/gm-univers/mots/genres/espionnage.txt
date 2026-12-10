@@ -1,0 +1,68 @@
+#! nom: Espionnage
+#! type: genre
+
+[concret]
+agent double
+microfilm
+valise diplomatique
+ambassade
+appartement sûr
+émetteur radio
+carnet de chiffrement
+micro caché
+faux passeport
+boîte aux lettres morte
+capsule de cyanure
+silencieux
+attaché d'ambassade
+officier traitant
+check-point
+train de nuit
+casino
+appareil photo miniature
+dossier classé
+rideau de fer
+
+[dynamique]
+recruter une source
+retourner un agent
+exfiltrer un transfuge
+chiffrer
+intercepter un message
+semer une filature
+infiltrer un réseau
+griller une couverture
+faire défection
+désinformer
+photographier des plans
+éliminer discrètement
+échanger des prisonniers
+écouter une ligne
+poser un micro
+démanteler un réseau
+sacrifier un agent
+trahir sa patrie
+passer à l'Ouest
+vivre sous couverture
+
+[abstrait]
+guerre froide
+secret d'État
+couverture
+loyauté double
+désinformation
+dissuasion
+équilibre de la terreur
+défection
+contre-propagande
+sécurité nationale
+zone grise
+dette envers l'agence
+identité d'emprunt
+besoin d'en connaître
+sacrifice anonyme
+influence étrangère
+négociation secrète
+doctrine
+dénonciation
+mort sur ordre

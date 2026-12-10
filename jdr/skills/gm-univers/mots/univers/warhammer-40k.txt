@@ -1,0 +1,68 @@
+#! nom: Warhammer 40,000
+#! type: univers
+
+[concret]
+servo-crâne
+aquila
+bolter
+cogitateur
+encensoir
+sceau de pureté
+chapelet
+servitor
+commissaire
+ruche
+astropathe
+fusil laser
+Titan
+basilique
+reliquaire
+scriptorium
+chimère
+cénobite
+icône impériale
+machine-esprit
+
+[dynamique]
+purger
+sanctifier
+censurer
+excommunier
+psalmodier
+oindre
+flageller
+dénoncer
+exterminer
+reconsacrer
+interroger
+incinérer
+convertir
+expier
+décimer
+réquisitionner
+canoniser
+abjurer
+bénir les armes
+sermonner
+
+[abstrait]
+hérésie
+dîme
+martyre
+mutation
+dogme
+pénitence
+zèle
+Inquisition
+Warp
+Puissances de la Ruine
+xénophobie
+Astronomican
+Administratum
+obscurantisme
+techno-hérésie
+Credo impérial
+guerre éternelle
+Omnimessie
+damnation
+sainteté

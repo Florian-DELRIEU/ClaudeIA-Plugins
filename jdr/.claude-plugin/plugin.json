@@ -1,0 +1,28 @@
+{
+  "name": "jdr",
+  "version": "0.10.0",
+  "description": "Boîte à outils de Maître du Jeu : narration universelle et Narrateur inspiré de RimWorld (gm-basic), oracle de tirage pondéré à trois mots (gm-oracle), packs d'univers (gm-univers), packs d'époque pour les événements de monde (gm-worlds), mémoire de campagne persistante (gm-memoire), générateur de contenu à la demande (gm-generateur), caractère et statut des personnages qui parlent (gm-caractere) et cartes tactiques de bataille dans le style Obscure Battles (obscure-maps).",
+  "author": {
+    "name": "Florian"
+  },
+  "keywords": [
+    "jdr",
+    "rpg",
+    "gm",
+    "maitre-du-jeu",
+    "narrateur",
+    "oracle",
+    "generateur",
+    "campagne",
+    "monde",
+    "geopolitique",
+    "epoques",
+    "cartes",
+    "bataille",
+    "tactique",
+    "personnages",
+    "caractere",
+    "dialogue",
+    "pnj"
+  ]
+}

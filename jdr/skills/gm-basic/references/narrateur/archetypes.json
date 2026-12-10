@@ -1,0 +1,217 @@
+{
+  "_note": "Poids lus par scripts/preparer_tirage.py. Règles pour Claude : archetypes.md. Formules : scripts/preparer_tirage.py et references/narrateur/dynamique.md.",
+  "_commun": {
+    "lassitude": {
+      "facteur": 0.5,
+      "memoire_tirages": 3
+    },
+    "ancrage_recent": {
+      "facteur": 0.4,
+      "memoire_tirages": 3
+    },
+    "diversite_domaine": 0.4,
+    "part_peripherique": 0.1,
+    "diversite_ancrage": 0.3,
+    "majeurs_par_tirage": 1,
+    "poids_ancrage": {
+      "pnj": 1.0,
+      "faction": 1.0,
+      "lieu": 0.8,
+      "intrigue": 1.2,
+      "possession": 0.8,
+      "evenement": 0.6
+    },
+    "adaptation_max": 4,
+    "coef_adaptation": 0.5
+  },
+  "chroniqueur": {
+    "nom": "Chroniqueur",
+    "n": {
+      "min": 1,
+      "max": 2
+    },
+    "categorie_mult": {},
+    "gravite": {
+      "decalage": 0.0,
+      "dispersion": 0.9,
+      "courbe": {
+        "type": "cycle",
+        "valeurs": [
+          -0.6,
+          -0.2,
+          0.2,
+          0.6,
+          1.0,
+          -1.2
+        ]
+      }
+    },
+    "respect_adaptation": 1.0,
+    "delai_majeur": 2,
+    "ancrage_mult": {
+      "evenement": 3.0
+    },
+    "proximite": {
+      "immediate": 0.4,
+      "proche": 0.4,
+      "lointaine": 0.2
+    },
+    "visibilite": {
+      "evidente": 0.35,
+      "indices": 0.45,
+      "cachee": 0.2
+    },
+    "contraintes_lot": []
+  },
+  "alea": {
+    "nom": "Aléa",
+    "n": {
+      "min": 1,
+      "max": 3
+    },
+    "categorie_mult": {},
+    "gravite": {
+      "decalage": 0.0,
+      "dispersion": 2.5,
+      "courbe": {
+        "type": "aucune"
+      }
+    },
+    "respect_adaptation": 0.0,
+    "delai_majeur": 0,
+    "ancrage_mult": {},
+    "proximite": {
+      "immediate": 1,
+      "proche": 1,
+      "lointaine": 1
+    },
+    "visibilite": {
+      "evidente": 1,
+      "indices": 1,
+      "cachee": 1
+    },
+    "contraintes_lot": []
+  },
+  "impitoyable": {
+    "nom": "Impitoyable",
+    "n": {
+      "min": 2,
+      "max": 3
+    },
+    "categorie_mult": {
+      "opportunite": 0.5,
+      "neutre": 0.6,
+      "complication": 1.2,
+      "menace": 1.3
+    },
+    "gravite": {
+      "decalage": 0.0,
+      "dispersion": 0.9,
+      "courbe": {
+        "type": "constante",
+        "valeur": 0.4
+      }
+    },
+    "respect_adaptation": 0.25,
+    "delai_majeur": 1,
+    "ancrage_mult": {},
+    "proximite": {
+      "immediate": 0.55,
+      "proche": 0.3,
+      "lointaine": 0.15
+    },
+    "visibilite": {
+      "evidente": 0.45,
+      "indices": 0.35,
+      "cachee": 0.2
+    },
+    "contraintes_lot": []
+  },
+  "barde": {
+    "nom": "Barde",
+    "n": {
+      "min": 1,
+      "max": 2
+    },
+    "categorie_mult": {
+      "revelation": 2.0,
+      "neutre": 0.5,
+      "complication": 1.2,
+      "menace": 0.9
+    },
+    "gravite": {
+      "decalage": 0.0,
+      "dispersion": 1.0,
+      "courbe": {
+        "type": "oscillation",
+        "bas": 2,
+        "haut": 4,
+        "amplitude": 0.6
+      }
+    },
+    "respect_adaptation": 1.0,
+    "delai_majeur": 1,
+    "ancrage_mult": {
+      "pnj": 1.3
+    },
+    "proximite": {
+      "immediate": 0.5,
+      "proche": 0.35,
+      "lointaine": 0.15
+    },
+    "visibilite": {
+      "evidente": 0.5,
+      "indices": 0.35,
+      "cachee": 0.15
+    },
+    "contraintes_lot": [
+      {
+        "type": "au_moins_un",
+        "condition": {
+          "categorie": [
+            "revelation",
+            "complication",
+            "menace"
+          ],
+          "gravite_min": 3
+        }
+      }
+    ]
+  },
+  "juge": {
+    "nom": "Juge",
+    "n": {
+      "mode": "karma"
+    },
+    "categorie_mult": {},
+    "karma": {
+      "menace_neg": 0.35,
+      "complication_neg": 0.15,
+      "opportunite_pos": 0.15,
+      "gravite": 0.4
+    },
+    "gravite": {
+      "decalage": 0.0,
+      "dispersion": 0.9,
+      "courbe": {
+        "type": "karma"
+      }
+    },
+    "respect_adaptation": 0.5,
+    "delai_majeur": 1,
+    "ancrage_mult": {
+      "intrigue": 1.5
+    },
+    "proximite": {
+      "immediate": 0.45,
+      "proche": 0.35,
+      "lointaine": 0.2
+    },
+    "visibilite": {
+      "evidente": 0.4,
+      "indices": 0.4,
+      "cachee": 0.2
+    },
+    "contraintes_lot": []
+  }
+}
