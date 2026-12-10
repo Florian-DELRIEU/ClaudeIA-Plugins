@@ -176,9 +176,10 @@ verrou) ; le regroupement en table/section n'en est jamais une.
 
 ### 2026-08-10 (doctrine `GUN`/`AT`/`HW`, doctrine `MUN`/`LOG`/`AM`, convention de calibre)
 
-Décisions prises pendant la construction de l'ORBAT
-`BCFB_2_Amalgame_Regiment_DBA_1945.json`, appliquées depuis le correctif
-`CORRECTIF_acronyme_2026-08-10.md`.
+Décisions prises pendant la construction de l'ORBAT « BCFB 2 — Amalgame régiment
+DBA 1945 » (fichier de travail non conservé), appliquées depuis un correctif du
+2026-08-10 dont le texte n'est pas conservé : les décisions retenues sont celles
+écrites ci-dessous.
 
 **1. `GUN` / `AT` / `HW` — critère « où se trouve l'arme ».** Ne contredit pas
 `infanterie.md`, qui définissait déjà `GUN` comme « quiconque met en œuvre un système

@@ -2,23 +2,24 @@
 name: orbat-symboles
 metadata:
   version: "0.1"
-description: "Crée et maintient des packs de symboles personnalisés pour orbat-mapper.app, un fichier JSON par univers (ex. mss_40k), importables à la carte dans n'importe quel scénario. Convertit un symbole exporté de symbol.army (SVG) en variantes pour chaque camp (ami, ennemi, neutre, inconnu) et chaque échelon, avec cadres et marques d'échelon standard. Déclencher dès que Florian tape /orbat-symboles, fournit un SVG de symbol.army, ou demande d'ajouter, retirer, régénérer ou importer un symbole personnalisé ou un pack de symboles (« ajoute ce symbole au pack 40k », « crée un pack pour mon univers X », « mon symbole personnalisé s'affiche mal »). Ne couvre pas le choix d'un symbole standard (c'est /orbat-json) ni le reste de l'interface du site (/orbat-app)."
+description: "Crée et maintient des packs de symboles personnalisés pour orbat-mapper.app, un JSON par univers (ex. mss_40k), importables dans n'importe quel scénario : convertit un SVG exporté de symbol.army en variantes par camp (ami, ennemi, neutre, inconnu) et par échelon, avec cadres et marques d'échelon. Pour /orbat-symboles, un SVG de symbol.army, ajouter, retirer, régénérer ou importer un symbole personnalisé ou un pack (« ajoute ce symbole au pack 40k », « crée un pack pour mon univers X », « mon symbole personnalisé s'affiche mal »). Symbole standard → orbat-json ; interface du site → orbat-app."
 ---
 
 # orbat-symboles — packs de symboles personnalisés par univers
 
 ## Principe
 
-Dans orbat-mapper, un symbole personnalisé est une **image figée** : le site ne dessine ni le cadre du camp, ni la marque d'échelon, ni la couleur d'identité par-dessus. Pour qu'une icône serve à tous les camps et tous les échelons, il faut une image par combinaison.
-
-Ce skill les génère automatiquement à partir **d'un seul SVG** exporté de symbol.army :
+Dans orbat-mapper, un symbole personnalisé est une **image figée** : le site ne dessine ni le cadre du camp, ni la marque d'échelon, ni la couleur d'identité par-dessus. Pour qu'une icône serve à tous les camps et tous les échelons, il faut une image par combinaison. Ce skill les génère à partir **d'un seul SVG** exporté de symbol.army :
 - cadres et marques d'échelon dessinés par **milsymbol 3.0.5**, la bibliothèque du site, donc identiques aux symboles standard ;
 - icône extraite du SVG et replacée dans chaque cadre ;
 - 4 camps × 13 échelons = **52 variantes par type**, avec un SIDC cohérent (identité, échelon, entité standard la plus proche) pour le tri et les exports.
 
-Un **pack** = un fichier de scénario ORBAT Mapper par univers (`mss_40k.json`, `mss_fantasy.json`…). Florian l'ajoute aux scénarios qui en ont besoin par *File* > *Import data…* > *Symbols*. Le pack contient aussi les SVG sources (clé `symbolPack`), ce qui permet de le régénérer ou de le compléter plus tard.
+Un **pack** = un fichier de scénario ORBAT Mapper par univers (`mss_40k.json`, `mss_fantasy.json`…), que Florian ajoute aux scénarios qui en ont besoin (*File* > *Import data…* > *Symbols*). Il contient aussi les SVG sources (clé `symbolPack`), pour le régénérer ou le compléter plus tard.
 
-Détails techniques vérifiés dans le code du site (rendu, ancre, teinte, échelle) : `references/contraintes-orbat-mapper.md`. Réglages d'export de symbol.army : `references/symbol-army.md`.
+À lire à la demande :
+- rendu, ancre, teinte, échelle vérifiés dans le code du site : `references/contraintes-orbat-mapper.md` ;
+- réglages d'export de symbol.army, structure du SVG : `references/symbol-army.md` ;
+- symbole mal affiché (aplat d'une couleur, image déformée, taille, statuts, nom court absent), poids d'un pack, SVG refusé ou icône mal découpée : `references/pieges.md`.
 
 ## Prérequis (une fois par session)
 
@@ -75,18 +76,4 @@ Envoyer le `<univers>.json` (le fichier à importer et à conserver) et la planc
 
 Le pack peut aussi s'ouvrir directement comme un scénario (*Load scenario…*) : le camp « Aperçu » montre un ami et un ennemi par type.
 
-## Pièges connus (vérifiés dans le code d'orbat-mapper)
-
-- **Symbole tout en aplat d'une seule couleur** : une couleur de remplissage personnalisée (camp, groupe ou unité) **repeint toute l'image**. Remède : *Fill color* > **Default** sur le camp (⋮ > **Edit**) et le groupe (⋮ > **Edit group**). Sur l'unité, le réglage *Fill color* du sélecteur est **masqué tant qu'un symbole personnalisé est actif** : passer par l'onglet *Browse* (n'importe quel symbole standard), remettre *Default* dans *Select*, puis revenir à *Custom symbol*. « Default » sur l'unité veut dire « hériter du camp ». Pour garder une couleur de camp tout en excluant ces unités, `/orbat-json` peut écrire `symbolOptions.fillColor: ""` sur chacune d'elles.
-- **Image déformée** : le site étire toute image en carré. Le script produit des carrés ; un SVG de symbol.army collé tel quel (250 × 150) serait écrasé.
-- **Taille** : les symboles personnalisés s'affichent environ 11 % plus petits que les symboles standard (taille fixe du site, non réglable dans l'interface).
-- **Statuts** : endommagé et détruit ne se dessinent pas sur une image. Pour les montrer, il faut une variante de plus (à générer à part).
-- **Poids** : environ 2 Ko par variante. Un pack de 4 types complets pèse environ 440 Ko, qui s'ajoutent au scénario s'il est importé en entier. Importer seulement les variantes utiles dans les scénarios qui le justifient.
-- **Nom court** : sur la carte, aucun nom court ne s'affichait à côté des unités à symbole personnalisé lors du test du 6 nov. 2026, contrairement aux unités standard. Comportement non expliqué dans le code lu.
-- Ne pas modifier le pack dans orbat-mapper puis le ré-enregistrer depuis le site : la clé `symbolPack` (sources) risque de ne pas survivre. Toujours le régénérer avec le script.
-
-## Limites du convertisseur
-
-- Il n'accepte que les SVG de symbol.army (« MSS/MilX-Export to SVG »), exportés en identité **Friend** (cadre rectangulaire). Un autre format est refusé avec un message.
-- Il classe les éléments de l'icône en **centraux**, réduits pour tenir dans tous les cadres, et **traversants** (ceux qui touchent les bords gauche ou droit du cadre ami), gardés à l'échelle et coupés à la forme de chaque cadre. Un élément central collé au haut ou au bas du cadre est simplement réduit.
-- Une icône très chargée ou dessinée hors du cadre peut demander un ajustement : regarder la planche.
+Ne pas modifier le pack dans orbat-mapper puis le ré-enregistrer depuis le site : la clé `symbolPack` (sources) risque de ne pas survivre. Toujours le régénérer avec le script.

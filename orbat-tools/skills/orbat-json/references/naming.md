@@ -4,14 +4,10 @@ Ces règles s'appliquent à **toute** unité créée ou modifiée dans un ORBAT 
 et toute réécriture de noms existants). Établies suite à la construction de l'ORBAT
 France 1980.
 
-> 🔴 **RÈGLE ABSOLUE — tout acronyme vient de `orbat-tools:acronyme`** (Florian,
-> août 2026). Dès que la rédaction d'un `name`, d'un `shortName`, d'une ligne de TOE
-> ou d'une `description` demande une forme abrégée, **invoquer le skill
-> `orbat-tools:acronyme`** (outil `Skill`) et y prendre le code. Aucune autre source
-> n'est admise : ni mémoire, ni codes vus plus haut dans la conversation, ni codes
-> repris d'un ORBAT antérieur, ni table locale à ce skill. Si le code n'existe pas :
-> Règle 7 § 7.2 (question à Florian), jamais une invention. Cette règle prime sur
-> toute formulation plus ancienne des Règles 1 à 7 ci-dessous.
+> 🔴 **RÈGLE ABSOLUE — tout acronyme vient de `orbat-tools:acronyme`.** Texte complet :
+> `SKILL.md`, § « Source unique des acronymes ». Elle s'applique à un `name`, un
+> `shortName`, une ligne de TOE ou une `description`, et prime sur toute formulation
+> plus ancienne des Règles 1 à 7 ci-dessous. Code inexistant : Règle 7 § 7.2.
 
 ## Règle 1 — Jamais de parenthèses dans `name`
 
@@ -581,9 +577,9 @@ peut en casser une autre (typiquement un total parent recalculé).
 
 ### 8.2 — Quoi vérifier — table de réconciliation source ↔ fichier
 
-**Outil : `python3 scripts/conformite.py <fichier.json> [--source totaux.json] [--at DATE]
+**Outil : `python3 scripts/conformite.py <fichier.json> [--source <fichier de totaux>] [--at DATE]
 [--unit ID]`** — produit le rapport de conformité (code de sortie 1 s'il trouve des
-écarts ; format de `totaux.json` : `--help`). Il automatise les contrôles chiffrés et
+écarts ; format du fichier de totaux : `--help`). Il automatise les contrôles chiffrés et
 mécaniques ; la confrontation ligne à ligne avec la source reste à faire, et le
 rapport livré à Florian suit toujours le § 8.4.
 

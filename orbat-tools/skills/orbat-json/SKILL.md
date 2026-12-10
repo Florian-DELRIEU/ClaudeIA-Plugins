@@ -1,20 +1,13 @@
 ---
 name: orbat-json
-description: "Lecture, écriture, restructuration et analyse d'ORBAT au format JSON orbat-mapper.app (`type: \"ORBAT-mapper\"`), et décodage/construction des symboles d'unité (sidc APP-6D/2525). Déclencher dès que Florian tape /orbat-json, /orbat, /orbat_maker ou /orbat-compact, fournit un ORBAT `.json` ou une image d'ORBAT / de symboles militaires, ou demande de : créer/lire un ORBAT, compter matériel/personnel/ravitaillement, décoder ou composer un sidc, convertir une image en JSON, lire ou écrire un scénario temporel (déroulement d'une bataille), géoréférencer une carte historique, condenser un ORBAT, regrouper des unités sous un nouvel échelon, régler la visibilité par zoom. Aussi pour des demandes courtes (\"combien de chars ?\", \"lis cet ORBAT\", \"c'est quoi ce symbole ?\"). Pas pour : l'interface du site orbat-mapper.app (→ `orbat-app`), un classeur xlsx ODIN/JTDS (→ `orbat-xlsx`, les deux s'enchaînent pour xlsx → JSON), la conversion d'un ORBAT entier noms réels → acronymes (→ `orbat-acronymize`).\n"
+description: "Lit, écrit, restructure et analyse les ORBAT JSON d'orbat-mapper.app (`type: \"ORBAT-mapper\"`) ; décode et compose les sidc APP-6D/2525. Pour /orbat-json, /orbat, /orbat_maker, /orbat-compact, un `.json` ou une image d'ORBAT ou de symboles militaires : créer, lire, compter matériel, personnel, ravitaillement, image → JSON, scénario temporel (déroulement d'une bataille), géoréférencer une carte historique, condenser, regrouper sous un nouvel échelon, visibilité par zoom ; « combien de chars ? », « lis cet ORBAT », « c'est quoi ce symbole ? ». Interface du site → orbat-app ; classeur ODIN → orbat-xlsx ; conversion en acronymes → orbat-acronymize ; symbole personnalisé → orbat-symboles."
 metadata:
   version: "1.1"
 ---
 
 # ORBAT JSON — lecture, écriture, restructuration (format orbat-mapper.app)
 
-*Version 1.1 — 2026-11-09 (plugin orbat-tools 1.3.0) : écriture de scénario temporel
-(Tâche 10), géoréférencement, contrôle visuel, profil de zoom tactique.*
-
-Issu de la scission (juillet 2026) de l'ancien skill `orbat_maker`. Frontières :
-classeur avec feuille **`UNIT INFO`** → `orbat-xlsx` ; question sur l'interface du
-site → `orbat-app` ; libellés réels des formations (vocabulaire et numérotation
-d'échelons par armée) → `orbat-nommage` ; renommage de tout le matériel d'un ORBAT
-en acronymes → `orbat-acronymize`.
+Libellés réels des formations (vocabulaire et numérotation d'échelons par armée) → `orbat-nommage`. Origine du skill et historique de ses règles : `references/historique-decisions.md`.
 
 ## Source unique des acronymes — `orbat-tools:acronyme`
 
@@ -45,42 +38,29 @@ système). Pour **écrire** (Tâche 4, toute nouvelle entrée de catalogue, tout
 `shortName`, tout code cité en `description`), charger `acronyme` systématiquement,
 en étape 1.
 
-Historique de ces règles : `references/historique-decisions.md`.
+## Références (à lire selon la tâche)
 
-## Avant tout : format et symbologie
-
-- **`references/format.md`** — structure exacte (enveloppe, side → groups → subUnits
-  récursifs, catalogues, `state`, `style.limitVisibility`). À lire dès qu'on manipule
-  un fichier réel. En une phrase : `sides[] → groups[] → subUnits[]…` ; chaque unité
-  porte `id`, `name`, `sidc` (20 chiffres) et optionnellement `equipment`/`personnel`
-  en `[{name, count}]` qui réfèrent aux catalogues racine. Sommer = parcourir un
-  sous-arbre et additionner.
-- **`references/sidc.md`** — grammaire des 20 chiffres. **`references/symbologie.md`**
-  — sens des couches (cadre, icône, secteur 1 capacité, secteur 2 mobilité, échelon)
-  et **contexte historique** : à lire pour tout ORBAT historique.
-- **`references/naming.md`** — conventions de `name`/`shortName`/`description`
-  (Règles 1-7) et contrôle de conformité (Règle 8).
-- **`references/restructuration.md`** — Tâches 7 à 9 en détail.
-- **`references/scenario.md`** — écrire un scénario temporel (Tâche 10) ;
-  **`references/georef.md`** — lire une carte source en pleine résolution et la
-  géoréférencer pour placer les unités.
+- `references/format.md` — structure exacte, à lire dès qu'on manipule un fichier réel. En bref : `sides[] → groups[] → subUnits[]…` ; chaque unité porte `id`, `name`, `sidc` (20 chiffres) et optionnellement `equipment`/`personnel` en `[{name, count}]` qui réfèrent aux catalogues racine. Sommer = parcourir un sous-arbre et additionner.
+- `references/sidc.md` (grammaire des 20 chiffres) et `references/symbologie.md` (couches du symbole et **contexte historique** : à lire pour tout ORBAT historique).
+- `references/naming.md` — `name`/`shortName`/`description` (Règles 1-7), contrôle de conformité (Règle 8).
+- `references/restructuration.md` (Tâches 7-9) · `references/scenario.md` (Tâche 10) · `references/georef.md` (carte source en pleine résolution, géoréférencement).
+- `references/exemples.md` — demandes types et tâche correspondante, en cas de doute d'aiguillage.
 
 Les fichiers réels peuvent peser des dizaines de Mo (30 000+ unités) : **toujours
-passer par les scripts ou Python**, jamais à l'œil. De même, `sidc_dictionary.json`
-(499 entrées) ne se lit pas en entier : `sidc_lookup.py`.
+passer par les scripts ou Python**, jamais à l'œil. `sidc_dictionary.json` (499
+entrées) ne se lit pas en entier : `sidc_lookup.py`.
 
 ## Outils fournis (`scripts/`)
 
 `python3 scripts/<outil> --help` fait foi pour les options. Ces scripts sont **la
 seule copie** du plugin : `orbat-xlsx` et `orbat-acronymize` les importent
-(localisation automatique ; `ORBAT_TOOLS_ROOT` = racine du plugin, en repli). Tests :
-`python3 -m unittest discover -s tests` depuis la racine du plugin.
+(localisation automatique ; `ORBAT_TOOLS_ROOT` = racine du plugin, en repli).
 
 > **Travailler sur une copie : copier le dossier du plugin ENTIER**, jamais
 > `scripts/` seul (`cp -r <plugin>/orbat-tools <travail>/`). Les scripts lisent
 > `../references/` (dictionnaire sidc) et le skill `acronyme` voisin : copié seul,
 > `sidc_lookup.py` échoue (dictionnaire introuvable) et `short_names.py` ne trouve
-> plus les codes. Constaté sur le scénario Günzburg 1805.
+> plus les codes.
 
 | Script | Usage |
 |---|---|
@@ -109,41 +89,38 @@ quand ils les proposent.
 1. Lire `references/format.md` si pas déjà fait.
 2. Charger avec `orbat_lib.load` ; aperçu : nom, version, nombre d'unités, tailles des
    catalogues, arborescence des camps/groupes.
-3. Répondre à la question. Pour une hiérarchie, indenter par profondeur et afficher
-   l'échelon (depuis le `sidc`, Tâche 6).
+3. Répondre. Pour une hiérarchie, indenter par profondeur et afficher l'échelon
+   (depuis le `sidc`, Tâche 6).
 
 ## Tâche 2 — Lire un ORBAT depuis une IMAGE → JSON importable
 
 Mode par défaut choisi par Florian : **reconstruire un JSON réimportable**.
 
-1. Analyser l'image : hiérarchie (qui est sous qui), et pour chaque symbole
-   l'**échelon** (barres/points au-dessus du cadre) et le **type** (icône interne) —
-   `references/sidc.md`, `references/symbologie.md`.
+1. Analyser l'image : hiérarchie, et pour chaque symbole l'**échelon** (barres/points
+   au-dessus du cadre) et le **type** (icône interne) — `sidc.md`, `symbologie.md`.
 2. Composer chaque `sidc` avec `build_sidc`. Pour l'entité, chercher un code déjà
-   employé par Florian : `sidc_lookup.py "<terme>"` (ou `--code` pour vérifier une
-   entité) ; choisir le plus proche et signaler les incertitudes plutôt que deviner.
+   employé par Florian : `sidc_lookup.py "<terme>"` (ou `--code`) ; choisir le plus
+   proche et signaler les incertitudes plutôt que deviner.
 3. Construire l'arbre selon la Tâche 4 (helpers, nommage, `validate.py`).
 4. Livrer le `.json` (`present_files`) + résumé des choix et des points à confirmer.
 
-**Image hébergée sur le web (tableau d'ordre de bataille, carte).** Toujours lire
-l'**original en pleine résolution** : sur Blogger, remplacer `/s1600/` (ou
-`/wNNN-hNNN/`) par `/s0/` dans l'URL. Les hébergeurs d'images sont souvent bloqués
-depuis le terminal : ouvrir l'image dans le navigateur, l'afficher à 100 % (ou
-50 %) par script, capturer par zones et convertir les coordonnées de capture en
-pixels de l'image — recette et formule dans `references/georef.md` § 1.
+**Image hébergée sur le web** (tableau d'ordre de bataille, carte) : toujours lire
+l'**original en pleine résolution** (Blogger : `/s0/` dans l'URL ; hébergeur bloqué
+depuis le terminal : capture par zones dans le navigateur) — recette et formule de
+conversion dans `references/georef.md` § 1.
 
 ## Tâche 3 — Agréger le matériel (tout ou partie)
 
 `aggregate.py` ; « une partie » = un sous-arbre (`--unit` avec le nom, exact puis
 partiel, ou l'`id`). Le script résout les codes via le catalogue et trie par quantité
-décroissante. Regroupements plus fins (par catégorie, côté, échelon) :
+décroissante. Regroupements plus fins (catégorie, côté, échelon) :
 `orbat_lib.iter_units` / `subtree_units` / `aggregate`.
 
 ## Tâche 4 — Écrire / générer un ORBAT → toujours import-ready
 
-Florian veut **toujours** un JSON directement réimportable. Procédure par défaut
-(août 2026), à appliquer sans qu'il la redemande ; le détail et les justifications
-sont dans `references/naming.md`, cette check-list n'en est que l'ordre d'exécution :
+Florian veut **toujours** un JSON directement réimportable. Procédure par défaut, à
+appliquer sans qu'il la redemande ; détail et justifications dans
+`references/naming.md`, cette check-list n'en est que l'ordre d'exécution :
 
 0. **Dater la source** (année, armée, théâtre) et lire `symbologie.md` pour tout ORBAT
    historique ou tout terme d'arme traditionnel (cavalerie, dragons, hussards,
@@ -159,8 +136,7 @@ sont dans `references/naming.md`, cette check-list n'en est que l'ordre d'exécu
    `side.groups` ; tout niveau intermédiaire passe par `make_org_unit()`/`make_unit()`
    (piège d'import, `format.md` § Group). ⚠️ `equipment=`/`personnel=` = liste de
    **tuples** `(code, count)`, jamais de dicts : un dict lève `TypeError` (garde-fou
-   posé après l'ORBAT « Arma 3 - Altis », juillet 2026, où il était désassemblé
-   silencieusement) — corriger l'appel, ne jamais contourner.
+   contre un désassemblage silencieux) — corriger l'appel, ne jamais contourner.
 4. **Catalogues** : déclarer tout code employé ; la `description` commence par la
    désignation réelle (Règle 5) — sauf code partagé entre plusieurs camps du fichier
    (Règle 5, piège codes partagés → Règle 6).
@@ -184,9 +160,9 @@ sont dans `references/naming.md`, cette check-list n'en est que l'ordre d'exécu
 
 > ⚠️ **Renommer n'est pas fusionner.** Faire converger plusieurs codes vers un seul
 > peut laisser deux lignes du même code dans une unité (totaux justes, anomalie
-> invisible sauf en lisant les listes). `apply_rename_map.py` et `condense_orbat.py`
-> fusionnent eux-mêmes ; pour toute correction à la main ou par script ad hoc,
-> appeler `orbat_lib.merge_items` et relancer `validate.py`, qui le détecte.
+> invisible). `apply_rename_map.py` et `condense_orbat.py` fusionnent eux-mêmes ; pour
+> toute correction à la main ou par script ad hoc, appeler `orbat_lib.merge_items` et
+> relancer `validate.py`, qui le détecte.
 
 ## Tâche 5 — Lire un scénario temporel (positions, mouvements, ressources)
 
@@ -200,22 +176,22 @@ dans `format.md`).
    absolu, `diff` = delta) ; comparer base vs instant T montre pertes et consommations.
 4. Calculs sur mesure : `orbat_lib.resource_at`, `position_at`, `unit_timeline`,
    `scenario_events`.
-5. **Détachements temporaires** : un élément enfant dont le `state` finit par
-   `location: null` sans perte associée = réembarquement/regroupement dans la mère, pas
-   une destruction (`format.md`, `orbat_lib.vanished_elements`, affiché par
+5. **Détachements temporaires** : un `state` qui finit par `location: null` sans perte
+   associée = réembarquement/regroupement dans la mère, pas une destruction
+   (`format.md` § « Convention observée », `orbat_lib.vanished_elements`, affiché par
    `timeline.py`). Chercher un `update`/`diff` négatif au même moment avant de
    conclure à une perte.
 
 ## Tâche 6 — Décoder ou construire un symbole (sidc)
 
 - **Décoder** : `sidc_lookup.py --decode <sidc 20 chiffres>` (identité, set, statut,
-  QG, échelon ou mobilité, entité, modificateurs) ; expliquer avec `sidc.md` et
-  `symbologie.md`.
+  QG, échelon ou mobilité, entité, modificateurs) ; expliquer avec `sidc.md`
+  et `symbologie.md`.
 - **Construire** : décomposer en couches (fonction → icône, capacité → secteur 1,
   mobilité → secteur 2, échelon), chercher l'entité avec `sidc_lookup.py`, assembler
   avec `build_sidc` ; jamais d'entité inventée (symbologie.md § 5). Cavalerie =
-  diagonale seule `121300` (sidc.md) ; les entrées cavalerie en `120500`/`120501` du
-  dictionnaire sont un mauvais précédent.
+  diagonale seule `121300` ; les entrées cavalerie en `120500`/`120501` du
+  dictionnaire sont un mauvais précédent (sidc.md).
 
 ## Tâches 7 à 9 — Restructuration (détail : `references/restructuration.md`)
 
@@ -226,56 +202,27 @@ dans `format.md`).
   leur parent → `group_units.py`.
 - **Tâche 9 — Visibilité par zoom** : bandes `minZoom`/`maxZoom` selon la profondeur
   relative de chaque camp → `apply_relative_visibility.py`. Profil `standard`
-  (théâtre, bornes `[0, 10, 13, 16, 18, 24]`) par défaut ; `--profil tactique`
-  (`[0, 11, 12, 13, 14, 24]`) pour une bataille de quelques kilomètres — avec le
-  profil standard, les bataillons n'y apparaissent qu'au zoom 18.
+  (théâtre) par défaut ; `--profil tactique` pour une bataille de quelques
+  kilomètres (bornes des deux profils : `restructuration.md` § Tâche 9).
 
-## Tâche 10 — Écrire un scénario temporel (détail : `references/scenario.md`)
+## Tâche 10 — Écrire un scénario temporel (lire `references/scenario.md` avant de commencer)
 
 Transformer une bataille documentée (récit, ordre de bataille, cartes) en scénario
-jouable puis rejouable. Établie sur Günzburg 1805 (novembre 2026).
+jouable puis rejouable, dans cet ordre :
 
-1. **Source** : relever chaque fait daté ou datable, lire **toutes** les cartes de la
-   source en pleine résolution (Tâche 2), lister les contradictions (heures, effectifs,
-   échelons) et les **poser à Florian avant de construire**.
-2. **ORBAT de départ** : Tâche 4, puis placement — seulement ce qui est physiquement
-   présent (unités feuilles, généraux) ; les regroupements d'organigramme (régiments,
-   groupements d'artillerie) restent sans position.
-3. **Positions** : relevées sur la carte, converties par `georef.py`, avec des **ponts
-   et gués comme points d'appui** (`references/georef.md`).
-4. **Chronologie** : `scenario_lib` — une entrée par instant, `via` par les points de
-   passage réels, pertes en `diff`, capture = perte puis `remove_from_map`, événements
-   globaux par phase, `sort_states` à la fin. Heures estimées annoncées « vers ».
-5. **Pertes** : faits nommés par la source tels quels, reste réparti selon les
-   engagements ; totaux finaux = totaux de la source (`aggregate.py --final`).
-6. **Contrôles** : `validate.py` (0 erreur, 0 avertissement), `snapshot_map.py
-   --trajets` regardé instant par instant au bord de l'eau, `timeline.py` relu contre
-   le récit, rapport de conformité en trois blocs (naming.md § 8.4).
+1. **Source** : faits datés, **toutes** les cartes en pleine résolution (Tâche 2),
+   contradictions **posées à Florian avant de construire** (scenario.md § 1).
+2. **ORBAT de départ** (Tâche 4) ; ne placer que ce qui est physiquement présent
+   (§ 2). Positions converties par `georef.py`, ponts et gués comme points d'appui.
+3. **Chronologie** avec `scenario_lib` : une entrée par instant, `via`, pertes en
+   `diff`, capture = perte puis `remove_from_map`, `sort_states` à la fin (§ 3).
+   Pertes : faits nommés tels quels, reste réparti ; totaux finaux = source.
+4. **Contrôles** (§ 4) : `validate.py` (0 erreur, 0 avertissement), `snapshot_map.py
+   --trajets` instant par instant, `timeline.py` relu contre le récit, rapport en
+   trois blocs (naming.md § 8.4).
 
 ## Catégories de ressources
 
 **`equipment`** (véhicules, armes lourdes), **`personnel`** (escouades, équipes) et
 **`supplies`** (munitions, carburant ; catalogue `supplyCategories`) se somment de la
 même façon ; `--kind all` couvre les trois.
-
-## Exemples de déclenchement
-
-- « Fais-moi le scénario de cette bataille avec tout son déroulement » (page web,
-  cartes) → Tâche 10, `references/scenario.md` ; positions par `georef.py`.
-- « Place ces unités d'après cette carte » → `georef.py` (`references/georef.md`).
-
-- « Combien de VAB en tout dans l'ORBAT 2023 ? » → Tâche 3, `aggregate.py --kind equipment`.
-- « Lis-moi la structure de ce fichier » (JSON fourni) → Tâche 1.
-- « Voici une photo de mon ORBAT, fais-en le JSON » → Tâche 2.
-- « Crée une compagnie d'infanterie mécanisée à 3 sections » → Tâche 4 : **d'abord** la
-  passe d'identification du matériel, cas litigieux soumis à Florian, **puis** le JSON.
-- « C'est quoi le symbole 10031000151211005600 ? » → Tâche 6, `sidc_lookup.py --decode`.
-- « Combien de munitions il reste au 2e peloton à 5h du matin ? » → Tâche 5, `aggregate.py --kind supplies --at …`.
-- « Raconte-moi ce scénario » / « où est passée la 1 CO ? » → Tâche 5, `timeline.py`.
-- « Condense cet ORBAT au peloton » → Tâche 7 ; « compte par escouade plutôt qu'en soldats » → Tâche 7, `--no-condense`.
-- « Regroupe ces 12 compagnies en 3 bataillons » → Tâche 8.
-- « Applique la visibilité par zoom » / « refais les niveaux de zoom » → Tâche 9.
-- « Ce code sert à deux camps, je veux le vrai modèle sur chaque unité » → Tâche 4 étape 6, `add_local_legends.py`.
-- « Vérifie que mon ORBAT colle à la source » → Règle 8, `conformite.py`.
-- Classeur avec feuille `UNIT INFO`, « ODIN »/« TRADOC »/« JTDS » → `orbat-xlsx`.
-- « Où est le bouton pour… » / question sur l'interface du site → `orbat-app`.

@@ -169,3 +169,12 @@ consommateurs qui sont alignés. Modifications hors de ce skill :
 Rien à répercuter dans `orbat-acronymize` (il s'appuyait déjà exclusivement sur les
 lexiques et `METHODE.md`) ni dans `orbat-app` / `orbat-historique` (aucune production
 de code).
+
+### Notes d'origine sorties du SKILL.md (2026-12-10, allègement ; texte d'origine)
+
+- En-tête de version : « *Version 1.1 — 2026-11-09 : écriture de scénario temporel (Tâche 10), géoréférencement, contrôle visuel, profil de zoom tactique.* »
+- Origine : « Issu de la scission (juillet 2026) de l'ancien skill `orbat_maker`. Frontières : classeur avec feuille **`UNIT INFO`** → `orbat-xlsx` ; question sur l'interface du site → `orbat-app` ; libellés réels des formations (vocabulaire et numérotation d'échelons par armée) → `orbat-nommage` ; renommage de tout le matériel d'un ORBAT en acronymes → `orbat-acronymize`. »
+- Tâche 4, procédure par défaut : fixée en août 2026. Garde-fou des tuples (`equipment=`/`personnel=` en tuples `(code, count)`, un dict lève `TypeError`) : posé après l'ORBAT « Arma 3 - Altis » (juillet 2026), où un dict était désassemblé silencieusement.
+- Copie de travail : la consigne « copier le dossier du plugin ENTIER, jamais `scripts/` seul » a été constatée sur le scénario Günzburg 1805.
+- Tâche 10 : établie sur Günzburg 1805 (novembre 2026).
+- La ligne « Tests : `python3 -m unittest discover -s tests` depuis la racine du plugin » a été retirée : les tests ne sont plus livrés dans le plugin (décision de Florian, 2026-12-10).

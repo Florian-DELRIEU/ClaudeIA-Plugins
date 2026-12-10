@@ -248,3 +248,17 @@ wb.templates["IFV BN"] = tb.rows
 **Toujours lancer `validate` après une édition** (noms dupliqués, parents
 inconnus, templates manquants, IDs dupliqués ou référencés avant définition,
 feuilles mortes).
+
+---
+
+## 9. Origine du skill et demandes types (sortis du SKILL.md le 2026-12-10)
+
+**Origine.** Scission (juillet 2026) de l'ancien skill unique `orbat_maker`, séparé en deux skills : **`orbat-xlsx`** (format tableur ODIN/JTDS) et **`orbat-json`** (format JSON natif orbat-mapper.app de Florian). Les bibliothèques `orbat_lib.py` / `new_orbat.py` ne sont plus copiées dans `orbat-xlsx` depuis octobre 2026.
+
+**Demandes types → action.**
+- « Lis ce classeur ODIN » / xlsx avec feuille `UNIT INFO` fourni → `xlsx_orbat.py read`.
+- « Combien de BMP 2 dans la 171 IFV BDE ? » (xlsx) → `agg --unit`.
+- « Convertis cet ORBAT ODIN pour orbat-mapper » → `tojson` (validation incluse).
+- « Ajoute un bataillon à ce classeur » / « fais-moi un ORBAT ODIN en xlsx » → `add_unit`/`TemplateBuilder` + `validate`.
+- Un `.json` avec `type: "ORBAT-mapper"` → ce n'est pas ce skill : `orbat-json`.
+- Un `.xlsx` exporté depuis orbat-mapper.app (sans feuille `UNIT INFO`) → ce n'est pas ce skill : demander l'export JSON, puis `orbat-json` (questions sur l'export lui-même : `orbat-app`).
