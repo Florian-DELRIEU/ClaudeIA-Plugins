@@ -1,0 +1,11 @@
+{
+  "name": "claudeia-plugins",
+  "owner": {
+    "name": "Florian DELRIEU"
+  },
+  "metadata": {
+    "description": "Marketplace personnelle de plug-ins Claude de Florian",
+    "version": "0.1.0"
+  },
+  "plugins": []
+}
