@@ -28,16 +28,17 @@ ClaudeIA-Plugins/
 
 ## Versionnage
 
-Format `MAJEUR.X.0` :
+Format `MAJEUR.X.Y` :
 
 - `0.X.0` : avant que la première version soit finie (bêta)
 - `1.X.0` : une fois la première version finie
-- X augmente de 1 à chaque mise à jour (`1.10.0` → `1.11.0`)
+- X augmente de 1 pour une nouvelle fonctionnalité (`1.10.1` → `1.11.0`)
+- Y augmente de 1 pour une correction ou un ajustement mineur (`1.10.0` → `1.10.1`)
 
 ## Procédure de mise à jour d'un plug-in
 
 1. Modifier les fichiers **dans ce dépôt** (jamais dans la copie du dossier `Workspace`).
-2. Incrémenter X dans `<plug-in>/.claude-plugin/plugin.json`.
+2. Incrémenter la version (X ou Y) dans `<plug-in>/.claude-plugin/plugin.json`.
 3. Mettre le même numéro dans `.claude-plugin/marketplace.json` (entrée du plug-in).
 4. Commit et push :
 

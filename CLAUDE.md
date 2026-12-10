@@ -5,18 +5,19 @@ Plug-ins actuels : `jdr` (0.X, en cours), `azgaars` (1.X), `orbat-tools` (1.X).
 
 ## Versionnage (règle de Florian)
 
-Format `MAJEUR.X.0`, par exemple `0.10.0` ou `1.10.0`.
+Format `MAJEUR.X.Y`, par exemple `0.10.0`, `1.10.0` ou `1.10.1`.
 
 - **MAJEUR = 0** : tout ce qui est commité avant que la première version du plug-in soit finie (comme une bêta).
 - **MAJEUR = 1** : une fois la première version finie. Seul Florian décide qu'elle est finie : ne jamais passer de 0 à 1 de ta propre initiative, demande-le.
-- **X** : augmente de 1 à **chaque mise à jour** du plug-in (`0.10.0` → `0.11.0`, `1.10.0` → `1.11.0`). Le dernier chiffre reste `0`.
-- Passage de la bêta à la première version : `0.X.0` → `1.0.0` (sur demande de Florian uniquement), puis `1.1.0`, `1.2.0`, etc.
+- **X** : augmente de 1 pour une **nouvelle fonctionnalité ou un ajout notable** (`1.10.1` → `1.11.0`), le dernier chiffre revient à 0.
+- **Y** (dernier chiffre) : augmente de 1 pour une **correction ou un ajustement mineur** (`1.10.0` → `1.10.1`).
+- Passage de la bêta à la première version : `0.X.Y` → `1.0.0` (sur demande de Florian uniquement).
 
 ## Procédure à chaque modification d'un plug-in
 
 À faire sans qu'on te le demande, dès que tu modifies, ajoutes ou supprimes un fichier dans le dossier d'un plug-in :
 
-1. Incrémente X dans `<plug-in>/.claude-plugin/plugin.json` (champ `version`).
+1. Incrémente la version (X ou Y, voir règle ci-dessus) dans `<plug-in>/.claude-plugin/plugin.json` (champ `version`).
 2. Mets le **même numéro** dans `.claude-plugin/marketplace.json` (champ `version` de l'entrée du plug-in).
 3. Si le plug-in a un `CHANGELOG.md`, ajoute une ligne pour la nouvelle version.
 4. Ne change que la version des plug-ins réellement modifiés.
