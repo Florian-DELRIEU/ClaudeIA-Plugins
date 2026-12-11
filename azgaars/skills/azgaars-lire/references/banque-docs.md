@@ -33,7 +33,7 @@ Ne consulte pas pour une question technique sur FMG, une liste brute ou une lect
 
 ## 3. Comment consulter
 
-1. **Trouve la banque** : le dossier `docs/` à côté de la carte actuelle `<Nom>.map` (jamais une sauvegarde de `sauvegarde/`). Si la carte vient de l'ordinateur de Florian, stage les fichiers de `docs/` avec elle ; si une copie stagée date de plus de quelques minutes, revérifie sa date et restage-la si elle a changé.
+1. **Trouve la banque** : le dossier `moteur/banque/` (écrit par le moteur gmworlds, mêmes noms de fichiers) s'il existe, sinon `docs/`, à côté de la carte actuelle `<Nom>.map` (jamais une sauvegarde de `sauvegarde/`) ; `docs_relations.py --map` fait ce choix seul. Si la carte vient de l'ordinateur de Florian, stage les fichiers de `docs/` avec elle ; si une copie stagée date de plus de quelques minutes, revérifie sa date et restage-la si elle a changé.
 2. **Lance l'outil** (dans `azgaars-lire/scripts/`) avec les nations et personnages en jeu :
 
    ```bash

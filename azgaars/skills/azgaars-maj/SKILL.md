@@ -52,6 +52,8 @@ correction, réécriture, à relire), sont dans `references/correspondances.md`.
 3. Pour les lignes « à relire », lis la section concernée de la note. Garde la ligne seulement si
    le texte est faux ou incomplet, et transforme-la alors en correction ou réécriture.
 
+3 ter. **Moteur gmworlds** : si un dossier `moteur/` existe à côté de la carte, propose d'abord à Florian d'actualiser le moteur (plugin gmworlds, il relit la nouvelle carte et met ses fiches à jour) avant de corriger les notes d'État ; les notes se reconstruisent ensuite depuis les fiches (`notes_depuis_moteur.py`, skill `azgaars-note`). Sans `moteur/`, déroulé habituel.
+
 3 bis. **Banque du monde** : si `docs/` existe à côté de la carte, consulte-le sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : lance `docs_relations.py` (dossier `scripts/` du skill `azgaars-lire`) sur chaque paire d'États dont la diplomatie a changé. Un statut qui ne colle plus à la relation du CSV, une note qui contredit la banque, ou un lien que l'événement rend faux donnent une ligne de changelog de type « banque » (fichier, cellule ou ligne, avant → après). Procédure : `references/banque-docs.md` du skill `azgaars-lire`.
 
 **Temps 2 — Changelog**

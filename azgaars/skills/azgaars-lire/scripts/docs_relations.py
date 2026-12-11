@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Relations entre États et liens entre personnages, lus dans la banque `docs/` d'un monde.
 
+Avec --map, la banque est cherchée à côté de la carte : `moteur/banque/` (moteur gmworlds) d'abord,
+puis `docs/`. Mêmes noms de fichiers dans les deux dossiers.
+
 Rassemble en une commande les trois niveaux des relations entre États et les liens entre
 dirigeants, sans rien écrire :
 - statut diplomatique : la carte actuelle (FMG, `states[].diplomacy`) ;
@@ -109,14 +112,18 @@ def fmg_status(map_path: str | None, nations: set[str]):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("noms", nargs="+", help="nations ou personnages")
-    parser.add_argument("--map", help="carte actuelle <Nom>.map (le dossier docs/ est cherché à côté)")
-    parser.add_argument("--docs", help="dossier docs/ (par défaut : docs/ à côté de la carte)")
+    parser.add_argument("--map", help="carte actuelle <Nom>.map (moteur/banque/, sinon docs/, est cherché à côté)")
+    parser.add_argument("--docs", help="dossier de la banque (par défaut : moteur/banque/ à côté de la carte, sinon docs/)")
     parser.add_argument("--tous", action="store_true", help="un seul nom : face à toutes les nations")
     parser.add_argument("--historique", action="store_true", help="inclure les liens terminés (jusqu'à rempli)")
     parser.add_argument("--format", choices=("texte", "json"), default="texte")
     args = parser.parse_args()
 
-    docs = Path(args.docs) if args.docs else (Path(args.map).resolve().parent / "docs" if args.map else None)
+    docs = Path(args.docs) if args.docs else None
+    if docs is None and args.map:
+        # Azgaars 1.11 : la banque du moteur gmworlds (moteur/banque/) passe avant docs/.
+        dossier = Path(args.map).resolve().parent
+        docs = next((d for d in (dossier / "moteur" / "banque", dossier / "docs") if d.is_dir()), dossier / "docs")
     if docs is None or not docs.is_dir():
         print(f"Dossier docs introuvable : {docs}. Donne --docs ou une carte dont le dossier contient docs/.")
         return 2

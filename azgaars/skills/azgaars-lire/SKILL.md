@@ -96,7 +96,7 @@ Avant de commenter une sortie, lis la section utile de `references/lecture-detai
 
 ## 6. Banque du monde (`docs/`) : relations, attitudes, personnages
 
-La diplomatie de la carte n'est que le **statut diplomatique**. Relations, attitudes, fiches et liens des personnages vivent dans le dossier `docs/` à côté de la carte actuelle : la **banque du monde**.
+La diplomatie de la carte n'est que le **statut diplomatique**. Relations, attitudes, fiches et liens des personnages vivent dans le dossier `docs/` à côté de la carte actuelle : la **banque du monde**. Si le moteur gmworlds a écrit `moteur/banque/` (mêmes fichiers), c'est elle la banque ; `docs_relations.py --map` la prend d'abord.
 
 **Consultation automatique.** Dès que ce dossier existe et que la demande touche des relations entre États, un événement entre États, un personnage qui parle ou décide, une note qui cite des États ou des personnages, ou une guerre : consulte la banque **avant de répondre, sans attendre qu'on le demande**. Procédure complète, cas limites et règles d'écriture : `references/banque-docs.md` (à lire la première fois dans la conversation).
 

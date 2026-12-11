@@ -103,3 +103,15 @@ La première fois qu'on touche à une note d'état écrite avec l'ancien plan, o
 - Conjoncture et Événements : à rafraîchir directement.
 - Dynamique politique : proposer de nouvelles tendances, et un glissement de poids si la situation dure.
 - Structure : jamais en automatique ; seulement une proposition, que Florian accepte ou non.
+
+## Depuis le moteur (gmworlds, Azgaars 1.11)
+
+Si le moteur gmworlds a écrit un dossier `moteur/` à côté de la carte, la note d'État se construit depuis sa fiche `moteur/etats/<id>-<slug>.json` avec `scripts/notes_depuis_moteur.py` (mêmes briques que `notes_etat.py`, même plan en 4 couches).
+
+- **Condition** (contrat gmworlds) : `moteur/index.json` existe, son format est `gmworlds-index/1.x` et son empreinte égale celle de la carte ouverte. `--verifier` le dit (code 0 utilisable, 3 pas de moteur, 4 inutilisable).
+- **Pas de `moteur/`** : méthode habituelle de ce document, sans rien signaler.
+- **Inutilisable** : dis pourquoi, propose d'actualiser le moteur (plugin gmworlds) ; ne remplace aucune note sans l'accord de Florian.
+- **Contenu** : le moteur décide (régime, lois, scène, chiffres). Azgaars ne change pas la fiche ; une correction de Florian passe par le moteur (`corrections.json`).
+- **Apports du moteur** affichés en plus du modèle : strates sociales (Population et société), sections Culture et Personnages, doctrine (Forces armées), attitude entre parenthèses (Diplomatie).
+- **Entrées inconnues d'Azgaars** (loi d'un domaine ajouté par une extension, section nouvelle, champ `autres`) : affichées quand même, de façon générique (libellé + valeur), jamais ignorées. Le libellé d'un domaine de loi vient de `moteur/profil.json` puis `moteur/extensions/*.json`.
+- **Note déjà écrite** : jamais remplacée sans l'accord de Florian ; montre l'aperçu et signale ce que la fiche contredit.
