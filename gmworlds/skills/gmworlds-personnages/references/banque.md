@@ -15,7 +15,11 @@ La **banque** porte ce que la carte ne sait pas : relations (`relations.csv`), a
 
 Les noms de fichiers sont les mêmes dans les deux dossiers. `gmw_relations.py --map` et `docs_relations.py --map` (Azgaars) appliquent cet ordre seuls.
 
-## Basculer un monde
+## Recopie automatique
+
+À chaque génération (`gmworlds-moteur preparer` : création, actualisation), si `docs/` existe à côté de la carte, il est **recopié automatiquement** dans `moteur/banque/` (`banque.origine = docs`). Copie seulement : `docs/` n'est ni modifié ni supprimé, un fichier identique n'est pas réécrit, et un fichier **déjà présent et différent** dans `moteur/banque/` n'est **jamais écrasé** (avertissement : `moteur/banque/` fait foi ; recopier quand même : `gmw_migrer_docs.py --remplacer`, qui garde l'ancienne version). Sans `docs/` : la banque est générée par le moteur (matrices dans `tableaux/`, personnages dans `banque/personnages.md`).
+
+## Basculer un monde à la main
 
 ```
 python3 scripts/gmw_migrer_docs.py "<docs>" "<moteur>"

@@ -195,6 +195,41 @@ class CsvToujoursAJour(unittest.TestCase):
         self.assertFalse((self.m.banque / "attitudes.csv").exists())             # rien n'est créé dans banque/
 
 
+@unittest.skipUnless(CARTE and BANQUE and BANQUE.is_dir(), "GMW_CARTE_TEST ou GMW_BANQUE_TEST absent")
+class RecopieAutomatique(unittest.TestCase):
+    """docs/ présent : recopié dans moteur/banque/ à la génération, sans écraser ; docs/ absent : rien de copié."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.monde = Path(self.tmp.name)
+        self.carte = self.monde / "Monde.map"
+        shutil.copy2(CARTE, self.carte)
+        self.m = chemins.Moteur(self.monde / "moteur")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_docs_recopie_a_la_generation(self):
+        shutil.copytree(BANQUE, self.monde / "docs")
+        moteur.preparer(self.carte, self.m, ["ere-industrielle"], "gmworlds 0.10.0", etats=[24])
+        self.assertEqual((self.m.banque / "relations.csv").read_bytes(), (BANQUE / "relations.csv").read_bytes())
+        self.assertEqual(io.lire_json(self.m.index)["banque"]["origine"], "docs")
+        self.assertTrue((self.monde / "docs" / "relations.csv").is_file())                     # rien supprimé
+
+    def test_fichier_different_jamais_ecrase(self):
+        shutil.copytree(BANQUE, self.monde / "docs")
+        self.m.banque.mkdir(parents=True)
+        (self.m.banque / "relations.csv").write_text("modifiée par Florian", encoding="utf-8")
+        compte = moteur.preparer(self.carte, self.m, ["ere-industrielle"], "gmworlds 0.10.0", etats=[24])
+        self.assertEqual((self.m.banque / "relations.csv").read_text(encoding="utf-8"), "modifiée par Florian")
+        self.assertTrue(any("non recopiée" in a for a in compte["avertissements"]))
+
+    def test_sans_docs_banque_generee(self):
+        moteur.preparer(self.carte, self.m, ["ere-industrielle"], "gmworlds 0.10.0", etats=[24])
+        self.assertFalse((self.m.banque / "relations.csv").exists())
+        self.assertNotEqual((io.lire_json(self.m.index).get("banque") or {}).get("origine"), "docs")
+
+
 class Nombres(unittest.TestCase):
     def test_virgule_decimale(self):
         self.assertEqual(tableaux.nombre(140.28), "140,28")

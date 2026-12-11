@@ -306,12 +306,35 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
     }
     if index and index.get("banque"):
         nouvel_index["banque"] = index["banque"]
+    recopie = recopier_docs(m, carte_chemin, compte["avertissements"])
+    if recopie:
+        ancienne = nouvel_index.get("banque") or {}
+        nouvel_index["banque"] = {"origine": "docs",
+                                  "copieeLe": recopie.get("copieeLe") or ancienne.get("copieeLe") or maintenant()[:10]}
     nouvel_index["etats"] = liste_etats(m, mode, index)
     nouvel_index["autres"]["avancement"] = avancement(nouvel_index)
     ecrire_index(m, nouvel_index)
     _regenerer_tableaux(m, compte["avertissements"])          # faits et fiches ont pu changer
     compte.update(mode=mode, generation=generation, aFaire=travail)
     return compte
+
+
+def recopier_docs(m: chemins.Moteur, carte_chemin: str | Path, avertissements: list[str]) -> dict | None:
+    """Banque de Florian : si `docs/` existe à côté de la carte, il est recopié dans moteur/banque/ à chaque
+    génération (copie seulement, rien n'est supprimé). Un fichier déjà présent et différent n'est jamais écrasé :
+    moteur/banque/ fait foi, avertissement. Sans docs/ : rien (banque générée par le moteur). Rend index.banque."""
+    from . import banque as _banque
+    docs = Path(carte_chemin).resolve().parent / "docs"
+    if not docs.is_dir() or not any((docs / f).is_file() for f in _banque.FICHIERS):
+        return None
+    try:
+        copies = _banque.migrer_docs(docs, m)
+    except _banque.ErreurBanque as e:
+        avertissements.append(f"banque docs/ non recopiée : {e} moteur/banque/ fait foi.")
+        return None
+    if copies:
+        avertissements.append(f"banque docs/ recopiée dans moteur/banque/ : {', '.join(copies)}.")
+    return {"origine": "docs", **({"copieeLe": _dt.date.today().isoformat()} if copies else {})}
 
 
 def _regenerer_tableaux(m: chemins.Moteur, avertissements: list[str]) -> None:

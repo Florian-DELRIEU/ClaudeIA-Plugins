@@ -21,6 +21,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.7.0 | Comparaison à l'étalon (`gmw_comparer.py`, critère M1) ; essai science-fiction sur Aganland avec les profils `espace` et `warhammer-40k` (3 États chacun, 0 erreur) |
 | 0.8.0 | Bascule de la banque (tout se lit depuis `moteur/banque/`, repli sur `docs/`), `frontieres.md` (qui fait quoi), test des descriptions de skills (< 1 024 caractères) |
 | 0.9.0 | Tous les CSV générés dans `moteur/tableaux/` (finances, puissance, relations, attitudes), régénérés à chaque écriture de fiche, règle V15 ; sens du `solde` (revenu net par période, faible ≠ ruine) |
+| 0.10.0 | Banque `docs/` recopiée automatiquement dans `moteur/banque/` à chaque génération (jamais d'écrasement d'un fichier différent) ; sans `docs/`, banque générée |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

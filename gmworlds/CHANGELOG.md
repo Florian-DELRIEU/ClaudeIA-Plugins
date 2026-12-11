@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.10.0 — 11/12/2026
+- Banque : `docs/` à côté de la carte est **recopié automatiquement** dans `moteur/banque/` à chaque `preparer` (`gmw.moteur.recopier_docs`, `banque.origine = docs`) : copie seulement, rien n'est supprimé, un fichier différent déjà présent n'est jamais écrasé (avertissement). Sans `docs/`, banque générée par le moteur. `gmw_migrer_docs.py` reste pour une copie à la main (`--remplacer`).
+
 ## 0.9.0 — 11/12/2026
 - Tous les CSV générés réunis dans `moteur/tableaux/` : `finances.csv`, `puissance.csv`, et désormais `relations.csv` et `attitudes.csv` (matrices tirées des fiches, **toujours** produites, banque copiée ou non). `moteur/banque/` ne garde que la banque qui fait foi (personnages, fichiers copiés de `docs/`). Fiches JSON inchangées.
 - **Jamais de CSV obsolète** : régénération automatique après chaque écriture de fiche ou de faits (`gmw_section.py`, `preparer`, `recalculer`, `terminer`, `gmw_faits.py`) ; nouvelle règle **V15** du vérificateur (erreur si un CSV diffère des fiches) ; `gmw.tableaux.ecarts`.
