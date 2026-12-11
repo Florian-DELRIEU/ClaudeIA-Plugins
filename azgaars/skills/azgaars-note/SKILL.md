@@ -41,7 +41,7 @@ L'état 0 (terres neutres), la culture 0 et la religion 0 acceptent aussi une no
 
 Carte plus récente que 1.159.0 : la lecture et l'écriture des notes fonctionnent si la carte a 57 blocs. Demande la confirmation de Florian, puis ajoute `--allow-newer` ; une fois donnée pour une carte, ne la redemande pas dans la même conversation. Propose `azgaars-version` pour mettre le plugin à jour.
 
-**Banque du monde.** Si `moteur/banque/` (moteur gmworlds) ou `docs/` existe à côté de la carte, consulte-le sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : avant d'écrire une note ou un fichier d'événement qui cite des États ou des personnages, lis aussi `docs/personnages.md` pour les fiches ; le texte ne contredit ni une relation, ni une attitude, ni une fiche, ni un lien ; si l'histoire l'exige, présente-le comme un changement et propose la mise à jour de la banque. Procédure et cas limites : `references/banque-docs.md` du skill `azgaars-lire`.
+**Banque du monde.** Si la banque (`moteur/banque/` du moteur gmworlds, sinon `docs/`) existe à côté de la carte, consulte-la sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : avant d'écrire une note ou un fichier d'événement qui cite des États ou des personnages, lis aussi `personnages.md` de la banque pour les fiches ; le texte ne contredit ni une relation, ni une attitude, ni une fiche, ni un lien ; si l'histoire l'exige, présente-le comme un changement et propose la mise à jour de la banque. Procédure et cas limites : `references/banque-docs.md` du skill `azgaars-lire`.
 
 ## 3. Le HTML des notes
 
@@ -78,7 +78,7 @@ Les chiffres (population, armée, trésor) viennent de la carte : lis-les avec `
 
 ## 5. Le dossier du monde
 
-Chaque monde vit dans un dossier chez Florian : `monde.md` (tableau de bord), `chronologie.md`, `evenements/`, `<Monde>.map`, `docs/`, `sauvegarde/`. Avant de créer ou d'écrire un de ces fichiers, lis `references/dossier-monde.md` : structure et règles (l. 5–25), gabarit d'événement ponctuel (l. 26–38), d'événement long ou capital (l. 39–55), entrée de chronologie (l. 56–62).
+Chaque monde vit dans un dossier chez Florian : `monde.md` (tableau de bord), `chronologie.md`, `evenements/`, `<Monde>.map`, `moteur/` (avec `moteur/banque/`), `docs/` (ancienne banque, repli), `sauvegarde/`. Avant de créer ou d'écrire un de ces fichiers, lis `references/dossier-monde.md` : structure et règles (l. 5–25), gabarit d'événement ponctuel (l. 26–38), d'événement long ou capital (l. 39–55), entrée de chronologie (l. 56–62).
 
 - **`monde.md` ne résume pas le lore** (le lore est dans la carte) : date actuelle, carte de référence, événements en cours, conventions du monde.
 - **Fichiers d'événements** : `AAAA-MM-libelle.md` (ponctuel), `libelle.md` (long) ; minuscules, tirets, sans accents.
@@ -89,7 +89,7 @@ Chaque monde vit dans un dossier chez Florian : `monde.md` (tableau de bord), `c
 2. Ajoute la ligne dans **`chronologie.md`**.
 3. Mets à jour les **notes de la carte** concernées, avec l'événement cité comme cause. Pour une **note d'état**, applique la règle d'inertie (`references/notes-etats.md`) : Conjoncture et Événements tout de suite ; Dynamique politique par la tendance et de petits glissements de poids ; Structure seulement si la situation s'est installée, et après accord de Florian. Exception : la note d'une **formation militaire** (effectifs théoriques) ne change pas ; l'événement va dans son fichier, pas dans la note.
 3 bis. **Inscris l'événement dans l'histoire de la carte** (Chronique, FMG 1.159) quand il est daté et nomme des états : `add_event` (événement libre ou guerre, alliance, vassalité **passée**) avec une note courte qui résume et renvoie au fichier Markdown (lien relatif). Une guerre, une alliance ou une vassalité **en cours** passe par la diplomatie (`set_relation`), qui crée l'événement elle-même : n'en ajoute pas un second ; mets plutôt sa note avec `set_event_note`. Une bataille jouée dans le simulateur s'inscrit seule (voir `azgaars-bataille`).
-3 ter. Si l'événement change une relation, une attitude ou un lien entre personnages, **propose** la mise à jour de la banque `docs/` (tableau numéroté, lien fermé par `jusqu'à` : `references/rappel-banque.md`) et attends l'accord de Florian.
+3 ter. Si l'événement change une relation, une attitude ou un lien entre personnages, **propose** la mise à jour de la banque (`moteur/banque/`, sinon `docs/` ; tableau numéroté, lien fermé par `jusqu'à` : `references/rappel-banque.md`) et attends l'accord de Florian.
 4. Si l'événement change aussi les données (diplomatie, régiments, économie…), renvoie vers `azgaars-editer`, `azgaars-militaire` ou `azgaars-economie`, et rappelle de régénérer l'économie dans FMG si elle est touchée.
 5. Pour un événement majeur, propose un **instantané** dans `sauvegarde/`.
 6. Mets à jour **`monde.md`** (date, fils en cours).
@@ -103,7 +103,7 @@ Chaque monde vit dans un dossier chez Florian : `monde.md` (tableau de bord), `c
 
 | Demande | Skill |
 |---|---|
-| Lire, résumer, chiffres, comparer deux cartes ; seulement consulter une note, une fiche ou la banque `docs/` | `azgaars-lire` |
+| Lire, résumer, chiffres, comparer deux cartes ; seulement consulter une note, une fiche ou la banque (`moteur/banque/`, sinon `docs/`) | `azgaars-lire` |
 | Noms, formes, capitales, diplomatie, suppression | `azgaars-editer` |
 | Créer ou déplacer marqueurs, zones, voyages, légendes, calques | `azgaars-annotations` |
 | Régiments (effectifs, création) | `azgaars-militaire` |

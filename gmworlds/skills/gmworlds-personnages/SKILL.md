@@ -25,7 +25,7 @@ La fiche de l'État (politique : souverain, gouvernement, législatif ; scène :
    - Noms dans la langue de la culture dominante, cohérents avec ceux déjà écrits (souverain de la section politique).
 4. **Écrire la banque** (création) : `moteur/banque/personnages.md`, une section `## <État>` par État, une sous-section `### <Nom> — <fonction>` par personnage, champs en liste à puces. Ne jamais effacer la section d'un autre État. En-tête du fichier (s'il est créé) : titre, une ligne « Format : fiche du skill jdr:gm-caractere ; valeurs initiales du moteur gmworlds, à corriger ».
 5. **Section de la fiche** : seulement la liste des noms et rôles (`fiches`), identiques aux titres de la banque.
-6. **Liens** entre personnages : notés dans la fiche du personnage (« Veut », « Craint ») ; la table `liens-dirigeants.csv` arrive avec la bascule de la banque.
+6. **Liens** entre personnages : notés dans la fiche du personnage (« Veut », « Craint ») ; si `moteur/banque/liens-dirigeants.csv` existe (banque copiée de `docs/`), elle fait foi : la lire, ne pas la réécrire ; un lien à changer va dans `moteur/propositions.md` (voir `references/banque.md`).
 
 ### Modèle de fiche (banque)
 

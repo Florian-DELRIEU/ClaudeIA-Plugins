@@ -13,7 +13,7 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
 
 - **Nommage** : carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>[-<n°mois>].map` rangées dans `sauvegarde/`. Les scripts écrivent un nouveau fichier ; avant de le promouvoir en `<Nom>.map`, range l'ancienne carte dans `sauvegarde/` (jamais d'écrasement sans sauvegarde). Détails : `references/convention-cartes.md`.
 - **Trésor** : le trésor de FMG est le solde d'une journée type, pas une réserve : ne juge jamais une situation financière sur lui seul (grille de la section 2 bis). Détails : `references/rappel-tresor.md`.
-- **Banque du monde** : si `docs/` existe à côté de la carte, consulte-le sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : prêteurs possibles et fiche des dirigeants quand il faut juger si un État peut payer.
+- **Banque du monde** : si la banque (`moteur/banque/`, sinon `docs/`) existe à côté de la carte, consulte-la sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : prêteurs possibles et fiche des dirigeants quand il faut juger si un État peut payer.
 
 ## 1. Règles communes (à suivre à chaque édition)
 
@@ -51,7 +51,7 @@ Distingue toujours ce que dit la carte (chiffres) de ce que tu en déduis (expli
 Dès qu'il faut dire si un État tient financièrement, peut financer une guerre, une armée ou une politique, **ne juge jamais sur le trésor seul** ; réserves et dettes accumulées viennent du lore.
 
 1. `python3 scripts/fmg_finances.py "CARTE" État…` : solde et son poids dans les recettes, budget voté, part et surcoût de l'armée, corruption, taxes contre la médiane, embargos, villes excédentaires. `--avant CARTE_DE_RÉFÉRENCE` mesure le surcoût de guerre contre l'avant-guerre ; `--tous` classe tous les États.
-2. Si la banque `docs/` existe : `docs_relations.py` (skill `azgaars-lire`) pour les prêteurs possibles, et la fiche des dirigeants.
+2. Si la banque (`moteur/banque/`, sinon `docs/`) existe : `docs_relations.py` (skill `azgaars-lire`) pour les prêteurs possibles, et la fiche des dirigeants.
 3. Passe la grille en huit questions de `references/sante-financiere.md` (à lire la première fois), du solde à la ferveur : réserves, origine du déficit, marges, emprunt intérieur et extérieur, capacité à convaincre.
 4. Conclus par un verdict (saine, tendue, fragile, critique), un horizon en mots et les leviers réalistes, en séparant fait, lore et estimation.
 

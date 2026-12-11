@@ -16,7 +16,7 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
 ## Méthode
 
 1. **Liste** : `--squelette` donne les États liés (statut non neutre ou mesure commerciale), avec `statutFMG` et `mesureCommerciale` tirés de la carte. Garder toute la liste ; on peut y ajouter un État neutre important (voisin puissant, partenaire), jamais en retirer un en guerre.
-2. **Banque** : si `moteur/banque/relations.csv` et `attitudes.csv` existent, **elles font foi** (ligne = vue de l'État, colonne = vers) : recopier leurs niveaux, ne rien changer ; un écart avec la carte va dans `moteur/propositions.md`, pas dans la fiche.
+2. **Banque** (ordre de lecture et repli sur `docs/` : `references/banque.md`) : si `moteur/banque/relations.csv` et `attitudes.csv` existent, **elles font foi** (ligne = vue de l'État, colonne = vers) : recopier leurs niveaux, ne rien changer ; un écart avec la carte va dans `moteur/propositions.md`, pas dans la fiche.
 3. **Sans banque** (création) : décider des valeurs initiales.
    - **Relation** (état du lien, suit la carte) : Enemy → Guerre ; Ally → Alliée ; Friendly → Amicale ou Cordiale ; Suspicion → Froide (Hostile si embargo) ; Rival → Hostile ; Suzerain / Vassal → idem (échelle `relationTutelle`).
    - **Attitude** (ce que l'État voudrait faire de l'autre, durable) : peut **diverger** de la relation. La tirer des intérêts : même culture ou religion → plus favorable ; voisin plus puissant → Méfiante ; créancier ou protecteur → Conciliante ou Émancipatrice ; ennemi héréditaire → Hostile ou Belliqueuse. Pour une tutelle : `attitudeTutelle`.

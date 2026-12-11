@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.8.0 — 11/12/2026
+- Bascule de la banque (M3) : tout se lit depuis `moteur/banque/`, repli documenté sur `docs/` (jamais supprimé, jamais écrit) ; `references/banque.md` (ordre de lecture, basculer un monde, écriture), recopié dans `gmworlds-moteur`, `-diplomatie`, `-personnages` ; `liens-dirigeants.csv` de la banque fait foi pour les personnages.
+- `references/frontieres.md` : décrire et décider = gmworlds ; modifier la carte = Azgaars ; tirer des événements = `jdr:gm-worlds` ; pièges `gmworlds-economie` / `azgaars-economie` ; recopié dans `gmworlds-moteur`.
+- `tests/test_documentation.py` : descriptions de tous les skills (gmworlds et Azgaars) < 1 024 caractères, frontières, ordre de lecture de la banque.
+- README : organisation, tableau d'avancement 0.8.0, qui fait quoi.
+
 ## 0.7.0 — 11/12/2026
 - Comparaison à l'étalon (critère M1) : `gmw/comparer.py` et `scripts/gmw_comparer.py` (rapport Markdown : bilan, vue d'ensemble des 23 États, détail côte à côte par État ; richesse par rubrique et en mots, apports propres au moteur, chiffres de la carte comparés à la note, cohérence interne) ; refus d'écrire dans `moteur/` (D10) ; `tests/test_comparer.py`.
 - Essai science-fiction : Aganland (Ferevilia, Kuilaumia, Mshiris) avec le profil `espace`, puis avec `warhammer-40k` : 0 erreur, 0 avertissement.

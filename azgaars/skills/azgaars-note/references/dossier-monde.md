@@ -14,7 +14,8 @@ Chaque monde vit dans un dossier chez Florian. Structure de référence, à ajus
     1848-03-printemps-des-peuples.md      événement ponctuel
     guerre-des-deux-empires.md            événement long ou capital, fichier dédié
   <Monde>.map              carte actuelle (voir `references/convention-cartes.md`)
-  docs/                    banque du monde : relations.csv, attitudes.csv, liens-dirigeants.csv, personnages.md, README.md
+  moteur/banque/           banque du monde (moteur gmworlds) : relations.csv, attitudes.csv, liens-dirigeants.csv, personnages.md, README.md
+  docs/                    ancienne banque, même contenu : repli tant que moteur/banque/ n'existe pas (jamais supprimée)
   sauvegarde/
     <Monde>-1848-03.map                   instantané : la carte et toutes ses notes
 ```

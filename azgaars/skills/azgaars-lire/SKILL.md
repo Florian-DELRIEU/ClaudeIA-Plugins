@@ -1,6 +1,6 @@
 ---
 name: azgaars-lire
-description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.159) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (gm-worlds)."
+description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.159) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (gm-worlds)."
 ---
 
 # Azgaars — lire une carte FMG
@@ -47,7 +47,7 @@ Le fichier peut être compressé (gzip) ou encodé en base64 : les outils le lis
 | Santé de la carte | `fmg_check.py CARTE` |
 | Différences entre deux versions | `fmg_diff.py AVANT APRÈS` (`--blocks-only`, `--max 200`) |
 | Bloc brut de la table | `fmg_extract.py CARTE block:NOM` (noms dans `references/format-1.159.md`) |
-| Relations entre États, liens entre personnages (banque `docs/`) | `docs_relations.py --map CARTE noms…` (section 6) |
+| Relations entre États, liens entre personnages (banque `moteur/banque/`, sinon `docs/`) | `docs_relations.py --map CARTE noms…` (section 6) |
 
 Familles de `fmg_extract.py` :
 
@@ -94,9 +94,9 @@ Avant de commenter une sortie, lis la section utile de `references/lecture-detai
 | Question hors fichier | Cellule d'un point, voisins, hauteur, dessin SVG, historique des modifications : **dis-le franchement** plutôt que de deviner | 4 (29–35) |
 | Pièges | `removed: true` écarté, élément 0 réservé ; numéros `i` ≠ rangs ; notes HTML rendues en texte ; sortie UTF-8 | 6 (43–48) |
 
-## 6. Banque du monde (`docs/`) : relations, attitudes, personnages
+## 6. Banque du monde (`moteur/banque/`, sinon `docs/`) : relations, attitudes, personnages
 
-La diplomatie de la carte n'est que le **statut diplomatique**. Relations, attitudes, fiches et liens des personnages vivent dans le dossier `docs/` à côté de la carte actuelle : la **banque du monde**. Si le moteur gmworlds a écrit `moteur/banque/` (mêmes fichiers), c'est elle la banque ; `docs_relations.py --map` la prend d'abord.
+La diplomatie de la carte n'est que le **statut diplomatique**. Relations, attitudes, fiches et liens des personnages vivent dans la **banque du monde**, à côté de la carte actuelle : `moteur/banque/` (écrite par le moteur gmworlds), sinon l'ancien dossier `docs/` (repli, mêmes noms de fichiers). `docs_relations.py --map` prend `moteur/banque/` d'abord ; `docs/` n'est jamais supprimé.
 
 **Consultation automatique.** Dès que ce dossier existe et que la demande touche des relations entre États, un événement entre États, un personnage qui parle ou décide, une note qui cite des États ou des personnages, ou une guerre : consulte la banque **avant de répondre, sans attendre qu'on le demande**. Procédure complète, cas limites et règles d'écriture : `references/banque-docs.md` (à lire la première fois dans la conversation).
 
@@ -105,10 +105,10 @@ En bref :
 | Niveau | Source | Lecture |
 |---|---|---|
 | **Statut diplomatique** | la carte actuelle | une valeur par paire ; FMG impose la même des deux côtés (sauf Vassal ↔ Suzerain) |
-| **Relation** | `docs/relations.csv` | matrice **asymétrique** : ligne = vue de, colonne = vers |
-| **Attitude** | `docs/attitudes.csv` | même lecture ; disposition durable |
-| **Liens entre personnes** | `docs/liens-dirigeants.csv` | une ligne par lien ; `jusqu'à` vide = en vigueur |
-| **Fiches** | `docs/personnages.md` | la fiche fait foi pour le caractère |
+| **Relation** | `banque/relations.csv` | matrice **asymétrique** : ligne = vue de, colonne = vers |
+| **Attitude** | `banque/attitudes.csv` | même lecture ; disposition durable |
+| **Liens entre personnes** | `banque/liens-dirigeants.csv` | une ligne par lien ; `jusqu'à` vide = en vigueur |
+| **Fiches** | `banque/personnages.md` | la fiche fait foi pour le caractère |
 
 1. Lance `docs_relations.py --map CARTE noms…` (nations ou personnages) : il rend les trois niveaux dans les deux sens et les liens en vigueur.
 2. Réponse à une question de relations : pour chaque sens, niveau de relation, attitude, statut. Pas d'échelle ni d'explication non demandée. Ne déduis jamais un niveau d'un autre, ne suppose aucune symétrie.
@@ -136,7 +136,7 @@ Si le skill visé n'est pas installé, réponds ici à tout ce qui est lecture, 
 ## 8. Références
 
 - `references/format-1.159.md` : les 57 blocs, leurs catégories, le schéma de chaque entité, les règles d'intégrité. Pour une question sur un champ précis ou pour `block:NOM`, cherche la section dans `references/sommaires/format-1.159.md` et lis seulement ces lignes (Read, `offset`/`limit`).
-- `references/banque-docs.md` : banque du monde (`docs/`) : quand la consulter sans demande, comment, cas limites, règles d'écriture.
+- `references/banque-docs.md` : banque du monde (`moteur/banque/`, sinon `docs/`) : quand la consulter sans demande, comment, cas limites, règles d'écriture.
 - `references/constats.md` : faits vérifiés sur FMG 1.159 (comportement au chargement, cartes qui enfreignent déjà les règles de FMG, fiabilité des positions).
 - `references/lecture-details.md` : texte complet sur `snapshot`, `fmg_diff.py`, `fmg_check.py`, limites du fichier, unités, pièges.
 

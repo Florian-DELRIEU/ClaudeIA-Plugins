@@ -20,7 +20,7 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
 3. **Éditer uniquement par `scripts/fmg_edit.py`** (ou l'API `fmg` qu'il appelle), jamais en modifiant le texte du fichier.
 4. **Nouveau fichier** : par défaut `<nom>_edit-<AAAAMMJJ-HHMM>.map`, dans `/mnt/user-data/outputs/` en chat, à côté de la source ailleurs. La commande relit le fichier écrit et refait le diagnostic.
 5. **Rapport d'édition** à Florian : ce qui a changé, les blocs modifiés, et **tous les avertissements tels quels**, dont « Économie à régénérer ». Le fichier ne garde aucune trace : ton rapport est la seule mémoire.
-6. **Banque du monde** : si `docs/` existe à côté de la carte, consulte-le sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : avant toute édition de diplomatie ou de la Chronique entre États, lance-le sur les États en jeu ; après l'édition, propose les cellules et les liens à faire évoluer (tableau à valider). Procédure et cas limites : `references/banque-docs.md` du skill `azgaars-lire`.
+6. **Banque du monde** : si la banque (`moteur/banque/`, sinon `docs/`) existe à côté de la carte, consulte-la sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : avant toute édition de diplomatie ou de la Chronique entre États, lance-le sur les États en jeu ; après l'édition, propose les cellules et les liens à faire évoluer (tableau à valider). Procédure et cas limites : `references/banque-docs.md` du skill `azgaars-lire`.
 7. **Contrôle final dans FMG** : demande à Florian d'ouvrir le fichier dans FMG (banc du dépôt de développement : section C de `references/operations.md`).
 
 ## 2. Trouver les numéros
@@ -90,7 +90,7 @@ Créer ou déplacer une ville, en faire un port, créer un état, une province, 
 - Renommer un état peut reconstruire son nom complet à partir de la forme : préviens Florian (section C de `references/operations.md`).
 - Une suppression est définitive dans le nouveau fichier : liste à Florian ce qui part (ville, échanges, rattachement à la province) avant de l'appliquer, ou fais d'abord un `--dry-run`.
 - Les valeurs dérivées (statistiques, économie) ne sont jamais recalculées : seuls les avertissements du rapport de `fmg_edit.py` le signalent.
-- **Statut diplomatique seulement** : `set_relation` ne change que le statut de la carte. Il ne touche ni `docs/relations.csv` ni `docs/attitudes.csv` ni `docs/liens-dirigeants.csv` (voir `azgaars-lire`, section 5 bis). Après une guerre, une alliance ou une tutelle, propose les changements de la banque (règle 6) ; ne les écris pas sans son accord.
+- **Statut diplomatique seulement** : `set_relation` ne change que le statut de la carte. Il ne touche ni `relations.csv` ni `attitudes.csv` ni `liens-dirigeants.csv` de la banque (`moteur/banque/`, sinon `docs/`) (voir `azgaars-lire`, section 5 bis). Après une guerre, une alliance ou une tutelle, propose les changements de la banque (règle 6) ; ne les écris pas sans son accord.
 - Ancienne chronique (`set_chronicle_entry` refusé) et année des événements : section C de `references/operations.md`.
 
 **Après une modification** : les notes qui citent ce qui a changé peuvent devenir fausses. Propose `azgaars-maj` pour les repérer et faire valider les corrections.

@@ -75,7 +75,8 @@
       "regles.json",
       "references/format-moteur.md",
       "references/regles.md",
-      "references/jugement.md"
+      "references/jugement.md",
+      "references/banque.md"
     ],
     "gmworlds-personnages": [
       "lib/",
@@ -86,7 +87,8 @@
       "regles.json",
       "references/format-moteur.md",
       "references/regles.md",
-      "references/jugement.md"
+      "references/jugement.md",
+      "references/banque.md"
     ],
     "gmworlds-synthese": [
       "lib/",
@@ -108,7 +110,9 @@
       "regles.json",
       "references/format-moteur.md",
       "references/regles.md",
-      "references/jugement.md"
+      "references/jugement.md",
+      "references/frontieres.md",
+      "references/banque.md"
     ],
     "gmworlds-profils": [
       "lib/",

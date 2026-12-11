@@ -60,6 +60,7 @@ Refuse si des travaux restent (code 3). Sinon : matrices `banque/relations.csv` 
 
 ## 5. Banque et tableaux
 
+- **Bascule de la banque** : tout se lit depuis `moteur/banque/`, avec repli sur `docs/` (voir `references/banque.md`) ; qui fait quoi entre gmworlds, Azgaars et `jdr:gm-worlds` : `references/frontieres.md`.
 - Copier une banque `docs/` existante (Azgaars) : `python3 scripts/gmw_migrer_docs.py "<docs>" "<moteur>"` (copie seulement, rien n'est supprimé ; un fichier différent est refusé sans `--remplacer`). Elle fait alors foi.
 - Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/`, sinon `docs/`.
 - Tableaux seuls : `python3 scripts/gmw_tableaux.py "<moteur>"` (CSV `;`, UTF-8 avec BOM, virgule décimale : s'ouvrent dans Excel en français). Fichier ouvert dans Excel : le fermer et relancer.

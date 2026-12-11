@@ -1,6 +1,6 @@
-# Banque du monde (`docs/`) : consultation automatique
+# Banque du monde (`moteur/banque/`, sinon `docs/`) : consultation automatique
 
-Un monde de campagne peut avoir, à côté de sa carte actuelle `<Nom>.map`, un dossier `docs/` : la **banque du monde**. Elle porte ce que la carte ne sait pas : relations et attitudes entre États, fiches et liens des personnages. Ce document dit **quand** la lire sans qu'on le demande, **comment**, et **quoi faire** des cas limites. Il vaut pour tous les skills azgaars.
+Un monde de campagne peut avoir, à côté de sa carte actuelle `<Nom>.map`, la **banque du monde** : le dossier `moteur/banque/` (moteur gmworlds, depuis la bascule), ou à défaut l'ancien dossier `docs/` (repli, jamais supprimé ni écrit une fois la banque copiée dans `moteur/banque/`). Elle porte ce que la carte ne sait pas : relations et attitudes entre États, fiches et liens des personnages. Ce document dit **quand** la lire sans qu'on le demande, **comment**, et **quoi faire** des cas limites. Il vaut pour tous les skills azgaars.
 
 ## 1. Contenu de la banque
 
@@ -16,7 +16,7 @@ Un monde de campagne peut avoir, à côté de sa carte actuelle `<Nom>.map`, un 
 
 ## 2. Quand consulter, sans attendre qu'on le demande
 
-Dès qu'un dossier `docs/` existe à côté de la carte de la campagne, consulte-le **avant de répondre** quand la demande touche l'un de ces cas :
+Dès qu'une banque (`moteur/banque/` ou `docs/`) existe à côté de la carte de la campagne, consulte-le **avant de répondre** quand la demande touche l'un de ces cas :
 
 | Cas | Exemples | Ce qu'il faut lire |
 |---|---|---|
@@ -33,7 +33,7 @@ Ne consulte pas pour une question technique sur FMG, une liste brute ou une lect
 
 ## 3. Comment consulter
 
-1. **Trouve la banque** : le dossier `moteur/banque/` (écrit par le moteur gmworlds, mêmes noms de fichiers) s'il existe, sinon `docs/`, à côté de la carte actuelle `<Nom>.map` (jamais une sauvegarde de `sauvegarde/`) ; `docs_relations.py --map` fait ce choix seul. Si la carte vient de l'ordinateur de Florian, stage les fichiers de `docs/` avec elle ; si une copie stagée date de plus de quelques minutes, revérifie sa date et restage-la si elle a changé.
+1. **Trouve la banque** : le dossier `moteur/banque/` (écrit par le moteur gmworlds, mêmes noms de fichiers) s'il existe, sinon `docs/`, à côté de la carte actuelle `<Nom>.map` (jamais une sauvegarde de `sauvegarde/`) ; `docs_relations.py --map` fait ce choix seul. Si la carte vient de l'ordinateur de Florian, stage les fichiers de la banque (`moteur/banque/` ou `docs/`) avec elle ; si une copie stagée date de plus de quelques minutes, revérifie sa date et restage-la si elle a changé.
 2. **Lance l'outil** (dans `azgaars-lire/scripts/`) avec les nations et personnages en jeu :
 
    ```bash
@@ -58,7 +58,7 @@ Ne consulte pas pour une question technique sur FMG, une liste brute ou une lect
 
 | Situation | Conduite |
 |---|---|
-| Pas de dossier `docs/` | Réponds avec la carte seule et dis que relations, attitudes et liens ne sont pas disponibles |
+| Ni `moteur/banque/` ni `docs/` | Réponds avec la carte seule et dis que relations, attitudes et liens ne sont pas disponibles |
 | Fichier absent, cellule vide | Dis-le. Ne devine pas une relation à partir du statut, ni une attitude à partir d'une relation |
 | Nom inconnu (ni nation, ni personnage) | Signale-le ; vérifie l'orthographe dans la carte et dans `personnages.md` |
 | Aucun lien noté entre deux personnages | Dis « aucun lien noté », n'en invente pas |
@@ -77,5 +77,6 @@ Les skills lisent la banque ; ils ne la modifient **jamais** sans l'accord de Fl
 - Quand un événement change une relation, une attitude ou un lien, **propose** les changements dans un petit tableau numéroté (fichier, ligne ou cellule, avant → après, cause) et attends sa validation.
 - Lien qui évolue : on n'écrase pas la ligne. On remplit son `jusqu'à` et on ajoute une nouvelle ligne (`depuis`, `cause`).
 - Attitude : disposition durable. Un événement ponctuel change la relation ou le statut, rarement l'attitude ; propose un changement d'attitude seulement s'il est durable.
+- **Où écrire** : dans la banque lue (`moteur/banque/` si elle existe, sinon `docs/`) ; jamais dans `docs/` quand `moteur/banque/` existe. Basculer : `gmw_migrer_docs.py` du plugin gmworlds (copie seulement).
 - Format à respecter à l'écriture : séparateur `;`, UTF-8 avec BOM, fins de ligne CRLF (Excel en français), aucun `;` dans un texte, noms exacts de `personnages.md`.
-- Une nouvelle colonne, un nouveau niveau d'échelle : à documenter d'abord dans `docs/README.md`, avec l'accord de Florian.
+- Une nouvelle colonne, un nouveau niveau d'échelle : à documenter d'abord dans le `README.md` de la banque, avec l'accord de Florian.

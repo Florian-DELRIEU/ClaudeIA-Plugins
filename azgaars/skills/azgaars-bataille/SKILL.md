@@ -17,7 +17,7 @@ Si la carte est celle d'une campagne (dossier avec `<Nom>.map`), suis la convent
 
 ## 1. Avant la bataille : rapport de force
 
-**Banque du monde** : si `docs/` existe à côté de la carte, consulte-le sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : lance-le d'abord sur les belligérants et leurs voisins ; statut, relation et attitude disent qui peut intervenir, rester neutre ou lâcher son allié ; les liens entre dirigeants disent qui décide. N'engage pas un État dans la bataille si son statut ne le permet pas sans le dire comme un changement.
+**Banque du monde** : si la banque (`moteur/banque/`, sinon `docs/`) existe à côté de la carte, consulte-la sans attendre qu'on le demande (`docs_relations.py`, skill `azgaars-lire`) ; ne l'écris qu'avec l'accord de Florian. Détails : `references/rappel-banque.md`. Ici : lance-le d'abord sur les belligérants et leurs voisins ; statut, relation et attitude disent qui peut intervenir, rester neutre ou lâcher son allié ; les liens entre dirigeants disent qui décide. N'engage pas un État dans la bataille si son statut ne le permet pas sans le dire comme un changement.
 
 **Payer la guerre** : le trésor de FMG est le solde d'une journée type, pas une réserve : ne juge jamais une situation financière sur lui seul (grille `references/sante-financiere.md` du skill `azgaars-economie`, à qui tu laisses ce jugement). Détails : `references/rappel-tresor.md`.
 

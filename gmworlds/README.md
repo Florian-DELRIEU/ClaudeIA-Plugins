@@ -5,7 +5,8 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 - **Photo à un instant t**, avec des tendances (↑ ↓ →), sans simulation par tours.
 - Les fichiers de `moteur/` sont le **contrat** avec le plugin Azgaars, qui les lit pour écrire les notes HTML (voir `commun/references/format-moteur.md`).
 - Régimes, lois, groupes d'intérêt et secteurs viennent de **profils d'époque ou d'univers** en données, jamais du code.
-- À ne pas confondre avec le skill `jdr:gm-worlds` (tirages d'événements), qui reste séparé.
+- À ne pas confondre avec le skill `jdr:gm-worlds` (tirages d'événements), qui reste séparé : **décrire et décider = gmworlds ; modifier la carte = Azgaars ; tirer des événements = `jdr:gm-worlds`** (détail : `commun/references/frontieres.md`).
+- **Banque du monde** (relations, attitudes, liens, personnages) : tout se lit depuis `moteur/banque/`, avec repli sur l'ancien `docs/` (jamais supprimé ni écrit). Voir `commun/references/banque.md` ; basculer un monde : `gmw_migrer_docs.py`.
 
 ## État d'avancement
 
@@ -18,6 +19,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.5.0 | 8 skills de domaine (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse), méthode commune `references/jugement.md`, écriture validée `gmw_section.py` |
 | 0.6.0 | `gmworlds-moteur` (modes création, actualisation, recalcul ; archives, `index.json`, `propositions.md`, reprise après coupure) et `gmworlds-profils` ; banque (`gmw_relations.py`, `gmw_migrer_docs.py`) ; tableaux CSV (`gmw_tableaux.py`) |
 | 0.7.0 | Comparaison à l'étalon (`gmw_comparer.py`, critère M1) ; essai science-fiction sur Aganland avec les profils `espace` et `warhammer-40k` (3 États chacun, 0 erreur) |
+| 0.8.0 | Bascule de la banque (tout se lit depuis `moteur/banque/`, repli sur `docs/`), `frontieres.md` (qui fait quoi), test des descriptions de skills (< 1 024 caractères) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
@@ -32,7 +34,7 @@ gmworlds/
     lib/fmg/          copie d'Azgaars, lecture seule (voir ORIGINE.md)
     lib/gmw/          bibliothèque du moteur
     schemas/          contrat des fichiers de moteur/
-    references/       documentation du contrat et des règles
+    references/       contrat, règles, jugement, frontieres.md (qui fait quoi), banque.md (bascule)
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
     scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py, gmw_comparer.py)
   skills/<skill>/     SKILL.md, references/, scripts/ (copies)
