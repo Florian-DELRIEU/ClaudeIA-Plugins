@@ -92,6 +92,71 @@
       "conditions": {
         "vassal": true
       }
+    },
+    {
+      "id": "monarchie-parlementaire",
+      "nom": "Monarchie parlementaire",
+      "legislatifs": [
+        "parlement-elu",
+        "chambre-haute"
+      ],
+      "loisTypiques": {
+        "suffrage": "masculin"
+      },
+      "effets": [
+        "le souverain règne, le cabinet gouverne",
+        "le chef du cabinet sort de la majorité"
+      ]
+    },
+    {
+      "id": "empire-autoritaire",
+      "nom": "Empire autoritaire",
+      "legislatifs": [
+        "corps-legislatif",
+        "conseil-d-etat"
+      ],
+      "loisTypiques": {
+        "suffrage": "masculin",
+        "presse": "presse-surveillee"
+      },
+      "effets": [
+        "plébiscites et chambre sans initiative",
+        "candidatures officielles"
+      ]
+    },
+    {
+      "id": "oligarchie-marchande",
+      "nom": "République des notables",
+      "legislatifs": [
+        "parlement-censitaire"
+      ],
+      "loisTypiques": {
+        "suffrage": "censitaire",
+        "commerce": "libre-echange"
+      },
+      "conditions": {
+        "urbanisationMin": 0.15
+      },
+      "effets": [
+        "quelques familles de banque et de négoce tiennent les sièges"
+      ]
+    },
+    {
+      "id": "commune-revolutionnaire",
+      "nom": "Commune révolutionnaire",
+      "legislatifs": [
+        "assemblee-des-delegues"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel",
+        "travail": "syndicats-legaux"
+      },
+      "conditions": {
+        "urbanisationMin": 0.25
+      },
+      "effets": [
+        "pouvoir fragile, armée hostile"
+      ]
     }
   ],
   "lois": [
@@ -114,6 +179,10 @@
         {
           "id": "universel",
           "nom": "Universel"
+        },
+        {
+          "id": "plebiscitaire",
+          "nom": "Plébiscitaire (on vote oui ou non au souverain)"
         }
       ]
     },
@@ -204,6 +273,49 @@
         {
           "id": "empire-colonial",
           "nom": "Empire colonial"
+        },
+        {
+          "id": "comptoirs",
+          "nom": "Comptoirs commerciaux"
+        }
+      ]
+    },
+    {
+      "domaine": "police",
+      "libelle": "Police et ordre public",
+      "options": [
+        {
+          "id": "police-municipale",
+          "nom": "Polices municipales"
+        },
+        {
+          "id": "gendarmerie-d-etat",
+          "nom": "Gendarmerie d'État"
+        },
+        {
+          "id": "police-politique",
+          "nom": "Police politique",
+          "effets": [
+            "opposition surveillée ou réprimée"
+          ]
+        }
+      ]
+    },
+    {
+      "domaine": "armee",
+      "libelle": "Service militaire",
+      "options": [
+        {
+          "id": "armee-de-metier",
+          "nom": "Armée de métier"
+        },
+        {
+          "id": "conscription-avec-remplacement",
+          "nom": "Conscription avec remplacement (les riches paient un remplaçant)"
+        },
+        {
+          "id": "service-universel",
+          "nom": "Service universel"
         }
       ]
     }
@@ -299,6 +411,66 @@
       "porteurs": "créanciers, élites menacées",
       "type": "ideologique",
       "veut": "se placer sous une puissance protectrice"
+    },
+    {
+      "id": "banquiers",
+      "nom": "Banquiers et financiers",
+      "type": "milieu",
+      "veut": "remboursement des dettes, monnaie stable, emprunts d'État"
+    },
+    {
+      "id": "negociants",
+      "nom": "Négociants et armateurs",
+      "type": "milieu",
+      "veut": "routes ouvertes, ports, traités de commerce",
+      "conditions": {
+        "ports": true
+      }
+    },
+    {
+      "id": "fonctionnaires",
+      "nom": "Haute administration",
+      "type": "milieu",
+      "veut": "carrières, centralisation, ordre"
+    },
+    {
+      "id": "petite-bourgeoisie",
+      "nom": "Petite bourgeoisie",
+      "type": "milieu",
+      "veut": "boutiques, crédit, moins d'impôts"
+    },
+    {
+      "id": "minorites",
+      "nom": "Communautés minoritaires",
+      "type": "milieu",
+      "veut": "droits égaux, langue et culte",
+      "conditions": {
+        "minoriteMin": 0.05
+      }
+    },
+    {
+      "id": "pacifistes",
+      "nom": "Parti de la paix",
+      "type": "ideologique",
+      "veut": "fin des guerres, baisse des levées"
+    },
+    {
+      "id": "revanchards",
+      "nom": "Revanchards",
+      "type": "ideologique",
+      "veut": "reprendre les terres perdues, laver une défaite"
+    },
+    {
+      "id": "reformateurs-sociaux",
+      "nom": "Réformateurs sociaux",
+      "type": "ideologique",
+      "veut": "lois d'usine, écoles, hygiène"
+    },
+    {
+      "id": "ultramontains",
+      "nom": "Parti religieux",
+      "type": "ideologique",
+      "veut": "Église au-dessus de l'État, écoles confessionnelles"
     }
   ],
   "strates": [
@@ -374,5 +546,118 @@
       "id": "troupes-coloniales",
       "nom": "Troupes coloniales"
     }
-  ]
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-d-etat",
+      "nom": "Conseil d'État",
+      "nature": "Conseil de hauts fonctionnaires et de princes qui prépare les décrets du souverain.",
+      "composition": "Princes, ministres, juristes de la couronne.",
+      "designation": "Nommés et révoqués par le souverain.",
+      "role": "Rédige et donne un avis ; le souverain seul décide et promulgue."
+    },
+    {
+      "id": "parlement-censitaire",
+      "nom": "Parlement censitaire",
+      "nature": "Assemblée élue par les seuls hommes assez riches pour payer le cens (un minimum d'impôt).",
+      "composition": "Propriétaires, négociants, notables.",
+      "designation": "Élus par quelques pour cent des hommes adultes.",
+      "role": "Vote les lois et l'impôt ; le souverain ou le cabinet propose et peut dissoudre."
+    },
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement élu",
+      "nature": "Assemblée élue au suffrage large.",
+      "composition": "Députés de partis.",
+      "designation": "Élus par les citoyens selon la loi de suffrage.",
+      "role": "Vote les lois et le budget ; renverse le cabinet."
+    },
+    {
+      "id": "chambre-haute",
+      "nom": "Chambre haute",
+      "nature": "Seconde assemblée qui freine la première.",
+      "composition": "Pairs héréditaires, évêques, hauts dignitaires.",
+      "designation": "Hérédité ou nomination par le souverain.",
+      "role": "Relit et peut retarder ou bloquer les lois votées par la chambre élue."
+    },
+    {
+      "id": "congres-elu",
+      "nom": "Congrès",
+      "nature": "Assemblée élue face à un président élu lui aussi.",
+      "composition": "Représentants des provinces et des partis.",
+      "designation": "Élus.",
+      "role": "Vote les lois ; le président peut opposer son veto."
+    },
+    {
+      "id": "corps-legislatif",
+      "nom": "Corps législatif",
+      "nature": "Chambre élue mais sans initiative, encadrée par le pouvoir.",
+      "composition": "Députés souvent candidats officiels du régime.",
+      "designation": "Élus au suffrage masculin, candidatures officielles soutenues par l'administration.",
+      "role": "Vote, sans pouvoir les proposer ni les amender beaucoup, les lois préparées par le gouvernement."
+    },
+    {
+      "id": "conseil-religieux",
+      "nom": "Conseil religieux",
+      "nature": "Collège de prélats qui dit la loi au nom de la foi.",
+      "composition": "Hauts membres du clergé.",
+      "designation": "Cooptés ou nommés par le chef religieux.",
+      "role": "Rédige et vote les lois, juge leur conformité à la foi."
+    },
+    {
+      "id": "junte",
+      "nom": "Junte",
+      "nature": "Comité d'officiers qui a pris le pouvoir.",
+      "composition": "Généraux et colonels.",
+      "designation": "Par la force, puis par cooptation.",
+      "role": "Décide par décrets ; aucune assemblée."
+    },
+    {
+      "id": "resident-general",
+      "nom": "Résident général",
+      "nature": "Représentant de la puissance protectrice placé auprès du souverain local.",
+      "composition": "Le résident, ses conseillers, le souverain local.",
+      "designation": "Nommé par la puissance protectrice.",
+      "role": "Approuve ou bloque toute loi ; le souverain local signe ce que le résident accepte."
+    },
+    {
+      "id": "assemblee-des-delegues",
+      "nom": "Assemblée des délégués",
+      "nature": "Assemblée de délégués des quartiers, ateliers et clubs.",
+      "composition": "Ouvriers, artisans, militants.",
+      "designation": "Élus et révocables par leurs mandants.",
+      "role": "Vote les lois et contrôle des commissions exécutives."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Suffrage censitaire",
+      "definition": "Seuls votent les hommes qui paient au moins un certain impôt (le cens)."
+    },
+    {
+      "terme": "Cabinet",
+      "definition": "Les ministres réunis autour d'un chef de gouvernement."
+    },
+    {
+      "terme": "Résident général",
+      "definition": "Haut fonctionnaire d'une puissance protectrice placé auprès du souverain d'un protectorat ; il a le dernier mot."
+    },
+    {
+      "terme": "Protectorat",
+      "definition": "État qui garde son souverain mais confie sa défense et sa politique étrangère, et souvent ses lois, à un autre État."
+    },
+    {
+      "terme": "Plébiscite",
+      "definition": "Vote par oui ou non sur une question posée par le pouvoir."
+    },
+    {
+      "terme": "Mercantilisme",
+      "definition": "Politique qui cherche à vendre plus qu'acheter, à coup de monopoles et de droits de douane."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 1
+    }
+  }
 }

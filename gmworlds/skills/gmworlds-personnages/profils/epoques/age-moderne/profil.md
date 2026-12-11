@@ -15,3 +15,6 @@ Des couronnes qui s'arrachent des prérogatives aux assemblées, des compagnies 
 - Le monarque absolu qui décide de tout depuis sa cour
 - Les colonies comme terres vides, sans peuples ni États en place
 - Le corsaire romantique, héros solitaire
+
+## Contenu (gmworlds 0.11.0)
+9 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 8 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire`.

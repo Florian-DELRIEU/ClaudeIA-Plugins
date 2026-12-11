@@ -3,7 +3,7 @@
   "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
   "x-gmworlds": {
     "type": "etat",
-    "version": "1.0"
+    "version": "1.1"
   },
   "type": "object",
   "required": [
@@ -209,6 +209,11 @@
             "autres": {
               "type": "object",
               "description": "champs libres d'une extension (D17)"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "description": "rôle de l'organe dans les lois : propose, vote, conseille, enregistre, ratifie…"
             }
           }
         },
@@ -249,6 +254,81 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "organes": {
+          "type": "array",
+          "description": "tous les organes qui comptent dans la décision des lois et du gouvernement (1.1)",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "nature",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "id de « legislatifs » du profil, si l'organe y figure"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nature": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qu'est l'organe, en mots simples"
+              },
+              "composition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "qui y siège"
+              },
+              "designation": {
+                "type": "string",
+                "minLength": 1,
+                "description": "comment on y entre : élu, nommé, héréditaire…"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qu'il fait des lois : initiative, vote, veto, sanction, avis…"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "processusLegislatif": {
+          "type": "string",
+          "minLength": 1,
+          "description": "comment une loi naît, est votée et entre en vigueur ; qui a le dernier mot (1.1)"
+        },
+        "glossaire": {
+          "type": "array",
+          "description": "termes peu connus de la fiche, expliqués (1.1)",
+          "items": {
+            "type": "object",
+            "required": [
+              "terme",
+              "definition"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "terme": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },
@@ -325,6 +405,24 @@
               "autres": {
                 "type": "object",
                 "description": "champs libres d'une extension (D17)"
+              },
+              "chef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "figure qui mène le groupe (1.1)"
+              },
+              "leviers": {
+                "type": "string",
+                "minLength": 1,
+                "description": "moyens d'action du groupe : sièges, argent, armes, chaires, rue… (1.1)"
+              },
+              "revendications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "demandes concrètes, de la plus pressante à la moins pressante (1.1)"
               }
             }
           }
@@ -383,6 +481,11 @@
               "autres": {
                 "type": "object",
                 "description": "champs libres d'une extension (D17)"
+              },
+              "conditions": {
+                "type": "string",
+                "minLength": 1,
+                "description": "conditions de vie, droits et charges de la strate (1.1)"
               }
             }
           }
@@ -458,6 +561,19 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "urbanisation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "villes et campagnes : capitale, grandes villes, exode (1.1)"
+        },
+        "tensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "lignes de fracture sociales, culturelles ou religieuses (1.1)"
         }
       }
     },
@@ -503,6 +619,11 @@
               "autres": {
                 "type": "object",
                 "description": "champs libres d'une extension (D17)"
+              },
+              "acteurs": {
+                "type": "string",
+                "minLength": 1,
+                "description": "qui tient le secteur (1.1)"
               }
             }
           }
@@ -514,6 +635,24 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "ressources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "ressources tirées des biomes, ports et villes de la carte (1.1)"
+        },
+        "echanges": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ce qui entre et sort, avec qui, et les entraves (embargos, droits) (1.1)"
+        },
+        "infrastructures": {
+          "type": "string",
+          "minLength": 1,
+          "description": "routes, ports, voies, ateliers : état et manques (1.1)"
         }
       }
     },
@@ -667,6 +806,21 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "langues": {
+          "type": "string",
+          "minLength": 1,
+          "description": "langues parlées, langue du pouvoir (1.1)"
+        },
+        "valeurs": {
+          "type": "string",
+          "minLength": 1,
+          "description": "valeurs mises en avant, tabous (1.1)"
+        },
+        "education": {
+          "type": "string",
+          "minLength": 1,
+          "description": "qui enseigne quoi, à qui (1.1)"
         }
       }
     },
@@ -696,6 +850,34 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "commandement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "qui commande, comment on devient officier (1.1)"
+        },
+        "equipement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "armement et arsenaux, selon l'époque du profil (1.1)"
+        },
+        "marine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "flotte et usage de la mer (1.1)"
+        },
+        "moral": {
+          "type": "string",
+          "minLength": 1,
+          "description": "moral, loyauté et discipline des troupes (1.1)"
+        },
+        "menaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "menaces que l'armée doit couvrir, tirées des guerres et voisins de la carte (1.1)"
         }
       }
     },
@@ -797,6 +979,11 @@
               "autres": {
                 "type": "object",
                 "description": "champs libres d'une extension (D17)"
+              },
+              "enjeu": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui se joue avec cet État (1.1)"
               }
             }
           }
@@ -804,6 +991,11 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "strategie": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ligne générale de la politique étrangère (1.1)"
         }
       }
     },
@@ -895,14 +1087,16 @@
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "description": "une phrase par atout : constat, puis le fait de la carte qui l'appuie"
         },
         "fragilites": {
           "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
-          }
+          },
+          "description": "une phrase par fragilité : constat, puis le fait de la carte qui l'appuie"
         },
         "climat": {
           "type": "object",
@@ -935,6 +1129,14 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "enjeux": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "questions ouvertes à court terme, sans événement inventé (1.1)"
         }
       }
     },

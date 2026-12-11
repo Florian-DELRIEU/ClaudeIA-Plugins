@@ -15,3 +15,6 @@ Un monde où la frontière est autant une loyauté qu'une ligne sur la carte. Le
 - Les « barbares » sans politique ni diplomatie
 - L'empire qui tombe par décadence morale plutôt que par dettes, armées et succession
 - L'oracle qui dit toujours vrai, ou toujours faux
+
+## Contenu (gmworlds 0.11.0)
+10 régimes, 11 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 6 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de -1 (`regles.richesse`).

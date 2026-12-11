@@ -709,5 +709,122 @@
       "id": "legions-penales",
       "nom": "Légions pénales"
     }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 1
+    }
+  },
+  "legislatifs": [
+    {
+      "id": "conseil-du-gouverneur",
+      "nom": "Conseil du gouverneur",
+      "nature": "Conseil restreint du gouverneur planétaire (convention du plugin).",
+      "composition": "Ministres du gouverneur, chefs des maisons alliées, représentants des Adepta.",
+      "designation": "Nommés par le gouverneur.",
+      "role": "Prépare les édits ; le gouverneur décide, dans les limites fixées par l'Administratum et la dîme."
+    },
+    {
+      "id": "conseil-des-maisons-nobles",
+      "nom": "Conseil des maisons nobles",
+      "nature": "Assemblée des grandes familles du monde.",
+      "composition": "Chefs des maisons nobles.",
+      "designation": "Naissance et fortune.",
+      "role": "Donne son avis et vote les impôts locaux ; peut destituer un gouverneur faible par intrigue."
+    },
+    {
+      "id": "assemblee-des-guildes",
+      "nom": "Assemblée des guildes",
+      "nature": "Assemblée des guildes de la ruche.",
+      "composition": "Maîtres de guildes, barons industriels.",
+      "designation": "Rang dans les guildes.",
+      "role": "Vote les règlements du travail et du commerce dans les ruches."
+    },
+    {
+      "id": "conclave-des-magos",
+      "nom": "Conclave des magos",
+      "nature": "Assemblée des prêtres-techniciens d'un monde-forge.",
+      "composition": "Magos de rang élevé, Fabricator-locum.",
+      "designation": "Rang dans la hiérarchie du Mechanicus.",
+      "role": "Fixe les lois du monde-forge selon le credo de la Machine."
+    },
+    {
+      "id": "synode-local",
+      "nom": "Synode",
+      "nature": "Assemblée du clergé de l'Ecclésiarchie.",
+      "composition": "Cardinal, prêtres, chanoinesses.",
+      "designation": "Rang dans l'Ecclésiarchie.",
+      "role": "Fixe les lois au nom du Credo ; le cardinal a le dernier mot."
+    },
+    {
+      "id": "cour-des-maisons",
+      "nom": "Cour des maisons",
+      "nature": "Cour féodale des maisons de chevaliers.",
+      "composition": "Haut seigneur et nobles pilotes.",
+      "designation": "Lignage et serment.",
+      "role": "Le haut seigneur décide, conseillé par les nobles."
+    },
+    {
+      "id": "cour-du-libre-marchand",
+      "nom": "Cour du libre-marchand",
+      "nature": "Entourage d'un libre-marchand et de sa dynastie.",
+      "composition": "Sénéchal, navigateur, officiers.",
+      "designation": "Faveur du libre-marchand.",
+      "role": "Le libre-marchand décide seul, en vertu de sa lettre de marque."
+    },
+    {
+      "id": "etat-major",
+      "nom": "État-major",
+      "nature": "Haut commandement militaire qui gouverne sous loi martiale.",
+      "composition": "Généraux, commissaires.",
+      "designation": "Grade et ordres du Munitorum.",
+      "role": "Décrets martiaux ; aucune assemblée."
+    },
+    {
+      "id": "conseil-insurrectionnel",
+      "nom": "Conseil insurrectionnel",
+      "nature": "Direction d'un monde qui a rompu avec l'Imperium.",
+      "composition": "Chefs rebelles, nobles ralliés, chefs de milices.",
+      "designation": "Révolte et cooptation.",
+      "role": "Décrets et votes entre chefs ; fragile."
+    },
+    {
+      "id": "cour-du-patriarche",
+      "nom": "Cour du patriarche",
+      "nature": "Façade d'un gouvernement contrôlé en secret par un culte genestealer.",
+      "composition": "Magus, primus, fidèles infiltrés.",
+      "designation": "Liens du culte.",
+      "role": "Le culte dicte les décisions derrière des institutions d'apparence normale."
+    },
+    {
+      "id": "cour-du-seigneur-dechu",
+      "nom": "Cour du seigneur déchu",
+      "nature": "Cour d'un maître voué aux Puissances de la Ruine.",
+      "composition": "Champions et sorciers.",
+      "designation": "Faveur du seigneur et des dieux sombres.",
+      "role": "Le seigneur décide ; aucune règle stable."
+    },
+    {
+      "id": "gouvernement-xenos",
+      "nom": "Gouvernement xenos",
+      "nature": "Institutions propres à une espèce non humaine.",
+      "composition": "Selon l'espèce.",
+      "designation": "Selon l'espèce.",
+      "role": "Selon l'espèce ; à décrire dans la fiche."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Dîme",
+      "definition": "Contribution due à l'Imperium (hommes, matières, soldats) ; son niveau dépend de la classe du monde."
+    },
+    {
+      "terme": "Administratum",
+      "definition": "Immense bureaucratie de l'Imperium qui fixe et perçoit la dîme."
+    },
+    {
+      "terme": "Gouverneur planétaire",
+      "definition": "Souverain d'un monde impérial, libre chez lui tant que la dîme est payée."
+    }
   ]
 }

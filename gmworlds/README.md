@@ -22,6 +22,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.8.0 | Bascule de la banque (tout se lit depuis `moteur/banque/`, repli sur `docs/`), `frontieres.md` (qui fait quoi), test des descriptions de skills (< 1 024 caractères) |
 | 0.9.0 | Tous les CSV générés dans `moteur/tableaux/` (finances, puissance, relations, attitudes), régénérés à chaque écriture de fiche, règle V15 ; sens du `solde` (revenu net par période, faible ≠ ruine) |
 | 0.10.0 | Banque `docs/` recopiée automatiquement dans `moteur/banque/` à chaque génération (jamais d'écrasement d'un fichier différent) ; sans `docs/`, banque générée |
+| 0.11.0 | Fiches plus riches : nombre de groupes d'intérêt selon la taille de l'État et le profil, atouts et fragilités plus nombreux et appuyés sur la carte, qui décide les lois (organes, processus, glossaire), détails dans chaque domaine (fiche 1.1) ; profils plus variés (régimes, organes législatifs, lois, groupes) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

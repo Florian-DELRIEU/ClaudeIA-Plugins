@@ -59,7 +59,7 @@ class Rapport:
 
 # --- Catalogue du profil résolu et des extensions --------------------------------------------------
 
-LISTES = ("regimes", "groupes", "strates", "secteurs", "recrutement")
+LISTES = ("regimes", "groupes", "strates", "secteurs", "recrutement", "legislatifs")
 
 
 def _id(element) -> str | None:
@@ -234,6 +234,43 @@ def _regle_scene(rapport, nom, fiche, regles) -> None:
         rapport.ajouter("V06", ERREUR, nom, "aucun groupe de la scène politique n'est au pouvoir (position « pouvoir »).")
 
 
+def _population(fiche: dict, f: dict | None) -> float | None:
+    if f is not None and isinstance(f.get("population"), dict):
+        return f["population"].get("totale")
+    return ((fiche.get("identite") or {}).get("population") or {}).get("totale")
+
+
+def _regle_richesse(rapport, nom, fiche, f, regles) -> None:
+    """V16 nombre de groupes de la scène selon la taille ; V17 atouts et fragilités assez nombreux ;
+    V18 la fiche politique dit qui décide les lois (avertissements : repères, pas des contraintes)."""
+    reperes = _regles.richesse(_population(fiche, f), regles)
+    if not reperes:
+        return
+    palier = f"{reperes['palier']}" if reperes.get("palier") else "cette taille"
+    groupes = (fiche.get("scene") or {}).get("groupes")
+    if groupes:
+        n = len(groupes)
+        if not reperes["groupesMin"] <= n <= reperes["groupesMax"]:
+            rapport.ajouter("V16", AVERTISSEMENT, nom, f"{n} groupe(s) d'intérêt, repère pour un {palier} : "
+                            f"{reperes['groupesMin']} à {reperes['groupesMax']}.")
+        ideo = sum(1 for g in groupes if g.get("type") == "ideologique")
+        if ideo < reperes["groupesIdeologiquesMin"]:
+            rapport.ajouter("V16", AVERTISSEMENT, nom, f"{ideo} groupe(s) idéologique(s), "
+                            f"au moins {reperes['groupesIdeologiquesMin']} attendu(s).")
+    syn = fiche.get("synthese") or {}
+    for cle, libelle, mini in (("atouts", "atout(s)", reperes["atoutsMin"]),
+                               ("fragilites", "fragilité(s)", reperes["fragilitesMin"])):
+        if cle in syn and len(syn[cle] or []) < mini:
+            rapport.ajouter("V17", AVERTISSEMENT, nom, f"{len(syn[cle] or [])} {libelle}, repère pour un {palier} : "
+                            f"au moins {mini}, chacun appuyé sur un fait de la carte.")
+    pol = fiche.get("politique") or {}
+    if pol.get("legislatif") or pol.get("organes"):
+        roles = [o.get("role") for o in [pol.get("legislatif") or {}] + list(pol.get("organes") or []) if isinstance(o, dict)]
+        if not any(roles) and not pol.get("processusLegislatif"):
+            rapport.ajouter("V18", AVERTISSEMENT, nom, "la fiche ne dit pas qui décide les lois : ajouter "
+                            "« organes » (rôle de chacun) ou « processusLegislatif ».")
+
+
 def _regle_depenses_triees(rapport, nom, fiche) -> None:
     """V07 dépenses triées par importance."""
     montants = [d.get("montant", 0) for d in fiche.get("finances", {}).get("depenses", []) or []]
@@ -302,6 +339,11 @@ def _regle_catalogue(rapport, nom, fiche, cat: Catalogue) -> None:
         elif loi.get("option") and str(loi["option"]).casefold() not in cat.lois[domaine] \
                 and chemins.slug(str(loi["option"])) not in cat.lois[domaine]:
             hors.append(f"option « {loi['option']} » de la loi « {loi.get('domaine')} »")
+    if cat.ids["legislatifs"]:                     # profils sans liste « legislatifs » : rien à contrôler
+        organes = [politique.get("legislatif") or {}] + list(politique.get("organes") or [])
+        for o in organes:
+            if isinstance(o, dict) and o.get("id") and not cat.connait("legislatifs", o["id"]):
+                hors.append(f"organe « {o['id']} »")
     for g in fiche.get("scene", {}).get("groupes", []) or []:
         if g.get("id") and not cat.connait("groupes", g["id"]):
             hors.append(f"groupe « {g['id']} »")
@@ -423,6 +465,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
             _regle_diplomatie(rapport, rel, fiche, f)
             _regle_societe(rapport, rel, fiche, f, regles)
         _regle_scene(rapport, rel, fiche, regles)
+        _regle_richesse(rapport, rel, fiche, f, regles)
         _regle_depenses_triees(rapport, rel, fiche)
         _regle_catalogue(rapport, rel, fiche, cat)
         _regle_corrections(rapport, rel, fiche, corr)

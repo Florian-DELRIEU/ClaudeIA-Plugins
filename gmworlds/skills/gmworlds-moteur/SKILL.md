@@ -56,7 +56,7 @@ python3 scripts/gmw_moteur.py recalculer "<moteur>"   # applique corrections.jso
 python3 scripts/gmw_moteur.py terminer "<moteur>" --carte "<carte>.map"
 ```
 
-Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `tableaux/` (`puissance.csv`, `finances.csv`, `relations.csv`, `attitudes.csv`), `README.md`, vérification complète (V01 à V15), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
+Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `tableaux/` (`puissance.csv`, `finances.csv`, `relations.csv`, `attitudes.csv`), `README.md`, vérification complète (V01 à V18), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
 
 ## 5. Banque et tableaux
 

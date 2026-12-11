@@ -17,16 +17,17 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
 
 1. **Finances** : ne rien décider. `--squelette` donne tous les chiffres ; passer `"finances": {}` (le script les remplit, triés). `dette` seulement si un **lore** de Florian l'établit (`{"texte": …, "source": "lore"}`) : jamais déduite du solde.
    - **Sens du `solde`** : revenu net d'une **période type** (le « trésor » de FMG : recettes − dépenses − corruption), pas une réserve. Négatif = déficit sur la période ; un solde faible ou négatif ne veut **pas** dire que le pays est au bord de la ruine. Le lire rapporté aux recettes (seuils de `references/jugement.md`) et l'écrire ainsi dans les textes : « déficit de 16,51 par période, 12 % des recettes : lourd », jamais « ruiné ». Économie non calculée dans la carte : la section reste sans chiffres (renvoyer à FMG, Tools → Regenerate → Economy).
-2. **Secteurs clés** : 2 à 4 secteurs de `profil.secteurs`, chacun justifié par un fait :
+2. **Secteurs clés** : 3 à 6 secteurs de `profil.secteurs` (davantage pour un grand État), chacun justifié par un fait :
    - biomes forestiers ou tropicaux → agriculture ou cultures de rente, bois ;
    - ports nombreux ou `typeFMG` Naval → commerce maritime ;
    - `industrie` ≥ 0,5 et urbanisation ≥ 15 % → textile ou industrie lourde ;
    - recettes au premier rang et villes nombreuses → banque ;
    - relief, biomes froids ou arides → mines.
-   `note` : une phrase concrète (où, quoi, pour qui) ; `tendance` selon la conjoncture (guerre et embargos → commerce `↓` ; armement → industrie `↑`).
+   `note` : une ou deux phrases concrètes (où, quoi, pour qui) ; `acteurs` : qui tient le secteur (familles, compagnies, temples, l'État) ; `tendance` selon la conjoncture (guerre et embargos → commerce `↓` ; armement → industrie `↑`).
 3. **Orientation** : une phrase qui dit le modèle (agrarienne et exportatrice, marchande et maritime, industrielle protégée…), cohérente avec les lois de commerce et de fiscalité.
 4. **Atout durable** : ce qui reste un avantage même en crise (un port en eau profonde, des terres riches, le crédit de ses banquiers…), tiré d'un fait de la carte.
-5. Pour les fragilités (déficit lourd, c'est-à-dire solde < −10 % des recettes, corruption élevée, armée qui absorbe le budget) : les noter dans `note` d'un secteur ou laisser la synthèse les reprendre ; ne pas inventer de chiffre.
+5. **Détails** : `ressources` (liste tirée des biomes, ports et villes), `echanges` (ce qui entre et sort, avec quels partenaires de la diplomatie, et les embargos ou droits majorés subis ou imposés), `infrastructures` (routes, ports, voies, ateliers : état et manques).
+6. Pour les fragilités (déficit lourd, c'est-à-dire solde < −10 % des recettes, corruption élevée, armée qui absorbe le budget) : les noter dans `note` d'un secteur ou laisser la synthèse les reprendre ; ne pas inventer de chiffre.
 
 ## Sortie (domaine `economie`)
 
@@ -34,8 +35,9 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
 {
   "economie": {
     "orientation": "…",
-    "secteurs": [{"id": "agriculture", "nom": "Agriculture", "note": "…", "tendance": "→"}],
-    "atoutDurable": "…"
+    "secteurs": [{"id": "agriculture", "nom": "Agriculture", "note": "…", "acteurs": "…", "tendance": "→"}],
+    "atoutDurable": "…",
+    "ressources": ["…"], "echanges": "…", "infrastructures": "…"
   },
   "finances": {}
 }

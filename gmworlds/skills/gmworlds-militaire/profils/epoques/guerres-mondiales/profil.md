@@ -16,3 +16,6 @@ Les idéologies sont devenues des États ; l'industrie fait la guerre et la guer
 - Le héros solitaire qui renverse un front
 - Oublier le front intérieur : usines, rationnement, opinion
 - L'idéologie comme décor, sans effet sur les décisions
+
+## Contenu (gmworlds 0.11.0)
+10 régimes, 7 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 15 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +1 (`regles.richesse`).

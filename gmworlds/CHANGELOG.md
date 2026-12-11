@@ -1,5 +1,14 @@
 # Changelog — gmworlds
 
+## 0.11.0 — 11/12/2026
+- Fiches plus riches (retours 3 à 6 de Florian) ; fiche d'État en format **1.1** (champs facultatifs, une fiche 1.0 reste valide).
+- Groupes d'intérêt : nombre selon la population et le profil (`regles.json` › `richesse`, 5 paliers de 5-7 à 12-16 groupes ; `ajustementGroupes` par profil), lu par `gmw_section.py … --reperes` ; plusieurs factions d'un même milieu permises ; nouveaux champs `chef`, `leviers`, `revendications`. Avertissement V16.
+- Atouts et fragilités : minimum selon la taille (3 à 7 chacun), une phrase appuyée sur un fait de la carte ; `enjeux`. Avertissement V17.
+- Qui décide les lois : `politique.organes` (nature, composition, désignation, rôle), `legislatif.role`, `processusLegislatif`, `glossaire` ; profils : `legislatifs` décrits pour chaque régime et `glossaire`. Avertissement V18 ; V11 contrôle les ids d'organes.
+- Détails par domaine : économie (`ressources`, `echanges`, `infrastructures`, `acteurs`), société (`urbanisation`, `tensions`, `conditions` des strates), culture (`langues`, `valeurs`, `education`), militaire (`commandement`, `equipement`, `marine`, `moral`, `menaces`), diplomatie (`strategie`, `enjeu`) ; skills de domaine et `jugement.md` mis à jour.
+- Profils plus variés (données seulement) : 2 à 4 régimes, 1 à 2 domaines de lois et 3 à 9 groupes de plus par époque, fantasy élargie, organes législatifs Warhammer 40K.
+- `tests/test_richesse.py`. Essai : Mshiris, Tseia, Amaia, Ferevilia dans `moteur-etats/essai-lot-g/`.
+
 ## 0.10.0 — 11/12/2026
 - Banque : `docs/` à côté de la carte est **recopié automatiquement** dans `moteur/banque/` à chaque `preparer` (`gmw.moteur.recopier_docs`, `banque.origine = docs`) : copie seulement, rien n'est supprimé, un fichier différent déjà présent n'est jamais écrasé (avertissement). Sans `docs/`, banque générée par le moteur. `gmw_migrer_docs.py` reste pour une copie à la main (`--remplacer`).
 

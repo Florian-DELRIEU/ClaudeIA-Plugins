@@ -102,6 +102,39 @@
       "conditions": {
         "urbanisationMin": 0.2
       }
+    },
+    {
+      "id": "royaume-sous-regence",
+      "nom": "Royaume sous régence",
+      "legislatifs": [
+        "conseil-de-regence"
+      ],
+      "effets": [
+        "roi enfant, barons qui se disputent la tutelle"
+      ]
+    },
+    {
+      "id": "ordre-militaire",
+      "nom": "État d'un ordre militaire",
+      "legislatifs": [
+        "chapitre-general"
+      ],
+      "effets": [
+        "frères-chevaliers, croisade permanente"
+      ]
+    },
+    {
+      "id": "fief-vassal",
+      "nom": "Fief vassal",
+      "legislatifs": [
+        "cour-du-seigneur"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "effets": [
+        "service d'ost et aide au suzerain"
+      ]
     }
   ],
   "lois": [
@@ -202,6 +235,42 @@
           "nom": "Partagée"
         }
       ]
+    },
+    {
+      "domaine": "justice-seigneuriale",
+      "libelle": "Haute justice",
+      "options": [
+        {
+          "id": "haute-justice-aux-seigneurs",
+          "nom": "Haute justice aux seigneurs"
+        },
+        {
+          "id": "cas-royaux",
+          "nom": "Cas royaux réservés au souverain"
+        },
+        {
+          "id": "justice-royale-unique",
+          "nom": "Justice royale unique"
+        }
+      ]
+    },
+    {
+      "domaine": "ost",
+      "libelle": "Service d'armes",
+      "options": [
+        {
+          "id": "ost-feodal",
+          "nom": "Ost féodal"
+        },
+        {
+          "id": "ecuage",
+          "nom": "Écuage (service racheté en argent)"
+        },
+        {
+          "id": "compagnies-soldees",
+          "nom": "Compagnies soldées"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -266,6 +335,30 @@
       "porteurs": "nobles déçus",
       "type": "ideologique",
       "veut": "mettre un autre sang sur le trône"
+    },
+    {
+      "id": "juristes-du-roi",
+      "nom": "Légistes du roi",
+      "type": "milieu",
+      "veut": "droit écrit, couronne forte"
+    },
+    {
+      "id": "marchands-au-long-cours",
+      "nom": "Marchands au long cours",
+      "type": "milieu",
+      "veut": "foires, routes sûres, péages bas"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Compagnies d'armes",
+      "type": "milieu",
+      "veut": "solde, butin, contrats"
+    },
+    {
+      "id": "parti-de-la-paix-de-dieu",
+      "nom": "Partisans de la paix de Dieu",
+      "type": "ideologique",
+      "veut": "trêves, protection des faibles"
     }
   ],
   "strates": [
@@ -345,5 +438,142 @@
       "id": "levee-paysanne",
       "nom": "Levée paysanne"
     }
-  ]
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-du-roi",
+      "nom": "Conseil du roi",
+      "nature": "Conseil des grands vassaux et des officiers de la couronne.",
+      "composition": "Barons, évêques, chancelier.",
+      "designation": "Appelés par le roi.",
+      "role": "Conseille ; le roi décide, mais doit compter avec ses vassaux."
+    },
+    {
+      "id": "etats-generaux",
+      "nom": "États",
+      "nature": "Assemblée des ordres convoquée pour l'aide et l'impôt.",
+      "composition": "Clergé, noblesse, bonnes villes.",
+      "designation": "Convoqués par le souverain.",
+      "role": "Consentent l'aide extraordinaire, présentent des doléances."
+    },
+    {
+      "id": "conseil-du-prince",
+      "nom": "Conseil du prince",
+      "nature": "Conseil du prince et de ses vassaux.",
+      "composition": "Vassaux, clercs.",
+      "designation": "Appelés par le prince.",
+      "role": "Conseille ; le prince décide."
+    },
+    {
+      "id": "grand-conseil",
+      "nom": "Grand Conseil",
+      "nature": "Assemblée des familles patriciennes.",
+      "composition": "Patriciens inscrits au livre d'or.",
+      "designation": "Naissance dans une famille inscrite.",
+      "role": "Vote les lois et élit les magistrats."
+    },
+    {
+      "id": "doge-elu",
+      "nom": "Doge",
+      "nature": "Premier magistrat élu à vie.",
+      "composition": "Un patricien.",
+      "designation": "Élu par le Grand Conseil, par tirages et votes successifs.",
+      "role": "Préside et promulgue ; lié par ses conseillers."
+    },
+    {
+      "id": "chapitre",
+      "nom": "Chapitre",
+      "nature": "Assemblée des chanoines.",
+      "composition": "Chanoines.",
+      "designation": "Cooptation.",
+      "role": "Gouverne les terres de l'Église et élit l'évêque."
+    },
+    {
+      "id": "concile",
+      "nom": "Concile",
+      "nature": "Assemblée des évêques.",
+      "composition": "Évêques et abbés.",
+      "designation": "Rang dans l'Église.",
+      "role": "Fixe le droit de l'Église."
+    },
+    {
+      "id": "assemblee-des-hommes-libres",
+      "nom": "Assemblée des hommes libres",
+      "nature": "Assemblée en armes de tous les hommes libres.",
+      "composition": "Hommes libres.",
+      "designation": "Liberté et âge.",
+      "role": "Approuve la coutume, juge, acclame le chef."
+    },
+    {
+      "id": "diete",
+      "nom": "Diète",
+      "nature": "Assemblée des princes de l'empire.",
+      "composition": "Princes, évêques, villes libres.",
+      "designation": "Rang.",
+      "role": "Vote les lois d'empire et les impôts de guerre."
+    },
+    {
+      "id": "college-des-electeurs",
+      "nom": "Collège des électeurs",
+      "nature": "Quelques grands princes qui élisent l'empereur.",
+      "composition": "Princes-électeurs.",
+      "designation": "Titre héréditaire ou épiscopal.",
+      "role": "Élit l'empereur et lui impose ses conditions."
+    },
+    {
+      "id": "diete-des-villes",
+      "nom": "Diète des villes",
+      "nature": "Assemblée des villes d'une ligue.",
+      "composition": "Délégués des conseils urbains.",
+      "designation": "Désignés par chaque ville.",
+      "role": "Décide guerre, commerce et blocus ; chaque ville garde ses lois."
+    },
+    {
+      "id": "conseil-de-regence",
+      "nom": "Conseil de régence",
+      "nature": "Conseil qui gouverne pour un roi mineur.",
+      "composition": "Régent, oncles du roi, grands barons.",
+      "designation": "Accord des grands.",
+      "role": "Décide au nom du roi."
+    },
+    {
+      "id": "chapitre-general",
+      "nom": "Chapitre général",
+      "nature": "Assemblée des dignitaires d'un ordre.",
+      "composition": "Commandeurs et grand maître.",
+      "designation": "Rang dans l'ordre.",
+      "role": "Élit le grand maître et fixe la règle et les lois."
+    },
+    {
+      "id": "cour-du-seigneur",
+      "nom": "Cour du seigneur",
+      "nature": "Cour féodale d'un vassal.",
+      "composition": "Seigneur, vassaux, juges.",
+      "designation": "Hommage et service.",
+      "role": "Rend la justice et fixe les redevances, dans le respect du suzerain."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Ost",
+      "definition": "Service militaire dû par le vassal à son seigneur."
+    },
+    {
+      "terme": "Écuage",
+      "definition": "Somme payée pour être dispensé du service d'armes."
+    },
+    {
+      "terme": "Doge",
+      "definition": "Premier magistrat élu à vie d'une république marchande."
+    },
+    {
+      "terme": "Diète",
+      "definition": "Assemblée des princes et villes d'un empire."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": -1
+    }
+  }
 }

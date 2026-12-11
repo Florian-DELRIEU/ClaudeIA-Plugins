@@ -83,6 +83,32 @@ def classe_part(part: float, premier: bool, regles: dict) -> str:
     return "minorite" if part >= seuils["minorite"] else "trace"
 
 
+# --- Repères de richesse d'une fiche -------------------------------------------------------------
+
+def richesse(population: float | None, regles: dict) -> dict:
+    """Repères de richesse selon la population (palier de `regles.json` › `richesse`).
+
+    Rend {palier, groupesMin, groupesMax, atoutsMin, fragilitesMin, groupesIdeologiquesMin}.
+    `ajustementGroupes` (profil, extension) décale la fourchette de groupes, jamais sous 3.
+    Sans clé `richesse` (anciennes règles) : dictionnaire vide, aucun repère.
+    """
+    r = regles.get("richesse") or {}
+    paliers = sorted(r.get("paliers") or [], key=lambda p: p.get("populationMin", 0))
+    if not paliers:
+        return {}
+    pop = float(population or 0)
+    palier = paliers[0]
+    for p in paliers:
+        if pop >= p.get("populationMin", 0):
+            palier = p
+    ajust = int(r.get("ajustementGroupes", 0) or 0)
+    gmin = max(3, int(palier["groupesMin"]) + ajust)
+    gmax = max(gmin, int(palier["groupesMax"]) + ajust)
+    return {"palier": palier.get("nom", ""), "groupesMin": gmin, "groupesMax": gmax,
+            "atoutsMin": int(palier.get("atoutsMin", 0)), "fragilitesMin": int(palier.get("fragilitesMin", 0)),
+            "groupesIdeologiquesMin": int(r.get("groupesIdeologiquesMin", 0))}
+
+
 # --- Comparaison de chiffres ---------------------------------------------------------------------
 
 def egal(fiche, carte, nature: str, regles: dict) -> bool:

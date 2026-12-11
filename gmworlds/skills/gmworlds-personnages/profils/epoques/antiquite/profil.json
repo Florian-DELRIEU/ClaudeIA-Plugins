@@ -99,6 +99,39 @@
       "legislatifs": [
         "conseil-federal"
       ]
+    },
+    {
+      "id": "tyrannie",
+      "nom": "Tyrannie",
+      "legislatifs": [
+        "assemblee-citoyenne"
+      ],
+      "effets": [
+        "un homme fort soutenu par le peuple contre les grands"
+      ]
+    },
+    {
+      "id": "royaume-palatial",
+      "nom": "Royaume palatial",
+      "legislatifs": [
+        "scribes-du-palais"
+      ],
+      "effets": [
+        "le palais redistribue grains et terres"
+      ]
+    },
+    {
+      "id": "satrapie",
+      "nom": "Satrapie",
+      "legislatifs": [
+        "cour-du-satrape"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "effets": [
+        "tribut au grand roi, autonomie locale"
+      ]
     }
   ],
   "lois": [
@@ -181,6 +214,42 @@
           "nom": "Acclamation par l'armée"
         }
       ]
+    },
+    {
+      "domaine": "terre",
+      "libelle": "Terre publique",
+      "options": [
+        {
+          "id": "terres-aux-grands",
+          "nom": "Terres publiques accaparées par les grands"
+        },
+        {
+          "id": "lots-aux-veterans",
+          "nom": "Lots donnés aux vétérans"
+        },
+        {
+          "id": "partage-agraire",
+          "nom": "Partage agraire"
+        }
+      ]
+    },
+    {
+      "domaine": "armee",
+      "libelle": "Armée",
+      "options": [
+        {
+          "id": "milice-civique",
+          "nom": "Milice de citoyens"
+        },
+        {
+          "id": "mercenaires",
+          "nom": "Mercenaires"
+        },
+        {
+          "id": "legions-de-metier",
+          "nom": "Légions de métier"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -241,6 +310,39 @@
       "nom": "Philosophes et écoles",
       "type": "ideologique",
       "veut": "influence sur l'éducation des élites"
+    },
+    {
+      "id": "publicains",
+      "nom": "Publicains et fermiers d'impôts",
+      "type": "milieu",
+      "veut": "contrats de levée d'impôts, provinces riches"
+    },
+    {
+      "id": "affranchis",
+      "nom": "Affranchis",
+      "type": "milieu",
+      "veut": "droits civiques, place à la cour"
+    },
+    {
+      "id": "esclaves",
+      "nom": "Esclaves",
+      "type": "milieu",
+      "veut": "affranchissement, révolte",
+      "conditions": {
+        "loi": "esclavage"
+      }
+    },
+    {
+      "id": "populares",
+      "nom": "Parti du peuple",
+      "type": "ideologique",
+      "veut": "distributions de grain, terres, tribuns"
+    },
+    {
+      "id": "optimates",
+      "nom": "Parti des grands",
+      "type": "ideologique",
+      "veut": "autorité du sénat, ordre"
     }
   ],
   "strates": [
@@ -316,5 +418,114 @@
       "id": "clienteles-armees",
       "nom": "Clientèles armées"
     }
-  ]
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-des-amis",
+      "nom": "Conseil des Amis",
+      "nature": "Entourage du roi qui conseille et commande.",
+      "composition": "Compagnons, généraux, philosophes de cour.",
+      "designation": "Choisis par le roi.",
+      "role": "Donne avis ; le roi décrète."
+    },
+    {
+      "id": "senat",
+      "nom": "Sénat",
+      "nature": "Conseil des anciens magistrats et des grandes familles.",
+      "composition": "Aristocrates, anciens magistrats.",
+      "designation": "À vie, après une magistrature.",
+      "role": "Donne des avis qui font loi en pratique, tient le trésor et la diplomatie."
+    },
+    {
+      "id": "assemblees-citoyennes",
+      "nom": "Assemblées du peuple",
+      "nature": "Assemblées des citoyens votant par groupes.",
+      "composition": "Citoyens mâles libres.",
+      "designation": "Droit de cité.",
+      "role": "Votent les lois proposées par les magistrats et élisent les magistrats."
+    },
+    {
+      "id": "assemblee-citoyenne",
+      "nom": "Assemblée des citoyens",
+      "nature": "Assemblée de tous les citoyens.",
+      "composition": "Citoyens mâles libres.",
+      "designation": "Droit de cité.",
+      "role": "Débat et vote les lois ; un conseil tiré au sort prépare l'ordre du jour."
+    },
+    {
+      "id": "conseil-des-anciens",
+      "nom": "Conseil des anciens",
+      "nature": "Conseil des chefs de clans et des aînés.",
+      "composition": "Chefs de lignage.",
+      "designation": "Âge et rang.",
+      "role": "Fixe la coutume ; le roi tranche."
+    },
+    {
+      "id": "college-sacerdotal",
+      "nom": "Collège sacerdotal",
+      "nature": "Collège des prêtres du temple.",
+      "composition": "Grands prêtres.",
+      "designation": "Cooptation.",
+      "role": "Dit la loi divine, gère les terres du temple."
+    },
+    {
+      "id": "senat-consultatif",
+      "nom": "Sénat consultatif",
+      "nature": "Ancien sénat sans pouvoir réel.",
+      "composition": "Grandes familles.",
+      "designation": "Nomination par l'empereur.",
+      "role": "Ratifie les décisions de l'empereur."
+    },
+    {
+      "id": "conseil-imperial",
+      "nom": "Conseil impérial",
+      "nature": "Conseil restreint du souverain.",
+      "composition": "Préfets, généraux, affranchis.",
+      "designation": "Nommés par l'empereur.",
+      "role": "Prépare les édits ; l'empereur décide."
+    },
+    {
+      "id": "conseil-federal",
+      "nom": "Conseil fédéral",
+      "nature": "Conseil des cités d'une ligue.",
+      "composition": "Délégués des cités.",
+      "designation": "Désignés par chaque cité.",
+      "role": "Décide guerre, paix et contributions ; chaque cité garde ses lois."
+    },
+    {
+      "id": "scribes-du-palais",
+      "nom": "Administration du palais",
+      "nature": "Bureaux de scribes qui enregistrent et redistribuent.",
+      "composition": "Scribes, intendants.",
+      "designation": "Nommés par le roi.",
+      "role": "Mettent en œuvre les ordres du roi ; aucune assemblée."
+    },
+    {
+      "id": "cour-du-satrape",
+      "nom": "Cour du satrape",
+      "nature": "Gouverneur nommé par un grand roi.",
+      "composition": "Le satrape et ses nobles.",
+      "designation": "Nommé par le grand roi.",
+      "role": "Décide localement, dans la limite des ordres du grand roi."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Sénat",
+      "definition": "Conseil des grandes familles et anciens magistrats ; ses avis s'imposent en pratique."
+    },
+    {
+      "terme": "Satrape",
+      "definition": "Gouverneur d'une province pour le compte d'un grand roi."
+    },
+    {
+      "terme": "Publicain",
+      "definition": "Homme d'affaires qui achète le droit de lever l'impôt d'une province."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": -1
+    }
+  }
 }

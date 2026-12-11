@@ -87,6 +87,42 @@
       "conditions": {
         "occupe": true
       }
+    },
+    {
+      "id": "front-populaire",
+      "nom": "Gouvernement de front populaire",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "effets": [
+        "coalition de gauche fragile"
+      ]
+    },
+    {
+      "id": "regime-collaborateur",
+      "nom": "Régime collaborateur",
+      "legislatifs": [
+        "conseil-des-ministres"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "effets": [
+        "souveraineté rognée par l'occupant"
+      ]
+    },
+    {
+      "id": "union-sacree",
+      "nom": "Gouvernement d'union nationale",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "effets": [
+        "partis rassemblés pour la guerre, élections suspendues"
+      ]
     }
   ],
   "lois": [
@@ -187,6 +223,42 @@
           "nom": "Terreur"
         }
       ]
+    },
+    {
+      "domaine": "minorites",
+      "libelle": "Minorités",
+      "options": [
+        {
+          "id": "egalite-des-droits",
+          "nom": "Égalité des droits"
+        },
+        {
+          "id": "lois-d-exception",
+          "nom": "Lois d'exception"
+        },
+        {
+          "id": "persecution",
+          "nom": "Persécution"
+        }
+      ]
+    },
+    {
+      "domaine": "rationnement",
+      "libelle": "Rationnement",
+      "options": [
+        {
+          "id": "marche-libre",
+          "nom": "Marché libre"
+        },
+        {
+          "id": "cartes-de-rationnement",
+          "nom": "Cartes de rationnement"
+        },
+        {
+          "id": "requisitions",
+          "nom": "Réquisitions"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -264,6 +336,30 @@
       "conditions": {
         "occupe": true
       }
+    },
+    {
+      "id": "anciens-combattants",
+      "nom": "Anciens combattants",
+      "type": "milieu",
+      "veut": "pensions, honneur, ordre"
+    },
+    {
+      "id": "banquiers",
+      "nom": "Banque et haute finance",
+      "type": "milieu",
+      "veut": "monnaie stable, emprunts de guerre remboursés"
+    },
+    {
+      "id": "pacifistes",
+      "nom": "Pacifistes",
+      "type": "ideologique",
+      "veut": "paix négociée, désarmement"
+    },
+    {
+      "id": "monarchistes",
+      "nom": "Monarchistes",
+      "type": "ideologique",
+      "veut": "retour ou renforcement du trône"
     }
   ],
   "strates": [
@@ -335,5 +431,82 @@
       "id": "milices-du-parti",
       "nom": "Milices du parti"
     }
-  ]
+  ],
+  "legislatifs": [
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement élu",
+      "nature": "Assemblée élue.",
+      "composition": "Députés des partis.",
+      "designation": "Élus.",
+      "role": "Vote les lois et les crédits ; renverse le gouvernement."
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti unique",
+      "nature": "Le parti au pouvoir, seul autorisé.",
+      "composition": "Bureau politique, chefs du parti.",
+      "designation": "Cooptation interne.",
+      "role": "Décide les lois ; une assemblée de façade les approuve."
+    },
+    {
+      "id": "soviets",
+      "nom": "Soviets",
+      "nature": "Conseils élus d'ouvriers, paysans et soldats.",
+      "composition": "Délégués.",
+      "designation": "Élus sur listes du parti.",
+      "role": "Votent formellement ; le parti décide."
+    },
+    {
+      "id": "junte",
+      "nom": "Junte",
+      "nature": "Comité d'officiers.",
+      "composition": "Généraux.",
+      "designation": "Coup d'État.",
+      "role": "Décrets."
+    },
+    {
+      "id": "conseil-de-la-couronne",
+      "nom": "Conseil de la couronne",
+      "nature": "Conseil restreint du monarque.",
+      "composition": "Ministres, généraux.",
+      "designation": "Nommés par le roi.",
+      "role": "Prépare les décrets ; le roi signe."
+    },
+    {
+      "id": "administration-militaire",
+      "nom": "Administration militaire",
+      "nature": "Autorité d'occupation.",
+      "composition": "Officiers de l'occupant.",
+      "designation": "Nommés par l'occupant.",
+      "role": "Ordonnances ; aucun vote."
+    },
+    {
+      "id": "conseil-des-ministres",
+      "nom": "Conseil des ministres",
+      "nature": "Gouvernement qui légifère par ordonnances.",
+      "composition": "Ministres agréés par l'occupant.",
+      "designation": "Nommés par le chef de l'État.",
+      "role": "Prend les lois par actes ; l'occupant peut les annuler."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Parti unique",
+      "definition": "Seul parti autorisé ; il contrôle l'État, l'armée et la presse."
+    },
+    {
+      "terme": "Soviet",
+      "definition": "Conseil élu d'ouvriers, paysans ou soldats."
+    },
+    {
+      "terme": "Junte",
+      "definition": "Gouvernement de militaires."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 1
+    }
+  }
 }

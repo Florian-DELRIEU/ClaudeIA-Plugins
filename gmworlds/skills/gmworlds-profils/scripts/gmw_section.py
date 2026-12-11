@@ -5,6 +5,7 @@ Usage :
     python gmw_section.py MOTEUR ETAT DOMAINE --squelette           base tirée de la carte, à compléter
     python gmw_section.py MOTEUR ETAT DOMAINE --entree decision.json écrit les sections du domaine
     python gmw_section.py MOTEUR ETAT DOMAINE --entree x.json --essai montre le résultat, n'écrit rien
+    python gmw_section.py MOTEUR ETAT DOMAINE --reperes             repères de richesse (groupes, atouts…)
 
 MOTEUR : dossier moteur/ (faits.json obligatoire : lancer d'abord gmw_faits.py ; profil.json conseillé).
 ETAT : numéro FMG ou nom de l'État. DOMAINE : id de domaines.json (politique, economie, societe,
@@ -14,7 +15,7 @@ Entrée : objet JSON dont les clés sont les sections du domaine (ex. {"identite
 Ce que fait le script, dans l'ordre :
 1. complète chaque section avec les chiffres de la carte (la carte gagne toujours) et `meta` ;
 2. applique moteur/corrections.json (les corrections de Florian gagnent) ;
-3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V14) ;
+3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V18) ;
    en cas d'erreur, la fiche précédente est remise et le code de sortie vaut 1 ;
 4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire ;
 5. hors création (index.json en actualisation ou recalcul) : une section Structure déjà écrite ne
@@ -35,8 +36,9 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
         break
 
 from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, tableaux, verif  # noqa: E402
+from gmw import regles as _regles  # noqa: E402
 
-FORMAT_ETAT = "gmworlds-etat/1.0"
+FORMAT_ETAT = "gmworlds-etat/1.1"
 
 
 class Erreur(Exception):
@@ -92,6 +94,17 @@ def preparer(m: chemins.Moteur, etat: str, domaine: str, entree: dict | None) ->
 def squelette(m: chemins.Moteur, etat: str, domaine: str) -> dict:
     _, f, d, _, _, _, economie, _ = preparer(m, etat, domaine, None)
     return {s: sections.squelette(s, f, economie) for s in d.get("sections", [])}
+
+
+def reperes(m: chemins.Moteur, etat: str) -> dict:
+    """Repères de richesse de l'État (regles.json › richesse, ajustés par le profil résolu)."""
+    if not m.faits.is_file():
+        raise Erreur(f"{m.faits} introuvable : lancer d'abord gmw_faits.py CARTE.")
+    f = trouver_etat(io.lire_json(m.faits), etat)
+    cat = verif.charger_catalogue(m.dossier)
+    regles = _regles.charger({"regles": cat.regles})
+    return {"etat": f["id"], "nom": f.get("nom"), "population": (f.get("population") or {}).get("totale"),
+            **_regles.richesse((f.get("population") or {}).get("totale"), regles)}
 
 
 def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool = False) -> dict:
@@ -167,12 +180,16 @@ def main(argv: list[str] | None = None) -> int:
     groupe = parser.add_mutually_exclusive_group(required=True)
     groupe.add_argument("--entree", help="fichier JSON de la décision (sections du domaine)")
     groupe.add_argument("--squelette", action="store_true", help="affiche la base tirée de la carte")
+    groupe.add_argument("--reperes", action="store_true", help="repères de richesse de l'État (taille, profil)")
     parser.add_argument("--essai", action="store_true", help="montre la fiche sans l'écrire")
     args = parser.parse_args(argv)
     m = chemins.Moteur(args.moteur)
     try:
         if args.squelette:
             print(io.texte_json(squelette(m, args.etat, args.domaine)), end="")
+            return 0
+        if args.reperes:
+            print(io.texte_json(reperes(m, args.etat)), end="")
             return 0
         entree = io.lire_json(args.entree)
         compte = ecrire(m, args.etat, args.domaine, entree, args.essai)

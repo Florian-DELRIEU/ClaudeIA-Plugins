@@ -24,12 +24,14 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
    - Vassal → forces réduites, encadrées par le protecteur.
    Respecter les `conditions` du profil et le régime (une république marchande paie volontiers des professionnels).
 3. **Doctrine** : une ou deux phrases. Défensive ou offensive selon l'`agressivite` et le rang ; terre ou mer selon `typeFMG` et la part des formations navales ; niveau technique selon `technologie` (fusils rayés, vapeur, artillerie…). Pas d'unité ni de chiffre inventés.
+4. **Détails** : `commandement` (qui commande, comment on devient officier, poids de la noblesse ou du parti), `equipement` (armement et arsenaux selon le profil et l'industrie), `marine` (usage des formations navales de la carte ; « aucune » si 0), `moral` (loyauté et discipline, selon la guerre, la stabilité et le recrutement), `menaces` (liste : adversaires et voisins de la carte que l'armée doit couvrir).
 
 ## Sortie (domaine `militaire`)
 
 ```json
 {
-  "militaire": {"recrutement": "…", "recrutementId": "<id du profil>", "doctrine": "…"},
+  "militaire": {"recrutement": "…", "recrutementId": "<id du profil>", "doctrine": "…",
+                "commandement": "…", "equipement": "…", "marine": "…", "moral": "…", "menaces": ["…"]},
   "forces": {"emploi": "…"}
 }
 ```

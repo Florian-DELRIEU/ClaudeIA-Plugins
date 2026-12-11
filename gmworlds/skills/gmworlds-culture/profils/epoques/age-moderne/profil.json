@@ -84,6 +84,37 @@
       "legislatifs": [
         "conseil-du-prince"
       ]
+    },
+    {
+      "id": "monarchie-administrative",
+      "nom": "Monarchie administrative",
+      "legislatifs": [
+        "conseil-du-roi",
+        "parlements-de-justice"
+      ],
+      "effets": [
+        "intendants et bureaux remplacent les grands seigneurs"
+      ]
+    },
+    {
+      "id": "republique-nobiliaire",
+      "nom": "République nobiliaire",
+      "legislatifs": [
+        "diete"
+      ],
+      "effets": [
+        "un roi élu, une noblesse souveraine, le veto d'un seul bloque tout"
+      ]
+    },
+    {
+      "id": "regence",
+      "nom": "Régence",
+      "legislatifs": [
+        "conseil-de-regence"
+      ],
+      "effets": [
+        "souverain mineur, factions de cour"
+      ]
     }
   ],
   "lois": [
@@ -198,6 +229,42 @@
           "nom": "Couronne centralisée"
         }
       ]
+    },
+    {
+      "domaine": "offices",
+      "libelle": "Charges publiques",
+      "options": [
+        {
+          "id": "venalite-des-offices",
+          "nom": "Vénalité des offices (charges achetées)"
+        },
+        {
+          "id": "offices-par-faveur",
+          "nom": "Charges données par faveur"
+        },
+        {
+          "id": "commis-salaries",
+          "nom": "Commis salariés de l'État"
+        }
+      ]
+    },
+    {
+      "domaine": "presse",
+      "libelle": "Imprimerie et libelles",
+      "options": [
+        {
+          "id": "privilege-d-imprimer",
+          "nom": "Privilège d'imprimer"
+        },
+        {
+          "id": "censure-royale",
+          "nom": "Censure royale"
+        },
+        {
+          "id": "libelles-toleres",
+          "nom": "Libelles tolérés"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -259,6 +326,30 @@
       "porteurs": "salons, académies",
       "type": "ideologique",
       "veut": "raison, tolérance, réformes"
+    },
+    {
+      "id": "intendants",
+      "nom": "Intendants et commis",
+      "type": "milieu",
+      "veut": "centralisation, impôts levés par l'État"
+    },
+    {
+      "id": "corporations-de-metiers",
+      "nom": "Corporations de métiers",
+      "type": "milieu",
+      "veut": "monopoles, maîtrises, prix fixés"
+    },
+    {
+      "id": "officiers-de-l-armee",
+      "nom": "Officiers de l'armée permanente",
+      "type": "milieu",
+      "veut": "solde régulière, promotions, guerres"
+    },
+    {
+      "id": "parti-de-la-paix",
+      "nom": "Parti de la paix",
+      "type": "ideologique",
+      "veut": "traités, baisse des impôts de guerre"
     }
   ],
   "strates": [
@@ -333,6 +424,98 @@
     {
       "id": "presse-navale",
       "nom": "Presse navale"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-du-roi",
+      "nom": "Conseil du roi",
+      "nature": "Conseil restreint de ministres et de favoris.",
+      "composition": "Ministres, secrétaires d'État, favoris.",
+      "designation": "Choisis par le roi.",
+      "role": "Prépare les édits ; le roi décide seul."
+    },
+    {
+      "id": "parlement",
+      "nom": "Parlement",
+      "nature": "Assemblée des ordres ou des propriétaires qui consent l'impôt.",
+      "composition": "Lords, gentry, bourgeois des villes.",
+      "designation": "Héréditaire pour une chambre, élue par les propriétaires pour l'autre.",
+      "role": "Vote l'impôt et les lois ; le roi convoque et peut dissoudre."
+    },
+    {
+      "id": "etats-generaux",
+      "nom": "États généraux",
+      "nature": "Réunion des trois ordres (clergé, noblesse, tiers état).",
+      "composition": "Députés des trois ordres.",
+      "designation": "Élus par ordre, convoqués par le souverain.",
+      "role": "Consentent l'impôt et présentent des doléances ; pas d'initiative régulière."
+    },
+    {
+      "id": "stathouder",
+      "nom": "Stathouder",
+      "nature": "Chef militaire et premier magistrat d'une république.",
+      "composition": "Un prince d'une grande maison.",
+      "designation": "Désigné par les provinces, souvent dans la même famille.",
+      "role": "Commande l'armée et pèse sur les lois votées par les États."
+    },
+    {
+      "id": "diete",
+      "nom": "Diète",
+      "nature": "Assemblée des nobles ou des princes.",
+      "composition": "Nobles ou princes et villes libres.",
+      "designation": "Droit de naissance ou rang.",
+      "role": "Vote les lois et l'impôt ; peut élire le souverain."
+    },
+    {
+      "id": "consistoire",
+      "nom": "Consistoire",
+      "nature": "Assemblée de pasteurs ou de prélats qui gouverne.",
+      "composition": "Clergé et anciens.",
+      "designation": "Cooptés.",
+      "role": "Fixe les lois morales et civiles."
+    },
+    {
+      "id": "conseil-du-prince",
+      "nom": "Conseil du prince",
+      "nature": "Conseil restreint d'un prince sous protection étrangère.",
+      "composition": "Ministres du prince, envoyé du protecteur.",
+      "designation": "Nommés par le prince avec l'accord du protecteur.",
+      "role": "Prépare les ordonnances ; le protecteur peut les bloquer."
+    },
+    {
+      "id": "parlements-de-justice",
+      "nom": "Cours souveraines",
+      "nature": "Cours de justice qui enregistrent les édits du roi.",
+      "composition": "Magistrats propriétaires de leur charge.",
+      "designation": "Achat et hérédité des charges.",
+      "role": "Enregistrent les édits ; peuvent protester et retarder, pas bloquer."
+    },
+    {
+      "id": "conseil-de-regence",
+      "nom": "Conseil de régence",
+      "nature": "Conseil qui gouverne au nom d'un souverain mineur.",
+      "composition": "Régent, princes du sang, grands officiers.",
+      "designation": "Testament du feu roi ou accord des grands.",
+      "role": "Décide les ordonnances au nom du roi."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "États généraux",
+      "definition": "Assemblée exceptionnelle des trois ordres, convoquée pour consentir l'impôt."
+    },
+    {
+      "terme": "Vénalité des offices",
+      "definition": "Les charges publiques (juge, receveur) s'achètent et se transmettent."
+    },
+    {
+      "terme": "Stathouder",
+      "definition": "Lieutenant, puis chef militaire et politique d'une république des Provinces."
+    },
+    {
+      "terme": "Diète",
+      "definition": "Assemblée délibérante d'un royaume électif ou d'un empire."
     }
   ]
 }

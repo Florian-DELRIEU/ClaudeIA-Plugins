@@ -16,8 +16,12 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
 1. **Identité** : `--squelette` donne tout (nom, forme, capitale, population, villes, culture et religion dominantes). N'y ajouter que ce que la carte ne dit pas et qui ne la contredit pas (rien, en général).
 2. **Régime** : partir de la `forme` FMG (Grand-Duché → monarchie ; Sérénissime République → république d'oligarques ; Protectorat ou statut Vassal → `protectorat`) puis choisir dans `profil.regimes` celui dont les `conditions` sont remplies. Le libellé `regime` peut préciser (« Grand-duché constitutionnel ») ; `regimeId` reste l'id du profil.
 3. **Souverain et gouvernement de fait** : titre selon la forme et le `vocabulaire` ; nom tiré de la culture dominante. `gouvernement` dit qui gouverne **réellement** (le souverain, un chef de cabinet, un conseil de patriciens, une junte, le résident du protecteur).
-4. **Législatif** : un organe parmi `legislatifs` du régime choisi (`id`), avec son nom local (`organe`) et sa `designation` (élu au suffrage censitaire, nommé…).
-5. **Lois** : une entrée par domaine de `profil.lois` (`domaine`, `option` = id de l'option, `regime` = libellé lisible, `consequence` = effet concret sur ce pays en une phrase). Partir des `loisTypiques` du régime, puis ajuster aux faits :
+4. **Qui décide les lois** (le lecteur doit le comprendre sans connaître l'époque) :
+   - `legislatif` : l'organe principal parmi `legislatifs` du régime (`id`), son nom local (`organe`), sa `designation` et son `role` dans les lois (propose, vote, ratifie, enregistre…). La définition générique est dans `profil.legislatifs` (`nature`, `composition`, `designation`, `role`) : l'adapter au pays.
+   - `organes` : **tous** les organes qui pèsent sur les lois, y compris le souverain, un cabinet, une seconde chambre, une cour qui enregistre, le représentant d'un protecteur. Pour chacun : `nom` local, `nature` (ce que c'est, en mots simples), `composition` (qui y siège), `designation` (comment on y entre), `role` (ce qu'il fait des lois). Deux à cinq organes.
+   - `processusLegislatif` : deux ou trois phrases, du projet à la promulgation, en disant **qui a le dernier mot** et qui peut bloquer.
+   - `glossaire` : chaque terme peu connu de la fiche (« résident général », « cens », « diète »…), avec une définition d'une phrase ; partir de `profil.glossaire`.
+5. **Lois** : une entrée par domaine de `profil.lois` (`domaine`, `option` = id de l'option, `regime` = libellé lisible, `consequence` = effet concret sur ce pays en une phrase). Partir des `loisTypiques` du régime, puis ajuster aux faits ; `consequence` peut tenir en deux phrases (effet concret, puis qui y gagne ou y perd) :
    - religion : religion unanime → religion d'État ; religion `relative` ou minorités ≥ 10 % → tolérance ou pluralisme ;
    - statut des cultures : minorité ≥ 10 % → choix explicite (tolérance, exclusion…), c'est une source de tension ;
    - fiscalité : refléter `taxeVentes` et `capitation` (capitation élevée → impôt par tête) ;
@@ -32,7 +36,10 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
   "identite": {},
   "politique": {
     "regime": "…", "regimeId": "<id du profil>", "souverain": "…", "gouvernement": "…",
-    "legislatif": {"organe": "…", "id": "<id>", "designation": "…"},
+    "legislatif": {"organe": "…", "id": "<id>", "designation": "…", "role": "…"},
+    "organes": [{"id": "<id>", "nom": "…", "nature": "…", "composition": "…", "designation": "…", "role": "…"}],
+    "processusLegislatif": "…",
+    "glossaire": [{"terme": "…", "definition": "…"}],
     "lois": [{"domaine": "suffrage", "option": "censitaire", "regime": "Suffrage censitaire", "consequence": "…"}]
   }
 }
@@ -42,17 +49,19 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
 
 À faire **après** société, économie, militaire et diplomatie : la scène reflète ces sections.
 
-1. **Candidats** : `profil.groupes` dont les `conditions` sont remplies (urbanisation, secteurs). Garder 4 à 7 groupes : les milieux réellement présents (strates de la société, secteurs clés, armée si elle pèse, clergé si religion d'État) et 1 à 3 groupes idéologiques (minorité → nationalistes ; Vassal ou dette → partisans d'un protectorat ; villes et presse → libéraux).
-2. **Poids** (entiers, **total 100**) : suivre la réalité de la carte et des sections amont (pays rural → propriétaires terriens lourds ; armée ≥ 50 % des dépenses → armée ≥ 15 ; régime autoritaire → opposition faible). Aucun groupe à 0.
-3. **Position** : `pouvoir`, `opposition`, `toleree` ou `reprimee` ; **au moins un groupe au pouvoir**, cohérent avec `gouvernement` et le législatif. `libellePosition` : texte local (« Au pouvoir », « Opposition légale », « Clandestin »).
-4. **Orientation** : ce que le groupe veut ici et maintenant, en une phrase concrète liée aux faits (guerre, dette, minorité, commerce). **Tendance** : qui monte et qui baisse à cet instant (guerre → armée `↑` ; déficit lourd (solde < −10 % des recettes) → créanciers `↑`).
-5. `nom` peut être local (« Cour du grand-duc ») ; `id` = id du profil ; `porteurs` : qui l'incarne (familles, corporations, officiers).
+1. **Nombre de groupes** : il dépend de la taille de l'État et du profil, jamais d'une liste fixe. Le lire avec `gmw_section.py "<moteur>" <ETAT> scene --reperes` (`groupesMin` à `groupesMax`, paliers de `regles.json` › `richesse`, ajustés par le profil). Un État peuplé a une scène plus fragmentée : plusieurs factions d'un même milieu sont permises (même `id`, `nom` différent, ex. « Armateurs » et « Banquiers » pour `bourgeoisie`). Hors repères : avertissement V16.
+2. **Candidats** : `profil.groupes` dont les `conditions` sont remplies (urbanisation, secteurs, ports, minorités). Prendre les milieux réellement présents (strates de la société, secteurs clés, armée si elle pèse, clergé si religion d'État, minorités ≥ 5 %, régions) et au moins un groupe idéologique (minorité → nationalistes ; Vassal ou dette → partisans d'un protectorat ; villes et presse → libéraux ; guerre → parti de la paix ou revanchards).
+3. **Poids** (entiers, **total 100**) : suivre la réalité de la carte et des sections amont (pays rural → propriétaires terriens lourds ; armée ≥ 50 % des dépenses → armée ≥ 15 ; régime autoritaire → opposition faible). Aucun groupe à 0.
+4. **Position** : `pouvoir`, `opposition`, `toleree` ou `reprimee` ; **au moins un groupe au pouvoir**, cohérent avec `gouvernement` et le législatif. `libellePosition` : texte local (« Au pouvoir », « Opposition légale », « Clandestin »).
+5. **Orientation** : ce que le groupe veut ici et maintenant, en une phrase concrète liée aux faits (guerre, dette, minorité, commerce). **Tendance** : qui monte et qui baisse à cet instant (guerre → armée `↑` ; déficit lourd (solde < −10 % des recettes) → créanciers `↑`).
+6. `nom` peut être local (« Cour du grand-duc ») ; `id` = id du profil ; `porteurs` : qui l'incarne (familles, corporations, officiers) ; `chef` : sa figure de proue (nom tiré de la culture) ; `leviers` : ses moyens d'action (sièges, crédit, armes, chaires, rue) ; `revendications` : deux ou trois demandes concrètes.
 
 **Sortie** (domaine `scene`) :
 
 ```json
 {"scene": {"groupes": [
   {"id": "armee", "nom": "…", "type": "milieu", "porteurs": "…", "orientation": "…",
+   "chef": "…", "leviers": "…", "revendications": ["…", "…"],
    "poids": 20, "tendance": "↑", "position": "pouvoir", "libellePosition": "Au pouvoir"}
 ]}}
 ```
@@ -65,4 +74,4 @@ python3 scripts/gmw_section.py "<moteur>" <ETAT> politique --entree decision.jso
 python3 scripts/gmw_section.py "<moteur>" <ETAT> scene --entree scene.json
 ```
 
-Contrôles du script : schéma, poids = 100 (V05), un groupe au pouvoir (V06), ids connus du profil (V11, avertissement). Erreur = rien n'est écrit.
+Contrôles du script : schéma, poids = 100 (V05), un groupe au pouvoir (V06), ids connus du profil (V11, avertissement), nombre de groupes selon la taille (V16), qui décide les lois (V18). Erreur = rien n'est écrit.

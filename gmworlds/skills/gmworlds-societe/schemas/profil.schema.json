@@ -203,6 +203,56 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "legislatifs": {
+      "type": "array",
+      "description": "organes qui font ou valident les lois, cités par regimes[].legislatifs : ce qu'ils sont, qui y siège, comment on y entre, leur rôle dans les lois",
+      "items": {
+        "$ref": "#/$defs/element",
+        "properties": {
+          "nature": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "designation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "glossaire": {
+      "type": "array",
+      "description": "termes de l'époque ou de l'univers à expliquer dans les fiches",
+      "items": {
+        "type": "object",
+        "required": [
+          "terme",
+          "definition"
+        ],
+        "properties": {
+          "terme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "regles": {
+      "type": "object",
+      "description": "surcharge de regles.json (même forme), ex. {\"richesse\": {\"ajustementGroupes\": 1}}"
     }
   },
   "$defs": {

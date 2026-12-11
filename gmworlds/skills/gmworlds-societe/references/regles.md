@@ -93,6 +93,10 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V13 | `index.json` présent (sinon avertissement) ; chaque fiche listée existe | erreur |
 | V14 | L'empreinte de la carte est celle de la génération (`index.json`, `faits.json`) | avertissement (fiches à actualiser) |
 | V15 | Chaque CSV généré (`tableaux/*.csv`, et l'ancien emplacement `banque/` d'origine moteur) est identique à ce que donnent les fiches et `faits.json` (`gmw_tableaux.py` le régénère) | erreur |
+| V16 | Nombre de groupes de la scène dans la fourchette de la taille de l'État (§10), avec au moins un groupe idéologique | avertissement |
+| V17 | Au moins `atoutsMin` atouts et `fragilitesMin` fragilités selon la taille (§10) | avertissement |
+| V18 | La fiche politique dit qui décide les lois : un `role` dans `legislatif` ou `organes`, ou un `processusLegislatif` | avertissement |
+| V11 (ajout) | `legislatif.id` et `organes[].id` connus de `profil.legislatifs`, si le profil en a | avertissement |
 
 Tolérances d'arrondi (`regles.json` → `tolerances`) : fractions ± 0,0051 ; indice ± 0,051 ; montants ± max(0,051 ; 0,5 %) ; entiers exacts.
 
@@ -117,3 +121,17 @@ Lit les notes d'État en 4 couches d'une carte de référence (structure de `not
 
 `regles.json` → `inertie.glissementPoidsMax` (5) : hors création, un groupe de la scène ne gagne ni ne perd plus de 5 points de poids par génération, et aucun groupe n'est ajouté ni retiré ; au-delà, la décision va dans `propositions.md` (`gmw.moteur.garder_structure`). Les sections de la couche Structure (table `couches` de `domaines.json`) ne changent qu'avec l'accord de Florian.
 
+
+## 10. Richesse des fiches (gmworlds 0.11.0)
+
+`regles.json` → `richesse` : repères selon la population totale de l'État (le dernier palier atteint), lus par `gmw_section.py MOTEUR ETAT DOMAINE --reperes` et contrôlés par V16 et V17.
+
+| Palier | Population | Groupes d'intérêt | Atouts min. | Fragilités min. |
+|---|---|---|---|---|
+| petit État | < 300 000 | 5 à 7 | 3 | 3 |
+| État moyen | 300 000 à 1 M | 6 à 9 | 4 | 4 |
+| grand État | 1 M à 2,5 M | 8 à 11 | 5 | 5 |
+| très grand État | 2,5 M à 5 M | 10 à 14 | 6 | 6 |
+| État géant | ≥ 5 M | 12 à 16 | 7 | 7 |
+
+Le profil décale la fourchette des groupes par `regles.richesse.ajustementGroupes` : ère industrielle, guerres mondiales et Warhammer 40K +1, contemporain +2, Antiquité et Moyen Âge −1 (sociétés moins fragmentées en groupes organisés). Une extension du monde peut changer paliers et ajustement de la même façon. Ce sont des repères : un écart est un avertissement, jamais une erreur. V18 vérifie que la fiche dit qui décide les lois.

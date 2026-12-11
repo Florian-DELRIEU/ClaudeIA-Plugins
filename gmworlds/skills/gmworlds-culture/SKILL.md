@@ -17,18 +17,20 @@ Culture et religion dominantes (nom FMG, part), urbanisation, `villes`, `industr
 
 ## Méthode
 
-1. **Arts** : une ou deux phrases. Ce que l'argent et la société permettent (riche cité marchande → mécénat, architecture ; pays rural → arts populaires, musique, sculpture rituelle ; religion d'État → art sacré). Rattacher à la culture dominante (son nom FMG suggère une couleur, sans copier un peuple réel trait pour trait).
+1. **Arts** : deux ou trois phrases. Ce que l'argent et la société permettent (riche cité marchande → mécénat, architecture ; pays rural → arts populaires, musique, sculpture rituelle ; religion d'État → art sacré). Rattacher à la culture dominante (son nom FMG suggère une couleur, sans copier un peuple réel trait pour trait).
 2. **Sciences** : selon `technologie.niveau` du profil, l'urbanisation et l'éducation. Un domaine fort lié aux secteurs (navigation pour un État naval, agronomie pour un pays agricole, ingénierie militaire en guerre). Un pays pauvre et rural n'a pas d'académie de premier rang.
 3. **Traditions** : une pratique durable qui marque la vie publique (fêtes, cultes, codes d'honneur, rites de cour), liée à la religion ou à la forme du régime.
 4. **Rayonnement** : `niveau` sur une échelle courte (Faible, Régional, Notable, Fort, Dominant) d'après la puissance, les recettes et les villes ; `tendance` (guerre et censure → `↓` ; prospérité → `↑`) ; `note` : vers qui il rayonne (voisins de même culture, alliés, diaspora).
-5. Éviter les clichés listés dans `profil.md` ; rester cohérent avec la société (un peuple persécuté n'est pas célébré par la cour).
+5. **Détails** : `langues` (langue du pouvoir, langues des minorités de la carte), `valeurs` (ce que la société honore et ce qu'elle tait), `education` (qui enseigne, à qui, cohérent avec la loi d'éducation).
+6. Éviter les clichés listés dans `profil.md` ; rester cohérent avec la société (un peuple persécuté n'est pas célébré par la cour).
 
 ## Sortie (domaine `culture`)
 
 ```json
 {"culture": {
   "arts": "…", "sciences": "…", "traditions": "…",
-  "rayonnement": {"niveau": "Régional", "tendance": "→", "note": "…"}
+  "rayonnement": {"niveau": "Régional", "tendance": "→", "note": "…"},
+  "langues": "…", "valeurs": "…", "education": "…"
 }}
 ```
 

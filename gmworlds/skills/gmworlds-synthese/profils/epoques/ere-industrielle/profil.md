@@ -15,3 +15,6 @@ Un monde qui s'accélère : usines, chemins de fer, télégraphe, presse, suffra
 - Le nationalisme comme toujours dangereux, ou toujours libérateur
 - Les ouvriers tous socialistes, les patrons tous cyniques
 - Un empire « méchant » unique qui explique toutes les tensions
+
+## Contenu (gmworlds 0.11.0)
+11 régimes, 10 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 8 domaines de lois propres à l'époque (plus ceux du socle), 22 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +1 (`regles.richesse`).

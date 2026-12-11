@@ -16,17 +16,21 @@ Toute la fiche déjà écrite, `faits.json` (puissance, statut, guerres, stabili
 ## Méthode
 
 1. **Puissance et statut** : ne rien décider. Le script remplit catégorie, rang, sur, indice et `statut` (`en-guerre` ou `en-paix`) depuis la carte.
-2. **Atouts** : 2 à 4 phrases courtes, chacune **reprise d'une section** (atout durable de l'économie, flotte, homogénéité, alliances, recettes au premier rang…). Rien de nouveau.
-3. **Fragilités** : 2 à 4 phrases courtes, chacune liée à un fait ou une section (déficit lourd, c'est-à-dire solde < −10 % des recettes — le solde est un revenu net par période, pas une réserve : jamais « ruiné » sur lui seul —, corruption, minorité au statut contesté, armée qui absorbe le budget, guerre sur plusieurs fronts, dépendance à un protecteur).
-4. **Climat** : `humeur` = un niveau de l'échelle `climat` du profil ; partir de `stabiliteEstimee` (< 0,3 → Tendu ou pire ; > 0,6 → Calme ou Serein), corrigé par la guerre et la scène (opposition lourde et montante → un cran de plus). `cause` : la raison principale en une phrase ; `tendance`.
-5. **Événements** : seulement depuis le **lore** de Florian (fichiers `evenements/*.md` à côté de la carte). En création sans lore : ne pas écrire la section `evenements`. Jamais d'événement inventé (tirer un événement relève de `jdr:gm-worlds`).
-6. Cohérence : la synthèse ne contredit aucune section ; si une incohérence apparaît, la signaler à Florian plutôt que la masquer.
+2. **Nombre** : `gmw_section.py "<moteur>" <ETAT> synthese --reperes` donne `atoutsMin` et `fragilitesMin` selon la taille de l'État (3 pour un petit État, jusqu'à 7 pour un État géant). En dessous : avertissement V17.
+3. **Atouts** : une phrase chacun, de la forme « constat : fait de la carte qui l'appuie, conséquence », chacun **repris d'une section ou de `faits.json`** (rang des recettes, effectif, flotte, ports, homogénéité culturelle ou religieuse, alliés, industrie, capitale, atout durable, groupe au pouvoir solide). Couvrir plusieurs domaines (économie, armée, société, diplomatie, politique). Rien d'inventé.
+4. **Fragilités** : même forme, chacune liée à un fait ou une section (déficit lourd, c'est-à-dire solde < −10 % des recettes — le solde est un revenu net par période, pas une réserve : jamais « ruiné » sur lui seul —, rang du solde, corruption et montant détourné, part de l'armée dans les dépenses, minorité au statut contesté, stabilité estimée, guerres et adversaires nommés, dépendance à un protecteur, groupe réprimé qui monte, embargos subis). Couvrir plusieurs domaines.
+5. **Climat** : `humeur` = un niveau de l'échelle `climat` du profil ; partir de `stabiliteEstimee` (< 0,3 → Tendu ou pire ; > 0,6 → Calme ou Serein), corrigé par la guerre et la scène (opposition lourde et montante → un cran de plus). `cause` : la raison principale en une phrase ; `tendance`.
+6. **Enjeux** (`enjeux`, facultatif) : deux à quatre questions ouvertes à court terme (« La paix avec X tiendra-t-elle ? »), tirées des tendances de la fiche ; jamais un événement inventé.
+7. **Événements** : seulement depuis le **lore** de Florian (fichiers `evenements/*.md` à côté de la carte). En création sans lore : ne pas écrire la section `evenements`. Jamais d'événement inventé (tirer un événement relève de `jdr:gm-worlds`).
+8. Cohérence : la synthèse ne contredit aucune section ; si une incohérence apparaît, la signaler à Florian plutôt que la masquer.
 
 ## Sortie (domaine `synthese`)
 
 ```json
 {"synthese": {
-  "atouts": ["…"], "fragilites": ["…"],
+  "atouts": ["Troisième recette du monde : 452 de recettes, de quoi financer la guerre.", "…"],
+  "fragilites": ["Solde presque nul (1,68, 18e) : la moindre perte de recettes crée un déficit.", "…"],
+  "enjeux": ["…"],
   "climat": {"humeur": "Tendu", "cause": "…", "tendance": "↓"}
 }}
 ```

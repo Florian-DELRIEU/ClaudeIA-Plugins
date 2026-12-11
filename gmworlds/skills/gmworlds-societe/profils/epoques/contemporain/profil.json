@@ -81,6 +81,53 @@
       "conditions": {
         "stabiliteMax": "faible"
       }
+    },
+    {
+      "id": "monarchie-constitutionnelle",
+      "nom": "Monarchie constitutionnelle",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "federation",
+      "nom": "État fédéral",
+      "legislatifs": [
+        "parlement-elu",
+        "chambre-des-regions"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "effets": [
+        "régions puissantes, compromis permanents"
+      ]
+    },
+    {
+      "id": "parti-etat",
+      "nom": "État à parti unique",
+      "legislatifs": [
+        "parti-unique"
+      ],
+      "loisTypiques": {
+        "suffrage": "elections-controlees"
+      }
+    },
+    {
+      "id": "petromonarchie",
+      "nom": "Monarchie rentière",
+      "legislatifs": [
+        "conseil-consultatif"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun"
+      },
+      "effets": [
+        "rente redistribuée contre loyauté"
+      ]
     }
   ],
   "lois": [
@@ -173,6 +220,42 @@
           "nom": "Généralisée"
         }
       ]
+    },
+    {
+      "domaine": "justice-constitutionnelle",
+      "libelle": "Contrôle des lois",
+      "options": [
+        {
+          "id": "aucun-controle",
+          "nom": "Aucun contrôle"
+        },
+        {
+          "id": "cour-sous-tutelle",
+          "nom": "Cour sous tutelle"
+        },
+        {
+          "id": "cour-constitutionnelle",
+          "nom": "Cour constitutionnelle indépendante"
+        }
+      ]
+    },
+    {
+      "domaine": "migrations",
+      "libelle": "Migrations",
+      "options": [
+        {
+          "id": "frontieres-fermees",
+          "nom": "Frontières fermées"
+        },
+        {
+          "id": "immigration-choisie",
+          "nom": "Immigration choisie"
+        },
+        {
+          "id": "frontieres-ouvertes",
+          "nom": "Frontières ouvertes"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -235,6 +318,36 @@
       "nom": "Séparatistes",
       "type": "ideologique",
       "veut": "indépendance d'une région"
+    },
+    {
+      "id": "classes-moyennes-urbaines",
+      "nom": "Classes moyennes urbaines",
+      "type": "milieu",
+      "veut": "emploi, logement, services publics"
+    },
+    {
+      "id": "monde-agricole",
+      "nom": "Monde agricole",
+      "type": "milieu",
+      "veut": "subventions, prix garantis"
+    },
+    {
+      "id": "medias",
+      "nom": "Grands médias",
+      "type": "milieu",
+      "veut": "audience, influence, liberté ou faveurs"
+    },
+    {
+      "id": "liberaux",
+      "nom": "Libéraux",
+      "type": "ideologique",
+      "veut": "marché, libertés"
+    },
+    {
+      "id": "sociaux-democrates",
+      "nom": "Sociaux-démocrates",
+      "type": "ideologique",
+      "veut": "redistribution, protection sociale"
     }
   ],
   "strates": [
@@ -310,5 +423,94 @@
       "id": "milices",
       "nom": "Milices"
     }
-  ]
+  ],
+  "legislatifs": [
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement",
+      "nature": "Assemblée élue au suffrage universel.",
+      "composition": "Députés des partis.",
+      "designation": "Élus.",
+      "role": "Vote les lois et le budget ; contrôle le gouvernement."
+    },
+    {
+      "id": "congres-elu",
+      "nom": "Congrès",
+      "nature": "Assemblée élue face à un président élu.",
+      "composition": "Représentants et sénateurs.",
+      "designation": "Élus.",
+      "role": "Vote les lois ; le président a un veto."
+    },
+    {
+      "id": "parlement-controle",
+      "nom": "Parlement sous contrôle",
+      "nature": "Assemblée élue dans des élections faussées.",
+      "composition": "Majorité du pouvoir, petite opposition.",
+      "designation": "Élections contrôlées.",
+      "role": "Vote ce que propose l'exécutif."
+    },
+    {
+      "id": "parlement-croupion",
+      "nom": "Parlement croupion",
+      "nature": "Assemblée vidée de son pouvoir.",
+      "composition": "Fidèles du régime.",
+      "designation": "Élections de façade.",
+      "role": "Enregistre les décrets."
+    },
+    {
+      "id": "conseil-religieux",
+      "nom": "Conseil religieux",
+      "nature": "Collège de juristes religieux.",
+      "composition": "Clercs.",
+      "designation": "Nomination par le guide.",
+      "role": "Valide ou annule les lois du parlement."
+    },
+    {
+      "id": "junte",
+      "nom": "Junte",
+      "nature": "Comité militaire.",
+      "composition": "Officiers supérieurs.",
+      "designation": "Coup d'État.",
+      "role": "Décrets."
+    },
+    {
+      "id": "chambre-des-regions",
+      "nom": "Chambre des régions",
+      "nature": "Seconde chambre qui représente les régions.",
+      "composition": "Délégués des régions.",
+      "designation": "Élus ou désignés par les régions.",
+      "role": "Vote les lois qui touchent les régions, peut bloquer les autres."
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti",
+      "nature": "Parti au pouvoir.",
+      "composition": "Comité central.",
+      "designation": "Cooptation.",
+      "role": "Décide ; l'assemblée approuve."
+    },
+    {
+      "id": "conseil-consultatif",
+      "nom": "Conseil consultatif",
+      "nature": "Conseil nommé par le souverain.",
+      "composition": "Notables, chefs de tribus, technocrates.",
+      "designation": "Nommés.",
+      "role": "Donne des avis ; le souverain décrète."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Régime hybride",
+      "definition": "Régime qui tient des élections, mais faussées ou sans vraie alternance."
+    },
+    {
+      "terme": "Parlement croupion",
+      "definition": "Assemblée qui existe encore mais n'a plus de pouvoir."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 2
+    }
+  }
 }

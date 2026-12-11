@@ -3,9 +3,9 @@
 Type : genre · n'hérite de rien · s'empile **après** une époque : `gmw_profil.py --resoudre moyen-age genres/fantasy`.
 
 ## Ce qu'il ajoute
-- Régimes : magocratie, théocratie divine (dieux qui répondent), royaume des peuples anciens, domaine d'un être immortel.
-- Lois : magie, statut des peuples non humains, arts interdits ; une option « pacte entre les peuples » dans le statut des cultures.
-- Groupes : collège des mages, ordres de chevalerie, clergé d'un dieu actif, peuples anciens, guildes d'aventuriers, chasseurs de sorcières, cultes interdits.
+- Régimes : magocratie, théocratie divine (dieux qui répondent), royaume des peuples anciens, domaine d'un être immortel, royaume élu par un artefact, confédération des peuples, domaine d'un dragon ; organes législatifs décrits (`legislatifs`).
+- Lois : magie, statut des peuples non humains, arts interdits, objets enchantés, monstres et créatures ; une option « pacte entre les peuples » dans le statut des cultures.
+- Groupes : collège des mages, ordres de chevalerie, clergé d'un dieu actif, peuples anciens, guildes d'aventuriers, chasseurs de sorcières, cultes interdits, alchimistes, cercles druidiques, partisans de l'ancien pacte.
 - Strates, secteurs et modes de recrutement propres à la magie.
 
 ## Ton

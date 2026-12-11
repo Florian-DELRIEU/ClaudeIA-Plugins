@@ -16,3 +16,6 @@ Des États, mais aussi des marchés, des réseaux, des milices, des multinationa
 - La technologie qui règle le problème
 - Le complot mondial qui explique tout
 - Des peuples passifs devant des élites actives
+
+## Contenu (gmworlds 0.11.0)
+11 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 15 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +2 (`regles.richesse`).

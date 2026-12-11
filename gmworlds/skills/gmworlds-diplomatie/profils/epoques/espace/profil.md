@@ -15,3 +15,6 @@ Des espèces et des empires étalés sur des mondes séparés par des années-lu
 - L'IA qui se retourne contre ses créateurs, à chaque fois
 - L'empire galactique calqué sur Rome, avec son sénat et ses légions
 - Le conflit manichéen où tout se règle en une bataille de flottes
+
+## Contenu (gmworlds 0.11.0)
+10 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire`.

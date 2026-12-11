@@ -50,5 +50,52 @@
   "inertie": {
     "glissementPoidsMax": 5,
     "description": "Actualisation : écart maximal de poids d'un groupe de la scène par génération ; au-delà, ou groupe ajouté ou retiré, le changement va dans propositions.md."
+  },
+  "richesse": {
+    "description": "Repères de richesse d'une fiche selon la taille de l'État (population totale de la carte) : nombre de groupes d'intérêt de la scène, nombre minimal d'atouts et de fragilités. Le palier retenu est le dernier dont populationMin est atteint. Un profil ajuste le nombre de groupes par « ajustementGroupes » (ex. +2 pour une époque aux sociétés très divisées). Hors repères : avertissement V15 ou V16, jamais une erreur.",
+    "paliers": [
+      {
+        "nom": "petit État",
+        "populationMin": 0,
+        "groupesMin": 5,
+        "groupesMax": 7,
+        "atoutsMin": 3,
+        "fragilitesMin": 3
+      },
+      {
+        "nom": "État moyen",
+        "populationMin": 300000,
+        "groupesMin": 6,
+        "groupesMax": 9,
+        "atoutsMin": 4,
+        "fragilitesMin": 4
+      },
+      {
+        "nom": "grand État",
+        "populationMin": 1000000,
+        "groupesMin": 8,
+        "groupesMax": 11,
+        "atoutsMin": 5,
+        "fragilitesMin": 5
+      },
+      {
+        "nom": "très grand État",
+        "populationMin": 2500000,
+        "groupesMin": 10,
+        "groupesMax": 14,
+        "atoutsMin": 6,
+        "fragilitesMin": 6
+      },
+      {
+        "nom": "État géant",
+        "populationMin": 5000000,
+        "groupesMin": 12,
+        "groupesMax": 16,
+        "atoutsMin": 7,
+        "fragilitesMin": 7
+      }
+    ],
+    "ajustementGroupes": 0,
+    "groupesIdeologiquesMin": 1
   }
 }

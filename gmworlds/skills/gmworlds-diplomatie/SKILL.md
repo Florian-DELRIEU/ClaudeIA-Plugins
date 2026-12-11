@@ -22,13 +22,14 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
    - **Attitude** (ce que l'État voudrait faire de l'autre, durable) : peut **diverger** de la relation. La tirer des intérêts : même culture ou religion → plus favorable ; voisin plus puissant → Méfiante ; créancier ou protecteur → Conciliante ou Émancipatrice ; ennemi héréditaire → Hostile ou Belliqueuse. Pour une tutelle : `attitudeTutelle`.
    - Dire dans `meta.note` que ce sont des valeurs initiales du moteur (banque absente).
 4. **Mesure commerciale** : celle de la carte (le script la remplit) ; la préciser au besoin (« Embargo de guerre »).
-5. Cohérence : un allié en guerre contre le même ennemi est au moins Cordial ; un vassal n'est jamais « Belliqueux » envers son suzerain sans raison dite.
+5. **Détails** : `enjeu` de chaque relation (ce qui se joue : frontière, dette, route commerciale, minorité, tribut) en une phrase ; `strategie` : la ligne générale de la politique étrangère, en deux phrases.
+6. Cohérence : un allié en guerre contre le même ennemi est au moins Cordial ; un vassal n'est jamais « Belliqueux » envers son suzerain sans raison dite.
 
 ## Sortie (domaine `diplomatie`)
 
 ```json
-{"diplomatie": {"relations": [
-  {"etat": 3, "relation": "Guerre", "attitude": "Hostile"},
+{"diplomatie": {"strategie": "…", "relations": [
+  {"etat": 3, "relation": "Guerre", "attitude": "Hostile", "enjeu": "…"},
   {"etat": 22, "relation": "Amicale", "attitude": "Cordiale"}
 ]}}
 ```

@@ -84,7 +84,7 @@ class ProfilsLivres(unittest.TestCase):
         self.assertIn("monarchie-constitutionnelle", ids(resolu["regimes"]))
         self.assertIn("industriels", ids(resolu["groupes"]))
         suffrage = next(l for l in resolu["lois"] if l["domaine"] == "suffrage")
-        self.assertEqual(ids(suffrage["options"]), exemple["lois"][0]["options"])
+        self.assertLessEqual(set(exemple["lois"][0]["options"]), set(ids(suffrage["options"])))
 
 
 class Empilement(unittest.TestCase):
@@ -96,7 +96,8 @@ class Empilement(unittest.TestCase):
         self.assertEqual(resolu["nom"], "Ère industrielle + Fantasy")
         self.assertEqual(resolu["inspiration"], "Victoria")  # le genre n'en a pas : celle de l'époque reste
         regimes = ids(resolu["regimes"])
-        self.assertEqual(regimes[:7], ids(profils.resoudre(["ere-industrielle"])["regimes"]))  # ordre gardé
+        industriels = ids(profils.resoudre(["ere-industrielle"])["regimes"])
+        self.assertEqual(regimes[:len(industriels)], industriels)  # ordre gardé
         self.assertIn("magocratie", regimes)
         domaines = ids(resolu["lois"])
         self.assertEqual(domaines[:4], ["religion", "citoyennete", "justice", "fiscalite"])  # socle d'abord

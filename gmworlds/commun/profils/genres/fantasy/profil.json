@@ -59,6 +59,36 @@
       "legislatifs": [
         "cour-du-maitre"
       ]
+    },
+    {
+      "id": "royaume-elu-par-un-artefact",
+      "nom": "Royaume élu par un artefact",
+      "legislatifs": [
+        "conseil-des-gardiens"
+      ],
+      "effets": [
+        "l'artefact désigne le roi, ses gardiens l'interprètent"
+      ]
+    },
+    {
+      "id": "pacte-des-peuples",
+      "nom": "Confédération des peuples",
+      "legislatifs": [
+        "conseil-des-peuples"
+      ],
+      "effets": [
+        "chaque peuple garde ses lois"
+      ]
+    },
+    {
+      "id": "domaine-draconique",
+      "nom": "Domaine d'un dragon",
+      "legislatifs": [
+        "cour-du-maitre"
+      ],
+      "effets": [
+        "tribut au maître, terreur"
+      ]
     }
   ],
   "lois": [
@@ -133,6 +163,42 @@
           "nom": "Pacte entre les peuples"
         }
       ]
+    },
+    {
+      "domaine": "artefacts",
+      "libelle": "Objets enchantés",
+      "options": [
+        {
+          "id": "artefacts-a-la-couronne",
+          "nom": "Propriété de la couronne"
+        },
+        {
+          "id": "artefacts-sous-licence",
+          "nom": "Possession sous licence"
+        },
+        {
+          "id": "artefacts-libres",
+          "nom": "Libres"
+        }
+      ]
+    },
+    {
+      "domaine": "monstres",
+      "libelle": "Monstres et créatures",
+      "options": [
+        {
+          "id": "primes-a-la-chasse",
+          "nom": "Primes à la chasse"
+        },
+        {
+          "id": "traites-avec-les-creatures",
+          "nom": "Traités avec les créatures"
+        },
+        {
+          "id": "creatures-protegees",
+          "nom": "Créatures protégées"
+        }
+      ]
     }
   ],
   "groupes": [
@@ -181,6 +247,24 @@
       "porteurs": "fidèles cachés",
       "type": "ideologique",
       "veut": "servir une puissance proscrite"
+    },
+    {
+      "id": "alchimistes",
+      "nom": "Guildes d'alchimistes",
+      "type": "milieu",
+      "veut": "monopole des élixirs, ingrédients rares"
+    },
+    {
+      "id": "druides",
+      "nom": "Cercles druidiques",
+      "type": "milieu",
+      "veut": "forêts protégées, équilibre"
+    },
+    {
+      "id": "partisans-de-l-ancien-pacte",
+      "nom": "Partisans de l'ancien pacte",
+      "type": "ideologique",
+      "veut": "alliance entre les peuples"
     }
   ],
   "strates": [
@@ -191,6 +275,14 @@
     {
       "id": "peuples-non-humains",
       "nom": "Peuples non humains"
+    },
+    {
+      "id": "lettres-et-mages",
+      "nom": "Mages et lettrés"
+    },
+    {
+      "id": "peuples-anciens",
+      "nom": "Peuples anciens"
     }
   ],
   "secteurs": [
@@ -223,6 +315,70 @@
     {
       "id": "pactes-avec-des-peuples-allies",
       "nom": "Pactes avec des peuples alliés"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-des-mages",
+      "nom": "Conseil des mages",
+      "nature": "Assemblée des plus puissants mages.",
+      "composition": "Archimages.",
+      "designation": "Épreuves de magie ou cooptation.",
+      "role": "Vote les lois ; un veto magique est possible."
+    },
+    {
+      "id": "oracle",
+      "nom": "Oracle",
+      "nature": "Voix d'un dieu qui répond.",
+      "composition": "Une prophétesse et ses interprètes.",
+      "designation": "Choisie par le dieu, selon le clergé.",
+      "role": "Annonce la loi divine ; les prêtres la mettent en forme."
+    },
+    {
+      "id": "clerge-elu-par-le-dieu",
+      "nom": "Clergé élu par le dieu",
+      "nature": "Prêtres désignés par signes divins.",
+      "composition": "Grands prêtres.",
+      "designation": "Signes et épreuves.",
+      "role": "Fixe les lois."
+    },
+    {
+      "id": "conseil-des-anciens",
+      "nom": "Conseil des anciens",
+      "nature": "Conseil des aînés d'un peuple ancien.",
+      "composition": "Anciens de chaque maison.",
+      "designation": "Âge, parfois des siècles.",
+      "role": "Décide par consensus, lentement."
+    },
+    {
+      "id": "cour-du-maitre",
+      "nom": "Cour du maître",
+      "nature": "Entourage d'un être immortel.",
+      "composition": "Serviteurs et lieutenants.",
+      "designation": "Faveur du maître.",
+      "role": "Transmet ses volontés ; aucune délibération."
+    },
+    {
+      "id": "conseil-des-gardiens",
+      "nom": "Conseil des gardiens",
+      "nature": "Gardiens d'un artefact sacré.",
+      "composition": "Gardiens héréditaires.",
+      "designation": "Lignée.",
+      "role": "Interprètent l'artefact et valident les lois du roi."
+    },
+    {
+      "id": "conseil-des-peuples",
+      "nom": "Conseil des peuples",
+      "nature": "Assemblée des peuples liés par un pacte.",
+      "composition": "Délégués de chaque peuple.",
+      "designation": "Selon les coutumes de chaque peuple.",
+      "role": "Vote les lois communes à l'unanimité."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Magocratie",
+      "definition": "Régime où les mages gouvernent."
     }
   ]
 }

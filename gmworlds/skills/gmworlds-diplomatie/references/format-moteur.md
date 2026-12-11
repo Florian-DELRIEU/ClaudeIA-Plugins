@@ -1,6 +1,6 @@
 # Format du dossier `moteur/` — contrat gmworlds ↔ Azgaars
 
-Version du contrat : **1.0** (gmworlds 0.2.0). Ce document fait foi avec les schémas de `schemas/`.
+Version du contrat : **1.0** (gmworlds 0.2.0) ; fiche d'État en **1.1** depuis gmworlds 0.11.0 (champs facultatifs ajoutés, une fiche 1.0 reste valide ; un lecteur 1.0 voit les nouveaux champs comme inconnus et les tolère). Ce document fait foi avec les schémas de `schemas/`.
 
 Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire les notes HTML, sans jamais appeler le moteur. Le moteur ne modifie jamais la carte.
 
@@ -45,24 +45,24 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
 - **Provenance** : chaque section porte `meta` : `source` (une valeur ou une liste de valeurs parmi `carte`, `regle`, `jugement`, `lore`, `banque`, `correction`), `generation` (entier ≥ 1), `note` facultative.
 - **Extensibilité (D17)** : les listes (lois, groupes, strates, secteurs…) acceptent toute valeur définie dans le profil résolu ; chaque section et chaque élément acceptent un objet libre `autres`. Un lecteur affiche les entrées qu'il ne connaît pas de façon générique (libellé + valeur), sans les ignorer ni planter.
 
-## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.0`)
+## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.1`)
 
 Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections facultatives (une fiche en cours de génération est valide) ; `autres`.
 
 | Section | Couche | Source habituelle | Champs (tous facultatifs sauf mention) |
 |---|---|---|---|
 | `identite` | Structure | carte + jugement | `nom`, `nomComplet`, `forme`, `capitale {id, nom*}`, `population {totale*, urbaine, rurale}`, `villes`, `cultureDominante {id, nom*, part}`, `religionDominante {id, nom*, part}` |
-| `politique` | Structure | jugement | `regime`, `regimeId`, `souverain`, `gouvernement`, `legislatif {organe*, id, designation}`, `lois [{domaine*, option, regime*, consequence}]` |
-| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, orientation*, poids*, tendance*, position*, libellePosition}]` |
-| `societe` | Structure | carte + jugement | `synthese`, `strates [{id, nom*, part, tendance, note}]`, `cultures [{id, nom*, part, statut*}]`, `religions [{id, nom*, part, statut*}]` |
-| `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, tendance}]`, `atoutDurable` |
+| `politique` | Structure | jugement | `regime`, `regimeId`, `souverain`, `gouvernement`, `legislatif {organe*, id, designation, role}`, `organes [{id, nom*, nature*, composition, designation, role*}]`, `processusLegislatif`, `glossaire [{terme*, definition*}]`, `lois [{domaine*, option, regime*, consequence}]` |
+| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, chef, leviers, revendications [texte], orientation*, poids*, tendance*, position*, libellePosition}]` |
+| `societe` | Structure | carte + jugement | `synthese`, `urbanisation`, `tensions [texte]`, `strates [{id, nom*, part, tendance, note, conditions}]`, `cultures [{id, nom*, part, statut*}]`, `religions [{id, nom*, part, statut*}]` |
+| `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, acteurs, tendance}]`, `atoutDurable`, `ressources [texte]`, `echanges`, `infrastructures` |
 | `finances` | Conjoncture | carte + règle | `recettes`, `rangRecettes`, `solde`, `rangSolde`, `corruptionPct`, `detourne`, `taxeVentes`, `capitation`, `depenses [{poste*, montant*, part}]`, `dette {texte*, source*}` |
-| `culture` | Structure | jugement | `arts`, `sciences`, `traditions`, `rayonnement {niveau*, tendance, note}` |
-| `militaire` | Structure | jugement | `recrutement`, `recrutementId`, `doctrine` |
+| `culture` | Structure | jugement | `arts`, `sciences`, `traditions`, `langues`, `valeurs`, `education`, `rayonnement {niveau*, tendance, note}` |
+| `militaire` | Structure | jugement | `recrutement`, `recrutementId`, `doctrine`, `commandement`, `equipement`, `marine`, `moral`, `menaces [texte]` |
 | `forces` | Conjoncture | carte + règle | `effectif`, `partPopulation`, `rang`, `regiments`, `formationsNavales`, `partDepenses`, `emploi` |
-| `diplomatie` | Conjoncture | carte + banque | `relations*` `[{etat*, nom, statutFMG*, relation, attitude, mesureCommerciale}]` |
+| `diplomatie` | Conjoncture | carte + banque | `strategie`, `relations*` `[{etat*, nom, statutFMG*, relation, attitude, mesureCommerciale, enjeu}]` |
 | `personnages` | Structure | banque | `fiches*` `[{nom*, role}]` : noms des fiches de `banque/personnages.md` |
-| `synthese` | Conjoncture | règle + jugement | `puissance {categorie*, rang*, sur*, indice}`, `atouts [texte]`, `fragilites [texte]`, `climat {humeur*, cause, tendance}`, `statut` |
+| `synthese` | Conjoncture | règle + jugement | `puissance {categorie*, rang*, sur*, indice}`, `atouts [texte]`, `fragilites [texte]` (une phrase chacun, appuyée sur un fait de la carte), `enjeux [texte]`, `climat {humeur*, cause, tendance}`, `statut` |
 | `evenements` | Événements | lore | `liste*` `[{titre*, lien, resume*}]`, `lien` = `evenements/<nom>.md` (relatif à la carte) |
 
 `*` = obligatoire. Chaque section exige aussi `meta`.
@@ -74,7 +74,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V15 de `references/regles.md`).
+Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V18 de `references/regles.md`).
 
 ### Exemple (extrait)
 
@@ -137,7 +137,7 @@ L'exemple complet est `tests/exemples/24-mshiris.json`.
 
 ## 7. Profil — `profil.json` (`gmworlds-profil/1.0`)
 
-Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univers`, `genre`, `extension`, `monde`), `nom` ; puis `herite`, `inspiration`, `technologie {niveau, effets}`, `vocabulaire`, `regimes`, `lois [{domaine, libelle, options}]`, `groupes`, `strates`, `secteurs`, `recrutement`, `echelles`, `retirer`.
+Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univers`, `genre`, `extension`, `monde`), `nom` ; puis `herite`, `inspiration`, `technologie {niveau, effets}`, `vocabulaire`, `regimes`, `legislatifs [{id, nom, nature, composition, designation, role}]`, `glossaire [{terme, definition}]`, `lois [{domaine, libelle, options}]`, `groupes`, `strates`, `secteurs`, `recrutement`, `echelles`, `regles` (surcharge de `regles.json`), `retirer`.
 
 - Élément (régime, groupe, option…) : `id`, `nom`, puis au besoin `conditions`, `effets`, `obsolete`, et tout champ utile au jugement. Une liste simple peut contenir des textes.
 - Un `id` publié ne change jamais : on le marque `"obsolete": true`.

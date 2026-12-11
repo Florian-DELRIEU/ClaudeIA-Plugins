@@ -15,3 +15,6 @@ Une société d'ordres, de serments et de lignages : le pouvoir se partage entre
 - L'Église uniformément corrompue, ou uniformément sage
 - Un Moyen Âge de boue et de bûchers seulement : il y a des foires, des universités, des chartes
 - Le roi tout-puissant qui commande à toutes les provinces
+
+## Contenu (gmworlds 0.11.0)
+10 régimes, 14 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de -1 (`regles.richesse`).
