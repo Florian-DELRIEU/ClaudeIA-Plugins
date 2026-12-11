@@ -19,3 +19,6 @@ Les idéologies sont devenues des États ; l'industrie fait la guerre et la guer
 
 ## Contenu (gmworlds 0.11.0)
 10 régimes, 7 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 15 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +1 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Partis uniques pour les régimes totalitaires ; 7 types de mouvements (fasciste, communiste, démocrate, pacifiste, monarchiste, résistance, minorités). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

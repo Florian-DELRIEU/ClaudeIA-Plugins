@@ -58,11 +58,12 @@ Part = cellules du territoire de l'État. Classe (fait, pas statut : le statut �
 | 50 | militaire | militaire, forces | faits, politique.regime, politique.lois |
 | 60 | diplomatie | diplomatie | faits, banque |
 | 70 | scène politique | scene | politique, société, économie, militaire, diplomatie |
-| 80 | personnages | personnages | banque, politique.regime, politique.souverain, politique.gouvernement, scene |
+| 72 | partis et mouvements | partis, mouvements | scene, politique.lois, société, culture, diplomatie |
+| 80 | personnages | personnages | banque, politique.regime, politique.souverain, politique.gouvernement, scene, partis, mouvements |
 | 90 | synthèse | synthese, evenements | tout le reste |
 
 - Un domaine est à refaire si l'une de ses dépendances est le champ changé, un parent ou un enfant de ce champ ; puis, de proche en proche, tout domaine qui dépend d'une section refaite. Les sélecteurs `[clé=valeur]` sont ignorés.
-- Exemple : `politique.regime` → société, militaire, scène politique, personnages, synthèse (pas l'économie, la culture ni la diplomatie).
+- Exemple : `politique.regime` → société, militaire, scène politique, partis et mouvements, personnages, synthèse (pas l'économie, la culture ni la diplomatie).
 - Ajouter un domaine : une entrée ici, ou une clé `domaines` (même forme) dans un fichier de `moteur/extensions/` ; `"retirer": true` enlève un domaine.
 
 ## 5. Corrections (`moteur/corrections.json`, `gmw.corrections`)
@@ -82,7 +83,7 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V02 | Le nom d'une fiche commence par le numéro de l'État ; l'État existe dans la carte | erreur |
 | V03 | Les chiffres d'une fiche égalent ceux de la carte (population, villes, capitale, finances, dépenses par poste, forces, indice, rang et catégorie de puissance), à l'arrondi d'affichage près | erreur |
 | V04 | Un chiffre que la carte ne donne pas reste absent (ex. économie non calculée) | erreur |
-| V05 | Les poids de la scène politique totalisent 100 (± 0,5) | erreur |
+| V05 | Les poids de la scène politique totalisent environ 100 : tolérance de 0,5, plus 1 point par groupe infime, au plus 5 (§11) ; le `niveau` écrit d'un groupe correspond à son poids | erreur |
 | V06 | Au moins un groupe de la scène est au pouvoir (position `pouvoir`) | erreur |
 | V07 | Les dépenses sont triées par montant décroissant | avertissement |
 | V08 | `synthese.statut` = `en-guerre` si et seulement si la carte a une guerre | erreur |
@@ -93,7 +94,7 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V13 | `index.json` présent (sinon avertissement) ; chaque fiche listée existe | erreur |
 | V14 | L'empreinte de la carte est celle de la génération (`index.json`, `faits.json`) | avertissement (fiches à actualiser) |
 | V15 | Chaque CSV généré (`tableaux/*.csv`, et l'ancien emplacement `banque/` d'origine moteur) est identique à ce que donnent les fiches et `faits.json` (`gmw_tableaux.py` le régénère) | erreur |
-| V16 | Nombre de groupes de la scène dans la fourchette de la taille de l'État (§10), avec au moins un groupe idéologique | avertissement |
+| V16 | Nombre de groupes de la scène (hors groupes infimes) dans la fourchette de la taille de l'État (§10), avec au moins un groupe idéologique | avertissement |
 | V17 | Au moins `atoutsMin` atouts et `fragilitesMin` fragilités selon la taille (§10) | avertissement |
 | V18 | La fiche politique dit qui décide les lois : un `role` dans `legislatif` ou `organes`, ou un `processusLegislatif` | avertissement |
 | V11 (ajout) | `legislatif.id` et `organes[].id` connus de `profil.legislatifs`, si le profil en a | avertissement |
@@ -135,3 +136,22 @@ Lit les notes d'État en 4 couches d'une carte de référence (structure de `not
 | État géant | ≥ 5 M | 12 à 16 | 7 | 7 |
 
 Le profil décale la fourchette des groupes par `regles.richesse.ajustementGroupes` : ère industrielle, guerres mondiales et Warhammer 40K +1, contemporain +2, Antiquité et Moyen Âge −1 (sociétés moins fragmentées en groupes organisés). Une extension du monde peut changer paliers et ajustement de la même façon. Ce sont des repères : un écart est un avertissement, jamais une erreur. V18 vérifie que la fiche dit qui décide les lois.
+
+## 11. Niveaux d'influence, somme des poids, partis et mouvements (gmworlds 0.12.0)
+
+`regles.json` › `scene`, `partis`, `mouvements`, `richesse`. Seuils du plugin, pas de Victoria 3 (qui ne connaît que Puissant, Influent et Marginalisé) ; un profil ou une extension peut les remplacer par une clé `regles`.
+
+| Niveau | Poids (% du total) | Sens |
+|---|---|---|
+| Dominant | 40 et plus (plus de 50 : majoritaire) | décide seul ou presque |
+| Puissant | 20 à 39 | pèse dans toute décision |
+| Influent | 5 à 19 | se fait écouter, peut bloquer |
+| Marginal | 1 à 4 | représenté, rarement décisif |
+| Infime | moins de 1 | négligeable aujourd'hui, peut devenir un facteur de changement |
+
+- Les poids sont entiers, sauf ceux d'un groupe infime (0,5). Le niveau est le dernier dont `poidsMin` est atteint ; `niveau` écrit dans la fiche et poids doivent concorder (V05) ; sans `niveau`, il se déduit du poids.
+- **Somme** : elle vise 100. Tolérance = `tolerance` (0,5) + `toleranceParInfime` (1) par groupe infime, au plus `toleranceMax` (5). Hors de la plage : erreur V05 ; dans la plage mais différente de 100 : rien à signaler.
+- Un parti a le niveau que donne la somme des poids de ses groupes, avec les mêmes seuils ; son poids n'est jamais saisi.
+- Les groupes infimes ne comptent pas dans le nombre de groupes attendu selon la taille de l'État (V16, `comptesDansLeNombreDeGroupes`).
+- **Approbation** (`scene.approbations`) : sept noms, du plus hostile au plus loyal, jamais de chiffre dans la fiche : radical, hostile, mécontent, neutre, satisfait, favorable, loyal.
+- **Mouvements** : seuils de création et de maintien du soutien (% de la population) par catégorie : idéologique 5 / 2,5, culturel et culturel majoritaire 20 / 10, religieux 10 / 5 (ordres de grandeur de Victoria 3), pan-national 10 / 5 (valeur du plugin) ; radicalisme en 4 niveaux ; nombre de mouvements attendu selon la taille (`richesse.paliers[].mouvementsMin` et `mouvementsMax`, décalés par `ajustementMouvements`). Contrôles à venir : V19 à V25 (gmworlds 0.13.0).

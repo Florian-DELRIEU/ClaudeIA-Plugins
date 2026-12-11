@@ -1,5 +1,14 @@
 # Changelog — gmworlds
 
+## 0.12.0 — 11/12/2026
+- Partis et mouvements politiques (conception validée par Florian le 11/12) : lot A, schémas et données. Fiche d'État en format **1.2** (champs facultatifs, une fiche 1.0 ou 1.1 reste valide).
+- Fiche : sections `partis` (`modePartis`, `electionsAns`, partis qui regroupent des groupes de `scene`) et `mouvements` (soutien en %, radicalisme passif / agitateur / protestataire / émeutier, `pressions` : effet et intensité de 1 à 3) ; groupes de `scene` : `niveau`, `approbation` (7 noms : radical, hostile, mécontent, neutre, satisfait, favorable, loyal, jamais de chiffre), `raison`.
+- Niveaux d'influence (`regles.json` › `scene.niveaux`) : dominant 40 et plus, puissant 20 à 39, influent 5 à 19, marginal 1 à 4, infime moins de 1 (poids décimal permis). Un parti a le niveau de la somme des poids de ses groupes.
+- Somme des poids : « environ 100 », tolérance 0,5 plus 1 point par groupe infime, au plus 5 (V05) ; V05 contrôle aussi qu'un `niveau` écrit correspond au poids ; V16 ne compte plus les groupes infimes.
+- Profils : `regimes[].partis` (modes admis, défaut, plafond, élections) pour les 88 régimes des 9 profils d'époque, de genre et d'univers ; `partis` (formes et regroupement) ; 5 à 8 types de `mouvements` par profil (catégorie, groupe associé, lois voulues et refusées, radicalisation). Seuils de création et de maintien des mouvements et nombre de mouvements selon la taille dans `regles.json`.
+- `domaines.json` : domaine `partis` (ordre 72, sections `partis` et `mouvements`, couche dynamique) ; `personnages` et `synthese` en dépendent. Son skill `gmworlds-partis` arrive en 0.13.0 ; en attendant, il est rattaché à `gmworlds-politique`.
+- Tests : `test_partis.py` (niveaux, tolérance, V05, V16, schémas, profils).
+
 ## 0.11.0 — 11/12/2026
 - Fiches plus riches (retours 3 à 6 de Florian) ; fiche d'État en format **1.1** (champs facultatifs, une fiche 1.0 reste valide).
 - Groupes d'intérêt : nombre selon la population et le profil (`regles.json` › `richesse`, 5 paliers de 5-7 à 12-16 groupes ; `ajustementGroupes` par profil), lu par `gmw_section.py … --reperes` ; plusieurs factions d'un même milieu permises ; nouveaux champs `chef`, `leviers`, `revendications`. Avertissement V16.

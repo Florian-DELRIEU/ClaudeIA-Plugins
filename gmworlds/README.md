@@ -23,6 +23,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.9.0 | Tous les CSV générés dans `moteur/tableaux/` (finances, puissance, relations, attitudes), régénérés à chaque écriture de fiche, règle V15 ; sens du `solde` (revenu net par période, faible ≠ ruine) |
 | 0.10.0 | Banque `docs/` recopiée automatiquement dans `moteur/banque/` à chaque génération (jamais d'écrasement d'un fichier différent) ; sans `docs/`, banque générée |
 | 0.11.0 | Fiches plus riches : nombre de groupes d'intérêt selon la taille de l'État et le profil, atouts et fragilités plus nombreux et appuyés sur la carte, qui décide les lois (organes, processus, glossaire), détails dans chaque domaine (fiche 1.1) ; profils plus variés (régimes, organes législatifs, lois, groupes) |
+| 0.12.0 | Partis et mouvements : sections `partis` et `mouvements` de la fiche (format 1.2), niveaux d'influence des groupes (dominant, puissant, influent, marginal, infime), somme des poids « environ 100 » (V05, V16 ajustées), approbation en 7 niveaux nommés, `regimes[].partis` et types de `mouvements` dans les 10 profils ; skill, vérificateur V19 à V25 et essai à venir (0.13.0, 0.14.0) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

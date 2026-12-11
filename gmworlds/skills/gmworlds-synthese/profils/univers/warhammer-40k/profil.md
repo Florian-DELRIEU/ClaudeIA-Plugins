@@ -51,3 +51,6 @@ Grimdark : une bureaucratie écrasante, une foi qui console et qui tue, la peur 
 
 ## Contenu (gmworlds 0.11.0)
 10 régimes, 12 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 6 domaines de lois propres à l'époque (plus ceux du socle), 16 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +1 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Partis interdits ou ordres religieux et factions de l'Imperium ; 8 types de mouvements (zélotes, purificateurs, ruches, sécession, culte genestealer, cultes de la ruine, Mécanicus, libres marchands). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

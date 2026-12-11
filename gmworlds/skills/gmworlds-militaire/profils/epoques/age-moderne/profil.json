@@ -33,6 +33,15 @@
       },
       "conditions": {
         "tailleMin": "moyenne"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -41,7 +50,16 @@
       "legislatifs": [
         "parlement",
         "etats-generaux"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "restreint",
+        "max": 4,
+        "elections": null
+      }
     },
     {
       "id": "republique-marchande",
@@ -56,6 +74,15 @@
       "conditions": {
         "commerce": true,
         "urbanisationMin": 0.2
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -66,6 +93,15 @@
       ],
       "loisTypiques": {
         "succession": "elective"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -76,6 +112,15 @@
       ],
       "loisTypiques": {
         "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -83,7 +128,16 @@
       "nom": "Principauté sous protection",
       "legislatifs": [
         "conseil-du-prince"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "monarchie-administrative",
@@ -94,7 +148,16 @@
       ],
       "effets": [
         "intendants et bureaux remplacent les grands seigneurs"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "republique-nobiliaire",
@@ -104,7 +167,16 @@
       ],
       "effets": [
         "un roi élu, une noblesse souveraine, le veto d'un seul bloque tout"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
     },
     {
       "id": "regence",
@@ -114,7 +186,16 @@
       ],
       "effets": [
         "souverain mineur, factions de cour"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
     }
   ],
   "lois": [
@@ -516,6 +597,180 @@
     {
       "terme": "Diète",
       "definition": "Assemblée délibérante d'un royaume électif ou d'un empire."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "faction de cour",
+      "parti",
+      "ligue"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "absolutistes",
+      "nom": "Parti de l'absolutisme",
+      "categorie": "ideologique",
+      "groupeAssocie": "intendants",
+      "veut": [
+        {
+          "domaine": "pouvoir-assemblees",
+          "option": "assemblees-suspendues"
+        },
+        {
+          "domaine": "vassalite",
+          "option": "couronne-centralisee"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "pouvoir-assemblees",
+          "option": "assemblees-souveraines"
+        }
+      ],
+      "radicalisation": "une assemblée qui refuse l'impôt"
+    },
+    {
+      "id": "parlementaires",
+      "nom": "Parlementaires",
+      "categorie": "ideologique",
+      "groupeAssocie": "noblesse-de-robe",
+      "veut": [
+        {
+          "domaine": "pouvoir-assemblees",
+          "option": "assemblees-souveraines"
+        },
+        {
+          "domaine": "pouvoir-assemblees",
+          "option": "consentement-a-l-impot"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "pouvoir-assemblees",
+          "option": "assemblees-suspendues"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "pouvoir-assemblees:assemblees-suspendues"
+        ]
+      },
+      "radicalisation": "un impôt levé sans consentement, une assemblée dissoute"
+    },
+    {
+      "id": "frondeurs",
+      "nom": "Frondeurs",
+      "categorie": "ideologique",
+      "groupeAssocie": "noblesse-d-epee",
+      "veut": [
+        {
+          "domaine": "vassalite",
+          "option": "noblesse-d-epee-independante"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "vassalite",
+          "option": "couronne-centralisee"
+        }
+      ],
+      "radicalisation": "une régence faible ou une cour qui humilie la noblesse"
+    },
+    {
+      "id": "liberte-du-commerce",
+      "nom": "Partisans du libre commerce",
+      "categorie": "ideologique",
+      "groupeAssocie": "negociants-et-compagnies",
+      "veut": [
+        {
+          "domaine": "commerce",
+          "option": "libre-echange-naissant"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "commerce",
+          "option": "mercantilisme"
+        },
+        {
+          "domaine": "commerce",
+          "option": "monopoles-a-charte"
+        }
+      ],
+      "radicalisation": "une guerre douanière, un monopole accordé à un rival"
+    },
+    {
+      "id": "reformes",
+      "nom": "Dissidents réformés",
+      "categorie": "religieux",
+      "groupeAssocie": "reformes",
+      "veut": [
+        {
+          "domaine": "religion",
+          "option": "pluralisme"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "radicalisation": "une persécution ou la révocation d'une tolérance"
+    },
+    {
+      "id": "devots",
+      "nom": "Parti dévot",
+      "categorie": "religieux",
+      "groupeAssocie": "parti-devot",
+      "veut": [
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        },
+        {
+          "domaine": "presse",
+          "option": "censure-royale"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "pluralisme"
+        },
+        {
+          "domaine": "presse",
+          "option": "libelles-toleres"
+        }
+      ],
+      "radicalisation": "une tolérance accordée aux réformés ou un libelle impie"
+    },
+    {
+      "id": "lumieres",
+      "nom": "Cercles des Lumières",
+      "categorie": "ideologique",
+      "groupeAssocie": "philosophes",
+      "veut": [
+        {
+          "domaine": "presse",
+          "option": "libelles-toleres"
+        },
+        {
+          "domaine": "religion",
+          "option": "separation"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "presse",
+          "option": "censure-royale"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "la censure d'une œuvre célèbre ou l'embastillement d'un écrivain"
     }
   ]
 }

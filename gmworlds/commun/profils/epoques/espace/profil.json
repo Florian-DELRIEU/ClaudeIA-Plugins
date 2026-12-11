@@ -33,6 +33,15 @@
       ],
       "loisTypiques": {
         "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 6
       }
     },
     {
@@ -40,14 +49,33 @@
       "nom": "Oligarchie",
       "legislatifs": [
         "conseil-des-directeurs"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
+      }
     },
     {
       "id": "empire-dictatorial",
       "nom": "Empire dictatorial",
       "legislatifs": [
         "conseil-imperial"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "megacorporation",
@@ -57,6 +85,15 @@
       ],
       "loisTypiques": {
         "economie": "corporatisme"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -67,6 +104,15 @@
       ],
       "loisTypiques": {
         "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -75,6 +121,14 @@
       "legislatifs": [],
       "conditions": {
         "espece": "collective"
+      },
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
       }
     },
     {
@@ -83,6 +137,14 @@
       "legislatifs": [],
       "conditions": {
         "espece": "machine"
+      },
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
       }
     },
     {
@@ -94,7 +156,16 @@
       ],
       "effets": [
         "chaque système garde ses lois, la flotte est commune"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 5
+      }
     },
     {
       "id": "junte-de-l-amiraute",
@@ -104,7 +175,16 @@
       ],
       "effets": [
         "la flotte gouverne"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
+      }
     },
     {
       "id": "colonie-sous-tutelle",
@@ -114,6 +194,16 @@
       ],
       "conditions": {
         "vassal": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
       }
     }
   ],
@@ -485,6 +575,171 @@
     {
       "terme": "Mégacorporation",
       "definition": "Entreprise qui gouverne des mondes comme un État."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "parti",
+      "consortium",
+      "faction"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "droits-des-synthetiques",
+      "nom": "Mouvement des synthétiques",
+      "categorie": "ideologique",
+      "groupeAssocie": "synthetiques",
+      "veut": [
+        {
+          "domaine": "ia",
+          "option": "droits-des-synthetiques"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "ia",
+          "option": "interdite"
+        }
+      ],
+      "radicalisation": "un effacement forcé d'intelligences artificielles"
+    },
+    {
+      "id": "independance-des-colonies",
+      "nom": "Indépendantistes des colonies",
+      "categorie": "culturel",
+      "groupeAssocie": "separatistes-de-colonie",
+      "veut": [
+        {
+          "domaine": "voyage",
+          "option": "libre-circulation"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "voyage",
+          "option": "monopole-des-sauts"
+        }
+      ],
+      "radicalisation": "un monopole sur les sauts ou un impôt sans représentation"
+    },
+    {
+      "id": "purete-de-l-espece",
+      "nom": "Ligue de pureté",
+      "categorie": "culturel-majoritaire",
+      "groupeAssocie": "xenophobes",
+      "veut": [
+        {
+          "domaine": "especes",
+          "option": "exclusion"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "especes",
+          "option": "citoyennete-pour-toutes"
+        }
+      ],
+      "radicalisation": "un incident avec une espèce étrangère ou un afflux de réfugiés"
+    },
+    {
+      "id": "fraternite-des-especes",
+      "nom": "Fraternité des espèces",
+      "categorie": "ideologique",
+      "groupeAssocie": "xenophiles",
+      "veut": [
+        {
+          "domaine": "especes",
+          "option": "citoyennete-pour-toutes"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "especes",
+          "option": "exclusion"
+        },
+        {
+          "domaine": "especes",
+          "option": "servitude"
+        }
+      ],
+      "radicalisation": "une persécution d'une espèce ou un massacre de réfugiés"
+    },
+    {
+      "id": "anticorporatiste",
+      "nom": "Mouvement des mineurs",
+      "categorie": "ideologique",
+      "groupeAssocie": "mineurs-d-asteroides",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "marche-regule"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "corporatisme"
+        }
+      ],
+      "radicalisation": "un accident minier dissimulé ou une dette de bail impossible à payer"
+    },
+    {
+      "id": "transhumanisme",
+      "nom": "Transhumanistes",
+      "categorie": "ideologique",
+      "groupeAssocie": "scientifiques",
+      "veut": [
+        {
+          "domaine": "genetique",
+          "option": "libres"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "genetique",
+          "option": "interdites"
+        }
+      ],
+      "radicalisation": "une interdiction de recherche ou un procès de scientifique"
+    },
+    {
+      "id": "isolationnistes",
+      "nom": "Parti du repli",
+      "categorie": "ideologique",
+      "groupeAssocie": "isolationnistes",
+      "veut": [
+        {
+          "domaine": "expansion",
+          "option": "repli"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "expansion",
+          "option": "expansion-agressive"
+        }
+      ],
+      "radicalisation": "une guerre lointaine coûteuse"
+    },
+    {
+      "id": "expansionnistes",
+      "nom": "Parti de l'expansion",
+      "categorie": "ideologique",
+      "groupeAssocie": "amiraute",
+      "veut": [
+        {
+          "domaine": "expansion",
+          "option": "expansion-agressive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "expansion",
+          "option": "repli"
+        }
+      ],
+      "radicalisation": "une frontière menacée ou une ressource convoitée"
     }
   ]
 }

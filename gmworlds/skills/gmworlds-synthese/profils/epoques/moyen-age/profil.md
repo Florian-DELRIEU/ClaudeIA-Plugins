@@ -18,3 +18,6 @@ Une société d'ordres, de serments et de lignages : le pouvoir se partage entre
 
 ## Contenu (gmworlds 0.11.0)
 10 régimes, 14 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de -1 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Factions de cour seulement ; 7 types de mouvements (barons, parti du roi, communes, jacquerie, réforme religieuse, Église, prétendant). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

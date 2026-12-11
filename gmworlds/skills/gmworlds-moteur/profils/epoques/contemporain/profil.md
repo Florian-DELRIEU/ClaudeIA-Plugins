@@ -19,3 +19,6 @@ Des États, mais aussi des marchés, des réseaux, des milices, des multinationa
 
 ## Contenu (gmworlds 0.11.0)
 11 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 15 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +2 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Tous les modes, élections de 4 à 6 ans ; 7 types de mouvements (démocratisation, écologiste, populiste, social, libéral, séparatisme régional, religieux politique). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

@@ -146,8 +146,8 @@ def comparer_etat(fiche: dict | None, note: dict) -> dict:
     groupes = _chemin(fiche, "scene", "groupes") or []
     if groupes:
         total = sum(g.get("poids") or 0 for g in groupes)
-        if total != 100:
-            coherence.append(f"poids de la scène = {total} (attendu 100)")
+        if abs(total - 100) > 5:      # tolérance maximale de V05 : « environ 100 »
+            coherence.append(f"poids de la scène = {total} (attendu environ 100)")
         if not any(g.get("position") == "pouvoir" for g in groupes):
             coherence.append("aucun groupe au pouvoir")
     gm, gn = _guerres_moteur(fiche), _guerres_note(fn)

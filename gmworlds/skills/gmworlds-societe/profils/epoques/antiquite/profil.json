@@ -33,6 +33,15 @@
       },
       "conditions": {
         "urbanisationMin": 0.1
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -47,6 +56,14 @@
       },
       "conditions": {
         "commerce": true
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
       }
     },
     {
@@ -57,6 +74,14 @@
       ],
       "conditions": {
         "tailleMax": "petite"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
       }
     },
     {
@@ -70,6 +95,15 @@
       },
       "conditions": {
         "urbanisationMax": 0.1
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -80,6 +114,15 @@
       ],
       "loisTypiques": {
         "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -91,6 +134,15 @@
       ],
       "conditions": {
         "tailleMin": "grande"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -98,7 +150,15 @@
       "nom": "Ligue de cités",
       "legislatifs": [
         "conseil-federal"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
+      }
     },
     {
       "id": "tyrannie",
@@ -108,7 +168,16 @@
       ],
       "effets": [
         "un homme fort soutenu par le peuple contre les grands"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
     },
     {
       "id": "royaume-palatial",
@@ -118,7 +187,16 @@
       ],
       "effets": [
         "le palais redistribue grains et terres"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "satrapie",
@@ -131,7 +209,16 @@
       },
       "effets": [
         "tribut au grand roi, autonomie locale"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     }
   ],
   "lois": [
@@ -527,5 +614,179 @@
     "richesse": {
       "ajustementGroupes": -1
     }
-  }
+  },
+  "partis": {
+    "formes": [
+      "faction",
+      "clientèle"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "reforme-agraire",
+      "nom": "Mouvement agraire",
+      "categorie": "ideologique",
+      "groupeAssocie": "partisans-de-la-reforme-agraire",
+      "veut": [
+        {
+          "domaine": "terre",
+          "option": "partage-agraire"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "terre",
+          "option": "terres-aux-grands"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "terre:terres-aux-grands"
+        ]
+      },
+      "radicalisation": "s'enflamme quand les vétérans reviennent sans terre ou qu'un tribun est écarté par la force"
+    },
+    {
+      "id": "abolition-des-dettes",
+      "nom": "Mouvement des endettés",
+      "categorie": "ideologique",
+      "groupeAssocie": "plebe-urbaine",
+      "veut": [
+        {
+          "domaine": "dette",
+          "option": "remise-des-dettes-ponctuelle"
+        },
+        {
+          "domaine": "dette",
+          "option": "dette-encadree-par-la-loi"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "dette",
+          "option": "esclavage-pour-dettes"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "une disette ou une vague de saisies pour dettes"
+    },
+    {
+      "id": "revolte-d-esclaves",
+      "nom": "Révolte servile",
+      "categorie": "ideologique",
+      "groupeAssocie": "esclaves",
+      "veut": [
+        {
+          "domaine": "esclavage",
+          "option": "esclavage-aboli"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "esclavage",
+          "option": "esclavage-de-masse"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "esclavage:esclavage-de-masse"
+        ]
+      },
+      "radicalisation": "un maître cruel, une défaite de l'armée, un chef charismatique parmi les esclaves"
+    },
+    {
+      "id": "egalite-des-provinciaux",
+      "nom": "Cause des provinciaux",
+      "categorie": "culturel",
+      "groupeAssocie": "chefs-de-clans",
+      "veut": [
+        {
+          "domaine": "citoyennete-civique",
+          "option": "citoyennete-etendue-aux-provinces"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "citoyennete-civique",
+          "option": "citoyennete-de-naissance-fermee"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "une levée d'impôt sans droits en échange, un gouverneur prédateur"
+    },
+    {
+      "id": "zelotes-des-temples",
+      "nom": "Zélotes des temples",
+      "categorie": "religieux",
+      "groupeAssocie": "clerge-des-temples",
+      "veut": [
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "pluralisme"
+        },
+        {
+          "domaine": "religion",
+          "option": "separation"
+        }
+      ],
+      "radicalisation": "un sacrilège, un culte étranger protégé par le pouvoir"
+    },
+    {
+      "id": "pretorianisme",
+      "nom": "Parti des légions",
+      "categorie": "ideologique",
+      "groupeAssocie": "veterans-et-armee",
+      "veut": [
+        {
+          "domaine": "succession",
+          "option": "acclamation-par-l-armee"
+        },
+        {
+          "domaine": "armee",
+          "option": "legions-de-metier"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "armee",
+          "option": "milice-civique"
+        }
+      ],
+      "radicalisation": "une solde impayée ou un empereur jugé faible"
+    },
+    {
+      "id": "republicains-antiques",
+      "nom": "Partisans de la république",
+      "categorie": "ideologique",
+      "groupeAssocie": "optimates",
+      "veut": [
+        {
+          "domaine": "succession",
+          "option": "elective"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "succession",
+          "option": "hereditaire"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "succession:hereditaire"
+        ]
+      },
+      "radicalisation": "un souverain qui prétend à un pouvoir sans limite"
+    }
+  ]
 }

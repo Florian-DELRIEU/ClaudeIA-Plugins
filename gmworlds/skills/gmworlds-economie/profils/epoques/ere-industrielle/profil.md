@@ -18,3 +18,6 @@ Un monde qui s'accélère : usines, chemins de fer, télégraphe, presse, suffra
 
 ## Contenu (gmworlds 0.11.0)
 11 régimes, 10 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 8 domaines de lois propres à l'époque (plus ceux du socle), 22 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de +1 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Tous les modes de partis, élections tous les 4 ou 5 ans dans les régimes à suffrage ; 8 types de mouvements (républicain, légitimiste, ouvrier, agrarien, nationalisme de minorité, clérical, pacifiste, anticolonial). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

@@ -3,7 +3,7 @@
   "title": "Profil d'époque, d'univers, de genre ou extension (profil.json)",
   "x-gmworlds": {
     "type": "profil",
-    "version": "1.0"
+    "version": "1.1"
   },
   "type": "object",
   "required": [
@@ -253,6 +253,17 @@
     "regles": {
       "type": "object",
       "description": "surcharge de regles.json (même forme), ex. {\"richesse\": {\"ajustementGroupes\": 1}}"
+    },
+    "mouvements": {
+      "type": "array",
+      "description": "types de mouvements politiques (1.1) : id, nom, categorie, groupeAssocie, veut, refuse, conditions, radicalisation",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "partis": {
+      "type": "object",
+      "description": "vocabulaire et règle de regroupement des partis (1.1) : formes (liste de mots locaux), regroupement (libre ou imposee)"
     }
   },
   "$defs": {

@@ -27,6 +27,15 @@
       },
       "conditions": {
         "magieMin": "forte"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
       }
     },
     {
@@ -41,6 +50,15 @@
       },
       "conditions": {
         "dieuxActifs": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -51,6 +69,15 @@
       ],
       "conditions": {
         "cultureNonHumaine": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -58,7 +85,15 @@
       "nom": "Domaine d'un être immortel",
       "legislatifs": [
         "cour-du-maitre"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
+      }
     },
     {
       "id": "royaume-elu-par-un-artefact",
@@ -68,7 +103,16 @@
       ],
       "effets": [
         "l'artefact désigne le roi, ses gardiens l'interprètent"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "pacte-des-peuples",
@@ -78,7 +122,16 @@
       ],
       "effets": [
         "chaque peuple garde ses lois"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
+      }
     },
     {
       "id": "domaine-draconique",
@@ -88,7 +141,16 @@
       ],
       "effets": [
         "tribut au maître, terreur"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
     }
   ],
   "lois": [
@@ -379,6 +441,160 @@
     {
       "terme": "Magocratie",
       "definition": "Régime où les mages gouvernent."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "conseil de maisons",
+      "ordre",
+      "cercle"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "liberte-de-la-magie",
+      "nom": "Partisans de la magie libre",
+      "categorie": "ideologique",
+      "groupeAssocie": "alchimistes",
+      "veut": [
+        {
+          "domaine": "magie",
+          "option": "magie-libre"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "magie",
+          "option": "magie-interdite"
+        },
+        {
+          "domaine": "magie",
+          "option": "magie-privilege-des-mages"
+        }
+      ],
+      "radicalisation": "une chasse aux praticiens ou un monopole des mages"
+    },
+    {
+      "id": "chasse-aux-sorciers",
+      "nom": "Chasseurs de sorciers",
+      "categorie": "religieux",
+      "groupeAssocie": "chasseurs-de-sorcieres",
+      "veut": [
+        {
+          "domaine": "magie",
+          "option": "magie-interdite"
+        },
+        {
+          "domaine": "necromancie",
+          "option": "peine-de-mort"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "magie",
+          "option": "magie-libre"
+        }
+      ],
+      "radicalisation": "un désastre magique ou un cadavre relevé"
+    },
+    {
+      "id": "egalite-des-peuples",
+      "nom": "Cause des peuples anciens",
+      "categorie": "culturel",
+      "groupeAssocie": "peuples-anciens",
+      "veut": [
+        {
+          "domaine": "peuples",
+          "option": "egaux-en-droit"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "peuples",
+          "option": "sujets-de-seconde-classe"
+        },
+        {
+          "domaine": "peuples",
+          "option": "exclus-ou-pourchasses"
+        }
+      ],
+      "radicalisation": "un pogrom ou une expulsion"
+    },
+    {
+      "id": "ordre-des-humains",
+      "nom": "Ordre de la primauté humaine",
+      "categorie": "culturel-majoritaire",
+      "groupeAssocie": "ordres-de-chevalerie",
+      "veut": [
+        {
+          "domaine": "peuples",
+          "option": "sujets-de-seconde-classe"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "peuples",
+          "option": "egaux-en-droit"
+        }
+      ],
+      "radicalisation": "une menace non humaine ou un affront à un chevalier"
+    },
+    {
+      "id": "culte-interdit",
+      "nom": "Culte interdit",
+      "categorie": "religieux",
+      "groupeAssocie": "cultes-interdits",
+      "veut": [
+        {
+          "domaine": "necromancie",
+          "option": "licites"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "necromancie",
+          "option": "peine-de-mort"
+        }
+      ],
+      "radicalisation": "une traque, un bûcher, un signe du dieu interdit"
+    },
+    {
+      "id": "protection-des-creatures",
+      "nom": "Gardiens des créatures",
+      "categorie": "ideologique",
+      "groupeAssocie": "druides",
+      "veut": [
+        {
+          "domaine": "monstres",
+          "option": "creatures-protegees"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "monstres",
+          "option": "primes-a-la-chasse"
+        }
+      ],
+      "radicalisation": "une chasse massive ou la destruction d'un sanctuaire"
+    },
+    {
+      "id": "artefacts-libres",
+      "nom": "Chercheurs d'artefacts",
+      "categorie": "ideologique",
+      "groupeAssocie": "guildes-d-aventuriers",
+      "veut": [
+        {
+          "domaine": "artefacts",
+          "option": "artefacts-libres"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "artefacts",
+          "option": "artefacts-a-la-couronne"
+        }
+      ],
+      "radicalisation": "une saisie d'artefact par la couronne"
     }
   ]
 }

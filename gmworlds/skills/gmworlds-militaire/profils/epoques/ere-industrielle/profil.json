@@ -30,6 +30,15 @@
       ],
       "loisTypiques": {
         "suffrage": "aucun"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -41,6 +50,15 @@
       ],
       "loisTypiques": {
         "suffrage": "censitaire"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 5,
+        "elections": 5
       }
     },
     {
@@ -51,6 +69,15 @@
       ],
       "loisTypiques": {
         "suffrage": "masculin"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 4
       }
     },
     {
@@ -61,6 +88,15 @@
       ],
       "loisTypiques": {
         "suffrage": "masculin"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 6,
+        "elections": 4
       }
     },
     {
@@ -71,6 +107,15 @@
       ],
       "loisTypiques": {
         "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -81,6 +126,15 @@
       ],
       "loisTypiques": {
         "suffrage": "aucun"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -91,6 +145,16 @@
       ],
       "conditions": {
         "vassal": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -106,7 +170,16 @@
       "effets": [
         "le souverain règne, le cabinet gouverne",
         "le chef du cabinet sort de la majorité"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 6,
+        "elections": 5
+      }
     },
     {
       "id": "empire-autoritaire",
@@ -122,7 +195,17 @@
       "effets": [
         "plébiscites et chambre sans initiative",
         "candidatures officielles"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "oligarchie-marchande",
@@ -139,7 +222,16 @@
       },
       "effets": [
         "quelques familles de banque et de négoce tiennent les sièges"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "restreint",
+        "max": 4,
+        "elections": 3
+      }
     },
     {
       "id": "commune-revolutionnaire",
@@ -156,7 +248,17 @@
       },
       "effets": [
         "pouvoir fragile, armée hostile"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "unique",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": 1
+      }
     }
   ],
   "lois": [
@@ -659,5 +761,204 @@
     "richesse": {
       "ajustementGroupes": 1
     }
-  }
+  },
+  "partis": {
+    "formes": [
+      "parti",
+      "ligue",
+      "club"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "republicain",
+      "nom": "Cercles républicains",
+      "categorie": "ideologique",
+      "groupeAssocie": "intellectuels",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        },
+        {
+          "domaine": "presse",
+          "option": "liberte-de-la-presse"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "suffrage",
+          "option": "aucun"
+        },
+        {
+          "domaine": "suffrage",
+          "option": "censitaire"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "moyenne"
+      },
+      "radicalisation": "une fraude électorale, un journal saisi, une répression d'étudiants"
+    },
+    {
+      "id": "legitimistes",
+      "nom": "Légitimistes et conservateurs",
+      "categorie": "ideologique",
+      "groupeAssocie": "conservateurs",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "censitaire"
+        },
+        {
+          "domaine": "education",
+          "option": "ecoles-religieuses"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "radicalisation": "un élargissement du suffrage ou une loi contre l'Église"
+    },
+    {
+      "id": "ouvrier",
+      "nom": "Mouvement ouvrier",
+      "categorie": "ideologique",
+      "groupeAssocie": "ouvriers-et-syndicats",
+      "veut": [
+        {
+          "domaine": "travail",
+          "option": "syndicats-legaux"
+        },
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "travail",
+          "option": "aucune-protection"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "une grève réprimée, une baisse des salaires, un accident industriel"
+    },
+    {
+      "id": "agrarien",
+      "nom": "Ligue agrarienne",
+      "categorie": "ideologique",
+      "groupeAssocie": "paysannerie",
+      "veut": [
+        {
+          "domaine": "commerce",
+          "option": "protectionnisme"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "commerce",
+          "option": "libre-echange"
+        }
+      ],
+      "radicalisation": "une chute des prix du grain due aux importations"
+    },
+    {
+      "id": "nationalisme-de-minorite",
+      "nom": "Nationalistes de minorité",
+      "categorie": "culturel",
+      "groupeAssocie": "minorites",
+      "veut": [
+        {
+          "domaine": "citoyennete",
+          "option": "egalite-culturelle"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "citoyennete",
+          "option": "culture-exclusive"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "l'interdiction d'une langue ou d'une école, une répression ciblée"
+    },
+    {
+      "id": "clerical",
+      "nom": "Mouvement clérical",
+      "categorie": "religieux",
+      "groupeAssocie": "ultramontains",
+      "veut": [
+        {
+          "domaine": "education",
+          "option": "ecoles-religieuses"
+        },
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "separation"
+        },
+        {
+          "domaine": "education",
+          "option": "ecole-publique-obligatoire"
+        }
+      ],
+      "radicalisation": "une loi laïque ou la fermeture d'écoles religieuses"
+    },
+    {
+      "id": "pacifistes",
+      "nom": "Ligue pour la paix",
+      "categorie": "ideologique",
+      "groupeAssocie": "pacifistes",
+      "veut": [
+        {
+          "domaine": "armee",
+          "option": "armee-de-metier"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "armee",
+          "option": "service-universel"
+        }
+      ],
+      "radicalisation": "une crise diplomatique ou une loi de conscription"
+    },
+    {
+      "id": "anticolonial",
+      "nom": "Ligue anticoloniale",
+      "categorie": "ideologique",
+      "groupeAssocie": "reformateurs-sociaux",
+      "veut": [
+        {
+          "domaine": "colonies",
+          "option": "aucune"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "colonies",
+          "option": "empire-colonial"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "colonies:empire-colonial"
+        ]
+      },
+      "radicalisation": "un massacre colonial ou un scandale de travail forcé"
+    }
+  ]
 }

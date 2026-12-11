@@ -195,6 +195,15 @@
       "loisTypiques": {
         "dime": "exactis-tertius",
         "credo": "credo-religion-d-etat"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
       }
     },
     {
@@ -211,6 +220,15 @@
         "classesMonde": [
           "monde-forge"
         ]
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -226,6 +244,15 @@
         "classesMonde": [
           "monde-sanctuaire"
         ]
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -236,6 +263,15 @@
       ],
       "loisTypiques": {
         "allegeance-chevaliers": "questor-imperialis"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -252,6 +288,15 @@
       },
       "conditions": {
         "horsImperiumOuMarges": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -265,6 +310,15 @@
       },
       "conditions": {
         "enGuerre": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -279,6 +333,15 @@
       "loisTypiques": {
         "dime": "dime-refusee",
         "credo": "credo-proscrit"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -292,6 +355,15 @@
       ],
       "loisTypiques": {
         "credo": "credo-de-facade"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -303,6 +375,15 @@
       "loisTypiques": {
         "credo": "credo-proscrit",
         "dime": "dime-refusee"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -313,6 +394,15 @@
       ],
       "conditions": {
         "cultureNonHumaine": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     }
   ],
@@ -825,6 +915,179 @@
     {
       "terme": "Gouverneur planétaire",
       "definition": "Souverain d'un monde impérial, libre chez lui tant que la dîme est payée."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "ordre",
+      "faction",
+      "conclave"
+    ],
+    "regroupement": "imposee"
+  },
+  "mouvements": [
+    {
+      "id": "zele-du-credo",
+      "nom": "Zélotes du Credo",
+      "categorie": "religieux",
+      "groupeAssocie": "zelotes-du-credo",
+      "veut": [
+        {
+          "domaine": "credo",
+          "option": "credo-theocratique"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "credo",
+          "option": "credo-syncretique"
+        },
+        {
+          "domaine": "credo",
+          "option": "credo-proscrit"
+        }
+      ],
+      "radicalisation": "une hérésie découverte ou une prédication enflammée"
+    },
+    {
+      "id": "traque-des-psykers",
+      "nom": "Purificateurs",
+      "categorie": "religieux",
+      "groupeAssocie": "inquisition",
+      "veut": [
+        {
+          "domaine": "psykers",
+          "option": "traque-des-psykers"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "psykers",
+          "option": "psykers-caches"
+        }
+      ],
+      "radicalisation": "une manifestation psychique ou un démon"
+    },
+    {
+      "id": "revolte-de-la-ruche",
+      "nom": "Révolte des sous-ruches",
+      "categorie": "ideologique",
+      "groupeAssocie": "gangs-du-sous-ruche",
+      "veut": [
+        {
+          "domaine": "dime",
+          "option": "aptus-non"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "dime",
+          "option": "exactis-extremis"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "une dîme exorbitante ou une pénurie dans les bas-fonds"
+    },
+    {
+      "id": "secession",
+      "nom": "Mouvement sécessionniste",
+      "categorie": "culturel",
+      "groupeAssocie": "separatistes",
+      "veut": [
+        {
+          "domaine": "dime",
+          "option": "dime-refusee"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "credo",
+          "option": "credo-religion-d-etat"
+        }
+      ],
+      "radicalisation": "un gouverneur impopulaire, un refus de renfort"
+    },
+    {
+      "id": "culte-genestealer",
+      "nom": "Culte genestealer",
+      "categorie": "religieux",
+      "groupeAssocie": "cultes-genestealers",
+      "veut": [
+        {
+          "domaine": "psykers",
+          "option": "psykers-caches"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "psykers",
+          "option": "traque-des-psykers"
+        }
+      ],
+      "radicalisation": "une traque, un patriarche qui appelle l'éveil"
+    },
+    {
+      "id": "corruption-du-chaos",
+      "nom": "Cultes de la ruine",
+      "categorie": "religieux",
+      "groupeAssocie": "cultes-du-chaos",
+      "veut": [
+        {
+          "domaine": "technologie",
+          "option": "techno-heretique"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "technologie",
+          "option": "techno-mecanicus"
+        }
+      ],
+      "radicalisation": "un portail, un artefact corrupteur, un gouverneur tombé"
+    },
+    {
+      "id": "orthodoxie-mecanicus",
+      "nom": "Orthodoxie du Mécanicus",
+      "categorie": "religieux",
+      "groupeAssocie": "adeptus-mechanicus",
+      "veut": [
+        {
+          "domaine": "technologie",
+          "option": "techno-mecanicus"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "technologie",
+          "option": "techno-locale"
+        },
+        {
+          "domaine": "technologie",
+          "option": "techno-heretique"
+        }
+      ],
+      "radicalisation": "une innovation hérétique ou un transfert de technologie refusé"
+    },
+    {
+      "id": "libre-commerce-imperial",
+      "nom": "Ligue des libres marchands",
+      "categorie": "ideologique",
+      "groupeAssocie": "libres-marchands",
+      "veut": [
+        {
+          "domaine": "fondation",
+          "option": "exemption"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "fondation",
+          "option": "dime-militaire"
+        }
+      ],
+      "radicalisation": "une dîme militaire qui touche les convois"
     }
   ]
 }

@@ -21,6 +21,8 @@ SOURCES = {
     "identite": ["carte", "jugement"],
     "politique": "jugement",
     "scene": "jugement",
+    "partis": "jugement",
+    "mouvements": "jugement",
     "societe": ["carte", "jugement"],
     "economie": "jugement",
     "finances": ["carte", "regle"],

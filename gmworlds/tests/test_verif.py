@@ -186,11 +186,11 @@ class UnTestParRegle(BaseVerif):
 class Dependances(unittest.TestCase):
     def test_regime_refait_exactement(self):
         ids = [d["id"] for d in dependances.a_refaire("politique.regime")]
-        self.assertEqual(ids, ["societe", "militaire", "scene", "personnages", "synthese"])
+        self.assertEqual(ids, ["societe", "militaire", "scene", "partis", "personnages", "synthese"])
 
     def test_selecteur_ignore(self):
         self.assertEqual([d["id"] for d in dependances.a_refaire("scene.groupes[nom=Armée].poids")],
-                         ["personnages", "synthese"])
+                         ["partis", "personnages", "synthese"])
 
     def test_diplomatie_non_touchee_par_le_regime(self):
         self.assertNotIn("diplomatie", [d["id"] for d in dependances.a_refaire("politique")])

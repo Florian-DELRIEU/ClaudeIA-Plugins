@@ -31,6 +31,15 @@
       ],
       "loisTypiques": {
         "succession": "primogeniture"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -38,7 +47,16 @@
       "nom": "Principauté",
       "legislatifs": [
         "conseil-du-prince"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "republique-marchande",
@@ -53,6 +71,14 @@
       "conditions": {
         "commerce": true,
         "urbanisationMin": 0.2
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
       }
     },
     {
@@ -64,6 +90,15 @@
       ],
       "loisTypiques": {
         "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -77,6 +112,15 @@
       },
       "conditions": {
         "urbanisationMax": 0.08
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
       }
     },
     {
@@ -91,6 +135,14 @@
       },
       "conditions": {
         "tailleMin": "grande"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -101,6 +153,14 @@
       ],
       "conditions": {
         "urbanisationMin": 0.2
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
       }
     },
     {
@@ -111,7 +171,16 @@
       ],
       "effets": [
         "roi enfant, barons qui se disputent la tutelle"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
     },
     {
       "id": "ordre-militaire",
@@ -121,7 +190,16 @@
       ],
       "effets": [
         "frères-chevaliers, croisade permanente"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
     },
     {
       "id": "fief-vassal",
@@ -134,7 +212,16 @@
       },
       "effets": [
         "service d'ost et aide au suzerain"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
     }
   ],
   "lois": [
@@ -575,5 +662,176 @@
     "richesse": {
       "ajustementGroupes": -1
     }
-  }
+  },
+  "partis": {
+    "formes": [
+      "faction de cour",
+      "ligue",
+      "ordre"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "autonomie-des-barons",
+      "nom": "Ligue des barons",
+      "categorie": "ideologique",
+      "groupeAssocie": "haute-noblesse",
+      "veut": [
+        {
+          "domaine": "vassalite",
+          "option": "vassaux-quasi-independants"
+        },
+        {
+          "domaine": "justice-seigneuriale",
+          "option": "haute-justice-aux-seigneurs"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "vassalite",
+          "option": "couronne-centralisee"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "vassalite:couronne-centralisee"
+        ]
+      },
+      "radicalisation": "un souverain qui empiète sur les droits de justice ou lève un impôt sans consentement"
+    },
+    {
+      "id": "centralisateurs-du-roi",
+      "nom": "Parti du roi",
+      "categorie": "ideologique",
+      "groupeAssocie": "juristes-du-roi",
+      "veut": [
+        {
+          "domaine": "vassalite",
+          "option": "couronne-centralisee"
+        },
+        {
+          "domaine": "justice-seigneuriale",
+          "option": "justice-royale-unique"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "justice-seigneuriale",
+          "option": "haute-justice-aux-seigneurs"
+        }
+      ],
+      "radicalisation": "la résistance armée des grands vassaux"
+    },
+    {
+      "id": "communes-libres",
+      "nom": "Mouvement communal",
+      "categorie": "ideologique",
+      "groupeAssocie": "bourgeoisie-des-villes",
+      "veut": [
+        {
+          "domaine": "chartes",
+          "option": "communes-autonomes"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "chartes",
+          "option": "villes-soumises-au-seigneur"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "moyenne"
+      },
+      "radicalisation": "un seigneur qui révoque une charte ou lève une taille arbitraire"
+    },
+    {
+      "id": "jacquerie",
+      "nom": "Révolte paysanne",
+      "categorie": "ideologique",
+      "groupeAssocie": "paysannerie",
+      "veut": [
+        {
+          "domaine": "servage",
+          "option": "paysans-libres"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "servage",
+          "option": "servage"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "servage:servage"
+        ]
+      },
+      "radicalisation": "famine, corvées accrues, passage de troupes"
+    },
+    {
+      "id": "reforme-religieuse",
+      "nom": "Réforme religieuse",
+      "categorie": "religieux",
+      "groupeAssocie": "parti-de-la-reforme-religieuse",
+      "veut": [
+        {
+          "domaine": "investiture",
+          "option": "par-le-souverain"
+        },
+        {
+          "domaine": "religion",
+          "option": "pluralisme"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "investiture",
+          "option": "par-l-eglise"
+        }
+      ],
+      "radicalisation": "un scandale du clergé ou la condamnation d'un prédicateur"
+    },
+    {
+      "id": "primaute-de-l-eglise",
+      "nom": "Parti de l'Église",
+      "categorie": "religieux",
+      "groupeAssocie": "clerge",
+      "veut": [
+        {
+          "domaine": "investiture",
+          "option": "par-l-eglise"
+        },
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "investiture",
+          "option": "par-le-souverain"
+        }
+      ],
+      "radicalisation": "une investiture imposée par le souverain"
+    },
+    {
+      "id": "pretendant",
+      "nom": "Cause d'un prétendant",
+      "categorie": "ideologique",
+      "groupeAssocie": "partisans-d-un-pretendant",
+      "veut": [
+        {
+          "domaine": "succession",
+          "option": "elective"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "succession",
+          "option": "primogeniture"
+        }
+      ],
+      "radicalisation": "la mort ou la défaite du souverain, une succession contestée"
+    }
+  ]
 }

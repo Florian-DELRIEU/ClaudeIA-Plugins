@@ -119,7 +119,7 @@ class Ecriture(unittest.TestCase):
             c = gmw_section.ecrire(m, "24", "politique", POLITIQUE)
             self.assertEqual(c["erreurs"], [])
             self.assertEqual(io.lire_json(m.etat(24, "Mshiris"))["politique"]["regime"], "Régence")
-            self.assertEqual(c["a_refaire"], ["societe", "militaire", "scene", "personnages", "synthese"])
+            self.assertEqual(c["a_refaire"], ["societe", "militaire", "scene", "partis", "personnages", "synthese"])
 
     def test_ligne_de_commande(self):
         with tempfile.TemporaryDirectory() as d:

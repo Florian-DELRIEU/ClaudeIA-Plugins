@@ -66,5 +66,9 @@
     "lienNature": ["Famille", "Dynastie", "Politique", "Financière", "Militaire", "Religieuse", "Personnelle", "Autre"],
     "lienAffinite": ["Inimitié", "Rivalité", "Méfiance", "Neutre", "Estime", "Confiance"],
     "lienEmprise": ["Aucune", "Influence", "Emprise"]
+  },
+  "partis": {
+    "formes": ["parti"],
+    "regroupement": "libre"
   }
 }

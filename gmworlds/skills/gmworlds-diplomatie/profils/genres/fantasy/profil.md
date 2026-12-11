@@ -21,3 +21,6 @@ Le merveilleux est un fait politique : qui contrôle la magie, les dieux ou les 
 - Le mage tout-puissant qui règle tout seul
 - La magie sans coût ni contrôle social
 - Le Seigneur des ténèbres unique qui explique toutes les tensions
+
+## Partis et mouvements (gmworlds 0.12.0)
+Conseils de maisons, ordres et cercles ; 7 types de mouvements (magie libre, chasseurs de sorciers, peuples anciens, primauté humaine, culte interdit, gardiens des créatures, artefacts libres). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

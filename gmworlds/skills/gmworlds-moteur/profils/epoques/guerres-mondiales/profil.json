@@ -30,6 +30,15 @@
       ],
       "loisTypiques": {
         "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 10,
+        "elections": 4
       }
     },
     {
@@ -40,6 +49,15 @@
       ],
       "loisTypiques": {
         "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 6,
+        "elections": 5
       }
     },
     {
@@ -51,6 +69,15 @@
       "loisTypiques": {
         "suffrage": "aucun",
         "presse": "propagande-d-etat"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
       }
     },
     {
@@ -62,6 +89,14 @@
       ],
       "loisTypiques": {
         "economie": "economie-planifiee"
+      },
+      "partis": {
+        "modes": [
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": 5
       }
     },
     {
@@ -69,14 +104,33 @@
       "nom": "Dictature militaire",
       "legislatifs": [
         "junte"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
+      }
     },
     {
       "id": "monarchie-autoritaire",
       "nom": "Monarchie autoritaire",
       "legislatifs": [
         "conseil-de-la-couronne"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
     },
     {
       "id": "gouvernement-d-occupation",
@@ -86,6 +140,16 @@
       ],
       "conditions": {
         "occupe": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
       }
     },
     {
@@ -99,7 +163,16 @@
       },
       "effets": [
         "coalition de gauche fragile"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 6,
+        "elections": 4
+      }
     },
     {
       "id": "regime-collaborateur",
@@ -112,7 +185,16 @@
       },
       "effets": [
         "souveraineté rognée par l'occupant"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
     },
     {
       "id": "union-sacree",
@@ -122,7 +204,16 @@
       ],
       "effets": [
         "partis rassemblés pour la guerre, élections suspendues"
-      ]
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "restreint",
+        "max": 6,
+        "elections": null
+      }
     }
   ],
   "lois": [
@@ -508,5 +599,173 @@
     "richesse": {
       "ajustementGroupes": 1
     }
-  }
+  },
+  "partis": {
+    "formes": [
+      "parti",
+      "front",
+      "ligue"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "fasciste",
+      "nom": "Mouvement fasciste",
+      "categorie": "ideologique",
+      "groupeAssocie": "fascistes",
+      "veut": [
+        {
+          "domaine": "mobilisation",
+          "option": "mobilisation-totale"
+        },
+        {
+          "domaine": "presse",
+          "option": "propagande-d-etat"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "presse",
+          "option": "liberte-de-la-presse"
+        }
+      ],
+      "radicalisation": "une défaite jugée humiliante, une crise économique, la peur du communisme"
+    },
+    {
+      "id": "communiste",
+      "nom": "Mouvement communiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "communistes",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "economie-planifiee"
+        },
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "economie-civile"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "le chômage, une grève brisée, l'exemple d'une révolution voisine"
+    },
+    {
+      "id": "democrate",
+      "nom": "Défenseurs de la démocratie",
+      "categorie": "ideologique",
+      "groupeAssocie": "democrates",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        },
+        {
+          "domaine": "presse",
+          "option": "liberte-de-la-presse"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "police",
+          "option": "terreur"
+        }
+      ],
+      "radicalisation": "la suspension des libertés ou la dissolution d'un parti"
+    },
+    {
+      "id": "pacifistes-de-guerre",
+      "nom": "Mouvement pacifiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "pacifistes",
+      "veut": [
+        {
+          "domaine": "mobilisation",
+          "option": "volontaires"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "mobilisation",
+          "option": "mobilisation-totale"
+        }
+      ],
+      "radicalisation": "des pertes massives ou un rationnement accru"
+    },
+    {
+      "id": "monarchistes",
+      "nom": "Monarchistes",
+      "categorie": "ideologique",
+      "groupeAssocie": "monarchistes",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "masculin"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "radicalisation": "une crise de légitimité du régime en place"
+    },
+    {
+      "id": "resistance",
+      "nom": "Résistance",
+      "categorie": "ideologique",
+      "groupeAssocie": "resistance",
+      "veut": [
+        {
+          "domaine": "police",
+          "option": "aucune"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "police",
+          "option": "terreur"
+        },
+        {
+          "domaine": "minorites",
+          "option": "persecution"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "police:terreur"
+        ]
+      },
+      "radicalisation": "des représailles, des déportations, une occupation étrangère"
+    },
+    {
+      "id": "nationalisme-des-minorites",
+      "nom": "Nationalistes des minorités",
+      "categorie": "culturel",
+      "veut": [
+        {
+          "domaine": "minorites",
+          "option": "egalite-des-droits"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "minorites",
+          "option": "lois-d-exception"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "des lois d'exception ou une persécution ouverte"
+    }
+  ]
 }

@@ -18,3 +18,6 @@ Un monde où la frontière est autant une loyauté qu'une ligne sur la carte. Le
 
 ## Contenu (gmworlds 0.11.0)
 10 régimes, 11 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 6 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire` ; nombre de groupes d'une scène ajusté de -1 (`regles.richesse`).
+
+## Partis et mouvements (gmworlds 0.12.0)
+Factions de cour seulement (aucun mode restreint ni libre) ; 7 types de mouvements (réforme agraire, endettés, révolte servile, provinciaux, zélotes, légions, républicains). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

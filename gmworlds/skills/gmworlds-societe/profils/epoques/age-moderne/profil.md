@@ -18,3 +18,6 @@ Des couronnes qui s'arrachent des prérogatives aux assemblées, des compagnies 
 
 ## Contenu (gmworlds 0.11.0)
 9 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 8 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire`.
+
+## Partis et mouvements (gmworlds 0.12.0)
+Factions et partis restreints possibles ; 7 types de mouvements (absolutistes, parlementaires, frondeurs, libre commerce, réformés, dévots, Lumières). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.

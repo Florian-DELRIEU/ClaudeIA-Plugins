@@ -88,7 +88,7 @@ def classe_part(part: float, premier: bool, regles: dict) -> str:
 def richesse(population: float | None, regles: dict) -> dict:
     """Repères de richesse selon la population (palier de `regles.json` › `richesse`).
 
-    Rend {palier, groupesMin, groupesMax, atoutsMin, fragilitesMin, groupesIdeologiquesMin}.
+    Rend {palier, groupesMin, groupesMax, atoutsMin, fragilitesMin, groupesIdeologiquesMin, mouvementsMin, mouvementsMax}.
     `ajustementGroupes` (profil, extension) décale la fourchette de groupes, jamais sous 3.
     Sans clé `richesse` (anciennes règles) : dictionnaire vide, aucun repère.
     """
@@ -104,9 +104,56 @@ def richesse(population: float | None, regles: dict) -> dict:
     ajust = int(r.get("ajustementGroupes", 0) or 0)
     gmin = max(3, int(palier["groupesMin"]) + ajust)
     gmax = max(gmin, int(palier["groupesMax"]) + ajust)
+    ajust_m = int(r.get("ajustementMouvements", 0) or 0)
+    mmin = max(0, int(palier.get("mouvementsMin", 0)) + ajust_m)
+    mmax = max(mmin, int(palier.get("mouvementsMax", 0)) + ajust_m)
     return {"palier": palier.get("nom", ""), "groupesMin": gmin, "groupesMax": gmax,
             "atoutsMin": int(palier.get("atoutsMin", 0)), "fragilitesMin": int(palier.get("fragilitesMin", 0)),
-            "groupesIdeologiquesMin": int(r.get("groupesIdeologiquesMin", 0))}
+            "groupesIdeologiquesMin": int(r.get("groupesIdeologiquesMin", 0)),
+            "mouvementsMin": mmin, "mouvementsMax": mmax}
+
+
+# --- Niveaux d'influence et somme des poids ------------------------------------------------------
+
+def niveaux(regles: dict) -> list[dict]:
+    """Niveaux d'influence de `regles.json` › `scene.niveaux`, du plus fort au plus faible."""
+    liste = ((regles.get("scene") or {}).get("niveaux") or {}).get("liste") or []
+    return sorted(liste, key=lambda n: -float(n.get("poidsMin", 0)))
+
+
+def niveau_du_poids(poids: float, regles: dict) -> str | None:
+    """Id du niveau d'influence d'un poids (dernier niveau dont `poidsMin` est atteint), ou None sans niveaux."""
+    for n in niveaux(regles):
+        if float(poids) >= float(n.get("poidsMin", 0)):
+            return n["id"]
+    return None
+
+
+def fourchette_du_niveau(niveau: str, regles: dict) -> tuple[float, float | None] | None:
+    """(poids minimal inclus, poids maximal exclu ou None) d'un niveau, ou None s'il est inconnu."""
+    liste = niveaux(regles)
+    for i, n in enumerate(liste):
+        if n["id"] == niveau:
+            haut = float(liste[i - 1]["poidsMin"]) if i > 0 else None
+            return float(n["poidsMin"]), haut
+    return None
+
+
+def tolerance_somme(groupes: list[dict], regles: dict) -> float:
+    """Tolérance sur le total des poids : base, plus un point par groupe infime, au plus `toleranceMax`."""
+    s = regles["scene"]
+    infimes = sum(1 for g in groupes if niveau_du_poids(g.get("poids", 0), regles) == "infime")
+    base = float(s["tolerance"])
+    if "toleranceParInfime" not in s:
+        return base
+    return min(base + infimes * float(s["toleranceParInfime"]), float(s.get("toleranceMax", 5)))
+
+
+def groupes_comptes(groupes: list[dict], regles: dict) -> list[dict]:
+    """Groupes qui comptent dans le nombre attendu selon la taille de l'État (les infimes en sont exclus)."""
+    exclus = {n["id"] for n in niveaux(regles)} - set(
+        ((regles.get("scene") or {}).get("niveaux") or {}).get("comptesDansLeNombreDeGroupes") or [])
+    return [g for g in groupes if niveau_du_poids(g.get("poids", 0), regles) not in exclus]
 
 
 # --- Comparaison de chiffres ---------------------------------------------------------------------

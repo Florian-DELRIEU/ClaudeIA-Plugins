@@ -5,7 +5,7 @@
     "description": "Couche de chaque section (format-moteur.md, §4). Structure : changée seulement avec l'accord de Florian (propositions.md) hors création ; dynamique : glissements limités ; conjoncture et evenements : recalculés librement. Section absente : structure.",
     "identite": "structure", "politique": "structure", "societe": "structure", "economie": "structure",
     "culture": "structure", "militaire": "structure", "personnages": "structure",
-    "scene": "dynamique",
+    "scene": "dynamique", "partis": "dynamique", "mouvements": "dynamique",
     "finances": "conjoncture", "forces": "conjoncture", "diplomatie": "conjoncture", "synthese": "conjoncture",
     "evenements": "evenements"
   },
@@ -17,7 +17,8 @@
     {"id": "militaire", "nom": "militaire", "skill": "gmworlds-militaire", "ordre": 50, "sections": ["militaire", "forces"], "depend": ["faits", "politique.regime", "politique.lois"]},
     {"id": "diplomatie", "nom": "diplomatie", "skill": "gmworlds-diplomatie", "ordre": 60, "sections": ["diplomatie"], "depend": ["faits", "banque"]},
     {"id": "scene", "nom": "scène politique", "skill": "gmworlds-politique", "ordre": 70, "sections": ["scene"], "depend": ["politique", "societe", "economie", "militaire", "diplomatie"]},
-    {"id": "personnages", "nom": "personnages", "skill": "gmworlds-personnages", "ordre": 80, "sections": ["personnages"], "depend": ["banque", "politique.regime", "politique.souverain", "politique.gouvernement", "scene"]},
-    {"id": "synthese", "nom": "synthèse", "skill": "gmworlds-synthese", "ordre": 90, "sections": ["synthese", "evenements"], "depend": ["faits", "politique", "economie", "finances", "societe", "culture", "militaire", "forces", "diplomatie", "scene", "personnages"]}
+    {"id": "partis", "nom": "partis et mouvements", "skill": "gmworlds-politique", "ordre": 72, "sections": ["partis", "mouvements"], "depend": ["scene", "politique.lois", "societe", "culture", "diplomatie"]},
+    {"id": "personnages", "nom": "personnages", "skill": "gmworlds-personnages", "ordre": 80, "sections": ["personnages"], "depend": ["banque", "politique.regime", "politique.souverain", "politique.gouvernement", "scene", "partis", "mouvements"]},
+    {"id": "synthese", "nom": "synthèse", "skill": "gmworlds-synthese", "ordre": 90, "sections": ["synthese", "evenements"], "depend": ["faits", "politique", "economie", "finances", "societe", "culture", "militaire", "forces", "diplomatie", "scene", "personnages", "partis", "mouvements"]}
   ]
 }

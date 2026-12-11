@@ -45,7 +45,7 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
 - **Provenance** : chaque section porte `meta` : `source` (une valeur ou une liste de valeurs parmi `carte`, `regle`, `jugement`, `lore`, `banque`, `correction`), `generation` (entier ≥ 1), `note` facultative.
 - **Extensibilité (D17)** : les listes (lois, groupes, strates, secteurs…) acceptent toute valeur définie dans le profil résolu ; chaque section et chaque élément acceptent un objet libre `autres`. Un lecteur affiche les entrées qu'il ne connaît pas de façon générique (libellé + valeur), sans les ignorer ni planter.
 
-## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.1`)
+## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.2`)
 
 Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections facultatives (une fiche en cours de génération est valide) ; `autres`.
 
@@ -53,7 +53,9 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 |---|---|---|---|
 | `identite` | Structure | carte + jugement | `nom`, `nomComplet`, `forme`, `capitale {id, nom*}`, `population {totale*, urbaine, rurale}`, `villes`, `cultureDominante {id, nom*, part}`, `religionDominante {id, nom*, part}` |
 | `politique` | Structure | jugement | `regime`, `regimeId`, `souverain`, `gouvernement`, `legislatif {organe*, id, designation, role}`, `organes [{id, nom*, nature*, composition, designation, role*}]`, `processusLegislatif`, `glossaire [{terme*, definition*}]`, `lois [{domaine*, option, regime*, consequence}]` |
-| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, chef, leviers, revendications [texte], orientation*, poids*, tendance*, position*, libellePosition}]` |
+| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, chef, leviers, revendications [texte], orientation*, poids*, tendance*, position*, libellePosition, niveau, approbation, raison}]` : `niveau` (influence), `approbation` (7 noms) et `raison` sont facultatifs (1.2) |
+| `partis` | Dynamique | jugement | `modePartis*`, `electionsAns` (entier, ou `null` : aucune élection), `partis*` `[{id*, nom*, forme*, groupes*` (ids de groupes de `scene`)`, plateforme, chef, position*, libellePosition, niveau}]` (1.2) |
+| `mouvements` | Dynamique | jugement | `mouvements*` `[{id, nom*, type*` (id d'un type du profil)`, categorie*, porteurs, chef, leviers, orientation*, demandes [{domaine*, option*}], soutien*` (% de la population)`, radicalisme*, tendance*, position, libellePosition, pressions [{groupe*, effet*, intensite*, pourquoi}]}]` (1.2) |
 | `societe` | Structure | carte + jugement | `synthese`, `urbanisation`, `tensions [texte]`, `strates [{id, nom*, part, tendance, note, conditions}]`, `cultures [{id, nom*, part, statut*}]`, `religions [{id, nom*, part, statut*}]` |
 | `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, acteurs, tendance}]`, `atoutDurable`, `ressources [texte]`, `echanges`, `infrastructures` |
 | `finances` | Conjoncture | carte + règle | `recettes`, `rangRecettes`, `solde`, `rangSolde`, `corruptionPct`, `detourne`, `taxeVentes`, `capitation`, `depenses [{poste*, montant*, part}]`, `dette {texte*, source*}` |
@@ -71,10 +73,14 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 
 - `scene.groupes[].position` : `pouvoir`, `opposition`, `reprimee`, `toleree` (mêmes clés que `notes_etat.py` d'Azgaars).
 - `scene.groupes[].type` : `milieu`, `ideologique`.
+- `scene.groupes[].niveau` : `dominant`, `puissant`, `influent`, `marginal`, `infime` (seuils de poids dans `regles.json` › `scene.niveaux` : 40, 20, 5, 1, 0). Absent : déduit du poids. S'il est écrit, le poids doit tomber dans sa fourchette (V05).
+- `scene.groupes[].approbation` : `radical`, `hostile`, `mecontent`, `neutre`, `satisfait`, `favorable`, `loyal` (les trois premiers contre le pouvoir en place, les trois derniers pour). Jamais de valeur chiffrée dans la fiche ; `raison` dit en une phrase la loi ou le fait.
+- `partis.modePartis` : `interdits`, `unique`, `factions-tolerees`, `restreint`, `libre` ; il doit figurer dans `regimes[].partis.modes` du profil. `partis.partis[].position` : mêmes clés que `scene.groupes[].position`, la même pour tous les groupes d'un parti. Un parti n'a pas de poids : c'est la somme des poids de ses groupes (jamais saisie), et son niveau suit les mêmes seuils.
+- `mouvements.mouvements[].categorie` : `ideologique`, `pan-national`, `culturel`, `culturel-majoritaire`, `religieux`. `radicalisme` : `passif`, `agitateur`, `protestataire`, `emeutier`. `pressions[].effet` : `renforce`, `affaiblit`, `radicalise`, `divise`, `ralliement` ; `intensite` de 1 à 3. Un mouvement est hors du total de poids de `scene` : son poids est son `soutien`.
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V18 de `references/regles.md`).
+Les règles de cohérence (poids de la scène qui totalisent environ 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V18 (V19 à V25, partis et mouvements : gmworlds 0.13.0) de `references/regles.md`).
 
 ### Exemple (extrait)
 
@@ -137,7 +143,10 @@ L'exemple complet est `tests/exemples/24-mshiris.json`.
 
 ## 7. Profil — `profil.json` (`gmworlds-profil/1.0`)
 
-Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univers`, `genre`, `extension`, `monde`), `nom` ; puis `herite`, `inspiration`, `technologie {niveau, effets}`, `vocabulaire`, `regimes`, `legislatifs [{id, nom, nature, composition, designation, role}]`, `glossaire [{terme, definition}]`, `lois [{domaine, libelle, options}]`, `groupes`, `strates`, `secteurs`, `recrutement`, `echelles`, `regles` (surcharge de `regles.json`), `retirer`.
+Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univers`, `genre`, `extension`, `monde`), `nom` ; puis `herite`, `inspiration`, `technologie {niveau, effets}`, `vocabulaire`, `regimes`, `legislatifs [{id, nom, nature, composition, designation, role}]`, `glossaire [{terme, definition}]`, `lois [{domaine, libelle, options}]`, `groupes`, `strates`, `secteurs`, `recrutement`, `echelles`, `regles` (surcharge de `regles.json`), `retirer` ; depuis le format 1.1 : `partis`, `mouvements`.
+- **Partis d'un régime** (`regimes[].partis`) : `modes` (modes admis parmi `interdits`, `unique`, `factions-tolerees`, `restreint`, `libre`), `defaut` (mode le plus courant, dans `modes`), `max` (nombre maximal de partis ; 0 : aucun ; absent : pas de plafond ; `unique` vaut 1), `elections` (périodicité en années, ou `null` : aucune). Le moteur choisit le mode par jugement dans cette liste ; la loi de suffrage ne fait que le moduler (sans suffrage, pas plus que des factions).
+- **`partis`** (vocabulaire) : `formes` (mots locaux : parti, faction de cour, ordre, ligue, clan…, listes unies à l'empilement) et `regroupement` (`libre`, ou `imposee` quand la loi fixe les regroupements).
+- **`mouvements`** (types) : `[{id, nom, categorie, groupeAssocie` (id d'un groupe du profil)`, veut [{domaine, option}], refuse [{domaine, option}], conditions, radicalisation}]` ; `veut` et `refuse` citent des domaines et options de loi du profil résolu.
 
 - Élément (régime, groupe, option…) : `id`, `nom`, puis au besoin `conditions`, `effets`, `obsolete`, et tout champ utile au jugement. Une liste simple peut contenir des textes.
 - Un `id` publié ne change jamais : on le marque `"obsolete": true`.

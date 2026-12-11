@@ -222,14 +222,28 @@ def _regle_chiffres(rapport, nom, fiche, f, regles, economie_calculee: bool) -> 
 
 
 def _regle_scene(rapport, nom, fiche, regles) -> None:
-    """V05 poids total = 100 ; V06 au moins un groupe au pouvoir."""
+    """V05 poids total proche de 100 (tolérance selon les groupes infimes) et niveau cohérent avec le poids ;
+    V06 au moins un groupe au pouvoir."""
     groupes = fiche.get("scene", {}).get("groupes")
     if not groupes:
         return
     total = sum(g.get("poids", 0) for g in groupes)
     attendu = regles["scene"]["totalPoids"]
-    if abs(total - attendu) > regles["scene"]["tolerance"]:
-        rapport.ajouter("V05", ERREUR, nom, f"poids de la scène politique = {total:g}, attendu {attendu}.")
+    tolerance = _regles.tolerance_somme(groupes, regles)
+    if abs(total - attendu) > tolerance:
+        rapport.ajouter("V05", ERREUR, nom, f"poids de la scène politique = {total:g}, attendu {attendu} "
+                        f"(à {tolerance:g} près, selon les groupes infimes).")
+    for g in groupes:
+        niveau = g.get("niveau")
+        fourchette = _regles.fourchette_du_niveau(niveau, regles) if niveau else None
+        if fourchette is None:
+            continue
+        bas, haut = fourchette
+        poids = g.get("poids", 0)
+        if poids < bas or (haut is not None and poids >= haut):
+            reel = _regles.niveau_du_poids(poids, regles)
+            rapport.ajouter("V05", ERREUR, nom, f"groupe « {g.get('nom') or g.get('id')} » : poids {poids:g} hors de la "
+                            f"fourchette du niveau {niveau} (c'est un poids de niveau {reel}).")
     if not any(g.get("position") in regles["scene"]["positionsPouvoir"] for g in groupes):
         rapport.ajouter("V06", ERREUR, nom, "aucun groupe de la scène politique n'est au pouvoir (position « pouvoir »).")
 
@@ -249,9 +263,9 @@ def _regle_richesse(rapport, nom, fiche, f, regles) -> None:
     palier = f"{reperes['palier']}" if reperes.get("palier") else "cette taille"
     groupes = (fiche.get("scene") or {}).get("groupes")
     if groupes:
-        n = len(groupes)
+        n = len(_regles.groupes_comptes(groupes, regles))      # les groupes infimes ne comptent pas
         if not reperes["groupesMin"] <= n <= reperes["groupesMax"]:
-            rapport.ajouter("V16", AVERTISSEMENT, nom, f"{n} groupe(s) d'intérêt, repère pour un {palier} : "
+            rapport.ajouter("V16", AVERTISSEMENT, nom, f"{n} groupe(s) d'intérêt (hors infimes), repère pour un {palier} : "
                             f"{reperes['groupesMin']} à {reperes['groupesMax']}.")
         ideo = sum(1 for g in groupes if g.get("type") == "ideologique")
         if ideo < reperes["groupesIdeologiquesMin"]:

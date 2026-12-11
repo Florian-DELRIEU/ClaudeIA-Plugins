@@ -18,3 +18,6 @@ Des espèces et des empires étalés sur des mondes séparés par des années-lu
 
 ## Contenu (gmworlds 0.11.0)
 10 régimes, 9 organes législatifs décrits (`legislatifs` : nature, composition, désignation, rôle dans les lois), 7 domaines de lois propres à l'époque (plus ceux du socle), 13 groupes d'intérêt, un `glossaire`.
+
+## Partis et mouvements (gmworlds 0.12.0)
+Partis, consortiums et factions ; esprits-ruches et IA souveraines sans parti ; 8 types de mouvements (synthétiques, indépendantistes, pureté de l'espèce, fraternité, mineurs, transhumanistes, repli, expansion). Chaque régime dit ses modes de partis possibles (`regimes[].partis`) ; les mouvements citent les lois qu'ils veulent et refusent.
