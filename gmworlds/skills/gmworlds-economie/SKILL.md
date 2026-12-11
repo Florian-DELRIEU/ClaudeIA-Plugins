@@ -15,7 +15,8 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
 
 ## Méthode
 
-1. **Finances** : ne rien décider. `--squelette` donne tous les chiffres ; passer `"finances": {}` (le script les remplit, triés). `dette` seulement si un **lore** de Florian l'établit (`{"texte": …, "source": "lore"}`) : jamais déduite du solde (le « trésor » de FMG est un solde du jour, pas une réserve). Économie non calculée dans la carte : la section reste sans chiffres (renvoyer à FMG, Tools → Regenerate → Economy).
+1. **Finances** : ne rien décider. `--squelette` donne tous les chiffres ; passer `"finances": {}` (le script les remplit, triés). `dette` seulement si un **lore** de Florian l'établit (`{"texte": …, "source": "lore"}`) : jamais déduite du solde.
+   - **Sens du `solde`** : revenu net d'une **période type** (le « trésor » de FMG : recettes − dépenses − corruption), pas une réserve. Négatif = déficit sur la période ; un solde faible ou négatif ne veut **pas** dire que le pays est au bord de la ruine. Le lire rapporté aux recettes (seuils de `references/jugement.md`) et l'écrire ainsi dans les textes : « déficit de 16,51 par période, 12 % des recettes : lourd », jamais « ruiné ». Économie non calculée dans la carte : la section reste sans chiffres (renvoyer à FMG, Tools → Regenerate → Economy).
 2. **Secteurs clés** : 2 à 4 secteurs de `profil.secteurs`, chacun justifié par un fait :
    - biomes forestiers ou tropicaux → agriculture ou cultures de rente, bois ;
    - ports nombreux ou `typeFMG` Naval → commerce maritime ;
@@ -25,7 +26,7 @@ Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `pyt
    `note` : une phrase concrète (où, quoi, pour qui) ; `tendance` selon la conjoncture (guerre et embargos → commerce `↓` ; armement → industrie `↑`).
 3. **Orientation** : une phrase qui dit le modèle (agrarienne et exportatrice, marchande et maritime, industrielle protégée…), cohérente avec les lois de commerce et de fiscalité.
 4. **Atout durable** : ce qui reste un avantage même en crise (un port en eau profonde, des terres riches, le crédit de ses banquiers…), tiré d'un fait de la carte.
-5. Pour les fragilités (solde négatif, corruption élevée, armée qui absorbe le budget) : les noter dans `note` d'un secteur ou laisser la synthèse les reprendre ; ne pas inventer de chiffre.
+5. Pour les fragilités (déficit lourd, c'est-à-dire solde < −10 % des recettes, corruption élevée, armée qui absorbe le budget) : les noter dans `note` d'un secteur ou laisser la synthèse les reprendre ; ne pas inventer de chiffre.
 
 ## Sortie (domaine `economie`)
 

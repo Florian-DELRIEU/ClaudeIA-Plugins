@@ -106,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.commande == "recalculer":
             c = moteur.recalculer(m)
             print(f"Recalcul : génération {c['generation']}, archive {c['archive']}.")
+            for a in c.get("avertissements", []):
+                print(f"Avertissement : {a}")
             afficher_etat(m)
         elif args.commande == "propositions":
             for p in moteur.lire_propositions(m):

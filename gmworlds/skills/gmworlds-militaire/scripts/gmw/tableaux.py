@@ -1,7 +1,20 @@
-"""Tableaux croisés de `moteur/tableaux/` (étape 12), régénérés depuis les fiches, jamais édités à la main.
+"""Tableaux CSV de `moteur/tableaux/`, tous régénérés depuis les fiches, jamais édités à la main.
 
-- `puissance.csv` : id;etat;population;puissance_militaire;recettes;industrie;indice;rang;categorie
-- `finances.csv`  : id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee
+Un seul dossier pour **tous** les CSV générés par le moteur :
+
+- `puissance.csv`  : id;etat;population;puissance_militaire;recettes;industrie;indice;rang;categorie
+- `finances.csv`   : id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee
+- `relations.csv`, `attitudes.csv` : matrices tirées des fiches (`diplomatie.relations[]`), ligne = vue de,
+  colonne = vers, même forme que celles de la banque.
+
+`solde` = revenu net d'une **période type** (le « trésor » de FMG : recettes − dépenses − corruption), pas une
+réserve : négatif = déficit sur la période, faible ≠ au bord de la ruine (voir `references/jugement.md`).
+
+**Jamais de CSV obsolète** : `ecrire` est appelé après chaque écriture de fiche ou de faits (gmw_section,
+gmw_moteur, gmw_faits) ; `ecarts` liste les CSV qui ne correspondent plus aux fiches (règle V15 du
+vérificateur). Ancien emplacement : un monde généré avant gmworlds 0.9.0 sans banque `docs/` a des matrices
+dans `banque/` (`index.banque.origine = moteur`) ; elles sont tenues identiques à celles de `tableaux/` tant
+qu'elles existent (rien n'est supprimé).
 
 Pour Excel en français : `;`, UTF-8 avec BOM, CRLF (gmw.io.ecrire_csv) et **virgule décimale**
 (`140,28`). Valeurs = celles des fiches ; `puissance_militaire` et `industrie`, absentes des fiches,
@@ -19,6 +32,10 @@ COLONNES = {
     "finances.csv": ["id", "etat", "recettes", "rang_recettes", "solde", "rang_solde", "corruption_pct", "taxe_ventes",
                      "capitation", "part_armee"],
 }
+#: Matrices de la banque, générées depuis les fiches (nom du fichier → clé de `diplomatie.relations[]`).
+MATRICES = {"relations.csv": "relation", "attitudes.csv": "attitude"}
+EN_TETE_MATRICE = "Vue de \\ Vers"
+FICHIERS = (*COLONNES, *MATRICES)
 
 
 def nombre(valeur) -> str | None:
@@ -73,9 +90,67 @@ def lignes(m: chemins.Moteur) -> dict[str, list[list]]:
     return {"puissance.csv": puissance, "finances.csv": finances}
 
 
-def ecrire(m: chemins.Moteur) -> list[Path]:
-    ecrits = []
+def _fiches(m: chemins.Moteur) -> list[dict]:
+    return sorted((io.lire_json(p) for p in m.etats.glob("*.json")), key=lambda f: f["id"]) if m.etats.is_dir() else []
+
+
+def matrices(m: chemins.Moteur) -> dict[str, tuple[list[str], list[list]]]:
+    """relations.csv et attitudes.csv depuis les fiches. Diagonale vide ; paire sans valeur : cellule vide."""
+    fiches = _fiches(m)
+    noms = [f["nom"] for f in fiches]
+    sortie = {}
+    for nom_fichier, cle in MATRICES.items():
+        rangees = []
+        for f in fiches:
+            valeurs = {r["etat"]: r.get(cle) for r in (f.get("diplomatie") or {}).get("relations", [])}
+            rangees.append([f["nom"], *[("" if g["id"] == f["id"] else valeurs.get(g["id"]) or "") for g in fiches]])
+        sortie[nom_fichier] = ([EN_TETE_MATRICE, *noms], rangees)
+    return sortie
+
+
+def attendus(m: chemins.Moteur) -> dict[Path, bytes]:
+    """Contenu exact de chaque CSV généré, par chemin (tableaux/ et, s'il existe, l'ancien emplacement banque/)."""
+    sortie: dict[Path, bytes] = {}
     for nom, rangees in lignes(m).items():
         cellules = [[r[0], r[1], *[nombre(v) if not isinstance(v, str) else v for v in r[2:]]] for r in rangees]
-        ecrits.append(io.ecrire_csv(m.tableaux / nom, COLONNES[nom], cellules))
+        sortie[m.tableaux / nom] = io.contenu_csv(nom, COLONNES[nom], cellules)
+    for nom, (en_tete, rangees) in matrices(m).items():
+        sortie[m.tableaux / nom] = io.contenu_csv(nom, en_tete, rangees)
+        if _ancien_emplacement(m) and (m.banque / nom).is_file():
+            sortie[m.banque / nom] = sortie[m.tableaux / nom]
+    return sortie
+
+
+def _ancien_emplacement(m: chemins.Moteur) -> bool:
+    """Matrices générées dans banque/ par gmworlds < 0.9.0 (banque d'origine moteur, pas une banque de Florian)."""
+    if not m.index.is_file():
+        return False
+    return ((io.lire_json(m.index).get("banque") or {}).get("origine")) == "moteur"
+
+
+def ecrire(m: chemins.Moteur) -> list[Path]:
+    """Régénère tous les CSV générés ; un fichier déjà identique n'est pas réécrit."""
+    ecrits = []
+    for chemin, contenu in attendus(m).items():
+        if not (chemin.is_file() and chemin.read_bytes() == contenu):
+            io._ecrire_atomique(chemin, contenu)
+        ecrits.append(chemin)
     return ecrits
+
+
+def ecarts(m: chemins.Moteur) -> list[str]:
+    """CSV générés absents ou différents des fiches (chemins relatifs au dossier moteur/). Vide = à jour."""
+    if not m.etats.is_dir() or not any(m.etats.glob("*.json")):
+        return []
+    return [chemin.relative_to(m.dossier).as_posix() for chemin, contenu in attendus(m).items()
+            if not (chemin.is_file() and chemin.read_bytes() == contenu)]
+
+
+def regenerer(m: chemins.Moteur) -> str | None:
+    """Appelé après chaque écriture de fiche ou de faits. Renvoie un avertissement si l'écriture échoue
+    (fichier ouvert dans Excel…), sans annuler l'écriture de la fiche : V15 le signalera."""
+    try:
+        ecrire(m)
+    except (io.ErreurEcriture, OSError) as e:
+        return f"tableaux CSV non régénérés ({e}) : fermer le fichier puis lancer gmw_tableaux.py."
+    return None

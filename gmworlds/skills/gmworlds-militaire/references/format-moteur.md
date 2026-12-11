@@ -17,10 +17,10 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
     corrections.json         décisions de Florian, gagnent toujours
     propositions.md          changements de Structure ou de banque en attente d'accord
     etats/<id>-<slug>.json   une fiche par État (ex. 24-mshiris.json)
-    banque/                  ancienne banque docs/, noms de fichiers inchangés
-      relations.csv  attitudes.csv  liens-dirigeants.csv  personnages.md
-    tableaux/                tableaux croisés dérivés des fiches (régénérés, jamais édités)
-      puissance.csv  finances.csv
+    banque/                  banque du monde (ancienne docs/, noms inchangés) : fait foi
+      personnages.md  (relations.csv  attitudes.csv  liens-dirigeants.csv copiés de docs/)
+    tableaux/                TOUS les CSV générés depuis les fiches (régénérés à chaque écriture, jamais édités)
+      puissance.csv  finances.csv  relations.csv  attitudes.csv
     extensions/*.json        lois, régimes, groupes… propres à ce monde
     archives/<n>-<AAAA-MM-JJ>/  fiches et index de la génération précédente
 ```
@@ -74,7 +74,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V14 de `references/regles.md`).
+Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V15 de `references/regles.md`).
 
 ### Exemple (extrait)
 
@@ -152,14 +152,16 @@ Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univer
 
 ## 8. Banque et tableaux croisés (CSV)
 
-- `banque/relations.csv` et `banque/attitudes.csv` : matrices asymétriques, en-tête `Vue de \ Vers` (ligne = vue de, colonne = vers). Si la banque existe, elle fait foi et ne change que par proposition acceptée.
+- **Matrices** `relations.csv` et `attitudes.csv` : asymétriques, en-tête `Vue de \ Vers` (ligne = vue de, colonne = vers). Celles de la banque (`banque/`, copiées de `docs/`) font foi et ne changent que par proposition acceptée. Celles de `tableaux/` sont **toujours** générées depuis les fiches (`diplomatie.relations[]`), banque copiée ou non. Lecture (gmworlds, Azgaars ≥ 1.13.0) : `banque/<fichier>`, sinon `tableaux/<fichier>`.
 - Échelles (placées dans le profil `socle`, qu'un univers peut adapter) :
   - Relation : Guerre, Hostile, Froide, Correcte, Cordiale, Amicale, Alliée ; hors échelle : Suzerain / Vassal, Tuteur / Sous tutelle.
   - Attitude : Belliqueuse, Hostile, Méfiante, Indifférente, Cordiale, Coopérative ; tutelle : Dominatrice, Protectrice, Loyale, Conciliante, Émancipatrice.
   - Lien entre personnages : nature (Famille, Dynastie, Politique, Financière, Militaire, Religieuse, Personnelle, Autre), affinité (Inimitié → Confiance), emprise (Aucune, Influence, Emprise).
 - `tableaux/puissance.csv` : `id;etat;population;puissance_militaire;recettes;industrie;indice;rang;categorie`
 - `tableaux/finances.csv` : `id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee`
-- Les tableaux sont régénérés depuis les fiches, jamais édités à la main.
+- **`solde`** (CSV et `finances.solde` des fiches) : **revenu net d'une période type** (le « trésor » de FMG : recettes − dépenses − corruption), pas une réserve. Négatif = déficit sur la période ; un solde faible ou négatif ne veut pas dire que le pays est au bord de la ruine (réserves et dettes viennent du lore). Lecture : `references/jugement.md` (seuils solde / recettes).
+- **Jamais de CSV obsolète** : tous les CSV de `tableaux/` sont régénérés après chaque écriture d'une fiche ou des faits (`gmw_section.py`, `gmw_moteur.py`, `gmw_faits.py`) ; le vérificateur signale tout écart (V15, erreur). Ne jamais les éditer à la main ; après une modification manuelle d'une fiche : `gmw_tableaux.py`.
+- Ancien emplacement (gmworlds < 0.9.0, banque d'origine moteur) : des matrices générées peuvent exister dans `banque/` ; elles sont tenues identiques à celles de `tableaux/` tant qu'elles existent (rien n'est supprimé).
 
 ## 9. Faits — `faits.json` (`gmworlds-faits/1.0`)
 
@@ -201,5 +203,5 @@ Ajouts sans changement de version du contrat : tout passe par `autres` ou par de
   Statut : `en attente`, `acceptée`, `refusée`. Valeurs en JSON sur une ligne. Le champ suit la syntaxe de `corrections.json` (`[clé=valeur]` pour un élément de liste). Acceptée → correction (`valeur` = proposé), puis `recalculer`.
 - **`README.md`** de `moteur/` : écrit par `terminer` (sens des fichiers, échelles, couches) ; ne pas l'éditer.
 - **Archives** : `archives/<n>-<AAAA-MM-JJ>/` contient `etats/`, `index.json`, `faits.json`, `profil.json` de la génération `n` ; jamais supprimées par le moteur.
-- **Banque** : copiée de `docs/` par `gmw_migrer_docs.py` (`banque.origine = docs`, elle fait foi) ; sinon `terminer` écrit `relations.csv` et `attitudes.csv` depuis les fiches (`banque.origine = moteur`, cellule vide = paire sans valeur). `gmw_relations.py` lit `moteur/banque/`, sinon `docs/`.
+- **Banque** : copiée de `docs/` par `gmw_migrer_docs.py` (`banque.origine = docs`, elle fait foi) ; sinon `banque.origine = moteur` et les matrices viennent de `tableaux/` (générées depuis les fiches, cellule vide = paire sans valeur). `gmw_relations.py` lit `moteur/banque/` (matrice absente : `moteur/tableaux/`), sinon `docs/`.
 - **Tableaux** : nombres à **virgule décimale** (`140,28`) pour Excel en français ; chiffre absent = cellule vide ; `puissance_militaire` et `industrie` viennent de `faits.json`, tout le reste des fiches.

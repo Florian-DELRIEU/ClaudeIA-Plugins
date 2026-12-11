@@ -34,7 +34,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
         sys.path.insert(0, str(_chemin))
         break
 
-from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, verif  # noqa: E402
+from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, tableaux, verif  # noqa: E402
 
 FORMAT_ETAT = "gmworlds-etat/1.0"
 
@@ -152,6 +152,9 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
         return compte
     compte["fichier"] = str(cible)
     moteur.noter_fait(m, f["id"], d["id"])            # avancement dans index.json (reprise après coupure)
+    probleme = tableaux.regenerer(m)                  # tableaux/*.csv suivent la fiche (jamais de CSV obsolète)
+    if probleme:
+        compte["avertissements"].append(probleme)
     return compte
 
 

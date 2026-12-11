@@ -168,17 +168,22 @@ def ecrire_csv(chemin: str | os.PathLike, en_tete: list[str], lignes: list[list]
     Un `;` dans une valeur est refusé (convention de la banque : jamais de guillemets).
     """
     chemin = Path(chemin)
+    _ecrire_atomique(chemin, contenu_csv(chemin.name, en_tete, lignes))
+    return chemin
+
+
+def contenu_csv(nom: str, en_tete: list[str], lignes: list[list]) -> bytes:
+    """Octets exacts qu'écrirait `ecrire_csv` (sert aussi à vérifier qu'un CSV est à jour)."""
     sortie = _io.StringIO(newline="")
     ecrivain = csv.writer(sortie, delimiter=SEPARATEUR, lineterminator="\r\n", quoting=csv.QUOTE_MINIMAL)
     for numero, ligne in enumerate([en_tete, *lignes]):
         cellules = ["" if v is None else str(v) for v in ligne]
         for cellule in cellules:
             if SEPARATEUR in cellule or "\n" in cellule or "\r" in cellule:
-                raise ErreurEcriture(f"{chemin.name}, ligne {numero + 1} : « {cellule[:40]} » contient un ; ou un "
+                raise ErreurEcriture(f"{nom}, ligne {numero + 1} : « {cellule[:40]} » contient un ; ou un "
                                      "retour à la ligne (interdit dans les CSV du moteur).")
         if len(cellules) != len(en_tete):
-            raise ErreurEcriture(f"{chemin.name}, ligne {numero + 1} : {len(cellules)} cellules pour "
+            raise ErreurEcriture(f"{nom}, ligne {numero + 1} : {len(cellules)} cellules pour "
                                  f"{len(en_tete)} colonnes.")
         ecrivain.writerow(cellules)
-    _ecrire_atomique(chemin, b"\xef\xbb\xbf" + sortie.getvalue().encode("utf-8"))
-    return chemin
+    return b"\xef\xbb\xbf" + sortie.getvalue().encode("utf-8")

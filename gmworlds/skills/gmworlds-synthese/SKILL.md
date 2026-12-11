@@ -17,7 +17,7 @@ Toute la fiche déjà écrite, `faits.json` (puissance, statut, guerres, stabili
 
 1. **Puissance et statut** : ne rien décider. Le script remplit catégorie, rang, sur, indice et `statut` (`en-guerre` ou `en-paix`) depuis la carte.
 2. **Atouts** : 2 à 4 phrases courtes, chacune **reprise d'une section** (atout durable de l'économie, flotte, homogénéité, alliances, recettes au premier rang…). Rien de nouveau.
-3. **Fragilités** : 2 à 4 phrases courtes, chacune liée à un fait ou une section (solde négatif, corruption, minorité au statut contesté, armée qui absorbe le budget, guerre sur plusieurs fronts, dépendance à un protecteur).
+3. **Fragilités** : 2 à 4 phrases courtes, chacune liée à un fait ou une section (déficit lourd, c'est-à-dire solde < −10 % des recettes — le solde est un revenu net par période, pas une réserve : jamais « ruiné » sur lui seul —, corruption, minorité au statut contesté, armée qui absorbe le budget, guerre sur plusieurs fronts, dépendance à un protecteur).
 4. **Climat** : `humeur` = un niveau de l'échelle `climat` du profil ; partir de `stabiliteEstimee` (< 0,3 → Tendu ou pire ; > 0,6 → Calme ou Serein), corrigé par la guerre et la scène (opposition lourde et montante → un cran de plus). `cause` : la raison principale en une phrase ; `tendance`.
 5. **Événements** : seulement depuis le **lore** de Florian (fichiers `evenements/*.md` à côté de la carte). En création sans lore : ne pas écrire la section `evenements`. Jamais d'événement inventé (tirer un événement relève de `jdr:gm-worlds`).
 6. Cohérence : la synthèse ne contredit aucune section ; si une incohérence apparaît, la signaler à Florian plutôt que la masquer.

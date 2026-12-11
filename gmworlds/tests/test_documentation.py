@@ -58,6 +58,23 @@ class OrdreBanque(unittest.TestCase):
             self.assertEqual(banque.dossier_banque(carte=carte), base / "moteur" / "banque")   # bascule
             self.assertEqual((base / "docs" / "relations.csv").read_text(encoding="utf-8"), "docs")   # docs/ intact
 
+    def test_matrices_generees_lues_dans_tableaux(self):
+        with tempfile.TemporaryDirectory() as t:
+            base = Path(t)
+            carte = base / "monde.map"
+            carte.write_bytes(b"")
+            (base / "moteur" / "tableaux").mkdir(parents=True)
+            (base / "moteur" / "tableaux" / "relations.csv").write_text("genere", encoding="utf-8")
+            self.assertEqual(banque.dossier_banque(carte=carte), base / "moteur" / "tableaux")   # matrices seules
+            (base / "moteur" / "banque").mkdir()
+            (base / "moteur" / "banque" / "personnages.md").write_text("p", encoding="utf-8")
+            dossier = banque.dossier_banque(carte=carte)
+            self.assertEqual(dossier, base / "moteur" / "banque")
+            self.assertEqual(banque.fichier(dossier, "relations.csv"), base / "moteur" / "tableaux" / "relations.csv")
+            (base / "docs").mkdir()
+            (base / "docs" / "relations.csv").write_text("docs", encoding="utf-8")
+            self.assertEqual(banque.dossier_banque(carte=carte), base / "docs")   # banque de Florian avant le généré
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,7 +9,7 @@ Tout vient de la carte, lue en lecture seule. Un chiffre absent reste absent (ja
 | Fait | Calcul |
 |---|---|
 | Population | ruraux × échelle + urbains × échelle × taux d'urbanisation (FMG) |
-| Recettes, solde | `economy.collected`, `economy.treasury` (le « trésor » de FMG est un **solde** du jour, pas une réserve) |
+| Recettes, solde | `economy.collected`, `economy.treasury` (le « trésor » de FMG est un **solde** : revenu net d'une période type, recettes − dépenses − corruption, pas une réserve ; négatif = déficit, faible ≠ ruine) |
 | Rangs (recettes, solde, forces, puissance) | 1 = la plus forte valeur ; ex æquo = même rang ; un État sans valeur n'est pas classé |
 | Corruption | `corruptionPct` = taux voté (`budget.corruption`) ; `detourne` = montant perdu (`economy.pocketed`) |
 | Dépenses | postes FMG renommés : `military` → `armee`, `court` → `cour`, `administration`, `infrastructure` → `infrastructures` ; triées par montant décroissant ; `part` = montant / total des dépenses |
@@ -92,6 +92,7 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V12 | Chaque correction à valeur imposée est bien dans la fiche | erreur |
 | V13 | `index.json` présent (sinon avertissement) ; chaque fiche listée existe | erreur |
 | V14 | L'empreinte de la carte est celle de la génération (`index.json`, `faits.json`) | avertissement (fiches à actualiser) |
+| V15 | Chaque CSV généré (`tableaux/*.csv`, et l'ancien emplacement `banque/` d'origine moteur) est identique à ce que donnent les fiches et `faits.json` (`gmw_tableaux.py` le régénère) | erreur |
 
 Tolérances d'arrondi (`regles.json` → `tolerances`) : fractions ± 0,0051 ; indice ± 0,051 ; montants ± max(0,051 ; 0,5 %) ; entiers exacts.
 

@@ -2,8 +2,9 @@
 """Relations entre États et liens entre personnages, lus dans la banque du moteur gmworlds.
 
 Portage de `docs_relations.py` d'Azgaars (mêmes réponses sur une même banque) : la banque est lue dans
-`moteur/banque/`, avec repli sur l'ancien `docs/` à côté de la carte. Rien n'est écrit, sauf avec
-`--construire` (matrices relations.csv et attitudes.csv tirées des fiches, banque d'origine moteur).
+`moteur/banque/`, avec repli sur l'ancien `docs/` à côté de la carte. Une matrice absente de `moteur/banque/`
+est lue dans `moteur/tableaux/` (générée depuis les fiches). Rien n'est écrit, sauf avec `--construire`
+(matrices relations.csv et attitudes.csv tirées des fiches, écrites dans `moteur/tableaux/`).
 
 - statut diplomatique : la carte actuelle (FMG, `states[].diplomacy`) ;
 - relation : `banque/relations.csv` (matrice asymétrique, ligne = vue de, colonne = vers) ;
@@ -124,7 +125,7 @@ def main() -> int:
     parser.add_argument("--moteur", help="dossier moteur/ (banque lue dans moteur/banque/)")
     parser.add_argument("--docs", help="dossier de banque donné directement (moteur/banque/ ou ancien docs/)")
     parser.add_argument("--construire", metavar="MOTEUR",
-                        help="écrit banque/relations.csv et attitudes.csv depuis les fiches, puis s'arrête")
+                        help="écrit tableaux/relations.csv et attitudes.csv depuis les fiches, puis s'arrête")
     parser.add_argument("--tous", action="store_true", help="un seul nom : face à toutes les nations")
     parser.add_argument("--historique", action="store_true", help="inclure les liens terminés (jusqu'à rempli)")
     parser.add_argument("--format", choices=("texte", "json"), default="texte")
@@ -142,11 +143,11 @@ def main() -> int:
               "moteur/banque/ ou docs/.")
         return 2
 
-    relations = read_matrix(docs / "relations.csv")
-    attitudes = read_matrix(docs / "attitudes.csv")
+    relations = read_matrix(_banque.fichier(docs, "relations.csv"))
+    attitudes = read_matrix(_banque.fichier(docs, "attitudes.csv"))
     links = read_links(docs / "liens-dirigeants.csv")
     people = read_people(docs / "personnages.md") or {}
-    absent = [f for f in FILES if not (docs / f).is_file()]
+    absent = [f for f in FILES if not _banque.fichier(docs, f).is_file()]
 
     nation_names = {r for (r, _c) in (relations or attitudes or {})} | set(people.values())
     nations_by_key = {key(n): n for n in nation_names}

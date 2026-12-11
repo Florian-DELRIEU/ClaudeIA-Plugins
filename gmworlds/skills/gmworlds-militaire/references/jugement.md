@@ -54,7 +54,7 @@ Conventions du plugin, pas des règles de FMG : elles orientent le jugement, ell
 | `cultures`, `religions` (classe) | `unanime` : société homogène ; `minorite` ≥ 10 % : question nationale ou religieuse ; `relative` : pluralisme subi ou voulu |
 | `stabiliteEstimee` (0 à 1, estimation d'Azgaars) | < 0,3 : climat tendu ; > 0,6 : calme |
 | `agressivite` (estimation) | élevée : armée influente, voisins méfiants |
-| `finances` : solde, corruption, taxes, part de l'armée | solde négatif : dette probable ; corruption ≥ 25 % : clientélisme ; armée ≥ 50 % des dépenses : État en guerre ou militarisé |
+| `finances` : solde, corruption, taxes, part de l'armée | `solde` = **revenu net d'une période type** (recettes − dépenses − corruption), pas une réserve : négatif = déficit sur la période, faible ≠ au bord de la ruine. Lire le rapport solde / recettes : ≥ +10 % confortable ; 0 à +10 % juste ; 0 à −10 % déficit léger (tenable avec réserves ou crédit) ; −10 à −25 % déficit lourd (il faut un financement) ; < −25 % grave. Jamais « ruiné » ni « endetté » sur le seul solde (réserves et dettes : lore). Corruption ≥ 25 % : clientélisme ; armée ≥ 50 % des dépenses : État en guerre ou militarisé |
 | `guerres`, `statut` | en guerre : armée et nationalistes montent, commerce touché |
 | `diplomatie` : Suzerain / Vassal | régime de protectorat, groupe pro-protecteur, souveraineté limitée |
 | `puissance` (catégorie, rang) | ambitions et ton de la diplomatie |

@@ -45,7 +45,7 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
 1. **Candidats** : `profil.groupes` dont les `conditions` sont remplies (urbanisation, secteurs). Garder 4 à 7 groupes : les milieux réellement présents (strates de la société, secteurs clés, armée si elle pèse, clergé si religion d'État) et 1 à 3 groupes idéologiques (minorité → nationalistes ; Vassal ou dette → partisans d'un protectorat ; villes et presse → libéraux).
 2. **Poids** (entiers, **total 100**) : suivre la réalité de la carte et des sections amont (pays rural → propriétaires terriens lourds ; armée ≥ 50 % des dépenses → armée ≥ 15 ; régime autoritaire → opposition faible). Aucun groupe à 0.
 3. **Position** : `pouvoir`, `opposition`, `toleree` ou `reprimee` ; **au moins un groupe au pouvoir**, cohérent avec `gouvernement` et le législatif. `libellePosition` : texte local (« Au pouvoir », « Opposition légale », « Clandestin »).
-4. **Orientation** : ce que le groupe veut ici et maintenant, en une phrase concrète liée aux faits (guerre, dette, minorité, commerce). **Tendance** : qui monte et qui baisse à cet instant (guerre → armée `↑` ; solde négatif → créanciers `↑`).
+4. **Orientation** : ce que le groupe veut ici et maintenant, en une phrase concrète liée aux faits (guerre, dette, minorité, commerce). **Tendance** : qui monte et qui baisse à cet instant (guerre → armée `↑` ; déficit lourd (solde < −10 % des recettes) → créanciers `↑`).
 5. `nom` peut être local (« Cour du grand-duc ») ; `id` = id du profil ; `porteurs` : qui l'incarne (familles, corporations, officiers).
 
 **Sortie** (domaine `scene`) :

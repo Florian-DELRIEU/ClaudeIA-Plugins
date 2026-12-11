@@ -342,6 +342,21 @@ def _regle_corrections(rapport, nom, fiche, corr: dict | None) -> None:
 
 # --- Point d'entrée -------------------------------------------------------------------------------
 
+def _regle_tableaux(rapport, dossier: Path) -> None:
+    """V15 tableaux CSV générés (tableaux/, ancien emplacement banque/) identiques aux fiches."""
+    from . import chemins as _chemins, tableaux as _tableaux
+    m = _chemins.Moteur(dossier)
+    if not m.tableaux.is_dir():
+        return                                         # génération pas encore commencée
+    try:
+        ecarts = _tableaux.ecarts(m)
+    except (ValueError, KeyError, OSError) as e:
+        rapport.ajouter("V15", ERREUR, "tableaux/", f"impossible de recalculer les CSV ({e}).")
+        return
+    for rel in ecarts:
+        rapport.ajouter("V15", ERREUR, rel, "absent ou différent des fiches : lancer gmw_tableaux.py (jamais à la main).")
+
+
 def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rapport:
     """Contrôle tout un dossier `moteur/`. `carte` : `gmw.io.Carte` facultative (faits recalculés, empreinte)."""
     dossier = Path(dossier)
@@ -411,6 +426,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
         _regle_depenses_triees(rapport, rel, fiche)
         _regle_catalogue(rapport, rel, fiche, cat)
         _regle_corrections(rapport, rel, fiche, corr)
+    _regle_tableaux(rapport, dossier)
     if corr:
         connus = {json.loads(p.read_text(encoding="utf-8-sig")).get("id") for p in fichiers}
         for c in corr.get("corrections", []):

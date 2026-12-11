@@ -1,4 +1,4 @@
-# Azgaars 1.12.0
+# Azgaars 1.13.0
 
 Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (FMG), format **1.159.0** (57 blocs).
 
@@ -20,7 +20,7 @@ Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (
 
 ## Installation
 
-- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.12.0.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
+- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.13.0.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
 - **Claude Code** : copie le dossier `azgaars/` dans un dépôt de plugins (marketplace), puis installe-le avec `/plugin`.
 
 Les scripts n'utilisent que la bibliothèque standard de Python (3.10 ou plus récent).
@@ -39,6 +39,7 @@ Format documenté d'après le code de FMG au commit `27f484f36a7570ca3698c0758f9
 
 ## Historique
 
+- **1.13.0** — **Matrices générées dans `moteur/tableaux/`.** gmworlds 0.9.0 range tous ses CSV générés (finances, puissance, relations, attitudes) dans `moteur/tableaux/`. `docs_relations.py` (`azgaars-lire`) prend le même ordre que gmworlds : `moteur/banque/` s'il a une matrice, sinon `docs/`, sinon `moteur/banque/` avec matrices lues dans `moteur/tableaux/`. `banque-docs.md` et les 5 copies de `rappel-banque.md` (identiques) le disent. Mêmes réponses qu'en 1.12.0 sur une banque `docs/` ou copiée.
 - **1.12.0** — **Bascule de la banque (M3).** Tout se lit depuis `moteur/banque/` (moteur gmworlds), avec repli sur `docs/` quand elle n'existe pas encore ; `docs/` n'est ni supprimé ni écrit une fois la banque copiée. Textes mis à jour dans `azgaars-lire` (section 6, `banque-docs.md`), `-editer`, `-bataille`, `-note` (dont `dossier-monde.md`), `-maj`, `-economie` et les 5 copies de `rappel-banque.md` (identiques). Aucun script modifié : `docs_relations.py` lisait déjà `moteur/banque/` d'abord (1.11.0).
 - **1.11.0** — **Lecture du moteur gmworlds (M2), sans retrait.** Nouvel outil `notes_depuis_moteur.py` (`azgaars-note`) : si `moteur/index.json` existe à côté de la carte, au format `gmworlds-index/1.x` et avec la même empreinte SHA-256 que la carte, la note d'un État se construit depuis sa fiche `moteur/etats/<id>-<slug>.json` avec les briques de `notes_etat.py` (4 couches, HTML accepté par le contrôle de FMG) ; apports du moteur affichés (strates, culture, personnages, doctrine, attitudes) ; loi, section ou champ `autres` inconnus d'Azgaars affichés de façon générique. Moteur d'une autre carte ou de format inconnu : signalé, actualisation proposée, rien de remplacé. `docs_relations.py` (`azgaars-lire`) lit `moteur/banque/` d'abord, puis `docs/` ; `azgaars-maj` propose d'actualiser le moteur avant de corriger les notes ; `rappel-banque.md` (5 copies identiques) et `banque-docs.md` citent `moteur/banque/`. Sans dossier `moteur/`, mêmes sorties qu'en 1.10.1.
 - **1.10.1** — **Moins d'avertissements de version.** Une carte plus récente que 1.159.0 ne déclenche plus de message ni de proposition de mise à jour du plugin, sauf écart notable (structure non reconnue, erreur du diagnostic, ou Changelog touchant le format de sauvegarde). Skills touchés : `azgaars-lire`, `azgaars-reparer`, `azgaars-guide`. Aucun script modifié ; la confirmation avant d'éditer une carte plus récente (`--allow-newer`) est inchangée.

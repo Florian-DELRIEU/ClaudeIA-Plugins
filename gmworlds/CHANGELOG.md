@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.9.0 — 11/12/2026
+- Tous les CSV générés réunis dans `moteur/tableaux/` : `finances.csv`, `puissance.csv`, et désormais `relations.csv` et `attitudes.csv` (matrices tirées des fiches, **toujours** produites, banque copiée ou non). `moteur/banque/` ne garde que la banque qui fait foi (personnages, fichiers copiés de `docs/`). Fiches JSON inchangées.
+- **Jamais de CSV obsolète** : régénération automatique après chaque écriture de fiche ou de faits (`gmw_section.py`, `preparer`, `recalculer`, `terminer`, `gmw_faits.py`) ; nouvelle règle **V15** du vérificateur (erreur si un CSV diffère des fiches) ; `gmw.tableaux.ecarts`.
+- Compatibilité : lecture `banque/<fichier>`, sinon `tableaux/<fichier>` (`gmw.banque.fichier`, `gmw_relations.py`, Azgaars 1.13.0) ; un monde déjà généré avec des matrices d'origine moteur dans `banque/` les garde, tenues identiques à `tableaux/` (rien n'est supprimé).
+- `solde` expliqué partout : revenu net d'une période type (recettes − dépenses − corruption), pas une réserve ; négatif = déficit, faible ≠ ruine ; seuils solde / recettes alignés sur `azgaars-economie` (`jugement.md`, `regles.md`, `format-moteur.md`, schéma, skills économie, synthèse, politique, moteur, README du dossier moteur/). « solde négatif : dette probable » retiré.
+
 ## 0.8.0 — 11/12/2026
 - Bascule de la banque (M3) : tout se lit depuis `moteur/banque/`, repli documenté sur `docs/` (jamais supprimé, jamais écrit) ; `references/banque.md` (ordre de lecture, basculer un monde, écriture), recopié dans `gmworlds-moteur`, `-diplomatie`, `-personnages` ; `liens-dirigeants.csv` de la banque fait foi pour les personnages.
 - `references/frontieres.md` : décrire et décider = gmworlds ; modifier la carte = Azgaars ; tirer des événements = `jdr:gm-worlds` ; pièges `gmworlds-economie` / `azgaars-economie` ; recopié dans `gmworlds-moteur`.

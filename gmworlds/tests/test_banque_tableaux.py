@@ -127,9 +127,72 @@ class Tableaux(unittest.TestCase):
 
     def test_matrices_depuis_les_fiches(self):
         banque.construire_matrices(self.m)
-        lignes = io.lire_csv(self.m.banque / "relations.csv")
+        lignes = io.lire_csv(self.m.tableaux / "relations.csv")                 # tous les CSV générés : tableaux/
         self.assertEqual(lignes[0][0], "Vue de \\ Vers")
         self.assertEqual(lignes[1][0], "Mshiris")
+        self.assertFalse((self.m.banque / "relations.csv").exists())            # la banque n'est pas écrite
+        self.assertEqual(banque.fichier(self.m.banque, "relations.csv"), self.m.tableaux / "relations.csv")
+
+    def test_tous_les_csv_dans_tableaux(self):
+        tableaux.ecrire(self.m)
+        self.assertEqual(sorted(p.name for p in self.m.tableaux.glob("*.csv")), sorted(tableaux.FICHIERS))
+        self.assertEqual(tableaux.ecarts(self.m), [])
+
+
+@unittest.skipUnless(CARTE, "GMW_CARTE_TEST absent")
+class CsvToujoursAJour(unittest.TestCase):
+    """Les CSV générés suivent les fiches : régénérés à chaque écriture ; V15 échoue si l'un d'eux diffère."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        monde = Path(self.tmp.name)
+        self.carte = monde / "Monde.map"
+        shutil.copy2(CARTE, self.carte)
+        self.m = chemins.Moteur(monde / "moteur")
+        self.m.etats.mkdir(parents=True)
+        shutil.copy2(FICHE, self.m.etats / "24-mshiris.json")
+        moteur.preparer(self.carte, self.m, ["ere-industrielle"], "gmworlds 0.9.0", etats=[24])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_preparer_produit_des_csv_a_jour(self):
+        self.assertEqual(tableaux.ecarts(self.m), [])
+        self.assertTrue((self.m.tableaux / "finances.csv").is_file())
+
+    def test_fiche_modifiee_a_la_main_detectee_puis_corrigee(self):
+        from gmw import verif
+        chemin = self.m.etats / "24-mshiris.json"
+        fiche = io.lire_json(chemin)
+        fiche["nom"] = "Mshiris-Neuve"                                           # retouche hors des scripts
+        io.ecrire_json(chemin, fiche)
+        self.assertIn("tableaux/finances.csv", tableaux.ecarts(self.m))
+        v15 = [c for c in verif.verifier(self.m.dossier).erreurs if c.regle == "V15"]
+        self.assertTrue(v15, "V15 doit signaler un CSV obsolète")
+        r = subprocess.run([sys.executable, str(SCRIPTS / "gmw_tableaux.py"), str(self.m.dossier)],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(tableaux.ecarts(self.m), [])
+        self.assertFalse([c for c in verif.verifier(self.m.dossier).erreurs if c.regle == "V15"])
+
+    def test_section_ecrite_regenere_les_csv(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import gmw_section
+        (self.m.tableaux / "finances.csv").write_bytes(b"obsolete")
+        compte = gmw_section.ecrire(self.m, "24", "economie", {"finances": {}})
+        self.assertFalse(compte["erreurs"], compte["erreurs"])
+        self.assertEqual(tableaux.ecarts(self.m), [])
+
+    def test_ancien_emplacement_tenu_identique(self):
+        index = io.lire_json(self.m.index)
+        index["banque"] = {"origine": "moteur"}
+        moteur.ecrire_index(self.m, index)
+        self.m.banque.mkdir(exist_ok=True)
+        (self.m.banque / "relations.csv").write_text("ancienne matrice", encoding="utf-8")
+        self.assertIn("banque/relations.csv", tableaux.ecarts(self.m))
+        tableaux.ecrire(self.m)
+        self.assertEqual((self.m.banque / "relations.csv").read_bytes(), (self.m.tableaux / "relations.csv").read_bytes())
+        self.assertFalse((self.m.banque / "attitudes.csv").exists())             # rien n'est créé dans banque/
 
 
 class Nombres(unittest.TestCase):

@@ -2,7 +2,8 @@
 """Relations entre États et liens entre personnages, lus dans la banque `docs/` d'un monde.
 
 Avec --map, la banque est cherchée à côté de la carte : `moteur/banque/` (moteur gmworlds) d'abord,
-puis `docs/`. Mêmes noms de fichiers dans les deux dossiers.
+puis `docs/`. Mêmes noms de fichiers dans les deux dossiers. Une matrice absente de `moteur/banque/` est lue
+dans `moteur/tableaux/` (CSV générés par gmworlds depuis les fiches).
 
 Rassemble en une commande les trois niveaux des relations entre États et les liens entre
 dirigeants, sans rien écrire :
@@ -41,6 +42,15 @@ bootstrap()
 
 UNTIL = "jusqu'à"
 FILES = ("relations.csv", "attitudes.csv", "liens-dirigeants.csv", "personnages.md", "README.md")
+
+
+def bank_file(docs: Path, name: str) -> Path:
+    """Fichier de la banque ; une matrice absente de moteur/banque/ est lue dans moteur/tableaux/ (gmworlds ≥ 0.9.0 :
+    tous les CSV générés depuis les fiches y sont rangés). docs/ n'a pas de repli."""
+    path = docs / name
+    if not path.is_file() and name in FILES[:2] and docs.name == "banque" and (docs.parent / "tableaux" / name).is_file():
+        return docs.parent / "tableaux" / name
+    return path
 
 
 def key(text: str) -> str:
@@ -121,18 +131,21 @@ def main() -> int:
 
     docs = Path(args.docs) if args.docs else None
     if docs is None and args.map:
-        # Azgaars 1.11 : la banque du moteur gmworlds (moteur/banque/) passe avant docs/.
+        # Azgaars 1.13 (même ordre que gmworlds) : moteur/banque/ s'il a une matrice, sinon docs/, sinon
+        # moteur/banque/ (personnages seuls), sinon moteur/tableaux/ (matrices générées depuis les fiches).
         dossier = Path(args.map).resolve().parent
-        docs = next((d for d in (dossier / "moteur" / "banque", dossier / "docs") if d.is_dir()), dossier / "docs")
+        banque, anciens, tableaux = dossier / "moteur" / "banque", dossier / "docs", dossier / "moteur" / "tableaux"
+        docs = next((d for d in (banque, anciens) if d.is_dir() and any((d / f).is_file() for f in FILES[:2])),
+                    next((d for d in (anciens, banque, tableaux) if d.is_dir()), anciens))
     if docs is None or not docs.is_dir():
         print(f"Dossier docs introuvable : {docs}. Donne --docs ou une carte dont le dossier contient docs/.")
         return 2
 
-    relations = read_matrix(docs / "relations.csv")
-    attitudes = read_matrix(docs / "attitudes.csv")
+    relations = read_matrix(bank_file(docs, "relations.csv"))
+    attitudes = read_matrix(bank_file(docs, "attitudes.csv"))
     links = read_links(docs / "liens-dirigeants.csv")
     people = read_people(docs / "personnages.md") or {}
-    absent = [f for f in FILES if not (docs / f).is_file()]
+    absent = [f for f in FILES if not bank_file(docs, f).is_file()]
 
     nation_names = {r for (r, _c) in (relations or attitudes or {})} | set(people.values())
     nations_by_key = {key(n): n for n in nation_names}

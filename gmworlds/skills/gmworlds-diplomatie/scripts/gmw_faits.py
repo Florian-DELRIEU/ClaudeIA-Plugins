@@ -22,7 +22,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
         sys.path.insert(0, str(_chemin))
         break
 
-from gmw import chemins, faits, io, schema  # noqa: E402
+from gmw import chemins, faits, io, schema, tableaux  # noqa: E402
 
 
 def version_plugin() -> str | None:
@@ -76,6 +76,10 @@ def main(argv: list[str] | None = None) -> int:
     moteur = chemins.Moteur(args.moteur) if args.moteur else chemins.Moteur.pour_carte(args.carte)
     chemin = io.ecrire_json(moteur.faits, donnees)
     print(f"{chemin} : faits de {len(donnees['etats'])} États écrits (carte {donnees['carte']['versionFMG']}).")
+    if moteur.etats.is_dir() and any(moteur.etats.glob("*.json")):
+        probleme = tableaux.regenerer(moteur)          # puissance.csv lit aussi faits.json
+        if probleme:
+            print(f"Avertissement : {probleme}")
     return 0
 
 

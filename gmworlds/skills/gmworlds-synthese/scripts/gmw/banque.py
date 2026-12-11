@@ -2,8 +2,10 @@
 
 - `dossier_banque` : `moteur/banque/` s'il existe, sinon `docs/` à côté de la carte (repli) ;
 - `migrer_docs` : copie `docs/` dans `moteur/banque/` (copie seulement, jamais de suppression) ;
-- `construire_matrices` : sans banque copiée, écrit `relations.csv` et `attitudes.csv` depuis les fiches
-  (valeurs initiales du moteur, `index.banque.origine = moteur`).
+- `fichier` : chemin d'un fichier de la banque ; une matrice absente de `moteur/banque/` est lue dans
+  `moteur/tableaux/` (matrices générées depuis les fiches, gmworlds ≥ 0.9.0) ;
+- `construire_matrices` : écrit `relations.csv` et `attitudes.csv` depuis les fiches dans `moteur/tableaux/`
+  (avec les autres CSV générés). Une banque de Florian (`banque/`, `docs/`) n'est jamais écrite.
 """
 from __future__ import annotations
 
@@ -22,8 +24,12 @@ class ErreurBanque(Exception):
     pass
 
 
+MATRICES = FICHIERS[:2]
+
+
 def dossier_banque(moteur: Path | None = None, carte: Path | None = None) -> Path | None:
-    """Banque à lire : moteur/banque/ (si elle contient une matrice), sinon docs/ à côté de la carte."""
+    """Banque à lire : moteur/banque/ (si elle contient une matrice), sinon docs/ à côté de la carte, sinon
+    moteur/banque/ (personnages seuls) ou moteur/tableaux/ (matrices générées seules)."""
     candidats = []
     if moteur:
         candidats.append(Path(moteur) / "banque")
@@ -31,9 +37,24 @@ def dossier_banque(moteur: Path | None = None, carte: Path | None = None) -> Pat
         base = Path(carte).resolve().parent
         candidats += [base / chemins.NOM_DOSSIER_MOTEUR / "banque", base / "docs"]
     for c in candidats:
-        if c.is_dir() and any((c / f).is_file() for f in FICHIERS[:2]):
+        if c.is_dir() and any((c / f).is_file() for f in MATRICES):
             return c
-    return next((c for c in candidats if c.is_dir()), None)
+    trouve = next((c for c in candidats if c.is_dir()), None)
+    if trouve is None:
+        trouve = next((c.parent / "tableaux" for c in candidats
+                       if c.name == "banque" and any((c.parent / "tableaux" / f).is_file() for f in MATRICES)), None)
+    return trouve
+
+
+def fichier(dossier: Path, nom: str) -> Path:
+    """Fichier `nom` de la banque `dossier`. Une matrice absente de moteur/banque/ est prise dans
+    moteur/tableaux/ (générée depuis les fiches) ; docs/ n'a pas de repli."""
+    chemin = Path(dossier) / nom
+    if not chemin.is_file() and nom in MATRICES and Path(dossier).name == "banque":
+        genere = Path(dossier).parent / "tableaux" / nom
+        if genere.is_file():
+            return genere
+    return chemin
 
 
 def migrer_docs(docs: Path, m: chemins.Moteur, remplacer: bool = False) -> list[str]:
@@ -69,17 +90,6 @@ def migrer_docs(docs: Path, m: chemins.Moteur, remplacer: bool = False) -> list[
 
 
 def construire_matrices(m: chemins.Moteur) -> list[Path]:
-    """relations.csv et attitudes.csv depuis les fiches (diplomatie.relations[].relation / attitude).
-
-    Ligne = vue de, colonne = vers ; diagonale vide ; paire sans valeur dans la fiche : cellule vide.
-    """
-    fiches = sorted((io.lire_json(p) for p in m.etats.glob("*.json")), key=lambda f: f["id"]) if m.etats.is_dir() else []
-    noms = [f["nom"] for f in fiches]
-    ecrits = []
-    for nom_fichier, cle in (("relations.csv", "relation"), ("attitudes.csv", "attitude")):
-        lignes = []
-        for f in fiches:
-            valeurs = {r["etat"]: r.get(cle) for r in (f.get("diplomatie") or {}).get("relations", [])}
-            lignes.append([f["nom"], *[("" if g["id"] == f["id"] else valeurs.get(g["id"]) or "") for g in fiches]])
-        ecrits.append(io.ecrire_csv(m.banque / nom_fichier, [EN_TETE_MATRICE, *noms], lignes))
-    return ecrits
+    """relations.csv et attitudes.csv depuis les fiches, dans moteur/tableaux/ (voir gmw.tableaux)."""
+    from . import tableaux
+    return [p for p in tableaux.ecrire(m) if p.name in MATRICES]

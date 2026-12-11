@@ -309,8 +309,18 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
     nouvel_index["etats"] = liste_etats(m, mode, index)
     nouvel_index["autres"]["avancement"] = avancement(nouvel_index)
     ecrire_index(m, nouvel_index)
+    _regenerer_tableaux(m, compte["avertissements"])          # faits et fiches ont pu changer
     compte.update(mode=mode, generation=generation, aFaire=travail)
     return compte
+
+
+def _regenerer_tableaux(m: chemins.Moteur, avertissements: list[str]) -> None:
+    """Après toute écriture de fiche ou de faits : les CSV de tableaux/ suivent (jamais de CSV obsolète)."""
+    from . import tableaux as _tableaux
+    if m.etats.is_dir() and any(m.etats.glob("*.json")):
+        probleme = _tableaux.regenerer(m)
+        if probleme:
+            avertissements.append(probleme)
 
 
 def recalculer(m: chemins.Moteur) -> dict:
@@ -343,7 +353,9 @@ def recalculer(m: chemins.Moteur) -> dict:
     index["autres"] = {"aFaire": travail, "total": sum(len(v) for v in travail.values()), "termine": False}
     index["autres"]["avancement"] = avancement(index)
     ecrire_index(m, index)
-    return {"archive": str(archive), "generation": generation, "aFaire": travail}
+    avertissements: list[str] = []
+    _regenerer_tableaux(m, avertissements)
+    return {"archive": str(archive), "generation": generation, "aFaire": travail, "avertissements": avertissements}
 
 
 CLES_LISTE = ("domaine", "id", "etat", "nom")
@@ -505,7 +517,8 @@ Fiches d'États décrites par le moteur gmworlds à partir de la carte `{carte}`
 - `etats/<id>-<nom>.json` : une fiche par État (contrat : `format-moteur.md` du plugin).
 - `faits.json` : chiffres tirés de la carte (jamais à la main). `profil.json` : profil résolu ({profils}).
 - `corrections.json` : vos décisions, qui gagnent toujours. `propositions.md` : changements de Structure en attente de votre accord.
-- `banque/` : relations, attitudes (matrices : ligne = vue de, colonne = vers), personnages. `tableaux/` : CSV croisés régénérés depuis les fiches (ne pas les éditer).
+- `banque/` : la banque du monde (personnages ; relations, attitudes et liens copiés de votre `docs/`). Ses fichiers font foi.
+- `tableaux/` : **tous les CSV générés** depuis les fiches, régénérés à chaque écriture d'une fiche (ne pas les éditer) : `finances.csv`, `puissance.csv`, `relations.csv`, `attitudes.csv` (matrices : ligne = vue de, colonne = vers). Dans `finances.csv`, `solde` est le revenu net d'une période type (recettes − dépenses − corruption) : négatif = déficit, et un solde faible ne veut pas dire un pays au bord de la ruine (ce n'est pas une réserve).
 - `archives/<n>-<date>/` : fiches et index des générations précédentes.
 
 Échelles — relation : Guerre, Hostile, Froide, Correcte, Cordiale, Amicale, Alliée (hors échelle : Suzerain / Vassal, Tuteur / Sous tutelle) ; attitude : Belliqueuse, Hostile, Méfiante, Indifférente, Cordiale, Coopérative. Tendances : ↑++ (forte hausse) à ↓++ (forte baisse), → stable.
@@ -516,7 +529,7 @@ Couches : Structure (régime, lois, société, économie, culture, militaire, pe
 
 def terminer(m: chemins.Moteur, carte_chemin: str | Path | None = None) -> dict:
     """Vérifie tout, régénère banque et tableaux, écrit README.md et l'index final."""
-    from . import banque as _banque, tableaux as _tableaux, verif
+    from . import tableaux as _tableaux, verif
 
     index = lire_index(m)
     if not index:
@@ -525,11 +538,9 @@ def terminer(m: chemins.Moteur, carte_chemin: str | Path | None = None) -> dict:
     if restes:
         raise ErreurMoteur(f"génération inachevée : {sum(len(v) for v in restes.values())} domaine(s) restant(s) "
                            f"(prochain : État {next(iter(restes))}).")
-    produits = []
     if not (index.get("banque") or {}).get("origine") == "docs":
-        produits += [str(p) for p in _banque.construire_matrices(m)]
         index["banque"] = {"origine": "moteur"}
-    produits += [str(p) for p in _tableaux.ecrire(m)]
+    produits = [str(p) for p in _tableaux.ecrire(m)]         # tous les CSV générés, dans tableaux/
     carte = io.charger_carte(carte_chemin) if carte_chemin else None
     index["etats"] = liste_etats(m, index["mode"], index)
     texte = README.format(carte=index["carte"]["fichier"], generation=index["generation"], mode=index["mode"],

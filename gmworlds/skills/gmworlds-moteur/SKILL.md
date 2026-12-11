@@ -56,14 +56,15 @@ python3 scripts/gmw_moteur.py recalculer "<moteur>"   # applique corrections.jso
 python3 scripts/gmw_moteur.py terminer "<moteur>" --carte "<carte>.map"
 ```
 
-Refuse si des travaux restent (code 3). Sinon : matrices `banque/relations.csv` et `attitudes.csv` tirées des fiches (si la banque n'a pas été copiée de `docs/`), `tableaux/puissance.csv` et `finances.csv`, `README.md`, vérification complète (V01 à V14), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
+Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `tableaux/` (`puissance.csv`, `finances.csv`, `relations.csv`, `attitudes.csv`), `README.md`, vérification complète (V01 à V15), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
 
 ## 5. Banque et tableaux
 
 - **Bascule de la banque** : tout se lit depuis `moteur/banque/`, avec repli sur `docs/` (voir `references/banque.md`) ; qui fait quoi entre gmworlds, Azgaars et `jdr:gm-worlds` : `references/frontieres.md`.
 - Copier une banque `docs/` existante (Azgaars) : `python3 scripts/gmw_migrer_docs.py "<docs>" "<moteur>"` (copie seulement, rien n'est supprimé ; un fichier différent est refusé sans `--remplacer`). Elle fait alors foi.
-- Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/`, sinon `docs/`.
-- Tableaux seuls : `python3 scripts/gmw_tableaux.py "<moteur>"` (CSV `;`, UTF-8 avec BOM, virgule décimale : s'ouvrent dans Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
+- Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/` (matrice absente : `moteur/tableaux/`), sinon `docs/`.
+- **Tableaux** : tous les CSV générés sont dans `tableaux/` (finances, puissance, relations, attitudes) et **suivent les fiches automatiquement** (régénérés après chaque `gmw_section.py`, `preparer`, `recalculer`, `terminer`, `gmw_faits.py`). Après une retouche manuelle d'une fiche : `python3 scripts/gmw_tableaux.py "<moteur>"`. V15 signale tout CSV obsolète. CSV `;`, UTF-8 avec BOM, virgule décimale (Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
+- **`solde`** (finances) = revenu net d'une période type, pas une réserve : négatif = déficit, faible ≠ ruine (`references/jugement.md`).
 
 ## 6. Comparer à une carte de référence (tests)
 

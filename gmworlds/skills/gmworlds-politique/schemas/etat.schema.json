@@ -536,7 +536,8 @@
           "minimum": 1
         },
         "solde": {
-          "type": "number"
+          "type": "number",
+          "description": "Revenu net d'une période type (trésor de FMG : recettes − dépenses − corruption), pas une réserve. Négatif = déficit ; faible ne veut pas dire ruine."
         },
         "rangSolde": {
           "type": "integer",
