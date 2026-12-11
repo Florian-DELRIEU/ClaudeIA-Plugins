@@ -1,0 +1,69 @@
+---
+name: gmworlds-moteur
+description: "Orchestre le moteur gmworlds sur une carte Azgaar's Fantasy Map Generator (FMG), sans modifier la carte : crée, reprend après coupure, actualise (carte changée) ou recalcule (correction de Florian) le dossier moteur/ placé à côté de la carte, État par État et domaine par domaine, puis vérifie, archive la génération précédente, tient index.json, propositions.md, la banque (relations, attitudes) et les tableaux CSV. Déclencher pour « génère le moteur d'Aganland », « décris tous les États », « reprends la génération », « la carte a changé, actualise », « j'ai corrigé le régime de Mshiris, recalcule », « propositions en attente », « accepte la proposition 3 », « relations entre Lisa et Huban », « tableaux de puissance ». Un seul domaine d'un État → skill gmworlds-<domaine> ; choisir ou créer un profil → gmworlds-profils ; écrire les notes HTML dans la carte → Azgaars ; tirer des événements → jdr:gm-worlds."
+---
+
+# gmworlds — orchestrer une génération du moteur
+
+Le moteur lit la carte (jamais modifiée) et écrit `moteur/` à côté d'elle. Ce skill enchaîne les domaines ; chaque domaine se décide avec la méthode de son skill (`gmworlds-politique`, `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages`, `-synthese`) et de `references/jugement.md`.
+
+Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le dossier du skill ; `python` sous Windows ; chemins entre guillemets. Contrat des fichiers : `references/format-moteur.md`.
+
+## 1. Préparer (choisit le mode)
+
+```
+python3 scripts/gmw_moteur.py preparer "<carte>.map" --profil <id> [<id>…]
+```
+
+- **Profil** : obligatoire en création. Demande de Florian ; sinon déduction évidente annoncée en une ligne ; sinon une question (skill `gmworlds-profils`).
+- Le script décide seul du mode :
+  - pas de `index.json` → **création** : tous les États × tous les domaines à faire ;
+  - carte inchangée (empreinte) et génération terminée → **aucun changement** : rien n'est écrit, le dire à Florian ;
+  - carte inchangée, génération inachevée → **reprise** : continuer la liste ;
+  - carte changée → **actualisation** : génération archivée dans `archives/<n>-<date>/`, chiffres de la carte recalculés dans toutes les fiches (finances, forces, statuts diplomatiques, puissance, parts), domaines à revoir listés pour les États touchés (diplomatie, scène, synthèse), avec des **indices** (nouvelle guerre, vassalité, forme…).
+- `--etats 5 16 24` limite à quelques États (essai).
+
+## 2. Boucle de travail (État par État)
+
+```
+python3 scripts/gmw_moteur.py suivant "<moteur>"      # « 24 economie » ou « rien : lancer terminer »
+python3 scripts/gmw_moteur.py etat "<moteur>"         # avancement, reste à faire, indices, propositions
+```
+
+1. Prendre le travail donné par `suivant` ; lire le `SKILL.md` du domaine (une fois par session) et ses entrées.
+2. Décider, écrire la décision dans un fichier hors de `moteur/`, puis `gmw_section.py "<moteur>" <ETAT> <domaine> --entree decision.json`.
+3. Le script retire le travail de `index.json` (`autres.aFaire`) : une coupure se reprend avec `suivant`. **Écrire après chaque domaine**, jamais en fin de lot.
+4. Recommencer jusqu'à « rien ». Les personnages s'ajoutent à `banque/personnages.md` (section `## <État>`).
+
+Volume : 23 États × 9 domaines ≈ 200 écritures. Textes courts ; ne pas relire les fiches déjà faites sauf pour la cohérence entre domaines d'un même État.
+
+## 3. Actualisation et recalcul : inertie
+
+- **Conjoncture** (finances, forces, diplomatie, synthèse) : recalculée librement ; décider relation et attitude des nouveaux statuts (guerre…), revoir climat, atouts et fragilités.
+- **Dynamique** (scène) : tendances libres ; poids : glissement de 5 points au plus par groupe (`regles.json` → `inertie`), aucun groupe ajouté ni retiré. Au-delà, le changement va dans `propositions.md` et la scène est gardée.
+- **Structure** (identité, politique, société, économie, culture, militaire, personnages) : **ne change jamais seule**. Si les indices le justifient (guerre → presse ; vassalité → régime), soumettre la décision avec `gmw_section.py` comme d'habitude : l'écart est écrit dans `propositions.md` (une entrée par champ ou par loi, raison = `meta.note` de la section) et la fiche reste inchangée.
+- Propositions : `gmw_moteur.py propositions "<moteur>"` ; Florian décide ; `accepter N` en fait une correction, `refuser N` la classe. Puis :
+
+```
+python3 scripts/gmw_moteur.py recalculer "<moteur>"   # applique corrections.json, archive, liste les domaines dépendants
+```
+
+  et reprendre la boucle (§ 2). Les corrections de Florian gagnent toujours.
+
+## 4. Terminer
+
+```
+python3 scripts/gmw_moteur.py terminer "<moteur>" --carte "<carte>.map"
+```
+
+Refuse si des travaux restent (code 3). Sinon : matrices `banque/relations.csv` et `attitudes.csv` tirées des fiches (si la banque n'a pas été copiée de `docs/`), `tableaux/puissance.csv` et `finances.csv`, `README.md`, vérification complète (V01 à V14), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
+
+## 5. Banque et tableaux
+
+- Copier une banque `docs/` existante (Azgaars) : `python3 scripts/gmw_migrer_docs.py "<docs>" "<moteur>"` (copie seulement, rien n'est supprimé ; un fichier différent est refusé sans `--remplacer`). Elle fait alors foi.
+- Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/`, sinon `docs/`.
+- Tableaux seuls : `python3 scripts/gmw_tableaux.py "<moteur>"` (CSV `;`, UTF-8 avec BOM, virgule décimale : s'ouvrent dans Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
+
+## 6. Compte rendu à Florian
+
+Mode, génération, nombre de fiches, erreurs et avertissements, propositions en attente, fichiers à relire. Jamais les fiches entières dans le chat.

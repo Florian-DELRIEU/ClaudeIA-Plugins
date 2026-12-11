@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corrections de Florian (moteur/corrections.json)",
+  "x-gmworlds": {
+    "type": "corrections",
+    "version": "1.0"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "corrections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-corrections/1\\.\\d+$"
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "etat",
+          "champ",
+          "depuis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "etat": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "champ": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*|\\[[A-Za-z0-9]+=[^\\]]+\\])*$",
+            "x-forme": "section.champ, avec [clé=valeur] pour choisir un élément de liste, ex. scene.groupes[nom=Armée].poids"
+          },
+          "valeur": {},
+          "verrou": {
+            "type": "boolean",
+            "const": true
+          },
+          "depuis": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "x-forme": "AAAA-MM-JJ"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "autres": {
+            "type": "object",
+            "description": "champs libres d'une extension (D17)"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "valeur"
+            ]
+          },
+          {
+            "required": [
+              "verrou"
+            ]
+          }
+        ],
+        "x-message": "une correction doit avoir « valeur » (impose une valeur) ou « verrou »: true (fige la valeur actuelle)."
+      }
+    }
+  },
+  "$defs": {}
+}

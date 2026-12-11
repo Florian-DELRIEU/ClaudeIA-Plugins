@@ -1,0 +1,378 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "ere-industrielle",
+  "type": "epoque",
+  "nom": "Ère industrielle",
+  "herite": "socle",
+  "inspiration": "Victoria",
+  "description": "Usines, chemins de fer, presse, suffrage élargi, nationalismes et empires : chaque progrès fait un perdant.",
+  "technologie": {
+    "niveau": "vapeur, chemin de fer, télégraphe, presse",
+    "effets": [
+      "armées de masse possibles",
+      "industrie lourde",
+      "nouvelles en jours, puis en heures"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "État",
+    "souverain": "souverain",
+    "province": "province ou département",
+    "regiment": "régiment",
+    "flotte": "flotte"
+  },
+  "regimes": [
+    {
+      "id": "monarchie-absolue",
+      "nom": "Monarchie absolue",
+      "legislatifs": [
+        "conseil-d-etat"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun"
+      }
+    },
+    {
+      "id": "monarchie-constitutionnelle",
+      "nom": "Monarchie constitutionnelle",
+      "legislatifs": [
+        "parlement-censitaire",
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "censitaire"
+      }
+    },
+    {
+      "id": "republique-parlementaire",
+      "nom": "République parlementaire",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "masculin"
+      }
+    },
+    {
+      "id": "republique-presidentielle",
+      "nom": "République présidentielle",
+      "legislatifs": [
+        "congres-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "masculin"
+      }
+    },
+    {
+      "id": "theocratie",
+      "nom": "Théocratie",
+      "legislatifs": [
+        "conseil-religieux"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "dictature-militaire",
+      "nom": "Dictature militaire",
+      "legislatifs": [
+        "junte"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun"
+      }
+    },
+    {
+      "id": "protectorat",
+      "nom": "Protectorat",
+      "legislatifs": [
+        "resident-general"
+      ],
+      "conditions": {
+        "vassal": true
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "censitaire",
+          "nom": "Censitaire"
+        },
+        {
+          "id": "masculin",
+          "nom": "Masculin"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "commerce",
+      "libelle": "Politique commerciale",
+      "options": [
+        {
+          "id": "protectionnisme",
+          "nom": "Protectionnisme"
+        },
+        {
+          "id": "libre-echange",
+          "nom": "Libre-échange"
+        },
+        {
+          "id": "mercantilisme",
+          "nom": "Mercantilisme"
+        }
+      ]
+    },
+    {
+      "domaine": "travail",
+      "libelle": "Droit du travail",
+      "options": [
+        {
+          "id": "aucune-protection",
+          "nom": "Aucune protection"
+        },
+        {
+          "id": "lois-d-usine",
+          "nom": "Lois d'usine"
+        },
+        {
+          "id": "syndicats-legaux",
+          "nom": "Syndicats légaux"
+        }
+      ]
+    },
+    {
+      "domaine": "education",
+      "libelle": "Éducation",
+      "options": [
+        {
+          "id": "aucune-ecole-publique",
+          "nom": "Aucune école publique"
+        },
+        {
+          "id": "ecoles-religieuses",
+          "nom": "Écoles religieuses"
+        },
+        {
+          "id": "ecole-publique-obligatoire",
+          "nom": "École publique obligatoire"
+        }
+      ]
+    },
+    {
+      "domaine": "presse",
+      "libelle": "Presse",
+      "options": [
+        {
+          "id": "censure",
+          "nom": "Censure"
+        },
+        {
+          "id": "presse-surveillee",
+          "nom": "Presse surveillée"
+        },
+        {
+          "id": "liberte-de-la-presse",
+          "nom": "Liberté de la presse"
+        }
+      ]
+    },
+    {
+      "domaine": "colonies",
+      "libelle": "Colonies",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "protectorats",
+          "nom": "Protectorats"
+        },
+        {
+          "id": "empire-colonial",
+          "nom": "Empire colonial"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "proprietaires-terriens",
+      "nom": "Propriétaires terriens",
+      "type": "milieu",
+      "veut": "rente foncière, protection agricole, ordre"
+    },
+    {
+      "id": "industriels",
+      "nom": "Industriels",
+      "type": "milieu",
+      "veut": "protection douanière, main-d'œuvre bon marché",
+      "conditions": {
+        "secteurs": [
+          "industrie"
+        ],
+        "urbanisationMin": 0.2
+      }
+    },
+    {
+      "id": "bourgeoisie",
+      "nom": "Bourgeoisie",
+      "type": "milieu",
+      "veut": "suffrage censitaire, libéralisme, crédit"
+    },
+    {
+      "id": "ouvriers-et-syndicats",
+      "nom": "Ouvriers et syndicats",
+      "type": "milieu",
+      "veut": "salaires, droit de grève, suffrage",
+      "conditions": {
+        "urbanisationMin": 0.25
+      }
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "écoles, morale, place de la religion"
+    },
+    {
+      "id": "armee",
+      "nom": "Armée",
+      "type": "milieu",
+      "veut": "budget, prestige, ordre"
+    },
+    {
+      "id": "paysannerie",
+      "nom": "Paysannerie",
+      "type": "milieu",
+      "veut": "terre, prix des grains, moins d'impôts"
+    },
+    {
+      "id": "intellectuels",
+      "nom": "Intellectuels",
+      "type": "milieu",
+      "veut": "presse libre, éducation"
+    },
+    {
+      "id": "liberaux",
+      "nom": "Libéraux",
+      "type": "ideologique",
+      "veut": "constitution, libertés, libre-échange"
+    },
+    {
+      "id": "conservateurs",
+      "nom": "Conservateurs",
+      "type": "ideologique",
+      "veut": "trône, autel, ordre"
+    },
+    {
+      "id": "socialistes",
+      "nom": "Socialistes",
+      "type": "ideologique",
+      "veut": "droits ouvriers, partage",
+      "conditions": {
+        "urbanisationMin": 0.25
+      }
+    },
+    {
+      "id": "nationalistes",
+      "nom": "Nationalistes",
+      "type": "ideologique",
+      "veut": "unité ou indépendance de la nation"
+    },
+    {
+      "id": "partisans-d-un-protectorat",
+      "nom": "Partisans d'un protectorat",
+      "porteurs": "créanciers, élites menacées",
+      "type": "ideologique",
+      "veut": "se placer sous une puissance protectrice"
+    }
+  ],
+  "strates": [
+    {
+      "id": "aristocratie",
+      "nom": "Aristocratie"
+    },
+    {
+      "id": "bourgeoisie",
+      "nom": "Bourgeoisie"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes"
+    },
+    {
+      "id": "ouvriers",
+      "nom": "Ouvriers"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "textile",
+      "nom": "Textile"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    },
+    {
+      "id": "industrie-lourde",
+      "nom": "Industrie lourde"
+    },
+    {
+      "id": "commerce-maritime",
+      "nom": "Commerce maritime"
+    },
+    {
+      "id": "banque",
+      "nom": "Banque"
+    },
+    {
+      "id": "chemins-de-fer",
+      "nom": "Chemins de fer"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "milice",
+      "nom": "Milice"
+    },
+    {
+      "id": "levees",
+      "nom": "Levées"
+    },
+    {
+      "id": "troupes-coloniales",
+      "nom": "Troupes coloniales"
+    }
+  ]
+}

@@ -23,11 +23,11 @@ Ce document vaut pour les 8 skills de domaine (`gmworlds-politique`, `-economie`
 
 Prérequis : `faits.json` et `profil.json`. S'ils manquent : `python3 scripts/gmw_faits.py "CARTE"` puis `python3 scripts/gmw_profil.py --resoudre <profil…> --moteur "<dossier>/moteur"` (choix du profil : demande de Florian ; sinon déduction évidente annoncée en une ligne ; sinon une question).
 
-## 3. Mode création (seul mode livré à ce stade)
+## 3. Modes (orchestrés par `gmworlds-moteur`)
 
-- L'État n'a pas de fiche : le moteur décide tout depuis la carte et le profil.
+- **Création** : l'État n'a pas de fiche ; le moteur décide tout depuis la carte et le profil.
 - **Ne jamais lire les notes de la carte** (D10) : ni pour copier, ni pour s'inspirer. Les notes d'un monde de référence servent d'étalon dans les tests, jamais d'entrée.
-- Actualisation et recalcul (couche Structure seulement proposée, glissements limités de la Dynamique) arrivent avec `gmworlds-moteur`.
+- **Actualisation** (carte changée) et **recalcul** (correction de Florian) : la Conjoncture se redécide librement ; la scène glisse de 5 points au plus par groupe ; une section Structure déjà écrite ne change pas : `gmw_section.py` met l'écart dans `propositions.md` et garde la fiche. Lire les `indices` de `gmw_moteur.py etat` avant de proposer.
 
 ## 4. Méthode en cinq temps (chaque domaine)
 

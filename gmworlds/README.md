@@ -16,8 +16,9 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.3.0 | Profils : socle, 7 époques, `genres/fantasy`, univers `warhammer-40k` ; `gmw_profil.py` (héritage, empilement, extensions du monde) |
 | 0.4.0 | Faits de la carte (`gmw_faits.py`), étalon (`gmw_etalon.py`, tests), dépendances, corrections, vérificateur (`gmw_verifier.py`) ; règles dans `references/regles.md` |
 | 0.5.0 | 8 skills de domaine (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse), méthode commune `references/jugement.md`, écriture validée `gmw_section.py` |
+| 0.6.0 | `gmworlds-moteur` (modes création, actualisation, recalcul ; archives, `index.json`, `propositions.md`, reprise après coupure) et `gmworlds-profils` ; banque (`gmw_relations.py`, `gmw_migrer_docs.py`) ; tableaux CSV (`gmw_tableaux.py`) |
 
-Les skills de domaine écrivent une fiche section par section ; l'orchestrateur (`gmworlds-moteur` : modes, `index.json`) et `gmworlds-profils` arrivent en 0.6.0.
+Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
 ## Organisation
 
@@ -32,7 +33,7 @@ gmworlds/
     schemas/          contrat des fichiers de moteur/
     references/       documentation du contrat et des règles
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
-    scripts/          outils en ligne de commande (gmw_profil.py, gmw_faits.py, gmw_etalon.py, gmw_dependances.py, gmw_verifier.py, gmw_section.py)
+    scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py)
   skills/<skill>/     SKILL.md, references/, scripts/ (copies)
   tests/              tests ; la carte de test vient de GMW_CARTE_TEST
 ```
@@ -42,7 +43,7 @@ gmworlds/
 ```
 python construire.py               # recopie commun/ dans les skills
 python construire.py --verifier    # contrôle : copies, versions, CHANGELOG, empreinte de fmg/, pas de carte
-GMW_CARTE_TEST=/chemin/carte.map python -m unittest discover -s tests
+GMW_CARTE_TEST=/chemin/carte.map GMW_BANQUE_TEST=/chemin/docs python -m unittest discover -s tests
 ```
 
 - Bibliothèque standard de Python seulement (3.10+).

@@ -1,0 +1,486 @@
+{
+  "format": "gmworlds-etat/1.0",
+  "id": 24,
+  "nom": "Mshiris",
+  "generation": 1,
+  "identite": {
+    "meta": {
+      "source": [
+        "carte",
+        "jugement"
+      ],
+      "generation": 1
+    },
+    "nom": "Mshiris",
+    "nomComplet": "Grand-Duché de Mshiris",
+    "forme": "Grand-Duché",
+    "capitale": {
+      "id": 24,
+      "nom": "Awga"
+    },
+    "population": {
+      "totale": 376833,
+      "urbaine": 62153,
+      "rurale": 314680
+    },
+    "villes": 12,
+    "cultureDominante": {
+      "id": 6,
+      "nom": "Yoruba",
+      "part": 1.0
+    },
+    "religionDominante": {
+      "id": 16,
+      "nom": "Faith of Afin",
+      "part": 1.0
+    }
+  },
+  "politique": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "regime": "Grand-duché constitutionnel sous régime de guerre",
+    "regimeId": "monarchie-constitutionnelle",
+    "souverain": "Grand-duc Adewale III",
+    "gouvernement": "Le chancelier Kayode Ajayi gouverne avec un conseil de guerre ; la Diète vote les crédits sans débattre depuis l'entrée en guerre.",
+    "legislatif": {
+      "organe": "Diète grand-ducale",
+      "id": "parlement-censitaire",
+      "designation": "élue par les propriétaires et les patentés des quatre provinces"
+    },
+    "lois": [
+      {
+        "domaine": "religion",
+        "option": "religion-etat-toleree",
+        "regime": "Foi d'Afin religion d'État",
+        "consequence": "Le clergé d'Afin bénit la cour, mais partage sa foi avec l'ennemi tseian."
+      },
+      {
+        "domaine": "citoyennete",
+        "option": "cultures-tolerees",
+        "regime": "Cultures tolérées",
+        "consequence": "Sans effet visible : le pays est entièrement yoruba."
+      },
+      {
+        "domaine": "justice",
+        "option": "justice-codifiee",
+        "regime": "Code grand-ducal",
+        "consequence": "Des tribunaux de guerre jugent désormais la désertion et le refus des levées."
+      },
+      {
+        "domaine": "fiscalite",
+        "option": "capitation",
+        "regime": "Capitation",
+        "consequence": "L'impôt par tête (13 %) pèse surtout sur les villages qui fournissent aussi les levées."
+      },
+      {
+        "domaine": "suffrage",
+        "option": "censitaire",
+        "regime": "Suffrage censitaire",
+        "consequence": "Seuls propriétaires et patentés élisent la Diète."
+      },
+      {
+        "domaine": "commerce",
+        "option": "protectionnisme",
+        "regime": "Protectionnisme de guerre",
+        "consequence": "Embargo sur les ennemis et droits de 20 % sur Ferevilia et ses protectorats."
+      },
+      {
+        "domaine": "travail",
+        "option": "aucune-protection",
+        "regime": "Aucune protection",
+        "consequence": "Les ports et les ateliers d'Awga emploient sans règle."
+      },
+      {
+        "domaine": "education",
+        "option": "ecoles-religieuses",
+        "regime": "Écoles des temples d'Afin",
+        "consequence": "Le clergé forme les lettrés et les fonctionnaires."
+      },
+      {
+        "domaine": "presse",
+        "option": "presse-surveillee",
+        "regime": "Presse surveillée",
+        "consequence": "Les feuilles d'Awga paraissent sous visa du chancelier depuis la guerre."
+      },
+      {
+        "domaine": "colonies",
+        "option": "aucune",
+        "regime": "Aucune colonie",
+        "consequence": "Le grand-duché défend son propre sol."
+      }
+    ]
+  },
+  "economie": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "orientation": "Économie agraire et exportatrice, épuisée par l'effort de guerre : les cultures de la forêt tropicale paient une armée trop lourde pour elle.",
+    "secteurs": [
+      {
+        "id": "agriculture",
+        "nom": "Agriculture",
+        "note": "Cultures de rente et bois des forêts tropicales, qui couvrent tout le territoire.",
+        "tendance": "↓−"
+      },
+      {
+        "id": "commerce-maritime",
+        "nom": "Commerce maritime",
+        "note": "Trois ports écoulent les récoltes ; l'embargo contre quatre voisins ferme une partie des débouchés.",
+        "tendance": "↓"
+      }
+    ],
+    "atoutDurable": "Des terres forestières fertiles et un peuple uni, qui tiennent même quand le trésor est vide."
+  },
+  "finances": {
+    "meta": {
+      "source": [
+        "carte",
+        "regle"
+      ],
+      "generation": 1
+    },
+    "recettes": 140.28,
+    "rangRecettes": 16,
+    "solde": -16.51,
+    "rangSolde": 23,
+    "corruptionPct": 19,
+    "detourne": 22.31,
+    "taxeVentes": 0.04,
+    "capitation": 0.13,
+    "depenses": [
+      {
+        "poste": "armee",
+        "montant": 84.4,
+        "part": 0.6276
+      },
+      {
+        "poste": "cour",
+        "montant": 20.47,
+        "part": 0.1522
+      },
+      {
+        "poste": "administration",
+        "montant": 16.69,
+        "part": 0.1241
+      },
+      {
+        "poste": "infrastructures",
+        "montant": 12.92,
+        "part": 0.0961
+      }
+    ]
+  },
+  "societe": {
+    "meta": {
+      "source": [
+        "carte",
+        "jugement"
+      ],
+      "generation": 1
+    },
+    "synthese": "Société rurale et homogène, entièrement yoruba et fidèle d'Afin. La guerre contre des voisins de même peuple et de même foi divise les familles plus que les classes.",
+    "strates": [
+      {
+        "id": "aristocratie",
+        "nom": "Aristocratie",
+        "part": 0.02,
+        "tendance": "→",
+        "note": "Familles de la cour et grands propriétaires, qui commandent les levées de leurs provinces."
+      },
+      {
+        "id": "bourgeoisie",
+        "nom": "Bourgeoisie",
+        "part": 0.04,
+        "tendance": "↓−",
+        "note": "Négociants des ports, touchés par les embargos."
+      },
+      {
+        "id": "classes-moyennes",
+        "nom": "Classes moyennes",
+        "part": 0.07,
+        "tendance": "→",
+        "note": "Fonctionnaires, lettrés des temples, artisans d'Awga."
+      },
+      {
+        "id": "ouvriers",
+        "nom": "Ouvriers",
+        "part": 0.05,
+        "tendance": "↑−",
+        "note": "Dockers et ouvriers des ateliers d'armement."
+      },
+      {
+        "id": "paysans",
+        "nom": "Paysans",
+        "part": 0.82,
+        "tendance": "↓−",
+        "note": "Planteurs et villageois, qui paient la capitation et fournissent les soldats."
+      }
+    ],
+    "cultures": [
+      {
+        "id": 6,
+        "nom": "Yoruba",
+        "part": 1.0,
+        "statut": "Unique et dominante"
+      }
+    ],
+    "religions": [
+      {
+        "id": 16,
+        "nom": "Faith of Afin",
+        "part": 1.0,
+        "statut": "Religion d'État"
+      }
+    ]
+  },
+  "culture": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "arts": "Sculpture sur bois et bronze pour les temples d'Afin ; les ateliers d'Awga travaillent surtout pour la cour.",
+    "sciences": "Pas d'académie : un savoir pratique des plantes et de la médecine, gardé par les temples.",
+    "traditions": "Les grandes fêtes d'Afin rythment l'année ; on y proclame les levées et on y honore les morts au combat.",
+    "rayonnement": {
+      "niveau": "Faible",
+      "tendance": "↓",
+      "note": "Partagé avec Tseia, Amaia et Rudia, le fonds yoruba profite surtout à l'empire voisin."
+    }
+  },
+  "militaire": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "recrutement": "Levées provinciales encadrées par une garde grand-ducale de métier",
+    "recrutementId": "levees",
+    "doctrine": "Défense des frontières et des ports avec peu d'hommes : tenir le terrain forestier, éviter la bataille rangée contre l'armée tseiane."
+  },
+  "forces": {
+    "meta": {
+      "source": [
+        "carte",
+        "regle"
+      ],
+      "generation": 1
+    },
+    "effectif": 3013,
+    "partPopulation": 0.008,
+    "rang": 18,
+    "regiments": 4,
+    "formationsNavales": 2,
+    "partDepenses": 0.6276,
+    "emploi": "Deux régiments tiennent les frontières face à Tseia et à ses vassaux ; les deux formations navales gardent les ports contre Kuilaumia."
+  },
+  "diplomatie": {
+    "meta": {
+      "source": [
+        "carte",
+        "jugement"
+      ],
+      "generation": 1,
+      "note": "Relations et attitudes : valeurs initiales du moteur (banque absente)."
+    },
+    "relations": [
+      {
+        "etat": 3,
+        "nom": "Tseia",
+        "statutFMG": "Enemy",
+        "mesureCommerciale": "Embargo",
+        "relation": "Guerre",
+        "attitude": "Hostile"
+      },
+      {
+        "etat": 5,
+        "nom": "Ferevilia",
+        "statutFMG": "Suspicion",
+        "mesureCommerciale": "Droits majorés (20 %)",
+        "relation": "Froide",
+        "attitude": "Méfiante"
+      },
+      {
+        "etat": 14,
+        "nom": "Pupoupia",
+        "statutFMG": "Suspicion",
+        "mesureCommerciale": "Droits majorés (20 %)",
+        "relation": "Froide",
+        "attitude": "Indifférente"
+      },
+      {
+        "etat": 15,
+        "nom": "Amaia",
+        "statutFMG": "Enemy",
+        "mesureCommerciale": "Embargo",
+        "relation": "Guerre",
+        "attitude": "Hostile"
+      },
+      {
+        "etat": 16,
+        "nom": "Kuilaumia",
+        "statutFMG": "Enemy",
+        "mesureCommerciale": "Embargo",
+        "relation": "Guerre",
+        "attitude": "Méfiante"
+      },
+      {
+        "etat": 17,
+        "nom": "Kuakahia",
+        "statutFMG": "Suspicion",
+        "mesureCommerciale": "Droits majorés (20 %)",
+        "relation": "Froide",
+        "attitude": "Indifférente"
+      },
+      {
+        "etat": 19,
+        "nom": "Rudia",
+        "statutFMG": "Enemy",
+        "mesureCommerciale": "Embargo",
+        "relation": "Guerre",
+        "attitude": "Hostile"
+      },
+      {
+        "etat": 22,
+        "nom": "Monilmaria",
+        "statutFMG": "Friendly",
+        "relation": "Amicale",
+        "attitude": "Cordiale"
+      },
+      {
+        "etat": 23,
+        "nom": "Mihuero",
+        "statutFMG": "Friendly",
+        "relation": "Amicale",
+        "attitude": "Cordiale"
+      }
+    ]
+  },
+  "scene": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "groupes": [
+      {
+        "id": "proprietaires-terriens",
+        "nom": "Cour et grands propriétaires",
+        "type": "milieu",
+        "porteurs": "familles de la cour, maîtres des plantations",
+        "orientation": "Garder le grand-duché indépendant de Tseia sans céder la terre ni l'impôt.",
+        "poids": 28,
+        "tendance": "→",
+        "position": "pouvoir",
+        "libellePosition": "Au pouvoir"
+      },
+      {
+        "id": "armee",
+        "nom": "Armée",
+        "type": "milieu",
+        "porteurs": "garde grand-ducale, conseil de guerre",
+        "orientation": "Obtenir encore plus d'hommes et de crédits pour tenir les frontières.",
+        "poids": 22,
+        "tendance": "↑",
+        "position": "pouvoir",
+        "libellePosition": "Au pouvoir (conseil de guerre)"
+      },
+      {
+        "id": "clerge",
+        "nom": "Clergé d'Afin",
+        "type": "milieu",
+        "porteurs": "grands prêtres des temples d'Awga",
+        "orientation": "Prêcher la paix entre fidèles d'Afin ; une partie voit en Tseia le protecteur naturel de la foi.",
+        "poids": 15,
+        "tendance": "→",
+        "position": "toleree",
+        "libellePosition": "Toléré, divisé"
+      },
+      {
+        "id": "paysannerie",
+        "nom": "Paysannerie",
+        "type": "milieu",
+        "orientation": "Moins de capitation et la fin des levées.",
+        "poids": 13,
+        "tendance": "↑",
+        "position": "opposition",
+        "libellePosition": "Opposition sourde"
+      },
+      {
+        "id": "bourgeoisie",
+        "nom": "Négociants des ports",
+        "type": "milieu",
+        "porteurs": "maisons de commerce des trois ports",
+        "orientation": "Rouvrir les routes commerciales, par une paix séparée s'il le faut.",
+        "poids": 12,
+        "tendance": "↓",
+        "position": "opposition",
+        "libellePosition": "Opposition à la Diète"
+      },
+      {
+        "id": "partisans-d-un-protectorat",
+        "nom": "Parti de la protection férévilienne",
+        "type": "ideologique",
+        "porteurs": "créanciers de l'État, officiers formés à Serenoy",
+        "orientation": "Placer le grand-duché sous la protection de Ferevilia pour payer la guerre et survivre.",
+        "poids": 10,
+        "tendance": "↑",
+        "position": "toleree",
+        "libellePosition": "Toléré"
+      }
+    ]
+  },
+  "personnages": {
+    "meta": {
+      "source": "banque",
+      "generation": 1,
+      "note": "Fiches créées par le moteur (valeurs initiales), dans banque/personnages.md."
+    },
+    "fiches": [
+      {
+        "nom": "Adewale III",
+        "role": "Grand-duc"
+      },
+      {
+        "nom": "Kayode Ajayi",
+        "role": "Chancelier, chef du conseil de guerre"
+      },
+      {
+        "nom": "Tunde Afolabi",
+        "role": "Général de la garde grand-ducale"
+      }
+    ]
+  },
+  "synthese": {
+    "meta": {
+      "source": [
+        "regle",
+        "jugement"
+      ],
+      "generation": 1
+    },
+    "puissance": {
+      "categorie": "Puissance mineure",
+      "rang": 18,
+      "sur": 23,
+      "indice": 7.8
+    },
+    "statut": "en-guerre",
+    "atouts": [
+      "Un peuple entièrement yoruba et une seule foi : aucune question nationale intérieure.",
+      "Des terres forestières fertiles qui nourrissent le pays malgré la guerre.",
+      "L'amitié de Monilmaria et de Mihuero, seuls voisins sans arrière-pensée."
+    ],
+    "fragilites": [
+      "Le pire solde du monde (−16,51 par jour, 23e sur 23) : la guerre se paie à crédit.",
+      "L'armée absorbe 63 % des dépenses pour seulement 3 013 hommes.",
+      "En guerre contre Tseia, grande puissance de même peuple et de même foi, et contre ses alliés.",
+      "Un parti de la protection férévilienne qui grandit à mesure que la dette monte."
+    ],
+    "climat": {
+      "humeur": "Tendu",
+      "cause": "La capitation et les levées pèsent sur les villages, et l'on doute de pouvoir tenir sans protecteur.",
+      "tendance": "↓"
+    }
+  }
+}

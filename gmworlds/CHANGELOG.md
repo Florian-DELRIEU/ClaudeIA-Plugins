@@ -1,5 +1,14 @@
 # Changelog — gmworlds
 
+## 0.6.0 — 11/12/2026
+- Skill `gmworlds-moteur` et `scripts/gmw_moteur.py` (`preparer`, `etat`, `suivant`, `terminer`, `recalculer`, `propositions`, `accepter`, `refuser`) : modes création, actualisation (carte changée : archive, chiffres recalculés, domaines à revoir et indices) et recalcul (corrections) ; carte inchangée = aucun fichier touché ; avancement dans `index.json` (`autres.aFaire`) pour reprendre après une coupure.
+- Inertie : hors création, `gmw_section.py` garde la Structure et écrit l'écart dans `propositions.md` (une entrée par champ ou par loi) ; scène limitée à 5 points de glissement (`regles.json` → `inertie`) ; couches des sections en données (`domaines.json` → `couches`).
+- Skill `gmworlds-profils` : choisir, empiler, étendre un monde (`moteur/extensions/`).
+- Banque : `gmw/banque.py`, `scripts/gmw_relations.py` (portage de `docs_relations.py` d'Azgaars, mêmes réponses ; lit `moteur/banque/`, sinon `docs/`), `scripts/gmw_migrer_docs.py` (copie de `docs/`, jamais de suppression), matrices tirées des fiches quand la banque n'est pas copiée.
+- Tableaux : `gmw/tableaux.py`, `scripts/gmw_tableaux.py` → `tableaux/puissance.csv` et `finances.csv` (Excel en français : `;`, BOM, CRLF, virgule décimale).
+- `format-moteur.md` §11 (modes, `propositions.md`, archives, banque, tableaux), `jugement.md` §3, `regles.md` §9.
+- Essai : Aganland complet en création (23 fiches, 0 erreur, 0 avertissement) ; 2e passage sans changement ; guerre ajoutée = Conjoncture mise à jour, Structure seulement proposée.
+
 ## 0.5.0 — 11/12/2026
 - 8 skills de domaine : `gmworlds-politique` (identité, régime, lois, puis scène politique), `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages` (fiches au format jdr:gm-caractere dans `banque/personnages.md`), `-synthese` ; descriptions < 1 024 caractères avec renvois vers Azgaars et jdr.
 - Méthode de jugement commune : `references/jugement.md` (entrées, mode création, méthode en cinq temps, lecture des indices de la carte, cohérence, frontières).

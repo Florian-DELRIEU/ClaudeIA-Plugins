@@ -1,6 +1,14 @@
 {
   "version": "1.0",
   "description": "Domaines du moteur, dans l'ordre de calcul. « sections » : sections de fiche que le domaine écrit. « depend » : champs ou sections dont il dépend (« faits » = la carte, « banque » = moteur/banque/). Un changement d'un champ refait les domaines qui en dépendent, puis ceux qui dépendent de ces derniers (gmw_dependances.py). Ajouter un domaine = une entrée ici (ou une clé « domaines » dans un fichier de moteur/extensions/) et un skill gmworlds-<domaine> ; aucun code à changer (D17).",
+  "couches": {
+    "description": "Couche de chaque section (format-moteur.md, §4). Structure : changée seulement avec l'accord de Florian (propositions.md) hors création ; dynamique : glissements limités ; conjoncture et evenements : recalculés librement. Section absente : structure.",
+    "identite": "structure", "politique": "structure", "societe": "structure", "economie": "structure",
+    "culture": "structure", "militaire": "structure", "personnages": "structure",
+    "scene": "dynamique",
+    "finances": "conjoncture", "forces": "conjoncture", "diplomatie": "conjoncture", "synthese": "conjoncture",
+    "evenements": "evenements"
+  },
   "domaines": [
     {"id": "politique", "nom": "politique", "skill": "gmworlds-politique", "ordre": 10, "sections": ["identite", "politique"], "depend": ["faits"]},
     {"id": "economie", "nom": "économie", "skill": "gmworlds-economie", "ordre": 20, "sections": ["economie", "finances"], "depend": ["faits", "politique.lois"]},

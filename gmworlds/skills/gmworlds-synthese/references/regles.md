@@ -111,3 +111,8 @@ Un fichier `moteur/extensions/*.json` au format profil (`gmworlds-profil/1.0`, `
 ## 8. Étalon (`gmw_etalon.py`, tests seulement)
 
 Lit les notes d'État en 4 couches d'une carte de référence (structure de `notes_etat.py` d'Azgaars) sous une forme comparable aux fiches. **Jamais importé** dans `moteur/` (D10) : le script refuse d'écrire dans un dossier `moteur/`. Une section, une ligne d'en-tête ou un tableau non reconnu est signalé, jamais deviné.
+
+## 9. Inertie (gmworlds 0.6.0)
+
+`regles.json` → `inertie.glissementPoidsMax` (5) : hors création, un groupe de la scène ne gagne ni ne perd plus de 5 points de poids par génération, et aucun groupe n'est ajouté ni retiré ; au-delà, la décision va dans `propositions.md` (`gmw.moteur.garder_structure`). Les sections de la couche Structure (table `couches` de `domaines.json`) ne changent qu'avec l'accord de Florian.
+

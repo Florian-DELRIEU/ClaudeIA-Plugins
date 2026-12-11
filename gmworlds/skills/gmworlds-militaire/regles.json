@@ -2,14 +2,31 @@
   "version": "1.0",
   "description": "Seuils et conventions chiffrées du plugin gmworlds (documentés dans references/regles.md). Ce sont des conventions du plugin, pas des faits de FMG. Un profil (ou une extension, ou moteur/extensions/) peut les remplacer par une clé « regles » de même forme : seules les clés données changent.",
   "puissance": {
-    "composantes": ["population", "puissanceMilitaire", "recettes", "industrie"],
+    "composantes": [
+      "population",
+      "puissanceMilitaire",
+      "recettes",
+      "industrie"
+    ],
     "base": 100,
     "decimales": 1,
     "categories": [
-      {"nom": "Grande puissance", "indiceMin": 40},
-      {"nom": "Puissance majeure", "indiceMin": 30},
-      {"nom": "Puissance régionale", "indiceMin": 15},
-      {"nom": "Puissance mineure", "indiceMin": 0}
+      {
+        "nom": "Grande puissance",
+        "indiceMin": 40
+      },
+      {
+        "nom": "Puissance majeure",
+        "indiceMin": 30
+      },
+      {
+        "nom": "Puissance régionale",
+        "indiceMin": 15
+      },
+      {
+        "nom": "Puissance mineure",
+        "indiceMin": 0
+      }
     ]
   },
   "parts": {
@@ -20,12 +37,18 @@
   "scene": {
     "totalPoids": 100,
     "tolerance": 0.5,
-    "positionsPouvoir": ["pouvoir"]
+    "positionsPouvoir": [
+      "pouvoir"
+    ]
   },
   "tolerances": {
     "fraction": 0.0051,
     "indice": 0.051,
     "montantAbsolu": 0.051,
     "montantRelatif": 0.005
+  },
+  "inertie": {
+    "glissementPoidsMax": 5,
+    "description": "Actualisation : écart maximal de poids d'un groupe de la scène par génération ; au-delà, ou groupe ajouté ou retiré, le changement va dans propositions.md."
   }
 }

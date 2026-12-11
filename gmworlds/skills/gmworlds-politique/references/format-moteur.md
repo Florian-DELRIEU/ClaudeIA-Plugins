@@ -173,6 +173,33 @@ Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univer
 
 Même format qu'un profil (`gmworlds-profil/1.0`, `type: monde`), appliquées après le profil résolu avec les règles d'empilement du §7 (`retirer` compris) (D17). Le vérificateur les relit à chaque contrôle : une extension ajoutée après la résolution est prise en compte. Clés facultatives en plus : `regles` (surcharge de `regles.json`), `domaines` (ajout ou retrait d'un domaine, forme de `domaines.json`). Détail : `references/regles.md`, section 7.
 
-## 11. Fichiers encore à préciser
+## 11. Modes, avancement et propositions (gmworlds 0.6.0)
 
-`propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.
+Ajouts sans changement de version du contrat : tout passe par `autres` ou par des fichiers Markdown.
+
+- **Couche de chaque section** : `domaines.json` → `couches` (`structure`, `dynamique`, `conjoncture`, `evenements`) ; une extension peut ajouter `couches` pour une section nouvelle. Section absente de la table : `structure`.
+- **Modes** (`gmw_moteur.py preparer`) : pas d'index → `creation` ; empreinte de carte changée → `actualisation` (génération + 1, archive, chiffres de la carte recalculés dans les fiches, jugement gardé) ; `gmw_moteur.py recalculer` → `recalcul` (corrections appliquées, domaines dépendants à refaire). Carte inchangée et génération terminée : rien n'est écrit.
+- **Inertie** hors création : une section Structure déjà écrite ne change pas, l'écart va dans `propositions.md` ; la scène (Dynamique) accepte un glissement de poids de `regles.json` → `inertie.glissementPoidsMax` (5) au plus par groupe, sans groupe ajouté ni retiré.
+- **`index.json` → `autres`** :
+
+| Champ | Contenu |
+|---|---|
+| `aFaire` | `{"<id>": [domaines restants]}` ; vidé au fil des écritures (`gmw_section.py`) : reprise après coupure |
+| `total`, `avancement` | nombre de travaux de la génération ; `{faits, total}` |
+| `termine` | `true` quand `terminer` a vérifié le dossier sans erreur |
+| `indices` | actualisation : `{"<id>": [textes]}` (nouvelle guerre, vassalité, forme…) qui justifient de revoir la Structure |
+
+- **`propositions.md`** : en-tête, puis une entrée par champ :
+
+```markdown
+## P1 — Lisa (2) · politique.lois[domaine=presse] · génération 2 · en attente
+- **Actuel** : ``{"domaine": "presse", "option": "liberte-de-la-presse", …}``
+- **Proposé** : ``{"domaine": "presse", "option": "presse-surveillee", …}``
+- **Raison** : guerre contre Huban
+```
+
+  Statut : `en attente`, `acceptée`, `refusée`. Valeurs en JSON sur une ligne. Le champ suit la syntaxe de `corrections.json` (`[clé=valeur]` pour un élément de liste). Acceptée → correction (`valeur` = proposé), puis `recalculer`.
+- **`README.md`** de `moteur/` : écrit par `terminer` (sens des fichiers, échelles, couches) ; ne pas l'éditer.
+- **Archives** : `archives/<n>-<AAAA-MM-JJ>/` contient `etats/`, `index.json`, `faits.json`, `profil.json` de la génération `n` ; jamais supprimées par le moteur.
+- **Banque** : copiée de `docs/` par `gmw_migrer_docs.py` (`banque.origine = docs`, elle fait foi) ; sinon `terminer` écrit `relations.csv` et `attitudes.csv` depuis les fiches (`banque.origine = moteur`, cellule vide = paire sans valeur). `gmw_relations.py` lit `moteur/banque/`, sinon `docs/`.
+- **Tableaux** : nombres à **virgule décimale** (`140,28`) pour Excel en français ; chiffre absent = cellule vide ; `puissance_militaire` et `industrie` viennent de `faits.json`, tout le reste des fiches.

@@ -1,0 +1,118 @@
+# Règles du moteur gmworlds — calculs, dépendances, corrections, vérificateur
+
+Ce document fait foi avec `regles.json` (seuils) et `domaines.json` (ordre et dépendances). Les seuils sont des **conventions du plugin**, pas des faits de FMG. Ils se changent par des données, jamais dans le code (D17) : une clé `regles` de même forme dans un profil, une extension ou un fichier de `moteur/extensions/` remplace seulement les clés données.
+
+## 1. Faits calculés (`gmw_faits.py` → `moteur/faits.json`)
+
+Tout vient de la carte, lue en lecture seule. Un chiffre absent reste absent (jamais zéro).
+
+| Fait | Calcul |
+|---|---|
+| Population | ruraux × échelle + urbains × échelle × taux d'urbanisation (FMG) |
+| Recettes, solde | `economy.collected`, `economy.treasury` (le « trésor » de FMG est un **solde** du jour, pas une réserve) |
+| Rangs (recettes, solde, forces, puissance) | 1 = la plus forte valeur ; ex æquo = même rang ; un État sans valeur n'est pas classé |
+| Corruption | `corruptionPct` = taux voté (`budget.corruption`) ; `detourne` = montant perdu (`economy.pocketed`) |
+| Dépenses | postes FMG renommés : `military` → `armee`, `court` → `cour`, `administration`, `infrastructure` → `infrastructures` ; triées par montant décroissant ; `part` = montant / total des dépenses |
+| Forces | `effectif` = hommes de tous les régiments ; `regiments` = toutes les formations FMG (terrestres et navales, comme `analysis.nbRegiments`) ; `formationsNavales` = celles marquées navales ; `rang` = rang de la puissance militaire (hommes × puissance du type) ; `partDepenses` = part de l'armée dans les dépenses |
+| Statut | `en-guerre` si au moins une relation `Enemy` (dans un sens ou l'autre), sinon `en-paix` |
+| Commerce | taux effectif de droits de douane sur tous les biens envers chaque État (`embargo` ou fraction) ; mesures sur des biens précis à part |
+| Stabilité, agressivité | estimations d'Azgaars (`analysis.py`) : la stabilité de FMG n'est pas dans le fichier ; marquées comme estimations |
+
+Chaque champ lu est contrôlé (présence, type) ; un écart donne **un** avertissement par champ et par génération, et le chiffre reste absent. Carte plus récente que la bibliothèque : un avertissement par génération.
+
+## 2. Indice et catégorie de puissance
+
+- **Indice** = moyenne de la population, de la puissance militaire, des recettes et de l'industrie, chacune rapportée à la première du monde (la première vaut 100). Formule des notes d'Aganland. Arrondi à 1 décimale (`indiceExact` garde 4 décimales).
+- **Industrie** : indice d'Azgaars de 0 à 1 (60 % valeur des stocks des marchés, 40 % population urbaine).
+- **Catégories** (seuils déduits des 23 notes d'Aganland, 11/12/2026 : écarts observés 40,7 / 36,0, 34,7 / 24,7, 16,8 / 14,6) :
+
+| Catégorie | Indice |
+|---|---|
+| Grande puissance | ≥ 40 |
+| Puissance majeure | ≥ 30 |
+| Puissance régionale | ≥ 15 |
+| Puissance mineure | < 15 |
+
+Test : les 23 États d'Aganland reçoivent la même catégorie que dans leur note.
+
+## 3. Parts de cultures et de religions
+
+Part = cellules du territoire de l'État. Classe (fait, pas statut : le statut écrit est un jugement) :
+
+| Classe | Condition |
+|---|---|
+| `unanime` | la première, part ≥ 99,5 % |
+| `dominante` | la première, part ≥ 50 % |
+| `relative` | la première, part < 50 % |
+| `minorite` | les suivantes, part ≥ 2 % (minorité notable : à citer dans la fiche) |
+| `trace` | les suivantes, part < 2 % |
+
+## 4. Ordre de calcul et dépendances (`domaines.json`, `gmw_dependances.py`)
+
+| Ordre | Domaine | Sections écrites | Dépend de |
+|---|---|---|---|
+| 10 | politique | identite, politique | faits |
+| 20 | économie | economie, finances | faits, politique.lois |
+| 30 | société | societe | faits, politique.regime, politique.lois |
+| 40 | culture | culture | faits, economie.orientation, economie.secteurs |
+| 50 | militaire | militaire, forces | faits, politique.regime, politique.lois |
+| 60 | diplomatie | diplomatie | faits, banque |
+| 70 | scène politique | scene | politique, société, économie, militaire, diplomatie |
+| 80 | personnages | personnages | banque, politique.regime, politique.souverain, politique.gouvernement, scene |
+| 90 | synthèse | synthese, evenements | tout le reste |
+
+- Un domaine est à refaire si l'une de ses dépendances est le champ changé, un parent ou un enfant de ce champ ; puis, de proche en proche, tout domaine qui dépend d'une section refaite. Les sélecteurs `[clé=valeur]` sont ignorés.
+- Exemple : `politique.regime` → société, militaire, scène politique, personnages, synthèse (pas l'économie, la culture ni la diplomatie).
+- Ajouter un domaine : une entrée ici, ou une clé `domaines` (même forme) dans un fichier de `moteur/extensions/` ; `"retirer": true` enlève un domaine.
+
+## 5. Corrections (`moteur/corrections.json`, `gmw.corrections`)
+
+- Appliquées **après chaque décision du moteur** : `valeur` impose la valeur ; `verrou: true` garde la valeur de la fiche précédente (sans fiche précédente : avertissement, décision du moteur gardée).
+- Chemin : points ; `[clé=valeur]` choisit un élément de liste (comparaison sans casse) ; un élément absent est créé.
+- La section touchée reçoit `correction` dans `meta.source`.
+- Les champs réellement changés sont rendus pour recalculer les domaines dépendants (section 4).
+
+## 6. Vérificateur (`gmw_verifier.py DOSSIER [--carte CARTE]`)
+
+Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si elle est donnée (recalculés), sinon de `faits.json`.
+
+| Code | Règle | Niveau |
+|---|---|---|
+| V01 | Chaque fichier du contrat (index, profil, corrections, fiches, extensions au format profil) passe son schéma | erreur |
+| V02 | Le nom d'une fiche commence par le numéro de l'État ; l'État existe dans la carte | erreur |
+| V03 | Les chiffres d'une fiche égalent ceux de la carte (population, villes, capitale, finances, dépenses par poste, forces, indice, rang et catégorie de puissance), à l'arrondi d'affichage près | erreur |
+| V04 | Un chiffre que la carte ne donne pas reste absent (ex. économie non calculée) | erreur |
+| V05 | Les poids de la scène politique totalisent 100 (± 0,5) | erreur |
+| V06 | Au moins un groupe de la scène est au pouvoir (position `pouvoir`) | erreur |
+| V07 | Les dépenses sont triées par montant décroissant | avertissement |
+| V08 | `synthese.statut` = `en-guerre` si et seulement si la carte a une guerre | erreur |
+| V09 | `diplomatie.relations[].statutFMG` = statut de la carte | erreur |
+| V10 | Parts de cultures et religions = carte (erreur) ; minorité notable absente de la fiche (avertissement) | erreur / avertissement |
+| V11 | Régime, domaine et option de loi, groupe, strate, secteur, recrutement (par leur `id`) connus du profil résolu ou des extensions | avertissement (hors liste accepté) |
+| V12 | Chaque correction à valeur imposée est bien dans la fiche | erreur |
+| V13 | `index.json` présent (sinon avertissement) ; chaque fiche listée existe | erreur |
+| V14 | L'empreinte de la carte est celle de la génération (`index.json`, `faits.json`) | avertissement (fiches à actualiser) |
+
+Tolérances d'arrondi (`regles.json` → `tolerances`) : fractions ± 0,0051 ; indice ± 0,051 ; montants ± max(0,051 ; 0,5 %) ; entiers exacts.
+
+## 7. Extensions d'un monde (D17)
+
+Un fichier `moteur/extensions/*.json` au format profil (`gmworlds-profil/1.0`, `type: monde`) ajoute des régimes, lois, options, groupes, strates, secteurs, modes de recrutement, et au besoin une clé `regles` ou `domaines`. Il est chargé après le profil résolu ; `retirer` enlève un id. Le vérificateur l'accepte sans aucun changement de code. Exemple :
+
+```json
+{
+  "format": "gmworlds-profil/1.0", "id": "lanternes", "type": "monde", "nom": "Lanternes d'Aganland",
+  "regimes": [{"id": "republique-des-lanternes", "nom": "République des lanternes"}],
+  "lois": [{"domaine": "eclairage", "libelle": "Éclairage public",
+            "options": [{"id": "lanternes-obligatoires", "nom": "Lanternes obligatoires"}]}]
+}
+```
+
+## 8. Étalon (`gmw_etalon.py`, tests seulement)
+
+Lit les notes d'État en 4 couches d'une carte de référence (structure de `notes_etat.py` d'Azgaars) sous une forme comparable aux fiches. **Jamais importé** dans `moteur/` (D10) : le script refuse d'écrire dans un dossier `moteur/`. Une section, une ligne d'en-tête ou un tableau non reconnu est signalé, jamais deviné.
+
+## 9. Inertie (gmworlds 0.6.0)
+
+`regles.json` → `inertie.glissementPoidsMax` (5) : hors création, un groupe de la scène ne gagne ni ne perd plus de 5 points de poids par génération, et aucun groupe n'est ajouté ni retiré ; au-delà, la décision va dans `propositions.md` (`gmw.moteur.garder_structure`). Les sections de la couche Structure (table `couches` de `domaines.json`) ne changent qu'avec l'accord de Florian.
+

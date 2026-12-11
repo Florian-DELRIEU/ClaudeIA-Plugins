@@ -1,0 +1,338 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "age-moderne",
+  "type": "epoque",
+  "nom": "Âge moderne",
+  "herite": "socle",
+  "inspiration": "Europa Universalis",
+  "description": "Couronnes qui centralisent, compagnies à charte, Églises divisées, colonies : chaque traité réécrit l'équilibre des puissances.",
+  "technologie": {
+    "niveau": "poudre, imprimerie, navigation hauturière, fortifications bastionnées",
+    "effets": [
+      "armées permanentes coûteuses",
+      "commerce mondial lent mais unique",
+      "imprimés qui diffusent les querelles"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "royaume ou république",
+    "souverain": "monarque",
+    "province": "province ou généralité",
+    "regiment": "régiment",
+    "flotte": "escadre"
+  },
+  "regimes": [
+    {
+      "id": "monarchie-absolue",
+      "nom": "Monarchie absolue",
+      "legislatifs": [
+        "conseil-du-roi"
+      ],
+      "loisTypiques": {
+        "vassalite": "couronne-centralisee"
+      },
+      "conditions": {
+        "tailleMin": "moyenne"
+      }
+    },
+    {
+      "id": "monarchie-limitee",
+      "nom": "Monarchie limitée",
+      "legislatifs": [
+        "parlement",
+        "etats-generaux"
+      ]
+    },
+    {
+      "id": "republique-marchande",
+      "nom": "République marchande",
+      "legislatifs": [
+        "etats-generaux",
+        "stathouder"
+      ],
+      "loisTypiques": {
+        "commerce": "mercantilisme"
+      },
+      "conditions": {
+        "commerce": true,
+        "urbanisationMin": 0.2
+      }
+    },
+    {
+      "id": "monarchie-elective",
+      "nom": "Monarchie élective",
+      "legislatifs": [
+        "diete"
+      ],
+      "loisTypiques": {
+        "succession": "elective"
+      }
+    },
+    {
+      "id": "theocratie",
+      "nom": "Théocratie",
+      "legislatifs": [
+        "consistoire"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "principaute-sous-protection",
+      "nom": "Principauté sous protection",
+      "legislatifs": [
+        "conseil-du-prince"
+      ]
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "commerce",
+      "libelle": "Politique commerciale",
+      "options": [
+        {
+          "id": "mercantilisme",
+          "nom": "Mercantilisme"
+        },
+        {
+          "id": "monopoles-a-charte",
+          "nom": "Monopoles à charte"
+        },
+        {
+          "id": "libre-echange-naissant",
+          "nom": "Libre-échange naissant"
+        }
+      ]
+    },
+    {
+      "domaine": "armee",
+      "libelle": "Armée",
+      "options": [
+        {
+          "id": "armee-permanente",
+          "nom": "Armée permanente"
+        },
+        {
+          "id": "armee-de-contrat",
+          "nom": "Armée de contrat"
+        },
+        {
+          "id": "milices-et-levees",
+          "nom": "Milices et levées"
+        }
+      ]
+    },
+    {
+      "domaine": "pouvoir-assemblees",
+      "libelle": "Pouvoir des assemblées",
+      "options": [
+        {
+          "id": "assemblees-suspendues",
+          "nom": "Assemblées suspendues"
+        },
+        {
+          "id": "consentement-a-l-impot",
+          "nom": "Consentement à l'impôt"
+        },
+        {
+          "id": "assemblees-souveraines",
+          "nom": "Assemblées souveraines"
+        }
+      ]
+    },
+    {
+      "domaine": "colonies",
+      "libelle": "Colonies",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "comptoirs",
+          "nom": "Comptoirs"
+        },
+        {
+          "id": "colonies-de-peuplement",
+          "nom": "Colonies de peuplement"
+        },
+        {
+          "id": "compagnies-a-charte",
+          "nom": "Compagnies à charte"
+        }
+      ]
+    },
+    {
+      "domaine": "succession",
+      "libelle": "Succession",
+      "options": [
+        {
+          "id": "hereditaire",
+          "nom": "Héréditaire"
+        },
+        {
+          "id": "elective",
+          "nom": "Élective"
+        },
+        {
+          "id": "designation-par-le-souverain",
+          "nom": "Désignation par le souverain"
+        }
+      ]
+    },
+    {
+      "domaine": "vassalite",
+      "libelle": "Pouvoir de la noblesse",
+      "options": [
+        {
+          "id": "noblesse-d-epee-independante",
+          "nom": "Noblesse d'épée indépendante"
+        },
+        {
+          "id": "noblesse-domestiquee-a-la-cour",
+          "nom": "Noblesse domestiquée à la cour"
+        },
+        {
+          "id": "couronne-centralisee",
+          "nom": "Couronne centralisée"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "noblesse-d-epee",
+      "nom": "Noblesse d'épée",
+      "type": "milieu",
+      "veut": "commandements, exemptions fiscales"
+    },
+    {
+      "id": "noblesse-de-robe",
+      "nom": "Noblesse de robe",
+      "type": "milieu",
+      "veut": "offices, parlements"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "privilèges, enseignement, contrôle des consciences"
+    },
+    {
+      "id": "negociants-et-compagnies",
+      "nom": "Négociants et compagnies",
+      "type": "milieu",
+      "veut": "monopoles, chartes, protection navale",
+      "conditions": {
+        "commerce": true
+      }
+    },
+    {
+      "id": "financiers",
+      "nom": "Financiers",
+      "type": "milieu",
+      "veut": "fermes d'impôts, rentes sur l'État"
+    },
+    {
+      "id": "paysannerie",
+      "nom": "Paysannerie",
+      "type": "milieu",
+      "veut": "moins d'impôts et de dîmes"
+    },
+    {
+      "id": "reformes",
+      "nom": "Réformés",
+      "porteurs": "villes, une part de la noblesse",
+      "type": "ideologique",
+      "veut": "liberté de culte"
+    },
+    {
+      "id": "parti-devot",
+      "nom": "Parti dévot",
+      "type": "ideologique",
+      "veut": "unité de foi, alliance avec l'Église"
+    },
+    {
+      "id": "philosophes",
+      "nom": "Philosophes",
+      "porteurs": "salons, académies",
+      "type": "ideologique",
+      "veut": "raison, tolérance, réformes"
+    }
+  ],
+  "strates": [
+    {
+      "id": "noblesse",
+      "nom": "Noblesse"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé"
+    },
+    {
+      "id": "bourgeoisie",
+      "nom": "Bourgeoisie"
+    },
+    {
+      "id": "artisans",
+      "nom": "Artisans"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    },
+    {
+      "id": "domestiques-et-journaliers",
+      "nom": "Domestiques et journaliers"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "commerce-colonial",
+      "nom": "Commerce colonial"
+    },
+    {
+      "id": "manufactures",
+      "nom": "Manufactures"
+    },
+    {
+      "id": "construction-navale",
+      "nom": "Construction navale"
+    },
+    {
+      "id": "banque",
+      "nom": "Banque"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-permanente",
+      "nom": "Armée permanente"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    },
+    {
+      "id": "racolage",
+      "nom": "Racolage"
+    },
+    {
+      "id": "milices-provinciales",
+      "nom": "Milices provinciales"
+    },
+    {
+      "id": "presse-navale",
+      "nom": "Presse navale"
+    }
+  ]
+}

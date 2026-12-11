@@ -1,0 +1,713 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "warhammer-40k",
+  "type": "univers",
+  "nom": "Warhammer 40,000",
+  "herite": "socle",
+  "inspiration": "Warhammer 40,000 (Games Workshop)",
+  "description": "L'Imperium de l'Humanité au 41e millénaire : un État FMG est un monde ou un système gouverné, tenu par la dîme, le Credo impérial et la peur de l'hérésie.",
+  "technologie": {
+    "niveau": "très variable d'un monde à l'autre : du monde féodal (poudre au mieux) à la haute technologie impériale ; le savoir technique est tenu par l'Adeptus Mechanicus",
+    "effets": [
+      "voyage interstellaire par le Warp, lent et dangereux : un monde peut rester isolé longtemps",
+      "la technologie se répare et se vénère plus qu'elle ne s'invente",
+      "les psykers sont une ressource et un danger : récoltés par les Vaisseaux noirs"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "monde impérial",
+    "ville": "cité, ruche ou station",
+    "capitale": "ruche primaire ou cité-capitale",
+    "souverain": "gouverneur planétaire",
+    "province": "continent, ruche ou domaine",
+    "regiment": "régiment des Forces de défense planétaire",
+    "flotte": "flotte de défense du système"
+  },
+  "retirer": [
+    "lois:religion"
+  ],
+  "classesMonde": [
+    {
+      "id": "monde-ruche",
+      "nom": "Monde-ruche",
+      "conditions": {
+        "urbanisationMin": 0.5,
+        "populationMin": "tres-forte"
+      },
+      "effets": [
+        "société en ruches : noblesse des flèches, ouvriers des manufactorums, sous-ruche aux gangs",
+        "grand vivier de régiments"
+      ]
+    },
+    {
+      "id": "monde-forge",
+      "nom": "Monde-forge",
+      "conditions": {
+        "industrie": "tres-forte",
+        "religionDominante": "culte-machine"
+      },
+      "effets": [
+        "gouverné par l'Adeptus Mechanicus",
+        "Skitarii et légions de Titans"
+      ]
+    },
+    {
+      "id": "monde-agricole",
+      "nom": "Monde agricole",
+      "conditions": {
+        "secteurs": [
+          "agriculture"
+        ],
+        "urbanisationMax": 0.15
+      },
+      "effets": [
+        "dîme surtout alimentaire",
+        "population faible pour sa surface"
+      ]
+    },
+    {
+      "id": "monde-feodal",
+      "nom": "Monde féodal",
+      "conditions": {
+        "technologie": "medievale"
+      },
+      "effets": [
+        "paysannerie nombreuse sous des aristocraties guerrières",
+        "peu utile à l'Imperium, vivier de recrues"
+      ]
+    },
+    {
+      "id": "monde-civilise",
+      "nom": "Monde civilisé",
+      "conditions": {
+        "defaut": true
+      },
+      "effets": [
+        "développement proche de la norme impériale",
+        "présence de la plupart des organes de l'Imperium"
+      ]
+    },
+    {
+      "id": "monde-sanctuaire",
+      "nom": "Monde-sanctuaire",
+      "conditions": {
+        "religionDominante": "credo-imperial",
+        "lieuxSaints": true
+      },
+      "effets": [
+        "gouverné par l'Adeptus Ministorum",
+        "afflux de pèlerins"
+      ]
+    },
+    {
+      "id": "monde-chevalier",
+      "nom": "Monde chevalier",
+      "conditions": {
+        "regime": [
+          "monde-chevalier"
+        ]
+      },
+      "effets": [
+        "maisons de chevaliers et société féodale autour des armures Chevaliers"
+      ]
+    },
+    {
+      "id": "monde-minier",
+      "nom": "Monde minier",
+      "conditions": {
+        "secteurs": [
+          "mines"
+        ]
+      },
+      "effets": [
+        "dîme en minerais",
+        "conditions de vie dures"
+      ]
+    },
+    {
+      "id": "monde-forteresse",
+      "nom": "Monde-forteresse",
+      "conditions": {
+        "militarisation": "tres-forte"
+      },
+      "effets": [
+        "tout est subordonné à la défense"
+      ]
+    },
+    {
+      "id": "monde-frontiere",
+      "nom": "Monde frontière",
+      "conditions": {
+        "isolement": true
+      },
+      "effets": [
+        "loin des secours, autorité impériale lâche"
+      ]
+    },
+    {
+      "id": "monde-sauvage",
+      "nom": "Monde sauvage",
+      "conditions": {
+        "urbanisationMax": 0.02
+      },
+      "effets": [
+        "tribus, technologie de l'âge de pierre au mieux",
+        "vivier de recrues endurcies"
+      ]
+    },
+    {
+      "id": "monde-penal",
+      "nom": "Monde pénal",
+      "effets": [
+        "colonie de forçats, légions pénales"
+      ]
+    },
+    {
+      "id": "monde-mort",
+      "nom": "Monde mort",
+      "conditions": {
+        "populationMax": "nulle"
+      },
+      "effets": [
+        "dîme : Aptus Non"
+      ]
+    }
+  ],
+  "regimes": [
+    {
+      "id": "gouvernorat-imperial",
+      "nom": "Gouvernorat impérial",
+      "effets": [
+        "le gouverneur planétaire doit payer la dîme et tenir les FDP ; sinon il est remplacé ou exécuté"
+      ],
+      "formesLocales": [
+        "monarchie héréditaire",
+        "conseil de maisons nobles",
+        "oligarchie de guildes",
+        "théocratie locale",
+        "royaumes féodaux sous un gouverneur reconnu"
+      ],
+      "legislatifs": [
+        "conseil-des-maisons-nobles",
+        "assemblee-des-guildes",
+        "conseil-du-gouverneur"
+      ],
+      "loisTypiques": {
+        "dime": "exactis-tertius",
+        "credo": "credo-religion-d-etat"
+      }
+    },
+    {
+      "id": "monde-forge-de-l-adeptus-mechanicus",
+      "nom": "Monde-forge de l'Adeptus Mechanicus",
+      "legislatifs": [
+        "conclave-des-magos"
+      ],
+      "loisTypiques": {
+        "technologie": "techno-mecanicus",
+        "dime": "aptus-non"
+      },
+      "conditions": {
+        "classesMonde": [
+          "monde-forge"
+        ]
+      }
+    },
+    {
+      "id": "monde-sanctuaire-de-l-ecclesiarchie",
+      "nom": "Monde-sanctuaire de l'Ecclésiarchie",
+      "legislatifs": [
+        "synode-local"
+      ],
+      "loisTypiques": {
+        "credo": "credo-theocratique"
+      },
+      "conditions": {
+        "classesMonde": [
+          "monde-sanctuaire"
+        ]
+      }
+    },
+    {
+      "id": "monde-chevalier",
+      "nom": "Monde chevalier",
+      "legislatifs": [
+        "cour-des-maisons"
+      ],
+      "loisTypiques": {
+        "allegeance-chevaliers": "questor-imperialis"
+      }
+    },
+    {
+      "id": "domaine-de-libre-marchand",
+      "nom": "Domaine de Libre-Marchand",
+      "effets": [
+        "la Patente de commerce place le Libre-Marchand au-dessus de la loi impériale ordinaire"
+      ],
+      "legislatifs": [
+        "cour-du-libre-marchand"
+      ],
+      "loisTypiques": {
+        "dime": "aptus-non"
+      },
+      "conditions": {
+        "horsImperiumOuMarges": true
+      }
+    },
+    {
+      "id": "loi-martiale-de-l-astra-militarum",
+      "nom": "Loi martiale de l'Astra Militarum",
+      "legislatifs": [
+        "etat-major"
+      ],
+      "loisTypiques": {
+        "fondation": "mobilisation-totale"
+      },
+      "conditions": {
+        "enGuerre": true
+      }
+    },
+    {
+      "id": "monde-rebelle-ou-secessionniste",
+      "nom": "Monde rebelle ou sécessionniste",
+      "effets": [
+        "hors de l'Imperium : croisade ou Exterminatus possibles"
+      ],
+      "legislatifs": [
+        "conseil-insurrectionnel"
+      ],
+      "loisTypiques": {
+        "dime": "dime-refusee",
+        "credo": "credo-proscrit"
+      }
+    },
+    {
+      "id": "monde-tenu-par-un-culte-genestealer",
+      "nom": "Monde tenu par un culte genestealer",
+      "effets": [
+        "après le Jour de l'Ascension"
+      ],
+      "legislatifs": [
+        "cour-du-patriarche"
+      ],
+      "loisTypiques": {
+        "credo": "credo-de-facade"
+      }
+    },
+    {
+      "id": "monde-dechu-au-chaos",
+      "nom": "Monde déchu au Chaos",
+      "legislatifs": [
+        "cour-du-seigneur-dechu"
+      ],
+      "loisTypiques": {
+        "credo": "credo-proscrit",
+        "dime": "dime-refusee"
+      }
+    },
+    {
+      "id": "monde-xenos",
+      "nom": "Monde xenos",
+      "legislatifs": [
+        "gouvernement-xenos"
+      ],
+      "conditions": {
+        "cultureNonHumaine": true
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "dime",
+      "libelle": "Grade de la dîme impériale",
+      "options": [
+        {
+          "id": "aptus-non",
+          "nom": "Aptus Non",
+          "effets": [
+            "aucune dîme : rôle unique (monde-forge, monde de Space Marines) ou rien à prélever"
+          ]
+        },
+        {
+          "id": "solutio-tertius",
+          "nom": "Solutio Tertius"
+        },
+        {
+          "id": "solutio-prima",
+          "nom": "Solutio Prima"
+        },
+        {
+          "id": "solutio-extremis",
+          "nom": "Solutio Extremis"
+        },
+        {
+          "id": "decuma-particular",
+          "nom": "Decuma Particular"
+        },
+        {
+          "id": "exactis-tertius",
+          "nom": "Exactis Tertius"
+        },
+        {
+          "id": "exactis-prima",
+          "nom": "Exactis Prima"
+        },
+        {
+          "id": "exactis-particular",
+          "nom": "Exactis Particular"
+        },
+        {
+          "id": "exactis-extremis",
+          "nom": "Exactis Extremis"
+        },
+        {
+          "id": "experima",
+          "nom": "Experima"
+        },
+        {
+          "id": "dime-refusee",
+          "nom": "Dîme refusée",
+          "effets": [
+            "rébellion ouverte"
+          ]
+        }
+      ]
+    },
+    {
+      "domaine": "fondation",
+      "libelle": "Levée de régiments",
+      "options": [
+        {
+          "id": "dime-militaire",
+          "nom": "Dîme militaire ordinaire",
+          "effets": [
+            "environ un dixième des FDP versé à l'Astra Militarum"
+          ]
+        },
+        {
+          "id": "exemption",
+          "nom": "Exemption"
+        },
+        {
+          "id": "fondation-exceptionnelle",
+          "nom": "Fondation exceptionnelle"
+        },
+        {
+          "id": "mobilisation-totale",
+          "nom": "Mobilisation totale"
+        }
+      ]
+    },
+    {
+      "domaine": "credo",
+      "libelle": "Statut du Credo impérial",
+      "options": [
+        {
+          "id": "credo-religion-d-etat",
+          "nom": "Credo religion d'État"
+        },
+        {
+          "id": "credo-theocratique",
+          "nom": "Gouvernement théocratique"
+        },
+        {
+          "id": "credo-syncretique",
+          "nom": "Cultes locaux assimilés au Credo"
+        },
+        {
+          "id": "credo-de-facade",
+          "nom": "Credo de façade"
+        },
+        {
+          "id": "credo-proscrit",
+          "nom": "Credo proscrit"
+        }
+      ]
+    },
+    {
+      "domaine": "psykers",
+      "libelle": "Psykers",
+      "options": [
+        {
+          "id": "vaisseaux-noirs",
+          "nom": "Livrés aux Vaisseaux noirs",
+          "effets": [
+            "levée de psykers préparée par le gouverneur à chaque passage"
+          ]
+        },
+        {
+          "id": "psykers-sanctionnes",
+          "nom": "Psykers sanctionnés au service local"
+        },
+        {
+          "id": "traque-des-psykers",
+          "nom": "Traque et exécution"
+        },
+        {
+          "id": "psykers-caches",
+          "nom": "Psykers cachés ou protégés",
+          "effets": [
+            "hérésie : risque d'enquête de l'Inquisition"
+          ]
+        }
+      ]
+    },
+    {
+      "domaine": "technologie",
+      "libelle": "Technologie autorisée",
+      "options": [
+        {
+          "id": "techno-mecanicus",
+          "nom": "Monopole de l'Adeptus Mechanicus"
+        },
+        {
+          "id": "techno-locale",
+          "nom": "Technologie locale tolérée"
+        },
+        {
+          "id": "techno-primitive",
+          "nom": "Technologie primitive maintenue"
+        },
+        {
+          "id": "techno-heretique",
+          "nom": "Technologie hérétique ou xenos",
+          "effets": [
+            "crime aux yeux du Mechanicus et de l'Inquisition"
+          ]
+        }
+      ]
+    },
+    {
+      "domaine": "allegeance-chevaliers",
+      "libelle": "Allégeance des maisons de chevaliers",
+      "options": [
+        {
+          "id": "questor-imperialis",
+          "nom": "Questor Imperialis",
+          "sens": "fidèle aux Hauts Seigneurs de Terra"
+        },
+        {
+          "id": "questor-mechanicus",
+          "nom": "Questor Mechanicus",
+          "sens": "fidèle à l'Adeptus Mechanicus"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "administratum",
+      "nom": "Administratum",
+      "type": "milieu",
+      "veut": "dîme payée à l'heure, registres en ordre"
+    },
+    {
+      "id": "adeptus-ministorum",
+      "nom": "Adeptus Ministorum",
+      "type": "milieu",
+      "veut": "foi, dîmes du culte, contrôle des âmes"
+    },
+    {
+      "id": "adeptus-mechanicus",
+      "nom": "Adeptus Mechanicus",
+      "type": "milieu",
+      "veut": "monopole du savoir technique, accès aux reliques"
+    },
+    {
+      "id": "departmento-munitorum-et-astra-militarum",
+      "nom": "Departmento Munitorum et Astra Militarum",
+      "type": "milieu",
+      "veut": "régiments levés et entraînés, approvisionnement"
+    },
+    {
+      "id": "adeptus-arbites",
+      "nom": "Adeptus Arbites",
+      "type": "milieu",
+      "veut": "application de la Lex Imperialis, loyauté du gouverneur"
+    },
+    {
+      "id": "inquisition",
+      "nom": "Inquisition",
+      "discret": true,
+      "type": "milieu",
+      "veut": "débusquer hérésie, mutants et xenos"
+    },
+    {
+      "id": "maisons-nobles",
+      "nom": "Maisons nobles",
+      "type": "milieu",
+      "veut": "garder le gouvernorat et leurs privilèges"
+    },
+    {
+      "id": "barons-industriels-et-guildes-de-la-ruche",
+      "nom": "Barons industriels et guildes de la ruche",
+      "type": "milieu",
+      "veut": "contrats de dîme, main-d'œuvre, monopoles",
+      "conditions": {
+        "classesMonde": [
+          "monde-ruche",
+          "monde-minier"
+        ]
+      }
+    },
+    {
+      "id": "libres-marchands",
+      "nom": "Libres-Marchands",
+      "type": "milieu",
+      "veut": "commerce libre, accès aux mondes hors de l'Imperium"
+    },
+    {
+      "id": "navis-nobilite",
+      "nom": "Navis Nobilite",
+      "type": "milieu",
+      "veut": "navigateurs : monopole de la navigation dans le Warp"
+    },
+    {
+      "id": "ordres-de-la-sororitas",
+      "nom": "Ordres de la Sororitas",
+      "type": "milieu",
+      "veut": "protéger les lieux saints",
+      "conditions": {
+        "classesMonde": [
+          "monde-sanctuaire"
+        ]
+      }
+    },
+    {
+      "id": "gangs-du-sous-ruche",
+      "nom": "Gangs du sous-ruche",
+      "type": "milieu",
+      "veut": "territoires, trafics",
+      "conditions": {
+        "classesMonde": [
+          "monde-ruche"
+        ]
+      }
+    },
+    {
+      "id": "zelotes-du-credo",
+      "nom": "Zélotes du Credo",
+      "porteurs": "prêcheurs, milices de la Frateris",
+      "type": "ideologique",
+      "veut": "purger l'hérésie, plus de ferveur"
+    },
+    {
+      "id": "separatistes",
+      "nom": "Séparatistes",
+      "type": "ideologique",
+      "veut": "cesser de payer la dîme, se gouverner seuls"
+    },
+    {
+      "id": "cultes-genestealers",
+      "nom": "Cultes genestealers",
+      "porteurs": "classes laborieuses, sous-ruche",
+      "type": "ideologique",
+      "veut": "préparer le Jour de l'Ascension"
+    },
+    {
+      "id": "cultes-du-chaos",
+      "nom": "Cultes du Chaos",
+      "porteurs": "cercles cachés à tous les étages",
+      "type": "ideologique",
+      "veut": "servir les Puissances de la ruine"
+    }
+  ],
+  "strates": [
+    {
+      "id": "noblesse",
+      "nom": "Noblesse"
+    },
+    {
+      "id": "clerge-et-bureaucrates",
+      "nom": "Clergé et bureaucrates"
+    },
+    {
+      "id": "pretres-techniciens",
+      "nom": "Prêtres-techniciens"
+    },
+    {
+      "id": "contremaitres-et-fonctionnaires",
+      "nom": "Contremaîtres et fonctionnaires"
+    },
+    {
+      "id": "ouvriers-des-manufactorums",
+      "nom": "Ouvriers des manufactorums"
+    },
+    {
+      "id": "paysans-et-serfs",
+      "nom": "Paysans et serfs"
+    },
+    {
+      "id": "habitants-du-sous-ruche",
+      "nom": "Habitants du sous-ruche"
+    },
+    {
+      "id": "servitors",
+      "nom": "Servitors"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "manufactorums",
+      "nom": "Manufactorums"
+    },
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    },
+    {
+      "id": "promethium",
+      "nom": "Promethium"
+    },
+    {
+      "id": "armement",
+      "nom": "Armement"
+    },
+    {
+      "id": "pelerinages",
+      "nom": "Pèlerinages"
+    },
+    {
+      "id": "commerce-interstellaire",
+      "nom": "Commerce interstellaire"
+    },
+    {
+      "id": "recrutement",
+      "nom": "Recrutement"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "forces-de-defense-planetaire",
+      "nom": "Forces de défense planétaire"
+    },
+    {
+      "id": "levee-de-l-astra-militarum",
+      "nom": "Levée de l'Astra Militarum"
+    },
+    {
+      "id": "skitarii",
+      "nom": "Skitarii"
+    },
+    {
+      "id": "chevaliers",
+      "nom": "Chevaliers"
+    },
+    {
+      "id": "milices-de-la-frateris",
+      "nom": "Milices de la Frateris"
+    },
+    {
+      "id": "troupes-privees-des-maisons",
+      "nom": "Troupes privées des maisons"
+    },
+    {
+      "id": "legions-penales",
+      "nom": "Légions pénales"
+    }
+  ]
+}

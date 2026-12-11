@@ -16,7 +16,10 @@ Ce que fait le script, dans l'ordre :
 2. applique moteur/corrections.json (les corrections de Florian gagnent) ;
 3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V14) ;
    en cas d'erreur, la fiche précédente est remise et le code de sortie vaut 1 ;
-4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire.
+4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire ;
+5. hors création (index.json en actualisation ou recalcul) : une section Structure déjà écrite ne
+   change pas, l'écart va dans propositions.md ; la scène n'accepte que des glissements limités ;
+6. retire (État, domaine) de la liste des travaux restants de index.json.
 """
 from __future__ import annotations
 
@@ -31,7 +34,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
         sys.path.insert(0, str(_chemin))
         break
 
-from gmw import chemins, corrections, dependances, faits as _faits, io, schema, sections, verif  # noqa: E402
+from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, verif  # noqa: E402
 
 FORMAT_ETAT = "gmworlds-etat/1.0"
 
@@ -111,6 +114,10 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
                                                     banque.get(section, False))
         avertissements += [f"{section} : {a}" for a in avs]
 
+    # hors création : Structure inchangée (écart → propositions.md), Dynamique par glissements limités
+    propositions: list[str] = []
+    if not essai:
+        fiche, propositions = moteur.garder_structure(m, fiche, ancienne, list(entree))
     corr = io.lire_json(m.corrections) if m.corrections.is_file() else None
     fiche, changes, avs = corrections.appliquer(fiche, corr, ancienne)
     avertissements += avs
@@ -120,7 +127,7 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
 
     r = schema.valider(fiche, f"{f['id']}-{chemins.slug(f['nom'])}.json", "etat")
     compte = {"fichier": None, "fiche": fiche, "avertissements": avertissements + list(r.avertissements),
-              "changes": changes, "a_refaire": [], "erreurs": list(r.erreurs)}
+              "changes": changes, "a_refaire": [], "erreurs": list(r.erreurs), "propositions": propositions}
     for champ in changes:
         for x in dependances.a_refaire(champ, dependances.charger(m.dossier)):
             if x["id"] not in compte["a_refaire"]:
@@ -144,6 +151,7 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
         compte["erreurs"] = erreurs
         return compte
     compte["fichier"] = str(cible)
+    moteur.noter_fait(m, f["id"], d["id"])            # avancement dans index.json (reprise après coupure)
     return compte
 
 
@@ -178,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.essai:
         print(io.texte_json(compte["fiche"]), end="")
         return 0
+    for p in compte["propositions"]:
+        print(f"Proposition : {p}")
     print(f"{compte['fichier']} : sections {', '.join(entree)} écrites (génération {compte['fiche']['generation']}).")
     if compte["changes"]:
         print("Corrections appliquées : " + ", ".join(compte["changes"]))

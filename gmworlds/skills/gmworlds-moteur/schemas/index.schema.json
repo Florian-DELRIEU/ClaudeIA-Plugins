@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Point d'entrée (moteur/index.json)",
+  "x-gmworlds": {
+    "type": "index",
+    "version": "1.0"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "plugin",
+    "generation",
+    "genere",
+    "mode",
+    "carte",
+    "profils",
+    "etats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-index/1\\.\\d+$"
+    },
+    "plugin": {
+      "type": "string",
+      "pattern": "^gmworlds \\d+\\.\\d+\\.\\d+$",
+      "x-forme": "gmworlds 0.6.0"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "genere": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?$",
+      "x-forme": "AAAA-MM-JJTHH:MM:SS"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "creation",
+        "actualisation",
+        "recalcul"
+      ]
+    },
+    "carte": {
+      "type": "object",
+      "required": [
+        "fichier",
+        "versionFMG",
+        "empreinte"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fichier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionFMG": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+        },
+        "annee": {
+          "type": "integer"
+        },
+        "ere": {
+          "type": "string",
+          "minLength": 1
+        },
+        "empreinte": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "x-forme": "sha256: suivi de 64 chiffres hexadécimaux"
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "profils": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "etats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "fichier",
+          "origine"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fichier": {
+            "type": "string",
+            "pattern": "^etats/\\d+-[a-z0-9-]+\\.json$",
+            "x-forme": "etats/<id>-<slug>.json"
+          },
+          "origine": {
+            "type": "string",
+            "enum": [
+              "creation",
+              "actualisation",
+              "recalcul"
+            ]
+          },
+          "autres": {
+            "type": "object",
+            "description": "champs libres d'une extension (D17)"
+          }
+        }
+      }
+    },
+    "banque": {
+      "type": "object",
+      "required": [
+        "origine"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origine": {
+          "type": "string",
+          "enum": [
+            "docs",
+            "moteur"
+          ]
+        },
+        "copieeLe": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-forme": "AAAA-MM-JJ"
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "erreurs",
+        "avertissements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "erreurs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avertissements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "avertissements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "autres": {
+      "type": "object",
+      "description": "champs libres d'une extension (D17)"
+    }
+  },
+  "$defs": {}
+}

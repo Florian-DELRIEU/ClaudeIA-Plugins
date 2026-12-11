@@ -98,6 +98,26 @@
       "references/format-moteur.md",
       "references/regles.md",
       "references/jugement.md"
+    ],
+    "gmworlds-moteur": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-profils": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md"
     ]
   }
 }
