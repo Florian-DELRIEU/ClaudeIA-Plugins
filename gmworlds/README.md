@@ -12,6 +12,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | Version | Contenu |
 |---|---|
 | 0.1.0 | Squelette, `construire.py`, bibliothèque de lecture (`fmg/` d'Azgaars 1.10.1, `gmw.chemins`, `gmw.io`) |
+| 0.2.0 | Contrat de `moteur/` : `format-moteur.md`, schémas, validateur `gmw/schema.py` |
 
 Aucun skill n'est encore livré : le plugin s'installe mais ne fait rien d'utile pour l'instant.
 

@@ -1,0 +1,12 @@
+{
+  "format": "gmworlds-index/1.0",
+  "plugin": "gmworlds 0.6.0",
+  "generation": 1,
+  "genere": "2026-12-11T10:30:00",
+  "mode": "creation",
+  "carte": {"fichier": "Aganland.map", "versionFMG": "1.161.0", "annee": 532, "ere": "Montcren Era", "empreinte": "sha256:0000000000000000000000000000000000000000000000000000000000000000"},
+  "profils": ["ere-industrielle"],
+  "etats": [{"id": 24, "nom": "Mshiris", "fichier": "etats/24-mshiris.json", "origine": "creation"}],
+  "banque": {"origine": "docs", "copieeLe": "2026-12-11"},
+  "verification": {"erreurs": 0, "avertissements": 0}
+}

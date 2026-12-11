@@ -1,0 +1,22 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "ere-industrielle",
+  "type": "epoque",
+  "nom": "Ère industrielle",
+  "herite": "socle",
+  "inspiration": "Victoria",
+  "technologie": {"niveau": "vapeur, chemin de fer, télégraphe", "effets": ["armées de masse possibles", "industrie lourde"]},
+  "vocabulaire": {"etat": "État", "ville": "ville", "souverain": "souverain"},
+  "regimes": [
+    {"id": "monarchie-constitutionnelle", "nom": "Monarchie constitutionnelle", "legislatifs": ["parlement-censitaire", "parlement-elu"], "loisTypiques": {"suffrage": "censitaire"}}
+  ],
+  "lois": [
+    {"domaine": "suffrage", "libelle": "Suffrage", "options": ["aucun", "censitaire", "masculin", "universel"]}
+  ],
+  "groupes": [
+    {"id": "industriels", "nom": "Industriels", "type": "milieu", "veut": "protection douanière, main-d'œuvre bon marché", "apparait": {"secteurs": ["industrie"], "urbanisationMin": 0.2}}
+  ],
+  "strates": ["aristocratie", "bourgeoisie", "classes moyennes", "ouvriers", "paysans"],
+  "secteurs": ["agriculture", "textile", "mines", "industrie lourde", "commerce maritime", "banque"],
+  "recrutement": ["armée de métier", "conscription", "milice", "levées"]
+}

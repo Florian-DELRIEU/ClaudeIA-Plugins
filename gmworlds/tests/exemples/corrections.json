@@ -1,0 +1,8 @@
+{
+  "format": "gmworlds-corrections/1.0",
+  "corrections": [
+    {"etat": 24, "champ": "politique.regime", "valeur": "Grand-duché constitutionnel", "depuis": "2026-12-12", "note": "choix de Florian"},
+    {"etat": 24, "champ": "scene.groupes[nom=Armée].poids", "valeur": 15, "depuis": "2026-12-12"},
+    {"etat": 5, "champ": "politique.lois[domaine=suffrage]", "verrou": true, "depuis": "2026-12-12"}
+  ]
+}

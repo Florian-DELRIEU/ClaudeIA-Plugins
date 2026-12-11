@@ -1,0 +1,95 @@
+{
+  "format": "gmworlds-etat/1.0",
+  "id": 24,
+  "nom": "Mshiris",
+  "generation": 1,
+  "politique": {
+    "regime": "Grand-duché de la foi d'Afin",
+    "souverain": "Grand-duc Obafemi II",
+    "gouvernement": "Cour d'Awga et banquiers de Ferevilia (créanciers)",
+    "legislatif": {
+      "organe": "Cour du grand-duc",
+      "designation": "nommes"
+    },
+    "lois": [
+      {
+        "domaine": "suffrage",
+        "regime": "Aucun",
+        "consequence": "Le grand-duc décide seul ; aucun scrutin"
+      },
+      {
+        "domaine": "religion",
+        "regime": "Religion d'État exclusive : Foi d'Afin",
+        "consequence": "Seul culte reconnu"
+      }
+    ]
+  },
+  "scene": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "groupes": [
+      {
+        "nom": "Cour du grand-duc",
+        "type": "milieu",
+        "orientation": "Maintenir l'autorité d'Obafemi II",
+        "poids": 30,
+        "tendance": "→",
+        "position": "pouvoir",
+        "libellePosition": "Au pouvoir"
+      },
+      {
+        "nom": "Partisans du protectorat ferevilien",
+        "type": "ideologique",
+        "porteurs": "Banquiers et créanciers",
+        "orientation": "Obtenir la protection de Ferevilia",
+        "poids": 6,
+        "tendance": "↑+",
+        "position": "opposition"
+      }
+    ]
+  },
+  "finances": {
+    "meta": {
+      "source": "carte",
+      "generation": 1
+    },
+    "recettes": 140.28,
+    "rangRecettes": 16,
+    "solde": -16.51,
+    "rangSolde": 23,
+    "corruptionPct": 19,
+    "detourne": 22.3,
+    "taxeVentes": 0.04,
+    "capitation": 0.13,
+    "depenses": [
+      {
+        "poste": "armee",
+        "montant": 84.4,
+        "part": 0.63
+      }
+    ],
+    "dette": {
+      "texte": "Dette croissante auprès des banquiers fereviliens",
+      "source": "lore"
+    }
+  },
+  "synthese": {
+    "meta": {
+      "source": "regle",
+      "generation": 1
+    },
+    "puissance": {
+      "categorie": "Puissance mineure",
+      "rang": 18,
+      "sur": 23,
+      "indice": 7.7
+    },
+    "statut": "en-guerre",
+    "climat": {
+      "humeur": "Tendu",
+      "cause": "la guerre pèse sur les finances"
+    }
+  }
+}
