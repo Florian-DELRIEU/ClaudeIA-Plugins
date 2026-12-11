@@ -1,5 +1,10 @@
 # Changelog — gmworlds
 
+## 0.7.0 — 11/12/2026
+- Comparaison à l'étalon (critère M1) : `gmw/comparer.py` et `scripts/gmw_comparer.py` (rapport Markdown : bilan, vue d'ensemble des 23 États, détail côte à côte par État ; richesse par rubrique et en mots, apports propres au moteur, chiffres de la carte comparés à la note, cohérence interne) ; refus d'écrire dans `moteur/` (D10) ; `tests/test_comparer.py`.
+- Essai science-fiction : Aganland (Ferevilia, Kuilaumia, Mshiris) avec le profil `espace`, puis avec `warhammer-40k` : 0 erreur, 0 avertissement.
+- `gmworlds-moteur` § 6 : comparer à une carte de référence.
+
 ## 0.6.0 — 11/12/2026
 - Skill `gmworlds-moteur` et `scripts/gmw_moteur.py` (`preparer`, `etat`, `suivant`, `terminer`, `recalculer`, `propositions`, `accepter`, `refuser`) : modes création, actualisation (carte changée : archive, chiffres recalculés, domaines à revoir et indices) et recalcul (corrections) ; carte inchangée = aucun fichier touché ; avancement dans `index.json` (`autres.aFaire`) pour reprendre après une coupure.
 - Inertie : hors création, `gmw_section.py` garde la Structure et écrit l'écart dans `propositions.md` (une entrée par champ ou par loi) ; scène limitée à 5 points de glissement (`regles.json` → `inertie`) ; couches des sections en données (`domaines.json` → `couches`).

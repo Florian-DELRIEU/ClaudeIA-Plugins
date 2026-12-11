@@ -17,6 +17,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.4.0 | Faits de la carte (`gmw_faits.py`), étalon (`gmw_etalon.py`, tests), dépendances, corrections, vérificateur (`gmw_verifier.py`) ; règles dans `references/regles.md` |
 | 0.5.0 | 8 skills de domaine (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse), méthode commune `references/jugement.md`, écriture validée `gmw_section.py` |
 | 0.6.0 | `gmworlds-moteur` (modes création, actualisation, recalcul ; archives, `index.json`, `propositions.md`, reprise après coupure) et `gmworlds-profils` ; banque (`gmw_relations.py`, `gmw_migrer_docs.py`) ; tableaux CSV (`gmw_tableaux.py`) |
+| 0.7.0 | Comparaison à l'étalon (`gmw_comparer.py`, critère M1) ; essai science-fiction sur Aganland avec les profils `espace` et `warhammer-40k` (3 États chacun, 0 erreur) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
@@ -33,7 +34,7 @@ gmworlds/
     schemas/          contrat des fichiers de moteur/
     references/       documentation du contrat et des règles
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
-    scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py)
+    scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py, gmw_comparer.py)
   skills/<skill>/     SKILL.md, references/, scripts/ (copies)
   tests/              tests ; la carte de test vient de GMW_CARTE_TEST
 ```

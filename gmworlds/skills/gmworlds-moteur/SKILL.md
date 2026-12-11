@@ -64,6 +64,14 @@ Refuse si des travaux restent (code 3). Sinon : matrices `banque/relations.csv` 
 - Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/`, sinon `docs/`.
 - Tableaux seuls : `python3 scripts/gmw_tableaux.py "<moteur>"` (CSV `;`, UTF-8 avec BOM, virgule décimale : s'ouvrent dans Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
 
-## 6. Compte rendu à Florian
+## 6. Comparer à une carte de référence (tests)
+
+```
+python3 scripts/gmw_comparer.py "<carte de référence>.map" "<moteur>" --rapport comparaison.md
+```
+
+Met les fiches côte à côte avec les notes d'État déjà écrites de la carte (critère M1) : richesse par rubrique, mots, chiffres de la carte, cohérence interne. Les notes ne sont jamais importées (D10) ; le rapport ne va jamais dans `moteur/`.
+
+## 7. Compte rendu à Florian
 
 Mode, génération, nombre de fiches, erreurs et avertissements, propositions en attente, fichiers à relire. Jamais les fiches entières dans le chat.
