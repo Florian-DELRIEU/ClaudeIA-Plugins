@@ -142,7 +142,13 @@ Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univer
 - Élément (régime, groupe, option…) : `id`, `nom`, puis au besoin `conditions`, `effets`, `obsolete`, et tout champ utile au jugement. Une liste simple peut contenir des textes.
 - Un `id` publié ne change jamais : on le marque `"obsolete": true`.
 - Une liste ajoutée par une extension (nouveau domaine) est acceptée.
-- Héritage et empilement : précisés avec `gmw_profil.py` (étape 5 du plan).
+- Profils livrés : `profils/socle/`, `profils/epoques/<id>/`, `profils/univers/<id>/`, `profils/genres/<id>/` (chacun `profil.json` + `profil.md`) ; `gmw_profil.py --lister` les liste.
+- Héritage et empilement (`gmw_profil.py --resoudre ID [ID…] --moteur DOSSIER`, module `gmw/profils.py`) :
+  - `herite` applique d'abord le parent ; les profils demandés s'appliquent dans l'ordre, puis `moteur/extensions/*.json` (ordre alphabétique) ;
+  - `retirer` s'applique avant les ajouts : `"id"` (toutes les listes, options de loi comprises), `"regimes:id"` (une liste), `"lois.<domaine>:id"` (une option d'un domaine) ;
+  - liste : un élément de même clé (`id`, sinon `domaine`, sinon le texte) remplace l'ancien à sa place, les autres s'ajoutent ; pour une loi de même domaine, les champs sont remplacés et les `options` s'ajoutent ;
+  - objet : fusion champ par champ (texte remplacé, liste unie), sauf `echelles` où chaque échelle se remplace en entier ; texte de premier niveau : le dernier gagne.
+- Profil résolu (`moteur/profil.json`) : même format, `type: "monde"`, `herite: null`, `id` = id demandé (plusieurs : joints par `--`), `nom` = noms joints par ` + `, `pile` = ids appliqués dans l'ordre, sans `retirer`.
 
 ## 8. Banque et tableaux croisés (CSV)
 
@@ -157,4 +163,4 @@ Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univer
 
 ## 9. Fichiers encore à préciser
 
-`faits.json` (étape 4), `profil.json` résolu (étape 5), `propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.
+`faits.json` (étape 4), `propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.

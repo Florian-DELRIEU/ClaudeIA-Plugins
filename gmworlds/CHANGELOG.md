@@ -1,5 +1,10 @@
 # Changelog — gmworlds
 
+## 0.3.0 — 11/12/2026
+- Profils en données : `socle` (échelles de la banque, catégories de puissance et de climat, lois de base), 7 époques (antiquité → espace), genre `fantasy` empilable, univers `warhammer-40k` (vérifié sur Lexicanum, sources dans `profil.md`).
+- `gmw/profils.py` et `scripts/gmw_profil.py` : `--lister`, `--resoudre ID [ID…] [--moteur DOSSIER]`, `--verifier` ; héritage, empilement, `retirer`, extensions du monde (`moteur/extensions/`).
+- `format-moteur.md` : règles d'héritage et d'empilement, forme du profil résolu.
+
 ## 0.2.0 — 11/12/2026
 - Contrat de `moteur/` version 1.0 : `references/format-moteur.md`, schémas `etat`, `index`, `corrections`, `profil`, validateur `gmw/schema.py` (messages en français, refus d'un MAJEUR inconnu, tolérance d'un MINEUR plus récent).
 

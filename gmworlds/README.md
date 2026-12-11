@@ -13,6 +13,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 |---|---|
 | 0.1.0 | Squelette, `construire.py`, bibliothèque de lecture (`fmg/` d'Azgaars 1.10.1, `gmw.chemins`, `gmw.io`) |
 | 0.2.0 | Contrat de `moteur/` : `format-moteur.md`, schémas, validateur `gmw/schema.py` |
+| 0.3.0 | Profils : socle, 7 époques, `genres/fantasy`, univers `warhammer-40k` ; `gmw_profil.py` (héritage, empilement, extensions du monde) |
 
 Aucun skill n'est encore livré : le plugin s'installe mais ne fait rien d'utile pour l'instant.
 
@@ -28,6 +29,8 @@ gmworlds/
     lib/gmw/          bibliothèque du moteur
     schemas/          contrat des fichiers de moteur/
     references/       documentation du contrat et des règles
+    profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
+    scripts/          outils en ligne de commande (gmw_profil.py)
   skills/<skill>/     SKILL.md, references/, scripts/ (copies)
   tests/              tests ; la carte de test vient de GMW_CARTE_TEST
 ```

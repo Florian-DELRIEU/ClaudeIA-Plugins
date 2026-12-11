@@ -1,0 +1,17 @@
+# Profil — Âge moderne
+
+Type : époque · hérite de `socle` · inspiration : Europa Universalis. Source de départ : pack `jdr:gm-worlds` `epoques/age-moderne/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+
+## Ton
+Des couronnes qui s'arrachent des prérogatives aux assemblées, des compagnies à charte, des Églises qui se divisent, des cartes qui se remplissent. La guerre est dynastique, religieuse ou commerciale ; chaque traité réécrit l'équilibre des puissances.
+
+## Conseils de jugement
+- La centralisation est une tendance, pas un fait accompli : noblesse et assemblées résistent.
+- Un État maritime et marchand penche vers la république marchande ou les compagnies à charte.
+- Plusieurs religions sur le territoire : tension entre parti dévot et réformés.
+
+## Clichés à éviter
+- La Réforme comme querelle de dogme seulement : elle est aussi fiscale et politique
+- Le monarque absolu qui décide de tout depuis sa cour
+- Les colonies comme terres vides, sans peuples ni États en place
+- Le corsaire romantique, héros solitaire
