@@ -6,7 +6,9 @@
     "scripts/": "scripts/",
     "schemas/": "schemas/",
     "references/": "references/",
-    "profils/": "profils/"
+    "profils/": "profils/",
+    "domaines.json": "domaines.json",
+    "regles.json": "regles.json"
   },
   "skills": {}
 }

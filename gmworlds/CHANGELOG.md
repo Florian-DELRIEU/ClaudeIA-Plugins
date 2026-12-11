@@ -1,5 +1,13 @@
 # Changelog — gmworlds
 
+## 0.4.0 — 11/12/2026
+- Faits de la carte : `gmw/faits.py`, `scripts/gmw_faits.py` → `moteur/faits.json` (schéma `faits`) : rangs, indice et catégorie de puissance, parts de cultures et religions, forces, finances, diplomatie, commerce ; contrôle de chaque champ lu.
+- Règles en données : `regles.json` (seuils déduits des 23 notes d'Aganland), `gmw/regles.py`, `references/regles.md`.
+- Étalon (tests seulement, jamais importé) : `gmw/etalon.py`, `scripts/gmw_etalon.py` ; 23/23 notes d'Aganland lues.
+- Dépendances entre domaines : `domaines.json`, `gmw/dependances.py`, `scripts/gmw_dependances.py`.
+- Corrections : `gmw/corrections.py` (valeur, verrou, chemins `[clé=valeur]`).
+- Vérificateur : `gmw/verif.py`, `scripts/gmw_verifier.py`, règles V01 à V14 ; extensions de monde (`moteur/extensions/`) acceptées sans code.
+
 ## 0.3.0 — 11/12/2026
 - Profils en données : `socle` (échelles de la banque, catégories de puissance et de climat, lois de base), 7 époques (antiquité → espace), genre `fantasy` empilable, univers `warhammer-40k` (vérifié sur Lexicanum, sources dans `profil.md`).
 - `gmw/profils.py` et `scripts/gmw_profil.py` : `--lister`, `--resoudre ID [ID…] [--moteur DOSSIER]`, `--verifier` ; héritage, empilement, `retirer`, extensions du monde (`moteur/extensions/`).

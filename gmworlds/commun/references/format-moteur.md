@@ -30,7 +30,7 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
 
 ## 2. Versions
 
-- Chaque fichier JSON porte `"format": "gmworlds-<type>/<MAJEUR>.<MINEUR>"`. Types : `etat`, `index`, `corrections`, `profil`.
+- Chaque fichier JSON porte `"format": "gmworlds-<type>/<MAJEUR>.<MINEUR>"`. Types : `etat`, `index`, `corrections`, `profil`, `faits` (ajouté en gmworlds 0.3.0).
 - **MINEUR + 1** : un champ facultatif est ajouté. Un lecteur plus ancien accepte le fichier ; les champs qu'il ne connaît pas deviennent des avertissements.
 - **MAJEUR + 1** : rupture. Un lecteur qui ne connaît pas ce MAJEUR **refuse** le fichier et le dit.
 - Validateur : `gmw/schema.py` (`python schema.py fichier.json`). Il refuse aussi un champ inconnu de la même version (faute de frappe) : un champ propre à une extension va dans `autres`.
@@ -74,7 +74,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`references/regles.md`, à venir).
+Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V14 de `references/regles.md`).
 
 ### Exemple (extrait)
 
@@ -161,6 +161,18 @@ Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univer
 - `tableaux/finances.csv` : `id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee`
 - Les tableaux sont régénérés depuis les fiches, jamais édités à la main.
 
-## 9. Fichiers encore à préciser
+## 9. Faits — `faits.json` (`gmworlds-faits/1.0`)
 
-`faits.json` (étape 4), `propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.
+Écrit par `gmw_faits.py` depuis la carte, **jamais à la main** ; relu par le moteur et le vérificateur. Calculs et seuils : `references/regles.md`.
+
+- Racine : `format`, `plugin`, `genere`, `carte {fichier, versionFMG, annee, ere, empreinte}`, `economieCalculee`, `regles` (rappel de la formule et des catégories), `guerres [{a, b}]`, `etats`, `avertissements`.
+- Par État (`etats[]`, identifié par `id`) : `nom`, `nomComplet`, `forme`, `formeFMG`, `typeFMG`, `capitale {id, nom}`, `population {totale, urbaine, rurale}`, `villes`, `ports`, `provinces`, `cultures` et `religions` `[{id, nom, part, cellules, classe}]` (classe : `unanime`, `dominante`, `relative`, `minorite`, `trace`), `biomes`, `industrie`, `agressivite`, `stabiliteEstimee` (estimations d'Azgaars), `guerres`, `statut` (`en-guerre`, `en-paix`), `forces {effectif, partPopulation, puissanceMilitaire, regiments, formationsNavales, alerte, partDepenses, rang}`, `finances {recettes, rangRecettes, solde, rangSolde, corruptionPct, detourne, taxeVentes, capitation, droitMarche, depensesTotal, depenses [{poste, montant, part}], commerce [{etat, taux}], commerceParBien}` (absent si l'économie n'est pas calculée), `puissance {indice, indiceExact, rang, sur, categorie}`, `diplomatie [{etat, nom, statutFMG}]`.
+- Postes de dépense : `armee`, `cour`, `administration`, `infrastructures`.
+
+## 10. Extensions d'un monde — `extensions/*.json`
+
+Même format qu'un profil (`gmworlds-profil/1.0`, `type: monde`), appliquées après le profil résolu avec les règles d'empilement du §7 (`retirer` compris) (D17). Le vérificateur les relit à chaque contrôle : une extension ajoutée après la résolution est prise en compte. Clés facultatives en plus : `regles` (surcharge de `regles.json`), `domaines` (ajout ou retrait d'un domaine, forme de `domaines.json`). Détail : `references/regles.md`, section 7.
+
+## 11. Fichiers encore à préciser
+
+`propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.

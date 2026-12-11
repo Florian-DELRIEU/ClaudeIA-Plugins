@@ -23,7 +23,7 @@ class ExemplesValides(unittest.TestCase):
                 self.assertEqual(r.avertissements, [])
 
     def test_schemas_connus(self):
-        self.assertEqual(schema.types_connus(), ["corrections", "etat", "index", "profil"])
+        self.assertEqual(schema.types_connus(), ["corrections", "etat", "faits", "index", "profil"])
 
 
 class FichiersFaux(unittest.TestCase):
