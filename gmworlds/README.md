@@ -1,0 +1,44 @@
+# gmworlds — moteur d'États pour les cartes FMG
+
+Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une carte `.map` d'Azgaar's Fantasy Map Generator (FMG) **sans jamais la modifier** et décrit chaque État dans un dossier `moteur/` placé à côté de la carte : politique, économie, société, culture, militaire, diplomatie, personnages, synthèse.
+
+- **Photo à un instant t**, avec des tendances (↑ ↓ →), sans simulation par tours.
+- Les fichiers de `moteur/` sont le **contrat** avec le plugin Azgaars, qui les lit pour écrire les notes HTML (voir `commun/references/format-moteur.md`).
+- Régimes, lois, groupes d'intérêt et secteurs viennent de **profils d'époque ou d'univers** en données, jamais du code.
+- À ne pas confondre avec le skill `jdr:gm-worlds` (tirages d'événements), qui reste séparé.
+
+## État d'avancement
+
+| Version | Contenu |
+|---|---|
+| 0.1.0 | Squelette, `construire.py`, bibliothèque de lecture (`fmg/` d'Azgaars 1.10.1, `gmw.chemins`, `gmw.io`) |
+
+Aucun skill n'est encore livré : le plugin s'installe mais ne fait rien d'utile pour l'instant.
+
+## Organisation
+
+```
+gmworlds/
+  .claude-plugin/plugin.json
+  manifeste.json      quel fichier de commun/ va dans quel skill
+  construire.py       recopie commun/ dans les skills ; --verifier contrôle tout
+  commun/             SOURCE UNIQUE (ne jamais éditer les copies des skills)
+    lib/fmg/          copie d'Azgaars, lecture seule (voir ORIGINE.md)
+    lib/gmw/          bibliothèque du moteur
+    schemas/          contrat des fichiers de moteur/
+    references/       documentation du contrat et des règles
+  skills/<skill>/     SKILL.md, references/, scripts/ (copies)
+  tests/              tests ; la carte de test vient de GMW_CARTE_TEST
+```
+
+## Développer
+
+```
+python construire.py               # recopie commun/ dans les skills
+python construire.py --verifier    # contrôle : copies, versions, CHANGELOG, empreinte de fmg/, pas de carte
+GMW_CARTE_TEST=/chemin/carte.map python -m unittest discover -s tests
+```
+
+- Bibliothèque standard de Python seulement (3.10+).
+- **Dépôt public** : jamais de carte, de note ni de banque `docs/` dans ce dossier. Les tests qui ont besoin d'une carte lisent la variable `GMW_CARTE_TEST` et passent leur tour si elle manque.
+- Versions : règle du `CLAUDE.md` du dépôt (`0.X.Y` tant que Florian n'a pas déclaré la première version finie).

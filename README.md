@@ -2,7 +2,7 @@
 
 Marketplace personnelle de plug-ins Claude (un seul dépôt pour tous les plug-ins).
 
-Plug-ins : `jdr`, `azgaars`, `orbat-tools`.
+Plug-ins : `jdr`, `azgaars`, `orbat-tools`, `gmworlds` (en cours).
 
 ## Ajouter la marketplace dans Claude
 

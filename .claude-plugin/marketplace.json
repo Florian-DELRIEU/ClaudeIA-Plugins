@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Marketplace personnelle de plug-ins Claude de Florian",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -25,6 +25,12 @@
       "source": "./orbat-tools",
       "description": "Outils ORBAT : nomenclature /acronyme, nommage des formations, ORBAT JSON orbat-mapper et xlsx ODIN, symboles personnalisés, organisation militaire historique.",
       "version": "1.3.0"
+    },
+    {
+      "name": "gmworlds",
+      "source": "./gmworlds",
+      "description": "Moteur d'États pour les cartes Azgaar's Fantasy Map Generator : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages) dans un dossier moteur/ lu par Azgaars. Profils d'époque et d'univers en données.",
+      "version": "0.1.0"
     }
   ]
 }

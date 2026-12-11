@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Dépôt public : jamais de carte ni de dossier moteur/ de test
+*.map
+moteur/

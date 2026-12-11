@@ -1,7 +1,7 @@
 # ClaudeIA-Plugins — consignes pour Claude
 
 Ce dépôt est la marketplace personnelle de plug-ins Claude de Florian (un seul dépôt pour tous les plug-ins).
-Plug-ins actuels : `jdr` (0.X, en cours), `azgaars` (1.X), `orbat-tools` (1.X).
+Plug-ins actuels : `jdr` (0.X, en cours), `azgaars` (1.X), `orbat-tools` (1.X), `gmworlds` (0.X, en cours).
 
 ## Versionnage (règle de Florian)
 

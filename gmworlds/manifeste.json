@@ -1,0 +1,12 @@
+{
+  "format": "gmworlds-manifeste/1.0",
+  "description": "Quel élément de commun/ est recopié dans quel skill. Les chemins de « skills » sont relatifs à commun/ ; « destinations » dit où chaque dossier de commun/ arrive dans un skill. On édite commun/, puis on lance construire.py.",
+  "destinations": {
+    "lib/": "scripts/",
+    "scripts/": "scripts/",
+    "schemas/": "schemas/",
+    "references/": "references/",
+    "profils/": "profils/"
+  },
+  "skills": {}
+}
