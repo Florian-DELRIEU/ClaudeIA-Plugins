@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Profil d'époque, d'univers, de genre ou extension (profil.json)",
+  "x-gmworlds": {
+    "type": "profil",
+    "version": "1.1"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "type",
+    "nom"
+  ],
+  "additionalProperties": {
+    "type": [
+      "array",
+      "object"
+    ]
+  },
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-profil/1\\.\\d+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "x-forme": "minuscules, chiffres et tirets"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "socle",
+        "epoque",
+        "univers",
+        "genre",
+        "extension",
+        "monde"
+      ]
+    },
+    "nom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "herite": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inspiration": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "technologie": {
+      "type": "object",
+      "properties": {
+        "niveau": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "vocabulaire": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "regimes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "lois": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domaine",
+          "libelle",
+          "options"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "domaine": {
+            "type": "string",
+            "minLength": 1
+          },
+          "libelle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/$defs/element"
+                }
+              ],
+              "x-message": "chaque entrée est un texte ou un élément {id, nom, …}."
+            }
+          },
+          "obsolete": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "groupes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "milieu",
+              "ideologique"
+            ]
+          }
+        }
+      }
+    },
+    "strates": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "$ref": "#/$defs/element"
+          }
+        ],
+        "x-message": "chaque entrée est un texte ou un élément {id, nom, …}."
+      }
+    },
+    "secteurs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "$ref": "#/$defs/element"
+          }
+        ],
+        "x-message": "chaque entrée est un texte ou un élément {id, nom, …}."
+      }
+    },
+    "recrutement": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "$ref": "#/$defs/element"
+          }
+        ],
+        "x-message": "chaque entrée est un texte ou un élément {id, nom, …}."
+      }
+    },
+    "echelles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 2
+      }
+    },
+    "retirer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "legislatifs": {
+      "type": "array",
+      "description": "organes qui font ou valident les lois, cités par regimes[].legislatifs : ce qu'ils sont, qui y siège, comment on y entre, leur rôle dans les lois",
+      "items": {
+        "$ref": "#/$defs/element",
+        "properties": {
+          "nature": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "designation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "glossaire": {
+      "type": "array",
+      "description": "termes de l'époque ou de l'univers à expliquer dans les fiches",
+      "items": {
+        "type": "object",
+        "required": [
+          "terme",
+          "definition"
+        ],
+        "properties": {
+          "terme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "regles": {
+      "type": "object",
+      "description": "surcharge de regles.json (même forme), ex. {\"richesse\": {\"ajustementGroupes\": 1}}"
+    },
+    "mouvements": {
+      "type": "array",
+      "description": "types de mouvements politiques (1.1) : id, nom, categorie, groupeAssocie, veut, refuse, conditions, radicalisation",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "partis": {
+      "type": "object",
+      "description": "vocabulaire et règle de regroupement des partis (1.1) : formes (liste de mots locaux), regroupement (libre ou imposee)"
+    }
+  },
+  "$defs": {
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "nom"
+      ],
+      "additionalProperties": true,
+      "description": "élément de profil (D17) : id, nom, conditions, effets…",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "x-forme": "minuscules, chiffres et tirets"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "object"
+        },
+        "effets": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "obsolete": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

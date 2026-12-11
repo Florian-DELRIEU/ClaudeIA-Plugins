@@ -1,0 +1,600 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "fantasy",
+  "type": "genre",
+  "nom": "Fantasy",
+  "herite": null,
+  "description": "Ajouts empilables sur une époque : magie, peuples non humains, dieux qui répondent, ordres. S'empile après l'époque (ex. ere-industrielle genres/fantasy).",
+  "technologie": {
+    "effets": [
+      "la magie complète ou remplace certaines techniques (soins, communication, guerre)",
+      "créatures et peuples non humains à prendre en compte dans la population"
+    ]
+  },
+  "vocabulaire": {
+    "mage": "mage",
+    "temple": "temple"
+  },
+  "regimes": [
+    {
+      "id": "magocratie",
+      "nom": "Magocratie",
+      "legislatifs": [
+        "conseil-des-mages"
+      ],
+      "loisTypiques": {
+        "magie": "magie-privilege-des-mages"
+      },
+      "conditions": {
+        "magieMin": "forte"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
+      }
+    },
+    {
+      "id": "theocratie-divine",
+      "nom": "Théocratie divine",
+      "legislatifs": [
+        "oracle",
+        "clerge-elu-par-le-dieu"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      },
+      "conditions": {
+        "dieuxActifs": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "royaume-des-peuples-anciens",
+      "nom": "Royaume des peuples anciens",
+      "legislatifs": [
+        "conseil-des-anciens"
+      ],
+      "conditions": {
+        "cultureNonHumaine": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
+    },
+    {
+      "id": "domaine-d-un-etre-immortel",
+      "nom": "Domaine d'un être immortel",
+      "legislatifs": [
+        "cour-du-maitre"
+      ],
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
+      }
+    },
+    {
+      "id": "royaume-elu-par-un-artefact",
+      "nom": "Royaume élu par un artefact",
+      "legislatifs": [
+        "conseil-des-gardiens"
+      ],
+      "effets": [
+        "l'artefact désigne le roi, ses gardiens l'interprètent"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
+    },
+    {
+      "id": "pacte-des-peuples",
+      "nom": "Confédération des peuples",
+      "legislatifs": [
+        "conseil-des-peuples"
+      ],
+      "effets": [
+        "chaque peuple garde ses lois"
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
+      }
+    },
+    {
+      "id": "domaine-draconique",
+      "nom": "Domaine d'un dragon",
+      "legislatifs": [
+        "cour-du-maitre"
+      ],
+      "effets": [
+        "tribut au maître, terreur"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "magie",
+      "libelle": "Magie",
+      "options": [
+        {
+          "id": "magie-interdite",
+          "nom": "Magie interdite"
+        },
+        {
+          "id": "magie-encadree-par-licence",
+          "nom": "Magie encadrée par licence"
+        },
+        {
+          "id": "magie-libre",
+          "nom": "Magie libre"
+        },
+        {
+          "id": "magie-privilege-des-mages",
+          "nom": "Magie privilège des mages"
+        }
+      ]
+    },
+    {
+      "domaine": "peuples",
+      "libelle": "Statut des peuples non humains",
+      "options": [
+        {
+          "id": "egaux-en-droit",
+          "nom": "Égaux en droit"
+        },
+        {
+          "id": "toleres",
+          "nom": "Tolérés"
+        },
+        {
+          "id": "sujets-de-seconde-classe",
+          "nom": "Sujets de seconde classe"
+        },
+        {
+          "id": "exclus-ou-pourchasses",
+          "nom": "Exclus ou pourchassés"
+        }
+      ]
+    },
+    {
+      "domaine": "necromancie",
+      "libelle": "Arts interdits",
+      "options": [
+        {
+          "id": "peine-de-mort",
+          "nom": "Peine de mort"
+        },
+        {
+          "id": "toleres-en-secret",
+          "nom": "Tolérés en secret"
+        },
+        {
+          "id": "licites",
+          "nom": "Licites"
+        }
+      ]
+    },
+    {
+      "domaine": "citoyennete",
+      "libelle": "Statut des cultures",
+      "options": [
+        {
+          "id": "pacte-entre-les-peuples",
+          "nom": "Pacte entre les peuples"
+        }
+      ]
+    },
+    {
+      "domaine": "artefacts",
+      "libelle": "Objets enchantés",
+      "options": [
+        {
+          "id": "artefacts-a-la-couronne",
+          "nom": "Propriété de la couronne"
+        },
+        {
+          "id": "artefacts-sous-licence",
+          "nom": "Possession sous licence"
+        },
+        {
+          "id": "artefacts-libres",
+          "nom": "Libres"
+        }
+      ]
+    },
+    {
+      "domaine": "monstres",
+      "libelle": "Monstres et créatures",
+      "options": [
+        {
+          "id": "primes-a-la-chasse",
+          "nom": "Primes à la chasse"
+        },
+        {
+          "id": "traites-avec-les-creatures",
+          "nom": "Traités avec les créatures"
+        },
+        {
+          "id": "creatures-protegees",
+          "nom": "Créatures protégées"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "college-des-mages",
+      "nom": "Collège des mages",
+      "type": "milieu",
+      "veut": "monopole de la magie, crédits de recherche"
+    },
+    {
+      "id": "ordres-de-chevalerie",
+      "nom": "Ordres de chevalerie",
+      "type": "milieu",
+      "veut": "honneur, croisades, terres"
+    },
+    {
+      "id": "clerge-d-un-dieu-actif",
+      "nom": "Clergé d'un dieu actif",
+      "type": "milieu",
+      "veut": "obéissance aux signes divins"
+    },
+    {
+      "id": "peuples-anciens",
+      "nom": "Peuples anciens",
+      "type": "milieu",
+      "veut": "respect des pactes, terres sacrées",
+      "conditions": {
+        "cultureNonHumaine": true
+      }
+    },
+    {
+      "id": "guildes-d-aventuriers",
+      "nom": "Guildes d'aventuriers",
+      "type": "milieu",
+      "veut": "primes, libre passage"
+    },
+    {
+      "id": "chasseurs-de-sorcieres",
+      "nom": "Chasseurs de sorcières",
+      "type": "ideologique",
+      "veut": "éradiquer la magie dangereuse"
+    },
+    {
+      "id": "cultes-interdits",
+      "nom": "Cultes interdits",
+      "porteurs": "fidèles cachés",
+      "type": "ideologique",
+      "veut": "servir une puissance proscrite"
+    },
+    {
+      "id": "alchimistes",
+      "nom": "Guildes d'alchimistes",
+      "type": "milieu",
+      "veut": "monopole des élixirs, ingrédients rares"
+    },
+    {
+      "id": "druides",
+      "nom": "Cercles druidiques",
+      "type": "milieu",
+      "veut": "forêts protégées, équilibre"
+    },
+    {
+      "id": "partisans-de-l-ancien-pacte",
+      "nom": "Partisans de l'ancien pacte",
+      "type": "ideologique",
+      "veut": "alliance entre les peuples"
+    }
+  ],
+  "strates": [
+    {
+      "id": "mages",
+      "nom": "Mages"
+    },
+    {
+      "id": "peuples-non-humains",
+      "nom": "Peuples non humains"
+    },
+    {
+      "id": "lettres-et-mages",
+      "nom": "Mages et lettrés"
+    },
+    {
+      "id": "peuples-anciens",
+      "nom": "Peuples anciens"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "artisanat-enchante",
+      "nom": "Artisanat enchanté"
+    },
+    {
+      "id": "alchimie",
+      "nom": "Alchimie"
+    },
+    {
+      "id": "composants-magiques",
+      "nom": "Composants magiques"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "mages-de-bataille",
+      "nom": "Mages de bataille"
+    },
+    {
+      "id": "ordres-militaires",
+      "nom": "Ordres militaires"
+    },
+    {
+      "id": "creatures-et-montures",
+      "nom": "Créatures et montures"
+    },
+    {
+      "id": "pactes-avec-des-peuples-allies",
+      "nom": "Pactes avec des peuples alliés"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-des-mages",
+      "nom": "Conseil des mages",
+      "nature": "Assemblée des plus puissants mages.",
+      "composition": "Archimages.",
+      "designation": "Épreuves de magie ou cooptation.",
+      "role": "Vote les lois ; un veto magique est possible."
+    },
+    {
+      "id": "oracle",
+      "nom": "Oracle",
+      "nature": "Voix d'un dieu qui répond.",
+      "composition": "Une prophétesse et ses interprètes.",
+      "designation": "Choisie par le dieu, selon le clergé.",
+      "role": "Annonce la loi divine ; les prêtres la mettent en forme."
+    },
+    {
+      "id": "clerge-elu-par-le-dieu",
+      "nom": "Clergé élu par le dieu",
+      "nature": "Prêtres désignés par signes divins.",
+      "composition": "Grands prêtres.",
+      "designation": "Signes et épreuves.",
+      "role": "Fixe les lois."
+    },
+    {
+      "id": "conseil-des-anciens",
+      "nom": "Conseil des anciens",
+      "nature": "Conseil des aînés d'un peuple ancien.",
+      "composition": "Anciens de chaque maison.",
+      "designation": "Âge, parfois des siècles.",
+      "role": "Décide par consensus, lentement."
+    },
+    {
+      "id": "cour-du-maitre",
+      "nom": "Cour du maître",
+      "nature": "Entourage d'un être immortel.",
+      "composition": "Serviteurs et lieutenants.",
+      "designation": "Faveur du maître.",
+      "role": "Transmet ses volontés ; aucune délibération."
+    },
+    {
+      "id": "conseil-des-gardiens",
+      "nom": "Conseil des gardiens",
+      "nature": "Gardiens d'un artefact sacré.",
+      "composition": "Gardiens héréditaires.",
+      "designation": "Lignée.",
+      "role": "Interprètent l'artefact et valident les lois du roi."
+    },
+    {
+      "id": "conseil-des-peuples",
+      "nom": "Conseil des peuples",
+      "nature": "Assemblée des peuples liés par un pacte.",
+      "composition": "Délégués de chaque peuple.",
+      "designation": "Selon les coutumes de chaque peuple.",
+      "role": "Vote les lois communes à l'unanimité."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Magocratie",
+      "definition": "Régime où les mages gouvernent."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "conseil de maisons",
+      "ordre",
+      "cercle"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "liberte-de-la-magie",
+      "nom": "Partisans de la magie libre",
+      "categorie": "ideologique",
+      "groupeAssocie": "alchimistes",
+      "veut": [
+        {
+          "domaine": "magie",
+          "option": "magie-libre"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "magie",
+          "option": "magie-interdite"
+        },
+        {
+          "domaine": "magie",
+          "option": "magie-privilege-des-mages"
+        }
+      ],
+      "radicalisation": "une chasse aux praticiens ou un monopole des mages"
+    },
+    {
+      "id": "chasse-aux-sorciers",
+      "nom": "Chasseurs de sorciers",
+      "categorie": "religieux",
+      "groupeAssocie": "chasseurs-de-sorcieres",
+      "veut": [
+        {
+          "domaine": "magie",
+          "option": "magie-interdite"
+        },
+        {
+          "domaine": "necromancie",
+          "option": "peine-de-mort"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "magie",
+          "option": "magie-libre"
+        }
+      ],
+      "radicalisation": "un désastre magique ou un cadavre relevé"
+    },
+    {
+      "id": "egalite-des-peuples",
+      "nom": "Cause des peuples anciens",
+      "categorie": "culturel",
+      "groupeAssocie": "peuples-anciens",
+      "veut": [
+        {
+          "domaine": "peuples",
+          "option": "egaux-en-droit"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "peuples",
+          "option": "sujets-de-seconde-classe"
+        },
+        {
+          "domaine": "peuples",
+          "option": "exclus-ou-pourchasses"
+        }
+      ],
+      "radicalisation": "un pogrom ou une expulsion"
+    },
+    {
+      "id": "ordre-des-humains",
+      "nom": "Ordre de la primauté humaine",
+      "categorie": "culturel-majoritaire",
+      "groupeAssocie": "ordres-de-chevalerie",
+      "veut": [
+        {
+          "domaine": "peuples",
+          "option": "sujets-de-seconde-classe"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "peuples",
+          "option": "egaux-en-droit"
+        }
+      ],
+      "radicalisation": "une menace non humaine ou un affront à un chevalier"
+    },
+    {
+      "id": "culte-interdit",
+      "nom": "Culte interdit",
+      "categorie": "religieux",
+      "groupeAssocie": "cultes-interdits",
+      "veut": [
+        {
+          "domaine": "necromancie",
+          "option": "licites"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "necromancie",
+          "option": "peine-de-mort"
+        }
+      ],
+      "radicalisation": "une traque, un bûcher, un signe du dieu interdit"
+    },
+    {
+      "id": "protection-des-creatures",
+      "nom": "Gardiens des créatures",
+      "categorie": "ideologique",
+      "groupeAssocie": "druides",
+      "veut": [
+        {
+          "domaine": "monstres",
+          "option": "creatures-protegees"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "monstres",
+          "option": "primes-a-la-chasse"
+        }
+      ],
+      "radicalisation": "une chasse massive ou la destruction d'un sanctuaire"
+    },
+    {
+      "id": "artefacts-libres",
+      "nom": "Chercheurs d'artefacts",
+      "categorie": "ideologique",
+      "groupeAssocie": "guildes-d-aventuriers",
+      "veut": [
+        {
+          "domaine": "artefacts",
+          "option": "artefacts-libres"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "artefacts",
+          "option": "artefacts-a-la-couronne"
+        }
+      ],
+      "radicalisation": "une saisie d'artefact par la couronne"
+    }
+  ]
+}

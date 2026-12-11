@@ -109,7 +109,7 @@ class BoutEnBout(unittest.TestCase):
         c = moteur.preparer(self.carte, m, None, "gmworlds 0.6.0", etats=[24])
         self.assertEqual(c["mode"], "actualisation")
         self.assertTrue(Path(c["archive"], "etats", "24-mshiris.json").is_file())
-        self.assertEqual(c["aFaire"], {"24": ["diplomatie", "scene", "synthese"]})
+        self.assertEqual(c["aFaire"], {"24": ["diplomatie", "scene", "partis", "synthese"]})
         self.assertTrue(any("guerre" in i for i in c["indices"][24]))
         fiche = io.lire_json(m.etats / "24-mshiris.json")
         rel5 = next(r for r in fiche["diplomatie"]["relations"] if r["etat"] == 5)
@@ -141,6 +141,13 @@ class BoutEnBout(unittest.TestCase):
         cr = gmw_section.ecrire(m, "24", "scene", {"scene": scene})
         self.assertTrue(cr["propositions"])
         self.assertEqual(io.lire_json(m.etats / "24-mshiris.json")["scene"]["groupes"], ancienne["scene"]["groupes"])
+        # partis et mouvements : domaine revu avec la scène ; soutien trop changé → proposition, section gardée
+        dec = {s: {k: v for k, v in fiche[s].items() if k != "meta"} for s in ("partis", "mouvements")}
+        dec["mouvements"]["mouvements"][0]["soutien"] += 6
+        cr = gmw_section.ecrire(m, "24", "partis", dec)
+        self.assertEqual(cr["erreurs"], [])
+        self.assertTrue(cr["propositions"])
+        self.assertEqual(io.lire_json(m.etats / "24-mshiris.json")["mouvements"], ancienne["mouvements"])
         self.assertEqual(moteur.a_faire(io.lire_json(m.index)), {"24": ["synthese"]})
 
         # 4. Florian accepte la proposition de loi : correction, puis recalcul

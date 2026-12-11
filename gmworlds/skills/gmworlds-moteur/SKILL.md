@@ -5,7 +5,7 @@ description: "Orchestre le moteur gmworlds sur une carte Azgaar's Fantasy Map Ge
 
 # gmworlds — orchestrer une génération du moteur
 
-Le moteur lit la carte (jamais modifiée) et écrit `moteur/` à côté d'elle. Ce skill enchaîne les domaines ; chaque domaine se décide avec la méthode de son skill (`gmworlds-politique`, `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages`, `-synthese`) et de `references/jugement.md`.
+Le moteur lit la carte (jamais modifiée) et écrit `moteur/` à côté d'elle. Ce skill enchaîne les domaines ; chaque domaine se décide avec la méthode de son skill (`gmworlds-politique`, `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-partis`, `-personnages`, `-synthese`) et de `references/jugement.md`.
 
 Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le dossier du skill ; `python` sous Windows ; chemins entre guillemets. Contrat des fichiers : `references/format-moteur.md`.
 
@@ -35,12 +35,12 @@ python3 scripts/gmw_moteur.py etat "<moteur>"         # avancement, reste à fai
 3. Le script retire le travail de `index.json` (`autres.aFaire`) : une coupure se reprend avec `suivant`. **Écrire après chaque domaine**, jamais en fin de lot.
 4. Recommencer jusqu'à « rien ». Les personnages s'ajoutent à `banque/personnages.md` (section `## <État>`).
 
-Volume : 23 États × 9 domaines ≈ 200 écritures. Textes courts ; ne pas relire les fiches déjà faites sauf pour la cohérence entre domaines d'un même État.
+Volume : 23 États × 10 domaines ≈ 230 écritures. Textes courts ; ne pas relire les fiches déjà faites sauf pour la cohérence entre domaines d'un même État.
 
 ## 3. Actualisation et recalcul : inertie
 
 - **Conjoncture** (finances, forces, diplomatie, synthèse) : recalculée librement ; décider relation et attitude des nouveaux statuts (guerre…), revoir climat, atouts et fragilités.
-- **Dynamique** (scène) : tendances libres ; poids : glissement de 5 points au plus par groupe (`regles.json` → `inertie`), aucun groupe ajouté ni retiré. Au-delà, le changement va dans `propositions.md` et la scène est gardée.
+- **Dynamique** (scène, partis, mouvements) : tendances libres ; poids de la scène : glissement de 5 points au plus par groupe (`regles.json` → `inertie`), aucun groupe ajouté ni retiré ; partis : ni parti ajouté ou retiré ni changement du mode des partis ; mouvements : ni ajouté ni retiré, soutien de 5 points au plus et radicalisme d'un palier au plus. Au-delà, le changement va dans `propositions.md` et la section est gardée.
 - **Structure** (identité, politique, société, économie, culture, militaire, personnages) : **ne change jamais seule**. Si les indices le justifient (guerre → presse ; vassalité → régime), soumettre la décision avec `gmw_section.py` comme d'habitude : l'écart est écrit dans `propositions.md` (une entrée par champ ou par loi, raison = `meta.note` de la section) et la fiche reste inchangée.
 - Propositions : `gmw_moteur.py propositions "<moteur>"` ; Florian décide ; `accepter N` en fait une correction, `refuser N` la classe. Puis :
 
@@ -56,14 +56,14 @@ python3 scripts/gmw_moteur.py recalculer "<moteur>"   # applique corrections.jso
 python3 scripts/gmw_moteur.py terminer "<moteur>" --carte "<carte>.map"
 ```
 
-Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `tableaux/` (`puissance.csv`, `finances.csv`, `relations.csv`, `attitudes.csv`), `README.md`, vérification complète (V01 à V18), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
+Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `tableaux/` (`puissance.csv`, `finances.csv`, `relations.csv`, `attitudes.csv`, et `partis.csv`, `mouvements.csv` si les fiches ont ces sections), `README.md`, vérification complète (V01 à V25), `index.json` final (`verification`, `autres.termine`). **0 erreur exigée** ; corriger puis relancer sinon.
 
 ## 5. Banque et tableaux
 
 - **Bascule de la banque** : tout se lit depuis `moteur/banque/`, avec repli sur `docs/` (voir `references/banque.md`) ; qui fait quoi entre gmworlds, Azgaars et `jdr:gm-worlds` : `references/frontieres.md`.
 - **Banque `docs/`** : recopiée **automatiquement** dans `moteur/banque/` à chaque `preparer` si elle existe à côté de la carte (copie seulement ; un fichier déjà présent et différent n'est jamais écrasé : avertissement, `moteur/banque/` fait foi). Sans `docs/`, la banque est générée par le moteur. À la main : `python3 scripts/gmw_migrer_docs.py "<docs>" "<moteur>"` (`--remplacer` garde l'ancienne version). Elle fait alors foi.
 - Relations et liens : `python3 scripts/gmw_relations.py --map "<carte>.map" Lisa Huban` (ou `--moteur`, `Tseia --tous`, `--historique`, `--format json`) ; lit `moteur/banque/` (matrice absente : `moteur/tableaux/`), sinon `docs/`.
-- **Tableaux** : tous les CSV générés sont dans `tableaux/` (finances, puissance, relations, attitudes) et **suivent les fiches automatiquement** (régénérés après chaque `gmw_section.py`, `preparer`, `recalculer`, `terminer`, `gmw_faits.py`). Après une retouche manuelle d'une fiche : `python3 scripts/gmw_tableaux.py "<moteur>"`. V15 signale tout CSV obsolète. CSV `;`, UTF-8 avec BOM, virgule décimale (Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
+- **Tableaux** : tous les CSV générés sont dans `tableaux/` (finances, puissance, relations, attitudes, partis, mouvements) et **suivent les fiches automatiquement** (régénérés après chaque `gmw_section.py`, `preparer`, `recalculer`, `terminer`, `gmw_faits.py`). Après une retouche manuelle d'une fiche : `python3 scripts/gmw_tableaux.py "<moteur>"`. V15 signale tout CSV obsolète. CSV `;`, UTF-8 avec BOM, virgule décimale (Excel en français). Fichier ouvert dans Excel : le fermer et relancer.
 - **`solde`** (finances) = revenu net d'une période type, pas une réserve : négatif = déficit, faible ≠ ruine (`references/jugement.md`).
 
 ## 6. Comparer à une carte de référence (tests)

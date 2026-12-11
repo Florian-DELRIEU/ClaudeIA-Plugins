@@ -178,3 +178,19 @@ def egal(fiche, carte, nature: str, regles: dict) -> bool:
     if nature == "indice":
         return ecart <= t["indice"]
     return ecart <= max(t["montantAbsolu"], t["montantRelatif"] * abs(float(carte)))
+
+
+# --- Partis et mouvements (gmworlds 0.13.0) -------------------------------------------------------
+
+def poids_parti(parti: dict, groupes: list[dict]) -> float:
+    """Poids d'un parti = somme des poids de ses groupes de la scène (jamais saisi). Groupe inconnu : 0."""
+    par_id = {g.get("id"): g for g in groupes or []}
+    return sum(par_id.get(i, {}).get("poids", 0) for i in parti.get("groupes", []))
+
+
+def au_pouvoir(position: str | None, regles: dict) -> bool:
+    return position in regles["scene"]["positionsPouvoir"]
+
+
+def seuils_mouvement(categorie: str | None, regles: dict) -> dict | None:
+    return regles.get("mouvements", {}).get("seuils", {}).get(categorie)

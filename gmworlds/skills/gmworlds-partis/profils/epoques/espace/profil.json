@@ -1,0 +1,745 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "espace",
+  "type": "epoque",
+  "nom": "Espace",
+  "herite": "socle",
+  "inspiration": "Stellaris",
+  "description": "Empires stellaires, premiers contacts, mégastructures et crises galactiques : la distance remplace la frontière. SF générique.",
+  "technologie": {
+    "niveau": "voyage supraluminique, colonies sur plusieurs mondes, IA, flottes spatiales",
+    "effets": [
+      "un monde pèse comme une province, un secteur comme un royaume",
+      "logistique et énergie décisives",
+      "premiers contacts possibles"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "empire ou système",
+    "ville": "colonie ou station",
+    "capitale": "monde-capitale",
+    "souverain": "dirigeant",
+    "province": "secteur",
+    "regiment": "armée planétaire",
+    "flotte": "flotte"
+  },
+  "regimes": [
+    {
+      "id": "democratie-stellaire",
+      "nom": "Démocratie stellaire",
+      "legislatifs": [
+        "assemblee-galactique",
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 6
+      }
+    },
+    {
+      "id": "oligarchie",
+      "nom": "Oligarchie",
+      "legislatifs": [
+        "conseil-des-directeurs"
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": null
+      }
+    },
+    {
+      "id": "empire-dictatorial",
+      "nom": "Empire dictatorial",
+      "legislatifs": [
+        "conseil-imperial"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
+    },
+    {
+      "id": "megacorporation",
+      "nom": "Mégacorporation",
+      "legislatifs": [
+        "conseil-d-administration"
+      ],
+      "loisTypiques": {
+        "economie": "corporatisme"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
+    },
+    {
+      "id": "theocratie-spirituelle",
+      "nom": "Théocratie spirituelle",
+      "legislatifs": [
+        "synode"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "conscience-collective",
+      "nom": "Conscience collective",
+      "legislatifs": [],
+      "conditions": {
+        "espece": "collective"
+      },
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
+      }
+    },
+    {
+      "id": "intelligence-artificielle-souveraine",
+      "nom": "Intelligence artificielle souveraine",
+      "legislatifs": [],
+      "conditions": {
+        "espece": "machine"
+      },
+      "partis": {
+        "modes": [
+          "interdits"
+        ],
+        "defaut": "interdits",
+        "max": 0,
+        "elections": null
+      }
+    },
+    {
+      "id": "federation-de-systemes",
+      "nom": "Fédération de systèmes",
+      "legislatifs": [
+        "senat-des-systemes",
+        "assemblee-galactique"
+      ],
+      "effets": [
+        "chaque système garde ses lois, la flotte est commune"
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 5
+      }
+    },
+    {
+      "id": "junte-de-l-amiraute",
+      "nom": "Junte de l'amirauté",
+      "legislatifs": [
+        "etat-major-de-la-flotte"
+      ],
+      "effets": [
+        "la flotte gouverne"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "colonie-sous-tutelle",
+      "nom": "Colonie sous tutelle",
+      "legislatifs": [
+        "gouverneur-de-la-metropole"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "citoyens-seulement",
+          "nom": "Citoyens seulement"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "especes",
+      "libelle": "Droits des espèces",
+      "options": [
+        {
+          "id": "citoyennete-pour-toutes",
+          "nom": "Citoyenneté pour toutes"
+        },
+        {
+          "id": "residence",
+          "nom": "Résidence"
+        },
+        {
+          "id": "servitude",
+          "nom": "Servitude"
+        },
+        {
+          "id": "exclusion",
+          "nom": "Exclusion"
+        }
+      ]
+    },
+    {
+      "domaine": "ia",
+      "libelle": "Intelligence artificielle",
+      "options": [
+        {
+          "id": "interdite",
+          "nom": "Interdite"
+        },
+        {
+          "id": "encadree",
+          "nom": "Encadrée"
+        },
+        {
+          "id": "droits-des-synthetiques",
+          "nom": "Droits des synthétiques"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-planifiee",
+          "nom": "Économie planifiée"
+        },
+        {
+          "id": "marche-regule",
+          "nom": "Marché régulé"
+        },
+        {
+          "id": "corporatisme",
+          "nom": "Corporatisme"
+        }
+      ]
+    },
+    {
+      "domaine": "expansion",
+      "libelle": "Expansion",
+      "options": [
+        {
+          "id": "repli",
+          "nom": "Repli"
+        },
+        {
+          "id": "colonisation-prudente",
+          "nom": "Colonisation prudente"
+        },
+        {
+          "id": "expansion-agressive",
+          "nom": "Expansion agressive"
+        }
+      ]
+    },
+    {
+      "domaine": "voyage",
+      "libelle": "Circulation entre les mondes",
+      "options": [
+        {
+          "id": "visas-stricts",
+          "nom": "Visas stricts"
+        },
+        {
+          "id": "libre-circulation",
+          "nom": "Libre circulation"
+        },
+        {
+          "id": "monopole-des-sauts",
+          "nom": "Monopole d'État sur les sauts"
+        }
+      ]
+    },
+    {
+      "domaine": "genetique",
+      "libelle": "Modifications génétiques",
+      "options": [
+        {
+          "id": "interdites",
+          "nom": "Interdites"
+        },
+        {
+          "id": "therapeutiques",
+          "nom": "Thérapeutiques seulement"
+        },
+        {
+          "id": "libres",
+          "nom": "Libres"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "amiraute",
+      "nom": "Amirauté",
+      "type": "milieu",
+      "veut": "flottes, budget"
+    },
+    {
+      "id": "corporations",
+      "nom": "Corporations",
+      "type": "milieu",
+      "veut": "marchés, contrats, ressources"
+    },
+    {
+      "id": "colons-des-marges",
+      "nom": "Colons des marges",
+      "type": "milieu",
+      "veut": "autonomie, protection"
+    },
+    {
+      "id": "bureaucratie-centrale",
+      "nom": "Bureaucratie centrale",
+      "type": "milieu",
+      "veut": "contrôle, unité"
+    },
+    {
+      "id": "scientifiques",
+      "nom": "Scientifiques",
+      "type": "milieu",
+      "veut": "recherche, accès aux reliques"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "foi, rites"
+    },
+    {
+      "id": "xenophiles",
+      "nom": "Xénophiles",
+      "type": "ideologique",
+      "veut": "ouverture aux autres espèces"
+    },
+    {
+      "id": "xenophobes",
+      "nom": "Xénophobes",
+      "type": "ideologique",
+      "veut": "pureté, fermeture"
+    },
+    {
+      "id": "separatistes-de-colonie",
+      "nom": "Séparatistes de colonie",
+      "type": "ideologique",
+      "veut": "indépendance d'un monde"
+    },
+    {
+      "id": "mineurs-d-asteroides",
+      "nom": "Mineurs et ouvriers spatiaux",
+      "type": "milieu",
+      "veut": "sécurité, salaires, droits"
+    },
+    {
+      "id": "marchands-interstellaires",
+      "nom": "Marchands interstellaires",
+      "type": "milieu",
+      "veut": "routes ouvertes, tarifs bas"
+    },
+    {
+      "id": "synthetiques",
+      "nom": "Synthétiques",
+      "type": "milieu",
+      "veut": "droits, reconnaissance"
+    },
+    {
+      "id": "isolationnistes",
+      "nom": "Isolationnistes",
+      "type": "ideologique",
+      "veut": "fermer les routes, défendre le système natal"
+    }
+  ],
+  "strates": [
+    {
+      "id": "dirigeants",
+      "nom": "Dirigeants"
+    },
+    {
+      "id": "specialistes",
+      "nom": "Spécialistes"
+    },
+    {
+      "id": "ouvriers",
+      "nom": "Ouvriers"
+    },
+    {
+      "id": "esclaves-ou-serviteurs",
+      "nom": "Esclaves ou serviteurs"
+    },
+    {
+      "id": "robots",
+      "nom": "Robots"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "energie",
+      "nom": "Énergie"
+    },
+    {
+      "id": "minerais",
+      "nom": "Minerais"
+    },
+    {
+      "id": "nourriture",
+      "nom": "Nourriture"
+    },
+    {
+      "id": "alliages",
+      "nom": "Alliages"
+    },
+    {
+      "id": "biens-de-consommation",
+      "nom": "Biens de consommation"
+    },
+    {
+      "id": "recherche",
+      "nom": "Recherche"
+    },
+    {
+      "id": "commerce-interstellaire",
+      "nom": "Commerce interstellaire"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armees-de-defense-planetaire",
+      "nom": "Armées de défense planétaire"
+    },
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "robots-de-guerre",
+      "nom": "Robots de guerre"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "assemblee-galactique",
+      "nom": "Assemblée",
+      "nature": "Assemblée élue des mondes et des habitats.",
+      "composition": "Délégués des mondes.",
+      "designation": "Élus.",
+      "role": "Vote les lois communes et le budget de la flotte."
+    },
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement",
+      "nature": "Assemblée élue d'un monde.",
+      "composition": "Députés.",
+      "designation": "Élus.",
+      "role": "Vote les lois."
+    },
+    {
+      "id": "conseil-des-directeurs",
+      "nom": "Conseil des directeurs",
+      "nature": "Conseil des grandes familles ou corporations.",
+      "composition": "Directeurs.",
+      "designation": "Fortune et parts.",
+      "role": "Décide les lois à la majorité des parts."
+    },
+    {
+      "id": "conseil-imperial",
+      "nom": "Conseil impérial",
+      "nature": "Conseil restreint de l'empereur.",
+      "composition": "Ministres et amiraux.",
+      "designation": "Nommés.",
+      "role": "Prépare les décrets ; l'empereur décide."
+    },
+    {
+      "id": "conseil-d-administration",
+      "nom": "Conseil d'administration",
+      "nature": "Organe dirigeant de la mégacorporation.",
+      "composition": "Administrateurs.",
+      "designation": "Élus par les actionnaires.",
+      "role": "Fixe les règlements, qui font loi."
+    },
+    {
+      "id": "synode",
+      "nom": "Synode",
+      "nature": "Assemblée des prêtres.",
+      "composition": "Clergé.",
+      "designation": "Cooptation.",
+      "role": "Dit la loi au nom de la foi."
+    },
+    {
+      "id": "senat-des-systemes",
+      "nom": "Sénat des systèmes",
+      "nature": "Chambre où chaque système a le même nombre de sièges.",
+      "composition": "Sénateurs des systèmes.",
+      "designation": "Désignés par chaque système.",
+      "role": "Peut bloquer les lois communes."
+    },
+    {
+      "id": "etat-major-de-la-flotte",
+      "nom": "État-major de la flotte",
+      "nature": "Haut commandement de la flotte.",
+      "composition": "Amiraux.",
+      "designation": "Grade.",
+      "role": "Décrets."
+    },
+    {
+      "id": "gouverneur-de-la-metropole",
+      "nom": "Gouverneur de la métropole",
+      "nature": "Représentant de la puissance tutélaire.",
+      "composition": "Gouverneur et ses services.",
+      "designation": "Nommé par la métropole.",
+      "role": "Approuve ou bloque toute loi locale."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Saut",
+      "definition": "Voyage plus rapide que la lumière entre deux systèmes."
+    },
+    {
+      "terme": "Mégacorporation",
+      "definition": "Entreprise qui gouverne des mondes comme un État."
+    }
+  ],
+  "partis": {
+    "formes": [
+      "parti",
+      "consortium",
+      "faction"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "droits-des-synthetiques",
+      "nom": "Mouvement des synthétiques",
+      "categorie": "ideologique",
+      "groupeAssocie": "synthetiques",
+      "veut": [
+        {
+          "domaine": "ia",
+          "option": "droits-des-synthetiques"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "ia",
+          "option": "interdite"
+        }
+      ],
+      "radicalisation": "un effacement forcé d'intelligences artificielles"
+    },
+    {
+      "id": "independance-des-colonies",
+      "nom": "Indépendantistes des colonies",
+      "categorie": "culturel",
+      "groupeAssocie": "separatistes-de-colonie",
+      "veut": [
+        {
+          "domaine": "voyage",
+          "option": "libre-circulation"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "voyage",
+          "option": "monopole-des-sauts"
+        }
+      ],
+      "radicalisation": "un monopole sur les sauts ou un impôt sans représentation"
+    },
+    {
+      "id": "purete-de-l-espece",
+      "nom": "Ligue de pureté",
+      "categorie": "culturel-majoritaire",
+      "groupeAssocie": "xenophobes",
+      "veut": [
+        {
+          "domaine": "especes",
+          "option": "exclusion"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "especes",
+          "option": "citoyennete-pour-toutes"
+        }
+      ],
+      "radicalisation": "un incident avec une espèce étrangère ou un afflux de réfugiés"
+    },
+    {
+      "id": "fraternite-des-especes",
+      "nom": "Fraternité des espèces",
+      "categorie": "ideologique",
+      "groupeAssocie": "xenophiles",
+      "veut": [
+        {
+          "domaine": "especes",
+          "option": "citoyennete-pour-toutes"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "especes",
+          "option": "exclusion"
+        },
+        {
+          "domaine": "especes",
+          "option": "servitude"
+        }
+      ],
+      "radicalisation": "une persécution d'une espèce ou un massacre de réfugiés"
+    },
+    {
+      "id": "anticorporatiste",
+      "nom": "Mouvement des mineurs",
+      "categorie": "ideologique",
+      "groupeAssocie": "mineurs-d-asteroides",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "marche-regule"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "corporatisme"
+        }
+      ],
+      "radicalisation": "un accident minier dissimulé ou une dette de bail impossible à payer"
+    },
+    {
+      "id": "transhumanisme",
+      "nom": "Transhumanistes",
+      "categorie": "ideologique",
+      "groupeAssocie": "scientifiques",
+      "veut": [
+        {
+          "domaine": "genetique",
+          "option": "libres"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "genetique",
+          "option": "interdites"
+        }
+      ],
+      "radicalisation": "une interdiction de recherche ou un procès de scientifique"
+    },
+    {
+      "id": "isolationnistes",
+      "nom": "Parti du repli",
+      "categorie": "ideologique",
+      "groupeAssocie": "isolationnistes",
+      "veut": [
+        {
+          "domaine": "expansion",
+          "option": "repli"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "expansion",
+          "option": "expansion-agressive"
+        }
+      ],
+      "radicalisation": "une guerre lointaine coûteuse"
+    },
+    {
+      "id": "expansionnistes",
+      "nom": "Parti de l'expansion",
+      "categorie": "ideologique",
+      "groupeAssocie": "amiraute",
+      "veut": [
+        {
+          "domaine": "expansion",
+          "option": "expansion-agressive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "expansion",
+          "option": "repli"
+        }
+      ],
+      "radicalisation": "une frontière menacée ou une ressource convoitée"
+    }
+  ]
+}

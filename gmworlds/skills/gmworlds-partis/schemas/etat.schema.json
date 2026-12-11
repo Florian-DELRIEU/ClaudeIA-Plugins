@@ -1,0 +1,1587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
+  "x-gmworlds": {
+    "type": "etat",
+    "version": "1.2"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "nom",
+    "generation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-etat/1\\.\\d+$"
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "numéro FMG de l'État ; l'État 0 (terres neutres) n'a pas de fiche"
+    },
+    "nom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "identite": {
+      "type": "object",
+      "description": "Structure — nom, forme FMG, capitale, population, villes, culture et religion dominantes",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nomComplet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "forme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capitale": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "population": {
+          "type": "object",
+          "required": [
+            "totale"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "totale": {
+              "type": "number"
+            },
+            "urbaine": {
+              "type": "number"
+            },
+            "rurale": {
+              "type": "number"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          },
+          "description": "en habitants, valeurs de la carte"
+        },
+        "villes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cultureDominante": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "fraction de 0 à 1"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "religionDominante": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "fraction de 0 à 1"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "politique": {
+      "type": "object",
+      "description": "Structure — régime, souverain, gouvernement de fait, pouvoir législatif, lois",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "regime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regimeId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "id du régime dans le profil résolu"
+        },
+        "souverain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gouvernement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legislatif": {
+          "type": "object",
+          "required": [
+            "organe"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "organe": {
+              "type": "string",
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "designation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "description": "rôle de l'organe dans les lois : propose, vote, conseille, enregistre, ratifie…"
+            }
+          }
+        },
+        "lois": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "domaine",
+              "regime"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "domaine": {
+                "type": "string",
+                "minLength": 1
+              },
+              "option": {
+                "type": "string",
+                "minLength": 1,
+                "description": "id de l'option dans le profil"
+              },
+              "regime": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consequence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "organes": {
+          "type": "array",
+          "description": "tous les organes qui comptent dans la décision des lois et du gouvernement (1.1)",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "nature",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "id de « legislatifs » du profil, si l'organe y figure"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nature": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qu'est l'organe, en mots simples"
+              },
+              "composition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "qui y siège"
+              },
+              "designation": {
+                "type": "string",
+                "minLength": 1,
+                "description": "comment on y entre : élu, nommé, héréditaire…"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qu'il fait des lois : initiative, vote, veto, sanction, avis…"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "processusLegislatif": {
+          "type": "string",
+          "minLength": 1,
+          "description": "comment une loi naît, est votée et entre en vigueur ; qui a le dernier mot (1.1)"
+        },
+        "glossaire": {
+          "type": "array",
+          "description": "termes peu connus de la fiche, expliqués (1.1)",
+          "items": {
+            "type": "object",
+            "required": [
+              "terme",
+              "definition"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "terme": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "description": "Dynamique — groupes d'intérêt",
+      "required": [
+        "meta",
+        "groupes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "groupes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "type",
+              "orientation",
+              "poids",
+              "tendance",
+              "position"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "milieu",
+                  "ideologique"
+                ]
+              },
+              "porteurs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "orientation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "poids": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "un groupe infime peut avoir un poids décimal (0,5)"
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "pouvoir",
+                  "opposition",
+                  "reprimee",
+                  "toleree"
+                ]
+              },
+              "libellePosition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              },
+              "chef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "figure qui mène le groupe (1.1)"
+              },
+              "leviers": {
+                "type": "string",
+                "minLength": 1,
+                "description": "moyens d'action du groupe : sièges, argent, armes, chaires, rue… (1.1)"
+              },
+              "revendications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "demandes concrètes, de la plus pressante à la moins pressante (1.1)"
+              },
+              "niveau": {
+                "type": "string",
+                "enum": [
+                  "dominant",
+                  "puissant",
+                  "influent",
+                  "marginal",
+                  "infime"
+                ],
+                "description": "niveau d'influence ; le poids doit tomber dans sa fourchette (regles.json › scene.niveaux). Absent : déduit du poids (1.2)"
+              },
+              "approbation": {
+                "type": "string",
+                "enum": [
+                  "radical",
+                  "hostile",
+                  "mecontent",
+                  "neutre",
+                  "satisfait",
+                  "favorable",
+                  "loyal"
+                ],
+                "description": "accord du groupe avec le pouvoir en place, par nom seulement, jamais de valeur chiffrée (1.2)"
+              },
+              "raison": {
+                "type": "string",
+                "minLength": 1,
+                "description": "une phrase : la loi ou le fait qui explique l'approbation (1.2)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "partis": {
+      "type": "object",
+      "description": "Dynamique — partis : regroupements de groupes d'intérêt de scene (1.2). Le poids d'un parti n'est jamais saisi : c'est la somme des poids de ses groupes.",
+      "required": [
+        "meta",
+        "modePartis",
+        "partis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "modePartis": {
+          "type": "string",
+          "enum": [
+            "interdits",
+            "unique",
+            "factions-tolerees",
+            "restreint",
+            "libre"
+          ],
+          "description": "mode choisi par le moteur parmi ceux que le régime admet (profil › regimes › partis › modes)"
+        },
+        "electionsAns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "périodicité des élections en années ; null ou absent : aucune élection"
+        },
+        "partis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "nom",
+              "forme",
+              "groupes",
+              "position"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "identifiant du parti"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1,
+                "description": "nom du parti"
+              },
+              "forme": {
+                "type": "string",
+                "minLength": 1,
+                "description": "forme locale : parti, faction de cour, ordre, ligue, clan… (profil › partis › formes)"
+              },
+              "groupes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "id d'un groupe de scene"
+                },
+                "uniqueItems": true
+              },
+              "plateforme": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce que défend le parti"
+              },
+              "chef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "figure qui mène le parti"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "pouvoir",
+                  "opposition",
+                  "reprimee",
+                  "toleree"
+                ],
+                "description": "la même pour tous les groupes du parti"
+              },
+              "libellePosition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "position dite avec les mots du monde"
+              },
+              "niveau": {
+                "type": "string",
+                "enum": [
+                  "dominant",
+                  "puissant",
+                  "influent",
+                  "marginal",
+                  "infime"
+                ],
+                "description": "niveau donné par la somme des poids de ses groupes ; absent : déduit"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "mouvements": {
+      "type": "object",
+      "description": "Dynamique — mouvements politiques : groupes de pression qui poussent sur les groupes d'intérêt (1.2). Hors du total de poids de scene.",
+      "required": [
+        "meta",
+        "mouvements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "mouvements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "type",
+              "categorie",
+              "orientation",
+              "soutien",
+              "radicalisme",
+              "tendance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "identifiant du mouvement"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1,
+                "description": "nom du mouvement"
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "description": "id d'un type de mouvement du profil (profil › mouvements)"
+              },
+              "categorie": {
+                "type": "string",
+                "enum": [
+                  "ideologique",
+                  "pan-national",
+                  "culturel",
+                  "culturel-majoritaire",
+                  "religieux"
+                ]
+              },
+              "porteurs": {
+                "type": "string",
+                "minLength": 1,
+                "description": "qui le porte"
+              },
+              "chef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "figure qui mène le mouvement"
+              },
+              "leviers": {
+                "type": "string",
+                "minLength": 1,
+                "description": "moyens d'action"
+              },
+              "orientation": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce que veut le mouvement"
+              },
+              "demandes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "domaine",
+                    "option"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "domaine": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "domaine de loi"
+                    },
+                    "option": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "option de loi demandée"
+                    }
+                  }
+                }
+              },
+              "soutien": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "% de la population ; tient lieu de poids"
+              },
+              "radicalisme": {
+                "type": "string",
+                "enum": [
+                  "passif",
+                  "agitateur",
+                  "protestataire",
+                  "emeutier"
+                ]
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "pouvoir",
+                  "opposition",
+                  "reprimee",
+                  "toleree"
+                ]
+              },
+              "libellePosition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "position dite avec les mots du monde"
+              },
+              "pressions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "groupe",
+                    "effet",
+                    "intensite"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "groupe": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "id d'un groupe de scene"
+                    },
+                    "effet": {
+                      "type": "string",
+                      "enum": [
+                        "renforce",
+                        "affaiblit",
+                        "radicalise",
+                        "divise",
+                        "ralliement"
+                      ]
+                    },
+                    "intensite": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 3
+                    },
+                    "pourquoi": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "la raison, une phrase"
+                    }
+                  }
+                }
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "societe": {
+      "type": "object",
+      "description": "Structure — synthèse, strates, cultures et religions",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "synthese": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              },
+              "conditions": {
+                "type": "string",
+                "minLength": 1,
+                "description": "conditions de vie, droits et charges de la strate (1.1)"
+              }
+            }
+          }
+        },
+        "cultures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "statut"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "statut": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "religions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "statut"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "statut": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "urbanisation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "villes et campagnes : capitale, grandes villes, exode (1.1)"
+        },
+        "tensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "lignes de fracture sociales, culturelles ou religieuses (1.1)"
+        }
+      }
+    },
+    "economie": {
+      "type": "object",
+      "description": "Structure — orientation, secteurs clés, atout durable",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "orientation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secteurs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              },
+              "acteurs": {
+                "type": "string",
+                "minLength": 1,
+                "description": "qui tient le secteur (1.1)"
+              }
+            }
+          }
+        },
+        "atoutDurable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "ressources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "ressources tirées des biomes, ports et villes de la carte (1.1)"
+        },
+        "echanges": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ce qui entre et sort, avec qui, et les entraves (embargos, droits) (1.1)"
+        },
+        "infrastructures": {
+          "type": "string",
+          "minLength": 1,
+          "description": "routes, ports, voies, ateliers : état et manques (1.1)"
+        }
+      }
+    },
+    "finances": {
+      "type": "object",
+      "description": "Conjoncture — chiffres de la carte ; un chiffre absent reste absent",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "recettes": {
+          "type": "number"
+        },
+        "rangRecettes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "solde": {
+          "type": "number",
+          "description": "Revenu net d'une période type (trésor de FMG : recettes − dépenses − corruption), pas une réserve. Négatif = déficit ; faible ne veut pas dire ruine."
+        },
+        "rangSolde": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corruptionPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detourne": {
+          "type": "number"
+        },
+        "taxeVentes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "capitation": {
+          "type": "number"
+        },
+        "depenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "poste",
+              "montant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "poste": {
+                "type": "string",
+                "minLength": 1
+              },
+              "montant": {
+                "type": "number"
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "dette": {
+          "type": "object",
+          "required": [
+            "texte",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "texte": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "culture": {
+      "type": "object",
+      "description": "Structure — arts, sciences, traditions, rayonnement",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "arts": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sciences": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rayonnement": {
+          "type": "object",
+          "required": [
+            "niveau"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "niveau": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tendance": {
+              "$ref": "#/$defs/tendance"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "langues": {
+          "type": "string",
+          "minLength": 1,
+          "description": "langues parlées, langue du pouvoir (1.1)"
+        },
+        "valeurs": {
+          "type": "string",
+          "minLength": 1,
+          "description": "valeurs mises en avant, tabous (1.1)"
+        },
+        "education": {
+          "type": "string",
+          "minLength": 1,
+          "description": "qui enseigne quoi, à qui (1.1)"
+        }
+      }
+    },
+    "militaire": {
+      "type": "object",
+      "description": "Structure — régime de recrutement permanent, doctrine",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "recrutement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recrutementId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doctrine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "commandement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "qui commande, comment on devient officier (1.1)"
+        },
+        "equipement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "armement et arsenaux, selon l'époque du profil (1.1)"
+        },
+        "marine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "flotte et usage de la mer (1.1)"
+        },
+        "moral": {
+          "type": "string",
+          "minLength": 1,
+          "description": "moral, loyauté et discipline des troupes (1.1)"
+        },
+        "menaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "menaces que l'armée doit couvrir, tirées des guerres et voisins de la carte (1.1)"
+        }
+      }
+    },
+    "forces": {
+      "type": "object",
+      "description": "Conjoncture — chiffres de la carte",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "effectif": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partPopulation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "rang": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "regiments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formationsNavales": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partDepenses": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "emploi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "diplomatie": {
+      "type": "object",
+      "description": "Conjoncture — par État : statut FMG, relation, attitude, mesure commerciale",
+      "required": [
+        "meta",
+        "relations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "etat",
+              "statutFMG"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "etat": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statutFMG": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attitude": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mesureCommerciale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              },
+              "enjeu": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui se joue avec cet État (1.1)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "strategie": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ligne générale de la politique étrangère (1.1)"
+        }
+      }
+    },
+    "personnages": {
+      "type": "object",
+      "description": "Structure — fiches de banque/personnages.md liées à l'État",
+      "required": [
+        "meta",
+        "fiches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "fiches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "synthese": {
+      "type": "object",
+      "description": "Conjoncture — puissance, atouts, fragilités, climat, statut",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "puissance": {
+          "type": "object",
+          "required": [
+            "categorie",
+            "rang",
+            "sur"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "categorie": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rang": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sur": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "indice": {
+              "type": "number"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "atouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "une phrase par atout : constat, puis le fait de la carte qui l'appuie"
+        },
+        "fragilites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "une phrase par fragilité : constat, puis le fait de la carte qui l'appuie"
+        },
+        "climat": {
+          "type": "object",
+          "required": [
+            "humeur"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "humeur": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cause": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tendance": {
+              "$ref": "#/$defs/tendance"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "statut": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        },
+        "enjeux": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "questions ouvertes à court terme, sans événement inventé (1.1)"
+        }
+      }
+    },
+    "evenements": {
+      "type": "object",
+      "description": "Événements — en cours, liens vers les fichiers d'événements d'Azgaars",
+      "required": [
+        "meta",
+        "liste"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "liste": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "titre",
+              "resume"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "titre": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lien": {
+                "type": "string",
+                "pattern": "^evenements/[^/\\\\]+\\.md$",
+                "x-forme": "evenements/<nom>.md, chemin relatif"
+              },
+              "resume": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "autres": {
+      "type": "object",
+      "description": "champs libres d'une extension (D17)"
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "description": "provenance de la section",
+      "required": [
+        "source",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ],
+          "x-message": "meta.source doit être une de ces valeurs, ou une liste de ces valeurs : carte, regle, jugement, lore, banque, correction."
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "carte",
+        "regle",
+        "jugement",
+        "lore",
+        "banque",
+        "correction"
+      ]
+    },
+    "tendance": {
+      "type": "string",
+      "enum": [
+        "↑++",
+        "↑+",
+        "↑",
+        "↑−",
+        "→",
+        "↓−",
+        "↓",
+        "↓+",
+        "↓++"
+      ],
+      "x-indice": "Les signes moins sont le caractère « − » (U+2212), pas le tiret « - »."
+    }
+  }
+}

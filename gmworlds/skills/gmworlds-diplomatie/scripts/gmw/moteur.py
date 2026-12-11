@@ -29,7 +29,7 @@ STRUCTURE, DYNAMIQUE, CONJONCTURE, EVENEMENTS = "structure", "dynamique", "conjo
 #: Sections recalculées par script en actualisation (chiffres de la carte, jugement gardé).
 SECTIONS_CARTE = ("identite", "societe", "finances", "forces", "diplomatie", "synthese")
 #: Domaines que Claude revoit pour un État dont les faits ont changé (actualisation).
-DOMAINES_A_REVOIR = ("diplomatie", "scene", "synthese")
+DOMAINES_A_REVOIR = ("diplomatie", "scene", "partis", "synthese")
 
 
 class ErreurMoteur(Exception):
@@ -412,7 +412,7 @@ def garder_structure(m: chemins.Moteur, fiche: dict, ancienne: dict | None, sect
                      raison: str = "") -> tuple[dict, list[str]]:
     """Hors création : une section Structure déjà écrite ne change pas ; l'écart devient une proposition.
 
-    La Dynamique (scène) n'accepte que des glissements de poids limités, sans groupe ajouté ni retiré.
+    La Dynamique (scène) n'accepte que des glissements de poids limités, sans groupe ajouté ni retiré ; partis et mouvements : pas de parti ni de mouvement ajouté ou retiré, soutien et radicalisme limités (`regles.json` › inertie).
     Rend (fiche, messages).
     """
     index = lire_index(m)
@@ -443,7 +443,47 @@ def garder_structure(m: chemins.Moteur, fiche: dict, ancienne: dict | None, sect
                                         raison or f"groupe ajouté ou retiré, ou glissement de {ecart} points (> {limite})")
                 messages.append(f"scene : changement au-delà de l'inertie proposé (P{n}) ; tendances et poids gardés.")
                 resultat[section] = ancienne[section]
+        elif c == DYNAMIQUE and section in ("partis", "mouvements") and vieux != neuf:
+            raison_inertie = (_inertie_partis(vieux, neuf) if section == "partis"
+                              else _inertie_mouvements(vieux, neuf, regles))
+            if raison_inertie:
+                champ = f"{section}.{section}"
+                n = ajouter_proposition(m, fiche, champ, vieux.get(section), neuf.get(section), raison or raison_inertie)
+                messages.append(f"{section} : changement au-delà de l'inertie proposé (P{n}) ; section gardée.")
+                resultat[section] = ancienne[section]
     return resultat, messages
+
+
+# --- Inertie de partis et mouvements ----------------------------------------------------------------
+
+def _inertie_partis(vieux: dict, neuf: dict) -> str | None:
+    """Raison d'un changement de partis au-delà de l'inertie, ou None (les groupes d'un parti peuvent bouger)."""
+    if vieux.get("modePartis") != neuf.get("modePartis"):
+        return f"mode des partis : {vieux.get('modePartis')} → {neuf.get('modePartis')}"
+    avant = {p.get("id") or p.get("nom") for p in vieux.get("partis", [])}
+    apres = {p.get("id") or p.get("nom") for p in neuf.get("partis", [])}
+    if avant != apres:
+        return "parti ajouté ou retiré : " + ", ".join(sorted(str(x) for x in avant ^ apres))
+    return None
+
+
+def _inertie_mouvements(vieux: dict, neuf: dict, regles: dict) -> str | None:
+    inertie = regles.get("inertie", {})
+    limite_soutien = inertie.get("glissementSoutienMax", 5)
+    limite_palier = inertie.get("glissementRadicalismeMax", 1)
+    paliers = regles.get("mouvements", {}).get("radicalisme", [])
+    avant = {x.get("id") or x.get("nom"): x for x in vieux.get("mouvements", [])}
+    apres = {x.get("id") or x.get("nom"): x for x in neuf.get("mouvements", [])}
+    if set(avant) != set(apres):
+        return "mouvement ajouté ou retiré : " + ", ".join(sorted(str(x) for x in set(avant) ^ set(apres)))
+    for k in avant:
+        ecart = abs(apres[k].get("soutien", 0) - avant[k].get("soutien", 0))
+        if ecart > limite_soutien:
+            return f"soutien de « {k} » : glissement de {ecart:g} points (> {limite_soutien})"
+        a, b = avant[k].get("radicalisme"), apres[k].get("radicalisme")
+        if a in paliers and b in paliers and abs(paliers.index(a) - paliers.index(b)) > limite_palier:
+            return f"radicalisme de « {k} » : {a} → {b} (plus de {limite_palier} palier)"
+    return None
 
 
 # --- Propositions -----------------------------------------------------------------------------------

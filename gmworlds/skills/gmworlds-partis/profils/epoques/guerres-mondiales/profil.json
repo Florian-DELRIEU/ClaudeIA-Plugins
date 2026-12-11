@@ -1,0 +1,771 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "guerres-mondiales",
+  "type": "epoque",
+  "nom": "Guerres mondiales",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron",
+  "description": "Idéologies devenues États, économies de guerre, fronts et occupations : l'industrie fait la guerre et la guerre fait l'industrie.",
+  "technologie": {
+    "niveau": "moteur, char, avion, radio, chimie industrielle",
+    "effets": [
+      "guerre totale : toute l'économie mobilisable",
+      "bombardement de l'arrière",
+      "propagande de masse"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "État",
+    "souverain": "chef de l'État",
+    "province": "région",
+    "regiment": "division",
+    "flotte": "flotte"
+  },
+  "regimes": [
+    {
+      "id": "democratie-liberale",
+      "nom": "Démocratie libérale",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 10,
+        "elections": 4
+      }
+    },
+    {
+      "id": "monarchie-constitutionnelle",
+      "nom": "Monarchie constitutionnelle",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 6,
+        "elections": 5
+      }
+    },
+    {
+      "id": "regime-fasciste",
+      "nom": "Régime fasciste",
+      "legislatifs": [
+        "parti-unique"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun",
+        "presse": "propagande-d-etat"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "etat-communiste",
+      "nom": "État communiste",
+      "legislatifs": [
+        "parti-unique",
+        "soviets"
+      ],
+      "loisTypiques": {
+        "economie": "economie-planifiee"
+      },
+      "partis": {
+        "modes": [
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": 5
+      }
+    },
+    {
+      "id": "dictature-militaire",
+      "nom": "Dictature militaire",
+      "legislatifs": [
+        "junte"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "monarchie-autoritaire",
+      "nom": "Monarchie autoritaire",
+      "legislatifs": [
+        "conseil-de-la-couronne"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
+    },
+    {
+      "id": "gouvernement-d-occupation",
+      "nom": "Gouvernement d'occupation",
+      "legislatifs": [
+        "administration-militaire"
+      ],
+      "conditions": {
+        "occupe": true
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
+    },
+    {
+      "id": "front-populaire",
+      "nom": "Gouvernement de front populaire",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "effets": [
+        "coalition de gauche fragile"
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 6,
+        "elections": 4
+      }
+    },
+    {
+      "id": "regime-collaborateur",
+      "nom": "Régime collaborateur",
+      "legislatifs": [
+        "conseil-des-ministres"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "effets": [
+        "souveraineté rognée par l'occupant"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "union-sacree",
+      "nom": "Gouvernement d'union nationale",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "effets": [
+        "partis rassemblés pour la guerre, élections suspendues"
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "restreint",
+        "max": 6,
+        "elections": null
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "masculin",
+          "nom": "Masculin"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "mobilisation",
+      "libelle": "Mobilisation",
+      "options": [
+        {
+          "id": "volontaires",
+          "nom": "Volontaires"
+        },
+        {
+          "id": "conscription-limitee",
+          "nom": "Conscription limitée"
+        },
+        {
+          "id": "service-etendu",
+          "nom": "Service étendu"
+        },
+        {
+          "id": "mobilisation-totale",
+          "nom": "Mobilisation totale"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-civile",
+          "nom": "Économie civile"
+        },
+        {
+          "id": "economie-de-guerre-partielle",
+          "nom": "Économie de guerre partielle"
+        },
+        {
+          "id": "economie-de-guerre-totale",
+          "nom": "Économie de guerre totale"
+        },
+        {
+          "id": "economie-planifiee",
+          "nom": "Économie planifiée"
+        }
+      ]
+    },
+    {
+      "domaine": "presse",
+      "libelle": "Presse",
+      "options": [
+        {
+          "id": "liberte-de-la-presse",
+          "nom": "Liberté de la presse"
+        },
+        {
+          "id": "censure-de-guerre",
+          "nom": "Censure de guerre"
+        },
+        {
+          "id": "propagande-d-etat",
+          "nom": "Propagande d'État"
+        }
+      ]
+    },
+    {
+      "domaine": "police",
+      "libelle": "Police politique",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "surveillance",
+          "nom": "Surveillance"
+        },
+        {
+          "id": "terreur",
+          "nom": "Terreur"
+        }
+      ]
+    },
+    {
+      "domaine": "minorites",
+      "libelle": "Minorités",
+      "options": [
+        {
+          "id": "egalite-des-droits",
+          "nom": "Égalité des droits"
+        },
+        {
+          "id": "lois-d-exception",
+          "nom": "Lois d'exception"
+        },
+        {
+          "id": "persecution",
+          "nom": "Persécution"
+        }
+      ]
+    },
+    {
+      "domaine": "rationnement",
+      "libelle": "Rationnement",
+      "options": [
+        {
+          "id": "marche-libre",
+          "nom": "Marché libre"
+        },
+        {
+          "id": "cartes-de-rationnement",
+          "nom": "Cartes de rationnement"
+        },
+        {
+          "id": "requisitions",
+          "nom": "Réquisitions"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "industriels-de-l-armement",
+      "nom": "Industriels de l'armement",
+      "type": "milieu",
+      "veut": "commandes d'État, réarmement"
+    },
+    {
+      "id": "etat-major",
+      "nom": "État-major",
+      "type": "milieu",
+      "veut": "budget, autonomie, doctrine"
+    },
+    {
+      "id": "syndicats",
+      "nom": "Syndicats",
+      "type": "milieu",
+      "veut": "salaires, conditions de travail"
+    },
+    {
+      "id": "paysannerie",
+      "nom": "Paysannerie",
+      "type": "milieu",
+      "veut": "prix agricoles, moins de réquisitions"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes",
+      "type": "milieu",
+      "veut": "ordre, épargne, stabilité"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "place de la religion"
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti unique",
+      "type": "milieu",
+      "veut": "monopole du pouvoir",
+      "conditions": {
+        "regime": [
+          "regime-fasciste",
+          "etat-communiste"
+        ]
+      }
+    },
+    {
+      "id": "fascistes",
+      "nom": "Fascistes",
+      "type": "ideologique",
+      "veut": "État total, nation, guerre"
+    },
+    {
+      "id": "communistes",
+      "nom": "Communistes",
+      "type": "ideologique",
+      "veut": "révolution, propriété collective"
+    },
+    {
+      "id": "democrates",
+      "nom": "Démocrates",
+      "type": "ideologique",
+      "veut": "élections, libertés"
+    },
+    {
+      "id": "resistance",
+      "nom": "Résistance",
+      "type": "ideologique",
+      "veut": "chasser l'occupant",
+      "conditions": {
+        "occupe": true
+      }
+    },
+    {
+      "id": "anciens-combattants",
+      "nom": "Anciens combattants",
+      "type": "milieu",
+      "veut": "pensions, honneur, ordre"
+    },
+    {
+      "id": "banquiers",
+      "nom": "Banque et haute finance",
+      "type": "milieu",
+      "veut": "monnaie stable, emprunts de guerre remboursés"
+    },
+    {
+      "id": "pacifistes",
+      "nom": "Pacifistes",
+      "type": "ideologique",
+      "veut": "paix négociée, désarmement"
+    },
+    {
+      "id": "monarchistes",
+      "nom": "Monarchistes",
+      "type": "ideologique",
+      "veut": "retour ou renforcement du trône"
+    }
+  ],
+  "strates": [
+    {
+      "id": "elites",
+      "nom": "Élites"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes"
+    },
+    {
+      "id": "ouvriers",
+      "nom": "Ouvriers"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    },
+    {
+      "id": "fonctionnaires",
+      "nom": "Fonctionnaires"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "industrie-lourde",
+      "nom": "Industrie lourde"
+    },
+    {
+      "id": "armement",
+      "nom": "Armement"
+    },
+    {
+      "id": "mines-et-petrole",
+      "nom": "Mines et pétrole"
+    },
+    {
+      "id": "chimie",
+      "nom": "Chimie"
+    },
+    {
+      "id": "transports",
+      "nom": "Transports"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "mobilisation-generale",
+      "nom": "Mobilisation générale"
+    },
+    {
+      "id": "volontaires",
+      "nom": "Volontaires"
+    },
+    {
+      "id": "milices-du-parti",
+      "nom": "Milices du parti"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement élu",
+      "nature": "Assemblée élue.",
+      "composition": "Députés des partis.",
+      "designation": "Élus.",
+      "role": "Vote les lois et les crédits ; renverse le gouvernement."
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti unique",
+      "nature": "Le parti au pouvoir, seul autorisé.",
+      "composition": "Bureau politique, chefs du parti.",
+      "designation": "Cooptation interne.",
+      "role": "Décide les lois ; une assemblée de façade les approuve."
+    },
+    {
+      "id": "soviets",
+      "nom": "Soviets",
+      "nature": "Conseils élus d'ouvriers, paysans et soldats.",
+      "composition": "Délégués.",
+      "designation": "Élus sur listes du parti.",
+      "role": "Votent formellement ; le parti décide."
+    },
+    {
+      "id": "junte",
+      "nom": "Junte",
+      "nature": "Comité d'officiers.",
+      "composition": "Généraux.",
+      "designation": "Coup d'État.",
+      "role": "Décrets."
+    },
+    {
+      "id": "conseil-de-la-couronne",
+      "nom": "Conseil de la couronne",
+      "nature": "Conseil restreint du monarque.",
+      "composition": "Ministres, généraux.",
+      "designation": "Nommés par le roi.",
+      "role": "Prépare les décrets ; le roi signe."
+    },
+    {
+      "id": "administration-militaire",
+      "nom": "Administration militaire",
+      "nature": "Autorité d'occupation.",
+      "composition": "Officiers de l'occupant.",
+      "designation": "Nommés par l'occupant.",
+      "role": "Ordonnances ; aucun vote."
+    },
+    {
+      "id": "conseil-des-ministres",
+      "nom": "Conseil des ministres",
+      "nature": "Gouvernement qui légifère par ordonnances.",
+      "composition": "Ministres agréés par l'occupant.",
+      "designation": "Nommés par le chef de l'État.",
+      "role": "Prend les lois par actes ; l'occupant peut les annuler."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Parti unique",
+      "definition": "Seul parti autorisé ; il contrôle l'État, l'armée et la presse."
+    },
+    {
+      "terme": "Soviet",
+      "definition": "Conseil élu d'ouvriers, paysans ou soldats."
+    },
+    {
+      "terme": "Junte",
+      "definition": "Gouvernement de militaires."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 1
+    }
+  },
+  "partis": {
+    "formes": [
+      "parti",
+      "front",
+      "ligue"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "fasciste",
+      "nom": "Mouvement fasciste",
+      "categorie": "ideologique",
+      "groupeAssocie": "fascistes",
+      "veut": [
+        {
+          "domaine": "mobilisation",
+          "option": "mobilisation-totale"
+        },
+        {
+          "domaine": "presse",
+          "option": "propagande-d-etat"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "presse",
+          "option": "liberte-de-la-presse"
+        }
+      ],
+      "radicalisation": "une défaite jugée humiliante, une crise économique, la peur du communisme"
+    },
+    {
+      "id": "communiste",
+      "nom": "Mouvement communiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "communistes",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "economie-planifiee"
+        },
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "economie-civile"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "le chômage, une grève brisée, l'exemple d'une révolution voisine"
+    },
+    {
+      "id": "democrate",
+      "nom": "Défenseurs de la démocratie",
+      "categorie": "ideologique",
+      "groupeAssocie": "democrates",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        },
+        {
+          "domaine": "presse",
+          "option": "liberte-de-la-presse"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "police",
+          "option": "terreur"
+        }
+      ],
+      "radicalisation": "la suspension des libertés ou la dissolution d'un parti"
+    },
+    {
+      "id": "pacifistes-de-guerre",
+      "nom": "Mouvement pacifiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "pacifistes",
+      "veut": [
+        {
+          "domaine": "mobilisation",
+          "option": "volontaires"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "mobilisation",
+          "option": "mobilisation-totale"
+        }
+      ],
+      "radicalisation": "des pertes massives ou un rationnement accru"
+    },
+    {
+      "id": "monarchistes",
+      "nom": "Monarchistes",
+      "categorie": "ideologique",
+      "groupeAssocie": "monarchistes",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "masculin"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        }
+      ],
+      "radicalisation": "une crise de légitimité du régime en place"
+    },
+    {
+      "id": "resistance",
+      "nom": "Résistance",
+      "categorie": "ideologique",
+      "groupeAssocie": "resistance",
+      "veut": [
+        {
+          "domaine": "police",
+          "option": "aucune"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "police",
+          "option": "terreur"
+        },
+        {
+          "domaine": "minorites",
+          "option": "persecution"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "police:terreur"
+        ]
+      },
+      "radicalisation": "des représailles, des déportations, une occupation étrangère"
+    },
+    {
+      "id": "nationalisme-des-minorites",
+      "nom": "Nationalistes des minorités",
+      "categorie": "culturel",
+      "veut": [
+        {
+          "domaine": "minorites",
+          "option": "egalite-des-droits"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "minorites",
+          "option": "lois-d-exception"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "des lois d'exception ou une persécution ouverte"
+    }
+  ]
+}

@@ -131,7 +131,9 @@
   },
   "inertie": {
     "glissementPoidsMax": 5,
-    "description": "Actualisation : écart maximal de poids d'un groupe de la scène par génération ; au-delà, ou groupe ajouté ou retiré, le changement va dans propositions.md."
+    "glissementSoutienMax": 5,
+    "glissementRadicalismeMax": 1,
+    "description": "Actualisation : écart maximal de poids d'un groupe de la scène par génération ; au-delà, ou groupe ajouté ou retiré, le changement va dans propositions.md. Même principe pour partis et mouvements : un parti ajouté, retiré ou un changement de mode des partis, un mouvement ajouté ou retiré, un soutien qui bouge de plus de glissementSoutienMax points ou un radicalisme qui monte ou descend de plus de glissementRadicalismeMax palier vont dans propositions.md."
   },
   "richesse": {
     "description": "Repères de richesse d'une fiche selon la taille de l'État (population totale de la carte) : nombre de groupes d'intérêt de la scène, nombre minimal d'atouts et de fragilités. Le palier retenu est le dernier dont populationMin est atteint. Un profil ajuste le nombre de groupes par « ajustementGroupes » (ex. +2 pour une époque aux sociétés très divisées). Hors repères : avertissement V15 ou V16, jamais une erreur. « mouvementsMin » et « mouvementsMax » : nombre de mouvements politiques attendu (avertissement, jamais une erreur) ; « ajustementMouvements » décale la fourchette.",

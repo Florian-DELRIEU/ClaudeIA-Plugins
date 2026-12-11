@@ -9,13 +9,13 @@ Usage :
 
 MOTEUR : dossier moteur/ (faits.json obligatoire : lancer d'abord gmw_faits.py ; profil.json conseillé).
 ETAT : numéro FMG ou nom de l'État. DOMAINE : id de domaines.json (politique, economie, societe,
-culture, militaire, diplomatie, scene, personnages, synthese) ou d'une extension du monde.
+culture, militaire, diplomatie, scene, partis, personnages, synthese) ou d'une extension du monde.
 Entrée : objet JSON dont les clés sont les sections du domaine (ex. {"identite": {…}, "politique": {…}}).
 
 Ce que fait le script, dans l'ordre :
 1. complète chaque section avec les chiffres de la carte (la carte gagne toujours) et `meta` ;
 2. applique moteur/corrections.json (les corrections de Florian gagnent) ;
-3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V18) ;
+3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V25) ;
    en cas d'erreur, la fiche précédente est remise et le code de sortie vaut 1 ;
 4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire ;
 5. hors création (index.json en actualisation ou recalcul) : une section Structure déjà écrite ne
@@ -103,8 +103,27 @@ def reperes(m: chemins.Moteur, etat: str) -> dict:
     f = trouver_etat(io.lire_json(m.faits), etat)
     cat = verif.charger_catalogue(m.dossier)
     regles = _regles.charger({"regles": cat.regles})
-    return {"etat": f["id"], "nom": f.get("nom"), "population": (f.get("population") or {}).get("totale"),
-            **_regles.richesse((f.get("population") or {}).get("totale"), regles)}
+    sortie = {"etat": f["id"], "nom": f.get("nom"), "population": (f.get("population") or {}).get("totale"),
+              **_regles.richesse((f.get("population") or {}).get("totale"), regles)}
+    chemin = m.trouver_etat(f["id"])
+    fiche = io.lire_json(chemin) if chemin else {}
+    resolu = cat.resolu
+    regime = next((r for r in resolu.get("regimes", []) or [] if isinstance(r, dict)
+                   and r.get("id") == (fiche.get("politique") or {}).get("regimeId")), None)
+    if regime and regime.get("partis"):                    # aide au domaine partis (lecture de la fiche et du profil)
+        sortie["partis"] = {"regime": regime.get("id"), **regime["partis"],
+                            "formes": (resolu.get("partis") or {}).get("formes"),
+                            "regroupement": (resolu.get("partis") or {}).get("regroupement")}
+    scene = (fiche.get("scene") or {}).get("groupes")
+    if scene:
+        sortie["groupes"] = [{k: g.get(k) for k in ("id", "nom", "poids", "niveau", "position", "approbation") if g.get(k) is not None}
+                             for g in scene]
+    if resolu.get("mouvements"):
+        seuils = (regles.get("mouvements") or {}).get("seuils", {})
+        sortie["typesDeMouvement"] = [{"id": t.get("id"), "nom": t.get("nom"), "categorie": t.get("categorie"),
+                                       "groupeAssocie": t.get("groupeAssocie"), **(seuils.get(t.get("categorie")) or {})}
+                                      for t in resolu["mouvements"] if isinstance(t, dict)]
+    return sortie
 
 
 def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool = False) -> dict:

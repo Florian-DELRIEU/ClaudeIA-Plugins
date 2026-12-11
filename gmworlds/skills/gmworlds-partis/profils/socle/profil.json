@@ -1,0 +1,74 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "socle",
+  "type": "socle",
+  "nom": "Socle commun",
+  "herite": null,
+  "description": "Ce que partagent toutes les époques et tous les univers : échelles de la banque, catégories de puissance, domaines de lois de base. Chaque époque ou univers hérite du socle et peut l'adapter.",
+  "vocabulaire": {
+    "etat": "État",
+    "ville": "ville",
+    "capitale": "capitale",
+    "souverain": "souverain",
+    "province": "province",
+    "regiment": "régiment",
+    "flotte": "flotte"
+  },
+  "lois": [
+    {
+      "domaine": "religion",
+      "libelle": "Religion et État",
+      "options": [
+        {"id": "religion-etat-exclusive", "nom": "Religion d'État exclusive", "effets": ["minorités religieuses réprimées ou exclues", "clergé fort"]},
+        {"id": "religion-etat-toleree", "nom": "Religion d'État, autres cultes tolérés", "effets": ["minorités religieuses tolérées, sans droits égaux"]},
+        {"id": "pluralisme", "nom": "Pluralisme religieux", "effets": ["cultes égaux devant la loi"]},
+        {"id": "separation", "nom": "Séparation de la religion et de l'État", "effets": ["clergé sans pouvoir légal"]}
+      ]
+    },
+    {
+      "domaine": "citoyennete",
+      "libelle": "Statut des cultures",
+      "options": [
+        {"id": "culture-exclusive", "nom": "Culture dominante seule reconnue", "effets": ["minorités culturelles discriminées"]},
+        {"id": "cultures-tolerees", "nom": "Cultures tolérées", "effets": ["minorités sans droits égaux"]},
+        {"id": "egalite-culturelle", "nom": "Égalité des cultures", "effets": ["minorités égales devant la loi"]}
+      ]
+    },
+    {
+      "domaine": "justice",
+      "libelle": "Justice",
+      "options": [
+        {"id": "justice-arbitraire", "nom": "Justice du souverain ou des puissants", "effets": ["arbitraire", "corruption plus facile"]},
+        {"id": "justice-coutumiere", "nom": "Justice coutumière", "effets": ["règles locales variées"]},
+        {"id": "justice-codifiee", "nom": "Justice codifiée", "effets": ["lois écrites, appliquées par l'État"]},
+        {"id": "justice-independante", "nom": "Justice indépendante", "effets": ["contre-pouvoir face au gouvernement"]}
+      ]
+    },
+    {
+      "domaine": "fiscalite",
+      "libelle": "Fiscalité",
+      "options": [
+        {"id": "tributs", "nom": "Tributs et dîmes en nature"},
+        {"id": "impot-foncier", "nom": "Impôt sur la terre"},
+        {"id": "taxes-commerce", "nom": "Taxes sur le commerce et les ventes"},
+        {"id": "capitation", "nom": "Capitation (impôt par tête)"},
+        {"id": "impot-revenu", "nom": "Impôt sur le revenu"}
+      ]
+    }
+  ],
+  "echelles": {
+    "puissance": ["Grande puissance", "Puissance majeure", "Puissance régionale", "Puissance mineure", "Puissance négligeable"],
+    "climat": ["Serein", "Calme", "Tendu", "Agité", "Explosif"],
+    "relation": ["Guerre", "Hostile", "Froide", "Correcte", "Cordiale", "Amicale", "Alliée"],
+    "relationTutelle": ["Suzerain", "Vassal", "Tuteur", "Sous tutelle"],
+    "attitude": ["Belliqueuse", "Hostile", "Méfiante", "Indifférente", "Cordiale", "Coopérative"],
+    "attitudeTutelle": ["Dominatrice", "Protectrice", "Loyale", "Conciliante", "Émancipatrice"],
+    "lienNature": ["Famille", "Dynastie", "Politique", "Financière", "Militaire", "Religieuse", "Personnelle", "Autre"],
+    "lienAffinite": ["Inimitié", "Rivalité", "Méfiance", "Neutre", "Estime", "Confiance"],
+    "lienEmprise": ["Aucune", "Influence", "Emprise"]
+  },
+  "partis": {
+    "formes": ["parti"],
+    "regroupement": "libre"
+  }
+}

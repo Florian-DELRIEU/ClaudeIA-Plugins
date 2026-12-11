@@ -1,0 +1,794 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "contemporain",
+  "type": "epoque",
+  "nom": "Contemporain",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron moderne (ex. Millennium Dawn)",
+  "description": "États, marchés, réseaux, milices et opinions instantanées : sanctions et soutiens indirects précèdent ou remplacent les armées.",
+  "technologie": {
+    "niveau": "informatique, réseaux, satellites, armes guidées, nucléaire",
+    "effets": [
+      "information instantanée",
+      "guerre hybride et cyber",
+      "dissuasion nucléaire possible"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "État",
+    "souverain": "chef de l'État",
+    "province": "région",
+    "regiment": "brigade",
+    "flotte": "marine"
+  },
+  "regimes": [
+    {
+      "id": "democratie-parlementaire",
+      "nom": "Démocratie parlementaire",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 12,
+        "elections": 5
+      }
+    },
+    {
+      "id": "democratie-presidentielle",
+      "nom": "Démocratie présidentielle",
+      "legislatifs": [
+        "congres-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 8,
+        "elections": 4
+      }
+    },
+    {
+      "id": "regime-hybride",
+      "nom": "Régime hybride",
+      "legislatifs": [
+        "parlement-controle"
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees",
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 8,
+        "elections": 5
+      }
+    },
+    {
+      "id": "autocratie",
+      "nom": "Autocratie",
+      "legislatifs": [
+        "parlement-croupion"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees"
+        ],
+        "defaut": "unique",
+        "max": 2,
+        "elections": 6
+      }
+    },
+    {
+      "id": "republique-islamique-ou-theocratie",
+      "nom": "République islamique ou théocratie",
+      "legislatifs": [
+        "conseil-religieux",
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique",
+          "factions-tolerees",
+          "restreint"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 5,
+        "elections": 4
+      }
+    },
+    {
+      "id": "junte-militaire",
+      "nom": "Junte militaire",
+      "legislatifs": [
+        "junte"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "interdits",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "etat-failli",
+      "nom": "État failli",
+      "legislatifs": [],
+      "conditions": {
+        "stabiliteMax": "faible"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 8,
+        "elections": null
+      }
+    },
+    {
+      "id": "monarchie-constitutionnelle",
+      "nom": "Monarchie constitutionnelle",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "restreint",
+        "max": 8,
+        "elections": 5
+      }
+    },
+    {
+      "id": "federation",
+      "nom": "État fédéral",
+      "legislatifs": [
+        "parlement-elu",
+        "chambre-des-regions"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      },
+      "effets": [
+        "régions puissantes, compromis permanents"
+      ],
+      "partis": {
+        "modes": [
+          "restreint",
+          "libre"
+        ],
+        "defaut": "libre",
+        "max": 10,
+        "elections": 4
+      }
+    },
+    {
+      "id": "parti-etat",
+      "nom": "État à parti unique",
+      "legislatifs": [
+        "parti-unique"
+      ],
+      "loisTypiques": {
+        "suffrage": "elections-controlees"
+      },
+      "partis": {
+        "modes": [
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": 5
+      }
+    },
+    {
+      "id": "petromonarchie",
+      "nom": "Monarchie rentière",
+      "legislatifs": [
+        "conseil-consultatif"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun"
+      },
+      "effets": [
+        "rente redistribuée contre loyauté"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "elections-controlees",
+          "nom": "Élections contrôlées"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "medias",
+      "libelle": "Médias",
+      "options": [
+        {
+          "id": "medias-d-etat",
+          "nom": "Médias d'État"
+        },
+        {
+          "id": "medias-sous-pression",
+          "nom": "Médias sous pression"
+        },
+        {
+          "id": "medias-libres",
+          "nom": "Médias libres"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-dirigee",
+          "nom": "Économie dirigée"
+        },
+        {
+          "id": "capitalisme-d-etat",
+          "nom": "Capitalisme d'État"
+        },
+        {
+          "id": "economie-de-marche",
+          "nom": "Économie de marché"
+        }
+      ]
+    },
+    {
+      "domaine": "protection-sociale",
+      "libelle": "Protection sociale",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "minimale",
+          "nom": "Minimale"
+        },
+        {
+          "id": "etat-providence",
+          "nom": "État-providence"
+        }
+      ]
+    },
+    {
+      "domaine": "surveillance",
+      "libelle": "Surveillance",
+      "options": [
+        {
+          "id": "encadree-par-la-loi",
+          "nom": "Encadrée par la loi"
+        },
+        {
+          "id": "etendue",
+          "nom": "Étendue"
+        },
+        {
+          "id": "generalisee",
+          "nom": "Généralisée"
+        }
+      ]
+    },
+    {
+      "domaine": "justice-constitutionnelle",
+      "libelle": "Contrôle des lois",
+      "options": [
+        {
+          "id": "aucun-controle",
+          "nom": "Aucun contrôle"
+        },
+        {
+          "id": "cour-sous-tutelle",
+          "nom": "Cour sous tutelle"
+        },
+        {
+          "id": "cour-constitutionnelle",
+          "nom": "Cour constitutionnelle indépendante"
+        }
+      ]
+    },
+    {
+      "domaine": "migrations",
+      "libelle": "Migrations",
+      "options": [
+        {
+          "id": "frontieres-fermees",
+          "nom": "Frontières fermées"
+        },
+        {
+          "id": "immigration-choisie",
+          "nom": "Immigration choisie"
+        },
+        {
+          "id": "frontieres-ouvertes",
+          "nom": "Frontières ouvertes"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "grandes-entreprises",
+      "nom": "Grandes entreprises",
+      "type": "milieu",
+      "veut": "marchés ouverts, impôts bas"
+    },
+    {
+      "id": "oligarques",
+      "nom": "Oligarques",
+      "type": "milieu",
+      "veut": "rentes, protection du pouvoir"
+    },
+    {
+      "id": "armee-et-services",
+      "nom": "Armée et services",
+      "type": "milieu",
+      "veut": "budget, influence"
+    },
+    {
+      "id": "syndicats",
+      "nom": "Syndicats",
+      "type": "milieu",
+      "veut": "salaires, protection sociale"
+    },
+    {
+      "id": "haute-fonction-publique",
+      "nom": "Haute fonction publique",
+      "type": "milieu",
+      "veut": "stabilité, prérogatives"
+    },
+    {
+      "id": "autorites-religieuses",
+      "nom": "Autorités religieuses",
+      "type": "milieu",
+      "veut": "morale, place de la religion"
+    },
+    {
+      "id": "societe-civile-et-ong",
+      "nom": "Société civile et ONG",
+      "type": "milieu",
+      "veut": "droits, transparence"
+    },
+    {
+      "id": "mouvement-ecologiste",
+      "nom": "Mouvement écologiste",
+      "type": "ideologique",
+      "veut": "transition, protection de la nature"
+    },
+    {
+      "id": "populistes",
+      "nom": "Populistes",
+      "type": "ideologique",
+      "veut": "contre les élites"
+    },
+    {
+      "id": "separatistes",
+      "nom": "Séparatistes",
+      "type": "ideologique",
+      "veut": "indépendance d'une région"
+    },
+    {
+      "id": "classes-moyennes-urbaines",
+      "nom": "Classes moyennes urbaines",
+      "type": "milieu",
+      "veut": "emploi, logement, services publics"
+    },
+    {
+      "id": "monde-agricole",
+      "nom": "Monde agricole",
+      "type": "milieu",
+      "veut": "subventions, prix garantis"
+    },
+    {
+      "id": "medias",
+      "nom": "Grands médias",
+      "type": "milieu",
+      "veut": "audience, influence, liberté ou faveurs"
+    },
+    {
+      "id": "liberaux",
+      "nom": "Libéraux",
+      "type": "ideologique",
+      "veut": "marché, libertés"
+    },
+    {
+      "id": "sociaux-democrates",
+      "nom": "Sociaux-démocrates",
+      "type": "ideologique",
+      "veut": "redistribution, protection sociale"
+    }
+  ],
+  "strates": [
+    {
+      "id": "elites",
+      "nom": "Élites"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes"
+    },
+    {
+      "id": "classes-populaires",
+      "nom": "Classes populaires"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    },
+    {
+      "id": "exclus-et-precaires",
+      "nom": "Exclus et précaires"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "industrie",
+      "nom": "Industrie"
+    },
+    {
+      "id": "energie",
+      "nom": "Énergie"
+    },
+    {
+      "id": "services",
+      "nom": "Services"
+    },
+    {
+      "id": "finance",
+      "nom": "Finance"
+    },
+    {
+      "id": "technologies",
+      "nom": "Technologies"
+    },
+    {
+      "id": "tourisme",
+      "nom": "Tourisme"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-professionnelle",
+      "nom": "Armée professionnelle"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "reservistes",
+      "nom": "Réservistes"
+    },
+    {
+      "id": "societes-militaires-privees",
+      "nom": "Sociétés militaires privées"
+    },
+    {
+      "id": "milices",
+      "nom": "Milices"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "parlement-elu",
+      "nom": "Parlement",
+      "nature": "Assemblée élue au suffrage universel.",
+      "composition": "Députés des partis.",
+      "designation": "Élus.",
+      "role": "Vote les lois et le budget ; contrôle le gouvernement."
+    },
+    {
+      "id": "congres-elu",
+      "nom": "Congrès",
+      "nature": "Assemblée élue face à un président élu.",
+      "composition": "Représentants et sénateurs.",
+      "designation": "Élus.",
+      "role": "Vote les lois ; le président a un veto."
+    },
+    {
+      "id": "parlement-controle",
+      "nom": "Parlement sous contrôle",
+      "nature": "Assemblée élue dans des élections faussées.",
+      "composition": "Majorité du pouvoir, petite opposition.",
+      "designation": "Élections contrôlées.",
+      "role": "Vote ce que propose l'exécutif."
+    },
+    {
+      "id": "parlement-croupion",
+      "nom": "Parlement croupion",
+      "nature": "Assemblée vidée de son pouvoir.",
+      "composition": "Fidèles du régime.",
+      "designation": "Élections de façade.",
+      "role": "Enregistre les décrets."
+    },
+    {
+      "id": "conseil-religieux",
+      "nom": "Conseil religieux",
+      "nature": "Collège de juristes religieux.",
+      "composition": "Clercs.",
+      "designation": "Nomination par le guide.",
+      "role": "Valide ou annule les lois du parlement."
+    },
+    {
+      "id": "junte",
+      "nom": "Junte",
+      "nature": "Comité militaire.",
+      "composition": "Officiers supérieurs.",
+      "designation": "Coup d'État.",
+      "role": "Décrets."
+    },
+    {
+      "id": "chambre-des-regions",
+      "nom": "Chambre des régions",
+      "nature": "Seconde chambre qui représente les régions.",
+      "composition": "Délégués des régions.",
+      "designation": "Élus ou désignés par les régions.",
+      "role": "Vote les lois qui touchent les régions, peut bloquer les autres."
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti",
+      "nature": "Parti au pouvoir.",
+      "composition": "Comité central.",
+      "designation": "Cooptation.",
+      "role": "Décide ; l'assemblée approuve."
+    },
+    {
+      "id": "conseil-consultatif",
+      "nom": "Conseil consultatif",
+      "nature": "Conseil nommé par le souverain.",
+      "composition": "Notables, chefs de tribus, technocrates.",
+      "designation": "Nommés.",
+      "role": "Donne des avis ; le souverain décrète."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Régime hybride",
+      "definition": "Régime qui tient des élections, mais faussées ou sans vraie alternance."
+    },
+    {
+      "terme": "Parlement croupion",
+      "definition": "Assemblée qui existe encore mais n'a plus de pouvoir."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": 2
+    }
+  },
+  "partis": {
+    "formes": [
+      "parti",
+      "coalition"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "democratisation",
+      "nom": "Mouvement démocratique",
+      "categorie": "ideologique",
+      "groupeAssocie": "societe-civile-et-ong",
+      "veut": [
+        {
+          "domaine": "suffrage",
+          "option": "universel"
+        },
+        {
+          "domaine": "medias",
+          "option": "medias-libres"
+        },
+        {
+          "domaine": "justice-constitutionnelle",
+          "option": "cour-constitutionnelle"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "suffrage",
+          "option": "aucun"
+        },
+        {
+          "domaine": "suffrage",
+          "option": "elections-controlees"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "suffrage:elections-controlees"
+        ]
+      },
+      "radicalisation": "une élection truquée ou un opposant emprisonné"
+    },
+    {
+      "id": "ecologiste",
+      "nom": "Mouvement écologiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "mouvement-ecologiste",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "economie-dirigee"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "economie-de-marche"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "moyenne"
+      },
+      "radicalisation": "une catastrophe industrielle ou un projet d'infrastructure contesté"
+    },
+    {
+      "id": "populiste",
+      "nom": "Mouvement populiste",
+      "categorie": "ideologique",
+      "groupeAssocie": "populistes",
+      "veut": [
+        {
+          "domaine": "migrations",
+          "option": "frontieres-fermees"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "migrations",
+          "option": "frontieres-ouvertes"
+        },
+        {
+          "domaine": "justice-constitutionnelle",
+          "option": "cour-constitutionnelle"
+        }
+      ],
+      "radicalisation": "une crise économique, un scandale de corruption, une vague migratoire"
+    },
+    {
+      "id": "social",
+      "nom": "Mouvement social",
+      "categorie": "ideologique",
+      "groupeAssocie": "sociaux-democrates",
+      "veut": [
+        {
+          "domaine": "protection-sociale",
+          "option": "etat-providence"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "protection-sociale",
+          "option": "aucune"
+        }
+      ],
+      "radicalisation": "une réforme des retraites ou des licenciements massifs"
+    },
+    {
+      "id": "liberal",
+      "nom": "Mouvement libéral",
+      "categorie": "ideologique",
+      "groupeAssocie": "liberaux",
+      "veut": [
+        {
+          "domaine": "economie",
+          "option": "economie-de-marche"
+        },
+        {
+          "domaine": "surveillance",
+          "option": "encadree-par-la-loi"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "economie",
+          "option": "economie-dirigee"
+        },
+        {
+          "domaine": "surveillance",
+          "option": "generalisee"
+        }
+      ],
+      "radicalisation": "un contrôle des prix ou une affaire de surveillance de masse"
+    },
+    {
+      "id": "separatisme-regional",
+      "nom": "Séparatistes régionaux",
+      "categorie": "culturel",
+      "groupeAssocie": "separatistes",
+      "veut": [
+        {
+          "domaine": "citoyennete",
+          "option": "egalite-culturelle"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "citoyennete",
+          "option": "culture-exclusive"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "une loi linguistique, une répression de manifestations, une inégalité fiscale"
+    },
+    {
+      "id": "islamisme-politique",
+      "nom": "Mouvement religieux politique",
+      "categorie": "religieux",
+      "groupeAssocie": "autorites-religieuses",
+      "veut": [
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "separation"
+        }
+      ],
+      "radicalisation": "une loi jugée impie ou la fermeture de lieux de culte"
+    }
+  ]
+}

@@ -22,6 +22,17 @@
       "references/regles.md",
       "references/jugement.md"
     ],
+    "gmworlds-partis": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
     "gmworlds-economie": [
       "lib/",
       "scripts/",

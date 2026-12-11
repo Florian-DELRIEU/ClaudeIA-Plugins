@@ -87,6 +87,7 @@ class Catalogue:
         self.sources = sources or []
         self.regles: dict = {}
         resolu = resolu or {}
+        self.resolu = resolu
         for liste in LISTES:
             for element in resolu.get(liste, []) or []:
                 self.ids[liste] |= _noms(element) | ({_id(element)} if _id(element) else set())
@@ -271,6 +272,12 @@ def _regle_richesse(rapport, nom, fiche, f, regles) -> None:
         if ideo < reperes["groupesIdeologiquesMin"]:
             rapport.ajouter("V16", AVERTISSEMENT, nom, f"{ideo} groupe(s) idéologique(s), "
                             f"au moins {reperes['groupesIdeologiquesMin']} attendu(s).")
+    mouvements = (fiche.get("mouvements") or {}).get("mouvements")
+    if mouvements is not None and "mouvementsMin" in reperes:
+        n = len(mouvements)
+        if not reperes["mouvementsMin"] <= n <= reperes["mouvementsMax"]:
+            rapport.ajouter("V16", AVERTISSEMENT, nom, f"{n} mouvement(s) politique(s), repère pour un {palier} : "
+                            f"{reperes['mouvementsMin']} à {reperes['mouvementsMax']}.")
     syn = fiche.get("synthese") or {}
     for cle, libelle, mini in (("atouts", "atout(s)", reperes["atoutsMin"]),
                                ("fragilites", "fragilité(s)", reperes["fragilitesMin"])):
@@ -283,6 +290,172 @@ def _regle_richesse(rapport, nom, fiche, f, regles) -> None:
         if not any(roles) and not pol.get("processusLegislatif"):
             rapport.ajouter("V18", AVERTISSEMENT, nom, "la fiche ne dit pas qui décide les lois : ajouter "
                             "« organes » (rôle de chacun) ou « processusLegislatif ».")
+
+
+# --- Partis et mouvements (V19 à V25, gmworlds 0.13.0) ---------------------------------------------
+
+def _texte_synthese(fiche: dict) -> str:
+    """Texte de la synthèse (sans `meta`), en minuscules, pour y chercher la mention d'un groupe ou d'un mouvement."""
+    syn = {k: v for k, v in (fiche.get("synthese") or {}).items() if k not in ("meta", "puissance", "statut")}
+    return json.dumps(syn, ensure_ascii=False).casefold()
+
+
+def _mentionne(texte: str, *noms) -> bool:
+    for n in noms:
+        if not n:
+            continue
+        n = str(n).casefold()
+        if n in texte or n.replace("-", " ") in texte:
+            return True
+    return False
+
+
+def _lois_en_vigueur(fiche: dict) -> dict[str, str]:
+    """domaine → option de chaque loi de la fiche politique (sans casse)."""
+    return {str(l.get("domaine", "")).casefold(): str(l.get("option", "")).casefold()
+            for l in (fiche.get("politique") or {}).get("lois", []) or [] if isinstance(l, dict)}
+
+
+def _type_de_mouvement(cat: Catalogue, ident) -> dict | None:
+    return next((t for t in cat.resolu.get("mouvements", []) or [] if isinstance(t, dict) and t.get("id") == ident), None)
+
+
+def _ecart_lois(mouvement: dict, type_: dict | None, lois: dict[str, str]) -> bool:
+    """Écart entre les lois en vigueur et ce que veut le mouvement : une demande qui n'est pas la loi, ou une loi
+    que son type refuse."""
+    for d in mouvement.get("demandes", []) or []:
+        en_vigueur = lois.get(str(d.get("domaine", "")).casefold())
+        if en_vigueur is not None and en_vigueur != str(d.get("option", "")).casefold():
+            return True
+    for r in (type_ or {}).get("refuse", []) or []:
+        if lois.get(str(r.get("domaine", "")).casefold()) == str(r.get("option", "")).casefold():
+            return True
+    return False
+
+
+def _regle_partis(rapport, nom, fiche, regles, cat: Catalogue) -> None:
+    """V19 chaque groupe dans un seul parti, groupes existants, niveau cohérent avec la somme des poids ;
+    V20 mode des partis admis par le régime (interdits, unique, max) ; V21 tous les groupes d'un parti du même côté."""
+    section = fiche.get("partis")
+    if not isinstance(section, dict):
+        return
+    partis = section.get("partis") or []
+    groupes = (fiche.get("scene") or {}).get("groupes") or []
+    par_id = {g.get("id"): g for g in groupes}
+    vus: dict[str, str] = {}
+    ids: set[str] = set()
+    for p in partis:
+        libelle = p.get("nom") or p.get("id")
+        if p.get("id") in ids:
+            rapport.ajouter("V19", ERREUR, nom, f"deux partis portent l'id « {p.get('id')} ».")
+        ids.add(p.get("id"))
+        for g in p.get("groupes", []):
+            if g not in par_id:
+                rapport.ajouter("V19", ERREUR, nom, f"parti « {libelle} » : le groupe « {g} » n'existe pas dans la scène.")
+            elif g in vus:
+                rapport.ajouter("V19", ERREUR, nom, f"le groupe « {g} » est dans deux partis (« {vus[g]} » et « {libelle} »).")
+            else:
+                vus[g] = libelle
+        niveau = p.get("niveau")
+        fourchette = _regles.fourchette_du_niveau(niveau, regles) if niveau else None
+        if fourchette is not None:
+            poids = _regles.poids_parti(p, groupes)
+            bas, haut = fourchette
+            if poids < bas or (haut is not None and poids >= haut):
+                rapport.ajouter("V19", ERREUR, nom, f"parti « {libelle} » : somme des poids {poids:g} hors de la fourchette "
+                                f"du niveau {niveau} (c'est le niveau {_regles.niveau_du_poids(poids, regles)}).")
+        # V21 : même côté (pouvoir ou hors pouvoir) pour le parti et tous ses groupes
+        cotes = {_regles.au_pouvoir(par_id[g].get("position"), regles) for g in p.get("groupes", []) if g in par_id}
+        cotes.add(_regles.au_pouvoir(p.get("position"), regles))
+        if len(cotes) > 1:
+            rapport.ajouter("V21", ERREUR, nom, f"parti « {libelle} » : ses groupes ne sont pas tous au pouvoir ou tous hors "
+                            "du pouvoir (un parti entre ou sort du gouvernement d'un bloc).")
+    # V20 : mode et nombre selon le régime du profil
+    mode = section.get("modePartis")
+    regime = next((r for r in cat.resolu.get("regimes", []) or []
+                   if isinstance(r, dict) and r.get("id") == (fiche.get("politique") or {}).get("regimeId")), None)
+    reglage = (regime or {}).get("partis") if isinstance(regime, dict) else None
+    if isinstance(reglage, dict) and reglage.get("modes") and mode not in reglage["modes"]:
+        rapport.ajouter("V20", ERREUR, nom, f"mode des partis « {mode} » : le régime « {regime.get('nom') or regime.get('id')} » "
+                        f"admet {', '.join(reglage['modes'])}.")
+    visibles = [p for p in partis if p.get("position") != "reprimee"]
+    if mode == "interdits" and visibles:
+        rapport.ajouter("V20", ERREUR, nom, "partis interdits : aucun parti attendu, sauf clandestins (position « reprimee »).")
+    if mode == "unique" and len(partis) != 1:
+        rapport.ajouter("V20", ERREUR, nom, f"parti unique : {len(partis)} parti(s) dans la fiche, un seul attendu.")
+    maxi = reglage.get("max") if isinstance(reglage, dict) else None
+    if isinstance(maxi, int) and len(visibles) > maxi:
+        rapport.ajouter("V20", ERREUR, nom, f"{len(visibles)} partis (hors clandestins), le régime en admet {maxi} au plus.")
+
+
+def _regle_mouvements(rapport, nom, fiche, regles, cat: Catalogue) -> None:
+    """V22 type, catégorie, demandes, soutien et pressions cohérents ; V23 mouvement dangereux oublié de la synthèse,
+    ou dont les demandes sont déjà la loi ; V24 radicalisme élevé sans écart avec les lois."""
+    section = fiche.get("mouvements")
+    if not isinstance(section, dict):
+        return
+    groupes = {g.get("id") for g in (fiche.get("scene") or {}).get("groupes", []) or []}
+    types = [t for t in cat.resolu.get("mouvements", []) or [] if isinstance(t, dict)]
+    lois = _lois_en_vigueur(fiche)
+    texte = _texte_synthese(fiche)
+    for mv in section.get("mouvements") or []:
+        libelle = mv.get("nom") or mv.get("id")
+        type_ = _type_de_mouvement(cat, mv.get("type"))
+        if types and type_ is None:
+            rapport.ajouter("V22", ERREUR, nom, f"mouvement « {libelle} » : le type « {mv.get('type')} » n'existe pas dans le profil "
+                            f"(types : {', '.join(str(t.get('id')) for t in types)}).")
+        if type_ is not None and type_.get("categorie") and type_["categorie"] != mv.get("categorie"):
+            rapport.ajouter("V22", ERREUR, nom, f"mouvement « {libelle} » : catégorie « {mv.get('categorie')} », le type "
+                            f"« {mv.get('type')} » est « {type_['categorie']} ».")
+        seuils = _regles.seuils_mouvement(mv.get("categorie"), regles)
+        if seuils and mv.get("soutien", 0) < seuils["maintien"]:
+            rapport.ajouter("V22", ERREUR, nom, f"mouvement « {libelle} » : soutien {mv.get('soutien'):g} % sous le seuil de maintien "
+                            f"({seuils['maintien']:g} %) de la catégorie {mv.get('categorie')} : il se serait dissous.")
+        for d in mv.get("demandes", []) or []:
+            domaine, option = str(d.get("domaine", "")).casefold(), str(d.get("option", "")).casefold()
+            if cat.lois and (domaine not in cat.lois or option not in cat.lois[domaine]):
+                rapport.ajouter("V22", ERREUR, nom, f"mouvement « {libelle} » : demande « {d.get('domaine')} = {d.get('option')} » "
+                                "qui n'est pas une loi du profil (domaine et option de profil.lois, pas un pseudo-domaine).")
+        for pr in mv.get("pressions", []) or []:
+            if pr.get("groupe") not in groupes:
+                rapport.ajouter("V22", ERREUR, nom, f"mouvement « {libelle} » : la pression vise le groupe « {pr.get('groupe')} », "
+                                "absent de la scène.")
+        eleve = mv.get("radicalisme") in ("protestataire", "emeutier")
+        if eleve and not _mentionne(texte, mv.get("nom"), mv.get("id"), mv.get("chef")):
+            rapport.ajouter("V23", AVERTISSEMENT, nom, f"mouvement « {libelle} » ({mv.get('radicalisme')}) : "
+                            "non mentionné dans la synthèse (atouts, fragilités, enjeux, climat).")
+        demandes = mv.get("demandes") or []
+        if demandes and all(lois.get(str(d.get("domaine", "")).casefold()) == str(d.get("option", "")).casefold() for d in demandes):
+            rapport.ajouter("V23", AVERTISSEMENT, nom, f"mouvement « {libelle} » : toutes ses demandes sont déjà la loi en vigueur.")
+        if eleve and not _ecart_lois(mv, type_, lois):
+            rapport.ajouter("V24", AVERTISSEMENT, nom, f"mouvement « {libelle} » ({mv.get('radicalisme')}) : aucun écart entre "
+                            "les lois en vigueur et ses demandes, un radicalisme élevé ne s'explique pas.")
+
+
+def _regle_approbation(rapport, nom, fiche, regles, cat: Catalogue) -> None:
+    """V25 (avertissements) : un groupe radical au pouvoir absent de la synthèse ; un groupe loyal alors que le mouvement
+    qui le porte conteste une loi en vigueur (les revendications sont du texte libre : on compare les demandes
+    structurées du mouvement associé au groupe)."""
+    groupes = (fiche.get("scene") or {}).get("groupes") or []
+    if not any(g.get("approbation") for g in groupes):
+        return
+    texte = _texte_synthese(fiche)
+    lois = _lois_en_vigueur(fiche)
+    mouvements = (fiche.get("mouvements") or {}).get("mouvements") or []
+    for g in groupes:
+        libelle = g.get("nom") or g.get("id")
+        if g.get("approbation") == "radical" and _regles.au_pouvoir(g.get("position"), regles) \
+                and not _mentionne(texte, g.get("nom"), g.get("id"), g.get("chef")):
+            rapport.ajouter("V25", AVERTISSEMENT, nom, f"groupe « {libelle} » : radical alors qu'il est au pouvoir, "
+                            "et absent de la synthèse.")
+        if g.get("approbation") == "loyal":
+            for mv in mouvements:
+                type_ = _type_de_mouvement(cat, mv.get("type"))
+                associe = (type_ or {}).get("groupeAssocie")
+                if associe == g.get("id") and _ecart_lois(mv, type_, lois):
+                    rapport.ajouter("V25", AVERTISSEMENT, nom, f"groupe « {libelle} » : loyal alors que le mouvement "
+                                    f"« {mv.get('nom') or mv.get('id')} », qui le porte, conteste une loi en vigueur.")
+                    break
 
 
 def _regle_depenses_triees(rapport, nom, fiche) -> None:
@@ -479,6 +652,9 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
             _regle_diplomatie(rapport, rel, fiche, f)
             _regle_societe(rapport, rel, fiche, f, regles)
         _regle_scene(rapport, rel, fiche, regles)
+        _regle_partis(rapport, rel, fiche, regles, cat)
+        _regle_mouvements(rapport, rel, fiche, regles, cat)
+        _regle_approbation(rapport, rel, fiche, regles, cat)
         _regle_richesse(rapport, rel, fiche, f, regles)
         _regle_depenses_triees(rapport, rel, fiche)
         _regle_catalogue(rapport, rel, fiche, cat)

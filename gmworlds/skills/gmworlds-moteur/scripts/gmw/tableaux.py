@@ -4,6 +4,9 @@ Un seul dossier pour **tous** les CSV générés par le moteur :
 
 - `puissance.csv`  : id;etat;population;puissance_militaire;recettes;industrie;indice;rang;categorie
 - `finances.csv`   : id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee
+- `partis.csv`     : id_etat;etat;id;parti;forme;mode;groupes;poids;niveau;position;chef  (écrit seulement si une fiche a la section `partis`)
+- `mouvements.csv` : id_etat;etat;id;mouvement;type;categorie;soutien;radicalisme;tendance;position;chef;groupes_vises
+                     (écrit seulement si une fiche a la section `mouvements`)
 - `relations.csv`, `attitudes.csv` : matrices tirées des fiches (`diplomatie.relations[]`), ligne = vue de,
   colonne = vers, même forme que celles de la banque.
 
@@ -36,6 +39,13 @@ COLONNES = {
 MATRICES = {"relations.csv": "relation", "attitudes.csv": "attitude"}
 EN_TETE_MATRICE = "Vue de \\ Vers"
 FICHIERS = (*COLONNES, *MATRICES)
+#: Tableaux des sections facultatives (fiches 1.2) : écrits seulement si une fiche a la section.
+COLONNES_FACULTATIVES = {
+    "partis.csv": ["id_etat", "etat", "id", "parti", "forme", "mode", "groupes", "poids", "niveau", "position", "chef"],
+    "mouvements.csv": ["id_etat", "etat", "id", "mouvement", "type", "categorie", "soutien", "radicalisme", "tendance",
+                       "position", "chef", "groupes_vises"],
+}
+FACULTATIFS = tuple(COLONNES_FACULTATIVES)
 
 
 def nombre(valeur) -> str | None:
@@ -108,12 +118,47 @@ def matrices(m: chemins.Moteur) -> dict[str, tuple[list[str], list[list]]]:
     return sortie
 
 
+def lignes_facultatives(m: chemins.Moteur) -> dict[str, list[list]]:
+    """partis.csv et mouvements.csv : une ligne par parti, par mouvement ; fichier absent si aucune fiche n'a la section.
+    Poids d'un parti = somme des poids de ses groupes (calculée, jamais saisie) ; niveau écrit, sinon déduit."""
+    from . import regles as _regles
+    regles = _regles.charger()
+    partis, mouvements = [], []
+    a_partis = a_mouvements = False
+    for fiche in _fiches(m):
+        scene = (fiche.get("scene") or {}).get("groupes") or []
+        if isinstance(fiche.get("partis"), dict):
+            a_partis = True
+            mode = fiche["partis"].get("modePartis")
+            for p in fiche["partis"].get("partis", []):
+                poids = _regles.poids_parti(p, scene)
+                partis.append([fiche["id"], fiche["nom"], p.get("id"), p.get("nom"), p.get("forme"), mode,
+                               ", ".join(p.get("groupes", [])), poids, p.get("niveau") or _regles.niveau_du_poids(poids, regles),
+                               p.get("position"), p.get("chef")])
+        if isinstance(fiche.get("mouvements"), dict):
+            a_mouvements = True
+            for x in fiche["mouvements"].get("mouvements", []):
+                mouvements.append([fiche["id"], fiche["nom"], x.get("id"), x.get("nom"), x.get("type"), x.get("categorie"),
+                                   x.get("soutien"), x.get("radicalisme"), x.get("tendance"), x.get("position"),
+                                   x.get("chef"), ", ".join(pr.get("groupe", "") for pr in x.get("pressions", []) or [])])
+    sortie = {}
+    if a_partis:
+        sortie["partis.csv"] = partis
+    if a_mouvements:
+        sortie["mouvements.csv"] = mouvements
+    return sortie
+
+
 def attendus(m: chemins.Moteur) -> dict[Path, bytes]:
     """Contenu exact de chaque CSV généré, par chemin (tableaux/ et, s'il existe, l'ancien emplacement banque/)."""
     sortie: dict[Path, bytes] = {}
     for nom, rangees in lignes(m).items():
         cellules = [[r[0], r[1], *[nombre(v) if not isinstance(v, str) else v for v in r[2:]]] for r in rangees]
         sortie[m.tableaux / nom] = io.contenu_csv(nom, COLONNES[nom], cellules)
+    for nom, rangees in lignes_facultatives(m).items():
+        cellules = [[nombre(v) if isinstance(v, (int, float)) and not isinstance(v, bool)
+                     else ("" if v is None else " ".join(str(v).replace(";", ",").split())) for v in r] for r in rangees]
+        sortie[m.tableaux / nom] = io.contenu_csv(nom, COLONNES_FACULTATIVES[nom], cellules)
     for nom, (en_tete, rangees) in matrices(m).items():
         sortie[m.tableaux / nom] = io.contenu_csv(nom, en_tete, rangees)
         if _ancien_emplacement(m) and (m.banque / nom).is_file():

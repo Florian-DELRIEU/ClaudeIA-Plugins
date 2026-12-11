@@ -1,5 +1,14 @@
 # Changelog — gmworlds
 
+## 0.13.0 — 11/12/2026
+- Partis et mouvements, lot B : skill **`gmworlds-partis`** (décrit par jugement le mode des partis permis par le régime, les partis qui regroupent des groupes de la scène, puis les mouvements : type du profil, soutien, radicalisme, demandes en vraies lois du profil, pressions). Le domaine `partis` (ordre 72) lui est rattaché au lieu de `gmworlds-politique` (`domaines.json`, `manifeste.json`).
+- Vérificateur **V19 à V25** : V19 (un groupe dans un seul parti, groupes existants, niveau du parti), V20 (mode admis par le régime, interdits, unique, plafond), V21 (un parti et ses groupes du même côté du pouvoir), V22 (type et catégorie du profil, soutien au moins égal au seuil de maintien, demandes = lois du profil, pressions sur des groupes existants), V23 et V24 (mouvement dangereux oublié de la synthèse, demandes déjà la loi, radicalisme sans écart), V25 (approbation : radical au pouvoir absent de la synthèse, loyal alors que son mouvement conteste une loi) ; V16 contrôle aussi le nombre de mouvements.
+- Inertie de la couche dynamique étendue à `partis` et `mouvements` (`regles.json` › inertie : `glissementSoutienMax` 5, `glissementRadicalismeMax` 1) ; en actualisation, `partis` est revu avec la scène.
+- `gmw_section.py` : `--reperes` ajoute les réglages de partis du régime, les groupes de la scène et les types de mouvement avec leurs seuils ; contrôle par V01 à V25.
+- `gmw_tableaux.py` : `partis.csv` et `mouvements.csv` (écrits seulement si une fiche a la section, contrôlés par V15).
+- Skills `gmworlds-politique` (niveau, approbation, raison), `-synthese` (mouvements dangereux), `-personnages` (chefs), `-moteur` (inertie, tableaux).
+- Tests : `test_partis_verif.py`.
+
 ## 0.12.0 — 11/12/2026
 - Partis et mouvements politiques (conception validée par Florian le 11/12) : lot A, schémas et données. Fiche d'État en format **1.2** (champs facultatifs, une fiche 1.0 ou 1.1 reste valide).
 - Fiche : sections `partis` (`modePartis`, `electionsAns`, partis qui regroupent des groupes de `scene`) et `mouvements` (soutien en %, radicalisme passif / agitateur / protestataire / émeutier, `pressions` : effet et intensité de 1 à 3) ; groupes de `scene` : `niveau`, `approbation` (7 noms : radical, hostile, mécontent, neutre, satisfait, favorable, loyal, jamais de chiffre), `raison`.

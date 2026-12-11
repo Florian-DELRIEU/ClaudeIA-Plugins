@@ -135,7 +135,8 @@ class Tableaux(unittest.TestCase):
 
     def test_tous_les_csv_dans_tableaux(self):
         tableaux.ecrire(self.m)
-        self.assertEqual(sorted(p.name for p in self.m.tableaux.glob("*.csv")), sorted(tableaux.FICHIERS))
+        self.assertEqual(sorted(p.name for p in self.m.tableaux.glob("*.csv")),
+                         sorted(tableaux.FICHIERS + tableaux.FACULTATIFS))       # la fiche d'essai a partis et mouvements
         self.assertEqual(tableaux.ecarts(self.m), [])
 
 

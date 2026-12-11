@@ -372,7 +372,8 @@
         "poids": 28,
         "tendance": "→",
         "position": "pouvoir",
-        "libellePosition": "Au pouvoir"
+        "libellePosition": "Au pouvoir",
+        "niveau": "puissant"
       },
       {
         "id": "armee",
@@ -425,6 +426,101 @@
         "orientation": "Placer le grand-duché sous la protection de Ferevilia pour payer la guerre et survivre.",
         "poids": 10,
         "tendance": "↑",
+        "position": "toleree",
+        "libellePosition": "Toléré"
+      }
+    ]
+  },
+  "partis": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "modePartis": "restreint",
+    "electionsAns": 5,
+    "partis": [
+      {
+        "id": "union-conservatrice",
+        "nom": "Union conservatrice et militaire",
+        "forme": "parti",
+        "groupes": [
+          "proprietaires-terriens",
+          "armee"
+        ],
+        "plateforme": "Ordre, rente foncière et effort de guerre.",
+        "chef": "Duc Obafemi",
+        "position": "pouvoir",
+        "libellePosition": "Majorité du cabinet",
+        "niveau": "dominant"
+      },
+      {
+        "id": "ligue-paysanne",
+        "nom": "Ligue paysanne et libérale",
+        "forme": "ligue",
+        "groupes": [
+          "paysannerie",
+          "bourgeoisie"
+        ],
+        "plateforme": "Fin de la capitation et suffrage élargi.",
+        "position": "opposition",
+        "libellePosition": "Opposition légale",
+        "niveau": "puissant"
+      }
+    ]
+  },
+  "mouvements": {
+    "meta": {
+      "source": "jugement",
+      "generation": 1
+    },
+    "mouvements": [
+      {
+        "id": "republicain",
+        "nom": "Cercles républicains",
+        "type": "republicain",
+        "categorie": "ideologique",
+        "porteurs": "Étudiants et journalistes de la capitale",
+        "orientation": "Un suffrage universel et une presse libre.",
+        "demandes": [
+          {
+            "domaine": "suffrage",
+            "option": "universel"
+          },
+          {
+            "domaine": "presse",
+            "option": "liberte-de-la-presse"
+          }
+        ],
+        "soutien": 9,
+        "radicalisme": "agitateur",
+        "tendance": "↑",
+        "position": "toleree",
+        "libellePosition": "Toléré",
+        "pressions": [
+          {
+            "groupe": "bourgeoisie",
+            "effet": "radicalise",
+            "intensite": 2,
+            "pourquoi": "La presse surveillée exaspère les libéraux."
+          }
+        ]
+      },
+      {
+        "id": "minorite-norse",
+        "nom": "Ligue norse",
+        "type": "nationalisme-de-minorite",
+        "categorie": "culturel",
+        "porteurs": "Notables norses",
+        "orientation": "L'égalité des cultures devant la loi.",
+        "demandes": [
+          {
+            "domaine": "citoyennete",
+            "option": "egalite-culturelle"
+          }
+        ],
+        "soutien": 10,
+        "radicalisme": "passif",
+        "tendance": "→",
         "position": "toleree",
         "libellePosition": "Toléré"
       }

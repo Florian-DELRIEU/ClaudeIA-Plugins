@@ -1,0 +1,792 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "antiquite",
+  "type": "epoque",
+  "nom": "Antiquité",
+  "herite": "socle",
+  "inspiration": "Imperator: Rome",
+  "description": "Cités, tribus, royaumes hellénistiques et républiques : citoyenneté, esclavage et dette sont des questions de pouvoir.",
+  "technologie": {
+    "niveau": "âge du fer : bronze et fer, galères, routes pavées, écriture réservée aux élites",
+    "effets": [
+      "nouvelles lentes (semaines)",
+      "armées saisonnières, logistique par fourrage",
+      "sièges longs"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "cité ou royaume",
+    "souverain": "roi ou magistrat suprême",
+    "province": "satrapie ou province",
+    "regiment": "légion ou phalange",
+    "flotte": "escadre de galères"
+  },
+  "regimes": [
+    {
+      "id": "monarchie-hellenistique",
+      "nom": "Monarchie hellénistique",
+      "legislatifs": [
+        "conseil-des-amis"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-toleree"
+      },
+      "conditions": {
+        "urbanisationMin": 0.1
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
+    },
+    {
+      "id": "republique-aristocratique",
+      "nom": "République aristocratique",
+      "legislatifs": [
+        "senat",
+        "assemblees-citoyennes"
+      ],
+      "loisTypiques": {
+        "citoyennete": "cultures-tolerees"
+      },
+      "conditions": {
+        "commerce": true
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
+      }
+    },
+    {
+      "id": "democratie-de-cite",
+      "nom": "Démocratie de cité",
+      "legislatifs": [
+        "assemblee-citoyenne"
+      ],
+      "conditions": {
+        "tailleMax": "petite"
+      },
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
+      }
+    },
+    {
+      "id": "royaume-tribal",
+      "nom": "Royaume tribal",
+      "legislatifs": [
+        "conseil-des-anciens"
+      ],
+      "loisTypiques": {
+        "justice": "justice-coutumiere"
+      },
+      "conditions": {
+        "urbanisationMax": 0.1
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
+    },
+    {
+      "id": "theocratie-de-temple",
+      "nom": "Théocratie de temple",
+      "legislatifs": [
+        "college-sacerdotal"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "unique"
+        ],
+        "defaut": "unique",
+        "max": 1,
+        "elections": null
+      }
+    },
+    {
+      "id": "empire",
+      "nom": "Empire",
+      "legislatifs": [
+        "senat-consultatif",
+        "conseil-imperial"
+      ],
+      "conditions": {
+        "tailleMin": "grande"
+      },
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": null
+      }
+    },
+    {
+      "id": "ligue-de-cites",
+      "nom": "Ligue de cités",
+      "legislatifs": [
+        "conseil-federal"
+      ],
+      "partis": {
+        "modes": [
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 4,
+        "elections": 1
+      }
+    },
+    {
+      "id": "tyrannie",
+      "nom": "Tyrannie",
+      "legislatifs": [
+        "assemblee-citoyenne"
+      ],
+      "effets": [
+        "un homme fort soutenu par le peuple contre les grands"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 2,
+        "elections": null
+      }
+    },
+    {
+      "id": "royaume-palatial",
+      "nom": "Royaume palatial",
+      "legislatifs": [
+        "scribes-du-palais"
+      ],
+      "effets": [
+        "le palais redistribue grains et terres"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "interdits",
+        "max": 3,
+        "elections": null
+      }
+    },
+    {
+      "id": "satrapie",
+      "nom": "Satrapie",
+      "legislatifs": [
+        "cour-du-satrape"
+      ],
+      "conditions": {
+        "vassal": true
+      },
+      "effets": [
+        "tribut au grand roi, autonomie locale"
+      ],
+      "partis": {
+        "modes": [
+          "interdits",
+          "factions-tolerees"
+        ],
+        "defaut": "factions-tolerees",
+        "max": 3,
+        "elections": null
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "esclavage",
+      "libelle": "Esclavage",
+      "options": [
+        {
+          "id": "esclavage-de-masse",
+          "nom": "Esclavage de masse"
+        },
+        {
+          "id": "esclavage-domestique",
+          "nom": "Esclavage domestique"
+        },
+        {
+          "id": "servitude-pour-dettes",
+          "nom": "Servitude pour dettes"
+        },
+        {
+          "id": "esclavage-aboli",
+          "nom": "Esclavage aboli"
+        }
+      ]
+    },
+    {
+      "domaine": "citoyennete-civique",
+      "libelle": "Accès à la citoyenneté",
+      "options": [
+        {
+          "id": "citoyennete-de-naissance-fermee",
+          "nom": "Citoyenneté de naissance fermée"
+        },
+        {
+          "id": "citoyennete-accordee-aux-allies",
+          "nom": "Citoyenneté accordée aux alliés"
+        },
+        {
+          "id": "citoyennete-etendue-aux-provinces",
+          "nom": "Citoyenneté étendue aux provinces"
+        }
+      ]
+    },
+    {
+      "domaine": "dette",
+      "libelle": "Dette des citoyens",
+      "options": [
+        {
+          "id": "esclavage-pour-dettes",
+          "nom": "Esclavage pour dettes"
+        },
+        {
+          "id": "remise-des-dettes-ponctuelle",
+          "nom": "Remise des dettes ponctuelle"
+        },
+        {
+          "id": "dette-encadree-par-la-loi",
+          "nom": "Dette encadrée par la loi"
+        }
+      ]
+    },
+    {
+      "domaine": "succession",
+      "libelle": "Succession",
+      "options": [
+        {
+          "id": "hereditaire",
+          "nom": "Héréditaire"
+        },
+        {
+          "id": "elective",
+          "nom": "Élective"
+        },
+        {
+          "id": "adoption",
+          "nom": "Adoption"
+        },
+        {
+          "id": "acclamation-par-l-armee",
+          "nom": "Acclamation par l'armée"
+        }
+      ]
+    },
+    {
+      "domaine": "terre",
+      "libelle": "Terre publique",
+      "options": [
+        {
+          "id": "terres-aux-grands",
+          "nom": "Terres publiques accaparées par les grands"
+        },
+        {
+          "id": "lots-aux-veterans",
+          "nom": "Lots donnés aux vétérans"
+        },
+        {
+          "id": "partage-agraire",
+          "nom": "Partage agraire"
+        }
+      ]
+    },
+    {
+      "domaine": "armee",
+      "libelle": "Armée",
+      "options": [
+        {
+          "id": "milice-civique",
+          "nom": "Milice de citoyens"
+        },
+        {
+          "id": "mercenaires",
+          "nom": "Mercenaires"
+        },
+        {
+          "id": "legions-de-metier",
+          "nom": "Légions de métier"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "aristocratie-terrienne",
+      "nom": "Aristocratie terrienne",
+      "type": "milieu",
+      "veut": "garder terres, esclaves et magistratures"
+    },
+    {
+      "id": "marchands-et-armateurs",
+      "nom": "Marchands et armateurs",
+      "type": "milieu",
+      "veut": "routes sûres, ports ouverts, impôts légers",
+      "conditions": {
+        "commerce": true
+      }
+    },
+    {
+      "id": "plebe-urbaine",
+      "nom": "Plèbe urbaine",
+      "type": "milieu",
+      "veut": "pain, jeux, remise des dettes",
+      "conditions": {
+        "urbanisationMin": 0.15
+      }
+    },
+    {
+      "id": "clerge-des-temples",
+      "nom": "Clergé des temples",
+      "type": "milieu",
+      "veut": "offrandes, terres sacrées, rôle dans les décisions"
+    },
+    {
+      "id": "veterans-et-armee",
+      "nom": "Vétérans et armée",
+      "type": "milieu",
+      "veut": "terres, butin, solde"
+    },
+    {
+      "id": "chefs-de-clans",
+      "nom": "Chefs de clans",
+      "type": "milieu",
+      "veut": "autonomie locale, butin",
+      "conditions": {
+        "urbanisationMax": 0.15
+      }
+    },
+    {
+      "id": "partisans-de-la-reforme-agraire",
+      "nom": "Partisans de la réforme agraire",
+      "porteurs": "tribuns et petits paysans",
+      "type": "ideologique",
+      "veut": "partager les terres publiques"
+    },
+    {
+      "id": "philosophes-et-ecoles",
+      "nom": "Philosophes et écoles",
+      "type": "ideologique",
+      "veut": "influence sur l'éducation des élites"
+    },
+    {
+      "id": "publicains",
+      "nom": "Publicains et fermiers d'impôts",
+      "type": "milieu",
+      "veut": "contrats de levée d'impôts, provinces riches"
+    },
+    {
+      "id": "affranchis",
+      "nom": "Affranchis",
+      "type": "milieu",
+      "veut": "droits civiques, place à la cour"
+    },
+    {
+      "id": "esclaves",
+      "nom": "Esclaves",
+      "type": "milieu",
+      "veut": "affranchissement, révolte",
+      "conditions": {
+        "loi": "esclavage"
+      }
+    },
+    {
+      "id": "populares",
+      "nom": "Parti du peuple",
+      "type": "ideologique",
+      "veut": "distributions de grain, terres, tribuns"
+    },
+    {
+      "id": "optimates",
+      "nom": "Parti des grands",
+      "type": "ideologique",
+      "veut": "autorité du sénat, ordre"
+    }
+  ],
+  "strates": [
+    {
+      "id": "aristocratie",
+      "nom": "Aristocratie"
+    },
+    {
+      "id": "citoyens",
+      "nom": "Citoyens"
+    },
+    {
+      "id": "affranchis",
+      "nom": "Affranchis"
+    },
+    {
+      "id": "etrangers-residents",
+      "nom": "Étrangers résidents"
+    },
+    {
+      "id": "paysans-libres",
+      "nom": "Paysans libres"
+    },
+    {
+      "id": "esclaves",
+      "nom": "Esclaves"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "elevage",
+      "nom": "Élevage"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    },
+    {
+      "id": "artisanat",
+      "nom": "Artisanat"
+    },
+    {
+      "id": "commerce-maritime",
+      "nom": "Commerce maritime"
+    },
+    {
+      "id": "butin-et-tributs",
+      "nom": "Butin et tributs"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "levee-des-citoyens",
+      "nom": "Levée des citoyens"
+    },
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    },
+    {
+      "id": "contingents-allies",
+      "nom": "Contingents alliés"
+    },
+    {
+      "id": "clienteles-armees",
+      "nom": "Clientèles armées"
+    }
+  ],
+  "legislatifs": [
+    {
+      "id": "conseil-des-amis",
+      "nom": "Conseil des Amis",
+      "nature": "Entourage du roi qui conseille et commande.",
+      "composition": "Compagnons, généraux, philosophes de cour.",
+      "designation": "Choisis par le roi.",
+      "role": "Donne avis ; le roi décrète."
+    },
+    {
+      "id": "senat",
+      "nom": "Sénat",
+      "nature": "Conseil des anciens magistrats et des grandes familles.",
+      "composition": "Aristocrates, anciens magistrats.",
+      "designation": "À vie, après une magistrature.",
+      "role": "Donne des avis qui font loi en pratique, tient le trésor et la diplomatie."
+    },
+    {
+      "id": "assemblees-citoyennes",
+      "nom": "Assemblées du peuple",
+      "nature": "Assemblées des citoyens votant par groupes.",
+      "composition": "Citoyens mâles libres.",
+      "designation": "Droit de cité.",
+      "role": "Votent les lois proposées par les magistrats et élisent les magistrats."
+    },
+    {
+      "id": "assemblee-citoyenne",
+      "nom": "Assemblée des citoyens",
+      "nature": "Assemblée de tous les citoyens.",
+      "composition": "Citoyens mâles libres.",
+      "designation": "Droit de cité.",
+      "role": "Débat et vote les lois ; un conseil tiré au sort prépare l'ordre du jour."
+    },
+    {
+      "id": "conseil-des-anciens",
+      "nom": "Conseil des anciens",
+      "nature": "Conseil des chefs de clans et des aînés.",
+      "composition": "Chefs de lignage.",
+      "designation": "Âge et rang.",
+      "role": "Fixe la coutume ; le roi tranche."
+    },
+    {
+      "id": "college-sacerdotal",
+      "nom": "Collège sacerdotal",
+      "nature": "Collège des prêtres du temple.",
+      "composition": "Grands prêtres.",
+      "designation": "Cooptation.",
+      "role": "Dit la loi divine, gère les terres du temple."
+    },
+    {
+      "id": "senat-consultatif",
+      "nom": "Sénat consultatif",
+      "nature": "Ancien sénat sans pouvoir réel.",
+      "composition": "Grandes familles.",
+      "designation": "Nomination par l'empereur.",
+      "role": "Ratifie les décisions de l'empereur."
+    },
+    {
+      "id": "conseil-imperial",
+      "nom": "Conseil impérial",
+      "nature": "Conseil restreint du souverain.",
+      "composition": "Préfets, généraux, affranchis.",
+      "designation": "Nommés par l'empereur.",
+      "role": "Prépare les édits ; l'empereur décide."
+    },
+    {
+      "id": "conseil-federal",
+      "nom": "Conseil fédéral",
+      "nature": "Conseil des cités d'une ligue.",
+      "composition": "Délégués des cités.",
+      "designation": "Désignés par chaque cité.",
+      "role": "Décide guerre, paix et contributions ; chaque cité garde ses lois."
+    },
+    {
+      "id": "scribes-du-palais",
+      "nom": "Administration du palais",
+      "nature": "Bureaux de scribes qui enregistrent et redistribuent.",
+      "composition": "Scribes, intendants.",
+      "designation": "Nommés par le roi.",
+      "role": "Mettent en œuvre les ordres du roi ; aucune assemblée."
+    },
+    {
+      "id": "cour-du-satrape",
+      "nom": "Cour du satrape",
+      "nature": "Gouverneur nommé par un grand roi.",
+      "composition": "Le satrape et ses nobles.",
+      "designation": "Nommé par le grand roi.",
+      "role": "Décide localement, dans la limite des ordres du grand roi."
+    }
+  ],
+  "glossaire": [
+    {
+      "terme": "Sénat",
+      "definition": "Conseil des grandes familles et anciens magistrats ; ses avis s'imposent en pratique."
+    },
+    {
+      "terme": "Satrape",
+      "definition": "Gouverneur d'une province pour le compte d'un grand roi."
+    },
+    {
+      "terme": "Publicain",
+      "definition": "Homme d'affaires qui achète le droit de lever l'impôt d'une province."
+    }
+  ],
+  "regles": {
+    "richesse": {
+      "ajustementGroupes": -1
+    }
+  },
+  "partis": {
+    "formes": [
+      "faction",
+      "clientèle"
+    ]
+  },
+  "mouvements": [
+    {
+      "id": "reforme-agraire",
+      "nom": "Mouvement agraire",
+      "categorie": "ideologique",
+      "groupeAssocie": "partisans-de-la-reforme-agraire",
+      "veut": [
+        {
+          "domaine": "terre",
+          "option": "partage-agraire"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "terre",
+          "option": "terres-aux-grands"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "terre:terres-aux-grands"
+        ]
+      },
+      "radicalisation": "s'enflamme quand les vétérans reviennent sans terre ou qu'un tribun est écarté par la force"
+    },
+    {
+      "id": "abolition-des-dettes",
+      "nom": "Mouvement des endettés",
+      "categorie": "ideologique",
+      "groupeAssocie": "plebe-urbaine",
+      "veut": [
+        {
+          "domaine": "dette",
+          "option": "remise-des-dettes-ponctuelle"
+        },
+        {
+          "domaine": "dette",
+          "option": "dette-encadree-par-la-loi"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "dette",
+          "option": "esclavage-pour-dettes"
+        }
+      ],
+      "conditions": {
+        "urbanisation": "forte"
+      },
+      "radicalisation": "une disette ou une vague de saisies pour dettes"
+    },
+    {
+      "id": "revolte-d-esclaves",
+      "nom": "Révolte servile",
+      "categorie": "ideologique",
+      "groupeAssocie": "esclaves",
+      "veut": [
+        {
+          "domaine": "esclavage",
+          "option": "esclavage-aboli"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "esclavage",
+          "option": "esclavage-de-masse"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "esclavage:esclavage-de-masse"
+        ]
+      },
+      "radicalisation": "un maître cruel, une défaite de l'armée, un chef charismatique parmi les esclaves"
+    },
+    {
+      "id": "egalite-des-provinciaux",
+      "nom": "Cause des provinciaux",
+      "categorie": "culturel",
+      "groupeAssocie": "chefs-de-clans",
+      "veut": [
+        {
+          "domaine": "citoyennete-civique",
+          "option": "citoyennete-etendue-aux-provinces"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "citoyennete-civique",
+          "option": "citoyennete-de-naissance-fermee"
+        }
+      ],
+      "conditions": {
+        "minoriteMin": 0.1
+      },
+      "radicalisation": "une levée d'impôt sans droits en échange, un gouverneur prédateur"
+    },
+    {
+      "id": "zelotes-des-temples",
+      "nom": "Zélotes des temples",
+      "categorie": "religieux",
+      "groupeAssocie": "clerge-des-temples",
+      "veut": [
+        {
+          "domaine": "religion",
+          "option": "religion-etat-exclusive"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "religion",
+          "option": "pluralisme"
+        },
+        {
+          "domaine": "religion",
+          "option": "separation"
+        }
+      ],
+      "radicalisation": "un sacrilège, un culte étranger protégé par le pouvoir"
+    },
+    {
+      "id": "pretorianisme",
+      "nom": "Parti des légions",
+      "categorie": "ideologique",
+      "groupeAssocie": "veterans-et-armee",
+      "veut": [
+        {
+          "domaine": "succession",
+          "option": "acclamation-par-l-armee"
+        },
+        {
+          "domaine": "armee",
+          "option": "legions-de-metier"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "armee",
+          "option": "milice-civique"
+        }
+      ],
+      "radicalisation": "une solde impayée ou un empereur jugé faible"
+    },
+    {
+      "id": "republicains-antiques",
+      "nom": "Partisans de la république",
+      "categorie": "ideologique",
+      "groupeAssocie": "optimates",
+      "veut": [
+        {
+          "domaine": "succession",
+          "option": "elective"
+        }
+      ],
+      "refuse": [
+        {
+          "domaine": "succession",
+          "option": "hereditaire"
+        }
+      ],
+      "conditions": {
+        "loiEnVigueur": [
+          "succession:hereditaire"
+        ]
+      },
+      "radicalisation": "un souverain qui prétend à un pouvoir sans limite"
+    }
+  ]
+}

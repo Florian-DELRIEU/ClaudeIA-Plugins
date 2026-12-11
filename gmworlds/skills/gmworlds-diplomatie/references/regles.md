@@ -97,6 +97,14 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V16 | Nombre de groupes de la scène (hors groupes infimes) dans la fourchette de la taille de l'État (§10), avec au moins un groupe idéologique | avertissement |
 | V17 | Au moins `atoutsMin` atouts et `fragilitesMin` fragilités selon la taille (§10) | avertissement |
 | V18 | La fiche politique dit qui décide les lois : un `role` dans `legislatif` ou `organes`, ou un `processusLegislatif` | avertissement |
+| V19 | Partis : un groupe n'est que dans un seul parti ; tous les groupes d'un parti existent dans `scene` ; deux partis n'ont pas le même id ; le `niveau` écrit d'un parti correspond à la somme des poids de ses groupes | erreur |
+| V20 | Partis : `modePartis` figure dans les `modes` du régime du profil ; `interdits` → aucun parti (sauf clandestins, position `reprimee`) ; `unique` → un seul parti ; le nombre de partis (hors clandestins) ne dépasse pas `max` du régime | erreur |
+| V21 | Partis : un parti et tous ses groupes sont du même côté, au pouvoir (`scene.positionsPouvoir`) ou hors du pouvoir (comme dans Victoria 3, un parti entre ou sort du gouvernement d'un bloc) | erreur |
+| V22 | Mouvements : `type` = id d'un type du profil (si le profil en a) et `categorie` = celle du type ; soutien au moins égal au seuil de maintien de la catégorie ; chaque `demandes[]` est une loi du profil (domaine et option) ; chaque `pressions[].groupe` existe dans la scène | erreur |
+| V23 | Un mouvement `protestataire` ou `emeutier` n'est pas mentionné dans la synthèse (nom, id ou chef) ; un mouvement dont toutes les demandes sont déjà la loi en vigueur | avertissement |
+| V24 | Radicalisme élevé (`protestataire`, `emeutier`) sans écart entre les lois en vigueur et les demandes du mouvement (ni loi refusée par son type) | avertissement |
+| V25 | Approbation : un groupe `radical` au pouvoir absent de la synthèse ; un groupe `loyal` alors que le mouvement qui le porte (`groupeAssocie` de son type) conteste une loi en vigueur (les revendications d'un groupe sont du texte libre : on compare les demandes structurées du mouvement) | avertissement |
+| V16 (ajout) | Nombre de mouvements de la fiche dans la fourchette `mouvementsMin` à `mouvementsMax` de la taille de l'État | avertissement |
 | V11 (ajout) | `legislatif.id` et `organes[].id` connus de `profil.legislatifs`, si le profil en a | avertissement |
 
 Tolérances d'arrondi (`regles.json` → `tolerances`) : fractions ± 0,0051 ; indice ± 0,051 ; montants ± max(0,051 ; 0,5 %) ; entiers exacts.
@@ -121,6 +129,8 @@ Lit les notes d'État en 4 couches d'une carte de référence (structure de `not
 ## 9. Inertie (gmworlds 0.6.0)
 
 `regles.json` → `inertie.glissementPoidsMax` (5) : hors création, un groupe de la scène ne gagne ni ne perd plus de 5 points de poids par génération, et aucun groupe n'est ajouté ni retiré ; au-delà, la décision va dans `propositions.md` (`gmw.moteur.garder_structure`). Les sections de la couche Structure (table `couches` de `domaines.json`) ne changent qu'avec l'accord de Florian.
+
+**Partis et mouvements (0.13.0)**, couche dynamique, même mécanisme (`gmw.moteur.garder_structure`) : hors création, la section est gardée et le changement va dans `propositions.md` (champ `partis.partis` ou `mouvements.mouvements`) si un parti est ajouté ou retiré, si `modePartis` change, si un mouvement est ajouté ou retiré, si un `soutien` bouge de plus de `inertie.glissementSoutienMax` points (5), ou si le `radicalisme` change de plus de `inertie.glissementRadicalismeMax` palier (1). Les groupes d'un parti, la plateforme, les pressions et les tendances bougent librement. En actualisation, `partis` fait partie des domaines à revoir avec `scene`.
 
 
 ## 10. Richesse des fiches (gmworlds 0.11.0)
@@ -154,4 +164,4 @@ Le profil décale la fourchette des groupes par `regles.richesse.ajustementGroup
 - Un parti a le niveau que donne la somme des poids de ses groupes, avec les mêmes seuils ; son poids n'est jamais saisi.
 - Les groupes infimes ne comptent pas dans le nombre de groupes attendu selon la taille de l'État (V16, `comptesDansLeNombreDeGroupes`).
 - **Approbation** (`scene.approbations`) : sept noms, du plus hostile au plus loyal, jamais de chiffre dans la fiche : radical, hostile, mécontent, neutre, satisfait, favorable, loyal.
-- **Mouvements** : seuils de création et de maintien du soutien (% de la population) par catégorie : idéologique 5 / 2,5, culturel et culturel majoritaire 20 / 10, religieux 10 / 5 (ordres de grandeur de Victoria 3), pan-national 10 / 5 (valeur du plugin) ; radicalisme en 4 niveaux ; nombre de mouvements attendu selon la taille (`richesse.paliers[].mouvementsMin` et `mouvementsMax`, décalés par `ajustementMouvements`). Contrôles à venir : V19 à V25 (gmworlds 0.13.0).
+- **Mouvements** : seuils de création et de maintien du soutien (% de la population) par catégorie : idéologique 5 / 2,5, culturel et culturel majoritaire 20 / 10, religieux 10 / 5 (ordres de grandeur de Victoria 3), pan-national 10 / 5 (valeur du plugin) ; radicalisme en 4 niveaux ; nombre de mouvements attendu selon la taille (`richesse.paliers[].mouvementsMin` et `mouvementsMax`, décalés par `ajustementMouvements`). Contrôles : V16 (nombre), V19 à V25 (gmworlds 0.13.0, §6). Tableaux `partis.csv` et `mouvements.csv` : un parti ou un mouvement par ligne ; le poids d'un parti est la somme des poids de ses groupes ; fichiers écrits seulement si une fiche a la section (V15 les contrôle alors).

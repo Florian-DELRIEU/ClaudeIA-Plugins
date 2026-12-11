@@ -1,0 +1,248 @@
+{
+  "version": "1.0",
+  "description": "Seuils et conventions chiffrées du plugin gmworlds (documentés dans references/regles.md). Ce sont des conventions du plugin, pas des faits de FMG. Un profil (ou une extension, ou moteur/extensions/) peut les remplacer par une clé « regles » de même forme : seules les clés données changent.",
+  "puissance": {
+    "composantes": [
+      "population",
+      "puissanceMilitaire",
+      "recettes",
+      "industrie"
+    ],
+    "base": 100,
+    "decimales": 1,
+    "categories": [
+      {
+        "nom": "Grande puissance",
+        "indiceMin": 40
+      },
+      {
+        "nom": "Puissance majeure",
+        "indiceMin": 30
+      },
+      {
+        "nom": "Puissance régionale",
+        "indiceMin": 15
+      },
+      {
+        "nom": "Puissance mineure",
+        "indiceMin": 0
+      }
+    ]
+  },
+  "parts": {
+    "unanime": 0.995,
+    "majoritaire": 0.5,
+    "minorite": 0.02
+  },
+  "scene": {
+    "totalPoids": 100,
+    "tolerance": 0.5,
+    "toleranceParInfime": 1,
+    "toleranceMax": 5,
+    "positionsPouvoir": [
+      "pouvoir"
+    ],
+    "description": "Le total des poids vise 100. Il est accepté entre 100 moins et 100 plus la tolérance : « tolerance » de base, plus « toleranceParInfime » par groupe infime, au plus « toleranceMax ». Hors de la plage : erreur (V05).",
+    "niveaux": {
+      "description": "Niveau d'influence d'un groupe (et d'un parti, selon la somme des poids de ses groupes) : le dernier niveau dont poidsMin est atteint. Les poids sont entiers, sauf pour un groupe infime (0,5). Seuils du plugin, pas de Victoria 3.",
+      "liste": [
+        {
+          "id": "dominant",
+          "nom": "Dominant",
+          "poidsMin": 40
+        },
+        {
+          "id": "puissant",
+          "nom": "Puissant",
+          "poidsMin": 20
+        },
+        {
+          "id": "influent",
+          "nom": "Influent",
+          "poidsMin": 5
+        },
+        {
+          "id": "marginal",
+          "nom": "Marginal",
+          "poidsMin": 1
+        },
+        {
+          "id": "infime",
+          "nom": "Infime",
+          "poidsMin": 0
+        }
+      ],
+      "majoritaireAuDessus": 50,
+      "comptesDansLeNombreDeGroupes": [
+        "dominant",
+        "puissant",
+        "influent",
+        "marginal"
+      ]
+    },
+    "approbations": {
+      "description": "Approbation d'un groupe : sept niveaux, du plus hostile au pouvoir au plus loyal, écrits par leur nom seulement, jamais en chiffres.",
+      "liste": [
+        {
+          "id": "radical",
+          "nom": "Radical",
+          "camp": "contre",
+          "sens": "prêt à agir hors des lois"
+        },
+        {
+          "id": "hostile",
+          "nom": "Hostile",
+          "camp": "contre"
+        },
+        {
+          "id": "mecontent",
+          "nom": "Mécontent",
+          "camp": "contre"
+        },
+        {
+          "id": "neutre",
+          "nom": "Neutre",
+          "camp": "neutre"
+        },
+        {
+          "id": "satisfait",
+          "nom": "Satisfait",
+          "camp": "pour"
+        },
+        {
+          "id": "favorable",
+          "nom": "Favorable",
+          "camp": "pour"
+        },
+        {
+          "id": "loyal",
+          "nom": "Loyal",
+          "camp": "pour",
+          "sens": "défend le régime"
+        }
+      ]
+    }
+  },
+  "tolerances": {
+    "fraction": 0.0051,
+    "indice": 0.051,
+    "montantAbsolu": 0.051,
+    "montantRelatif": 0.005
+  },
+  "inertie": {
+    "glissementPoidsMax": 5,
+    "glissementSoutienMax": 5,
+    "glissementRadicalismeMax": 1,
+    "description": "Actualisation : écart maximal de poids d'un groupe de la scène par génération ; au-delà, ou groupe ajouté ou retiré, le changement va dans propositions.md. Même principe pour partis et mouvements : un parti ajouté, retiré ou un changement de mode des partis, un mouvement ajouté ou retiré, un soutien qui bouge de plus de glissementSoutienMax points ou un radicalisme qui monte ou descend de plus de glissementRadicalismeMax palier vont dans propositions.md."
+  },
+  "richesse": {
+    "description": "Repères de richesse d'une fiche selon la taille de l'État (population totale de la carte) : nombre de groupes d'intérêt de la scène, nombre minimal d'atouts et de fragilités. Le palier retenu est le dernier dont populationMin est atteint. Un profil ajuste le nombre de groupes par « ajustementGroupes » (ex. +2 pour une époque aux sociétés très divisées). Hors repères : avertissement V15 ou V16, jamais une erreur. « mouvementsMin » et « mouvementsMax » : nombre de mouvements politiques attendu (avertissement, jamais une erreur) ; « ajustementMouvements » décale la fourchette.",
+    "paliers": [
+      {
+        "nom": "petit État",
+        "populationMin": 0,
+        "groupesMin": 5,
+        "groupesMax": 7,
+        "atoutsMin": 3,
+        "fragilitesMin": 3,
+        "mouvementsMin": 1,
+        "mouvementsMax": 2
+      },
+      {
+        "nom": "État moyen",
+        "populationMin": 300000,
+        "groupesMin": 6,
+        "groupesMax": 9,
+        "atoutsMin": 4,
+        "fragilitesMin": 4,
+        "mouvementsMin": 2,
+        "mouvementsMax": 3
+      },
+      {
+        "nom": "grand État",
+        "populationMin": 1000000,
+        "groupesMin": 8,
+        "groupesMax": 11,
+        "atoutsMin": 5,
+        "fragilitesMin": 5,
+        "mouvementsMin": 2,
+        "mouvementsMax": 4
+      },
+      {
+        "nom": "très grand État",
+        "populationMin": 2500000,
+        "groupesMin": 10,
+        "groupesMax": 14,
+        "atoutsMin": 6,
+        "fragilitesMin": 6,
+        "mouvementsMin": 3,
+        "mouvementsMax": 5
+      },
+      {
+        "nom": "État géant",
+        "populationMin": 5000000,
+        "groupesMin": 12,
+        "groupesMax": 16,
+        "atoutsMin": 7,
+        "fragilitesMin": 7,
+        "mouvementsMin": 3,
+        "mouvementsMax": 6
+      }
+    ],
+    "ajustementGroupes": 0,
+    "groupesIdeologiquesMin": 1,
+    "ajustementMouvements": 0
+  },
+  "partis": {
+    "description": "Partis : regroupements de groupes de scene. Le mode vient du régime du profil (regimes › partis). Le poids d'un parti est la somme des poids de ses groupes, jamais saisi ; son niveau suit les mêmes seuils que scene.niveaux.",
+    "modes": [
+      "interdits",
+      "unique",
+      "factions-tolerees",
+      "restreint",
+      "libre"
+    ],
+    "positionsPouvoir": [
+      "pouvoir"
+    ]
+  },
+  "mouvements": {
+    "description": "Mouvements politiques. Soutien en % de la population ; seuils de création (soutien minimal pour exister) et de maintien (en dessous, le mouvement se dissout) par catégorie, ordres de grandeur repris de Victoria 3 (idéologique 5/2,5, culturel 20/10, religieux 10/5) ; pan-national et culturel majoritaire : valeurs du plugin. Un profil ou une extension peut les remplacer.",
+    "seuils": {
+      "ideologique": {
+        "creation": 5,
+        "maintien": 2.5
+      },
+      "pan-national": {
+        "creation": 10,
+        "maintien": 5
+      },
+      "culturel": {
+        "creation": 20,
+        "maintien": 10
+      },
+      "culturel-majoritaire": {
+        "creation": 20,
+        "maintien": 10
+      },
+      "religieux": {
+        "creation": 10,
+        "maintien": 5
+      }
+    },
+    "radicalisme": [
+      "passif",
+      "agitateur",
+      "protestataire",
+      "emeutier"
+    ],
+    "effetsPression": [
+      "renforce",
+      "affaiblit",
+      "radicalise",
+      "divise",
+      "ralliement"
+    ],
+    "intensiteMax": 3
+  }
+}
