@@ -1,0 +1,349 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "moyen-age",
+  "type": "epoque",
+  "nom": "Moyen Âge",
+  "herite": "socle",
+  "inspiration": "Crusader Kings",
+  "description": "Dynasties, vassaux, Église et villes : rien n'est centralisé, tout se négocie par serments, mariages et morts.",
+  "technologie": {
+    "niveau": "féodal : chevalerie lourde, châteaux, moulins, navigation côtière",
+    "effets": [
+      "pouvoir dispersé entre vassaux",
+      "sièges plus décisifs que les batailles",
+      "famines et épidémies saisonnières"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "royaume, duché ou comté",
+    "souverain": "seigneur",
+    "province": "fief",
+    "regiment": "ost ou bannière",
+    "flotte": "flotte de nefs"
+  },
+  "regimes": [
+    {
+      "id": "monarchie-feodale",
+      "nom": "Monarchie féodale",
+      "legislatifs": [
+        "conseil-du-roi",
+        "etats-generaux"
+      ],
+      "loisTypiques": {
+        "succession": "primogeniture"
+      }
+    },
+    {
+      "id": "principaute",
+      "nom": "Principauté",
+      "legislatifs": [
+        "conseil-du-prince"
+      ]
+    },
+    {
+      "id": "republique-marchande",
+      "nom": "République marchande",
+      "legislatifs": [
+        "grand-conseil",
+        "doge-elu"
+      ],
+      "loisTypiques": {
+        "fiscalite": "taxes-commerce"
+      },
+      "conditions": {
+        "commerce": true,
+        "urbanisationMin": 0.2
+      }
+    },
+    {
+      "id": "theocratie",
+      "nom": "Théocratie",
+      "legislatifs": [
+        "chapitre",
+        "concile"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "chefferie-tribale",
+      "nom": "Chefferie tribale",
+      "legislatifs": [
+        "assemblee-des-hommes-libres"
+      ],
+      "loisTypiques": {
+        "justice": "justice-coutumiere"
+      },
+      "conditions": {
+        "urbanisationMax": 0.08
+      }
+    },
+    {
+      "id": "empire-electif",
+      "nom": "Empire électif",
+      "legislatifs": [
+        "diete",
+        "college-des-electeurs"
+      ],
+      "loisTypiques": {
+        "succession": "elective"
+      },
+      "conditions": {
+        "tailleMin": "grande"
+      }
+    },
+    {
+      "id": "ligue-de-villes",
+      "nom": "Ligue de villes",
+      "legislatifs": [
+        "diete-des-villes"
+      ],
+      "conditions": {
+        "urbanisationMin": 0.2
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "succession",
+      "libelle": "Succession",
+      "options": [
+        {
+          "id": "primogeniture",
+          "nom": "Primogéniture"
+        },
+        {
+          "id": "partage-entre-heritiers",
+          "nom": "Partage entre héritiers"
+        },
+        {
+          "id": "elective",
+          "nom": "Élective"
+        },
+        {
+          "id": "seniorat",
+          "nom": "Séniorat"
+        },
+        {
+          "id": "tanistrie",
+          "nom": "Tanistrie"
+        }
+      ]
+    },
+    {
+      "domaine": "vassalite",
+      "libelle": "Pouvoir des vassaux",
+      "options": [
+        {
+          "id": "vassaux-quasi-independants",
+          "nom": "Vassaux quasi indépendants"
+        },
+        {
+          "id": "vassaux-tenus-par-le-serment",
+          "nom": "Vassaux tenus par le serment"
+        },
+        {
+          "id": "couronne-centralisee",
+          "nom": "Couronne centralisée"
+        }
+      ]
+    },
+    {
+      "domaine": "servage",
+      "libelle": "Statut des paysans",
+      "options": [
+        {
+          "id": "servage",
+          "nom": "Servage"
+        },
+        {
+          "id": "corvees-et-redevances",
+          "nom": "Corvées et redevances"
+        },
+        {
+          "id": "paysans-libres",
+          "nom": "Paysans libres"
+        }
+      ]
+    },
+    {
+      "domaine": "chartes",
+      "libelle": "Libertés des villes",
+      "options": [
+        {
+          "id": "villes-soumises-au-seigneur",
+          "nom": "Villes soumises au seigneur"
+        },
+        {
+          "id": "chartes-de-franchise",
+          "nom": "Chartes de franchise"
+        },
+        {
+          "id": "communes-autonomes",
+          "nom": "Communes autonomes"
+        }
+      ]
+    },
+    {
+      "domaine": "investiture",
+      "libelle": "Investiture des clercs",
+      "options": [
+        {
+          "id": "par-le-souverain",
+          "nom": "Par le souverain"
+        },
+        {
+          "id": "par-l-eglise",
+          "nom": "Par l'Église"
+        },
+        {
+          "id": "partagee",
+          "nom": "Partagée"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "haute-noblesse",
+      "nom": "Haute noblesse",
+      "type": "milieu",
+      "veut": "autonomie de ses fiefs, place au conseil"
+    },
+    {
+      "id": "petite-noblesse-et-chevaliers",
+      "nom": "Petite noblesse et chevaliers",
+      "type": "milieu",
+      "veut": "terres, guerre, rang"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "dîmes, immunités, investiture"
+    },
+    {
+      "id": "ordres-monastiques",
+      "nom": "Ordres monastiques",
+      "type": "milieu",
+      "veut": "terres et dons, savoir"
+    },
+    {
+      "id": "bourgeoisie-des-villes",
+      "nom": "Bourgeoisie des villes",
+      "type": "milieu",
+      "veut": "chartes, foires, routes sûres",
+      "conditions": {
+        "urbanisationMin": 0.1
+      }
+    },
+    {
+      "id": "guildes",
+      "nom": "Guildes",
+      "type": "milieu",
+      "veut": "monopoles de métier",
+      "conditions": {
+        "urbanisationMin": 0.1
+      }
+    },
+    {
+      "id": "paysannerie",
+      "nom": "Paysannerie",
+      "type": "milieu",
+      "veut": "moins de corvées, moins de dîmes"
+    },
+    {
+      "id": "parti-de-la-reforme-religieuse",
+      "nom": "Parti de la réforme religieuse",
+      "porteurs": "clercs, prêcheurs, villes",
+      "type": "ideologique",
+      "veut": "purifier l'Église"
+    },
+    {
+      "id": "partisans-d-un-pretendant",
+      "nom": "Partisans d'un prétendant",
+      "porteurs": "nobles déçus",
+      "type": "ideologique",
+      "veut": "mettre un autre sang sur le trône"
+    }
+  ],
+  "strates": [
+    {
+      "id": "haute-noblesse",
+      "nom": "Haute noblesse"
+    },
+    {
+      "id": "petite-noblesse",
+      "nom": "Petite noblesse"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé"
+    },
+    {
+      "id": "bourgeois",
+      "nom": "Bourgeois"
+    },
+    {
+      "id": "artisans",
+      "nom": "Artisans"
+    },
+    {
+      "id": "paysans-libres",
+      "nom": "Paysans libres"
+    },
+    {
+      "id": "serfs",
+      "nom": "Serfs"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "elevage-et-laine",
+      "nom": "Élevage et laine"
+    },
+    {
+      "id": "artisanat",
+      "nom": "Artisanat"
+    },
+    {
+      "id": "foires-et-commerce",
+      "nom": "Foires et commerce"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    },
+    {
+      "id": "peche",
+      "nom": "Pêche"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "ost-feodal",
+      "nom": "Ost féodal"
+    },
+    {
+      "id": "milices-urbaines",
+      "nom": "Milices urbaines"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    },
+    {
+      "id": "ordres-militaires",
+      "nom": "Ordres militaires"
+    },
+    {
+      "id": "levee-paysanne",
+      "nom": "Levée paysanne"
+    }
+  ]
+}

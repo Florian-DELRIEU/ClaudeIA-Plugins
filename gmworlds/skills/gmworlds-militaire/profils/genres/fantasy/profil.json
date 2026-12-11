@@ -1,0 +1,228 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "fantasy",
+  "type": "genre",
+  "nom": "Fantasy",
+  "herite": null,
+  "description": "Ajouts empilables sur une époque : magie, peuples non humains, dieux qui répondent, ordres. S'empile après l'époque (ex. ere-industrielle genres/fantasy).",
+  "technologie": {
+    "effets": [
+      "la magie complète ou remplace certaines techniques (soins, communication, guerre)",
+      "créatures et peuples non humains à prendre en compte dans la population"
+    ]
+  },
+  "vocabulaire": {
+    "mage": "mage",
+    "temple": "temple"
+  },
+  "regimes": [
+    {
+      "id": "magocratie",
+      "nom": "Magocratie",
+      "legislatifs": [
+        "conseil-des-mages"
+      ],
+      "loisTypiques": {
+        "magie": "magie-privilege-des-mages"
+      },
+      "conditions": {
+        "magieMin": "forte"
+      }
+    },
+    {
+      "id": "theocratie-divine",
+      "nom": "Théocratie divine",
+      "legislatifs": [
+        "oracle",
+        "clerge-elu-par-le-dieu"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      },
+      "conditions": {
+        "dieuxActifs": true
+      }
+    },
+    {
+      "id": "royaume-des-peuples-anciens",
+      "nom": "Royaume des peuples anciens",
+      "legislatifs": [
+        "conseil-des-anciens"
+      ],
+      "conditions": {
+        "cultureNonHumaine": true
+      }
+    },
+    {
+      "id": "domaine-d-un-etre-immortel",
+      "nom": "Domaine d'un être immortel",
+      "legislatifs": [
+        "cour-du-maitre"
+      ]
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "magie",
+      "libelle": "Magie",
+      "options": [
+        {
+          "id": "magie-interdite",
+          "nom": "Magie interdite"
+        },
+        {
+          "id": "magie-encadree-par-licence",
+          "nom": "Magie encadrée par licence"
+        },
+        {
+          "id": "magie-libre",
+          "nom": "Magie libre"
+        },
+        {
+          "id": "magie-privilege-des-mages",
+          "nom": "Magie privilège des mages"
+        }
+      ]
+    },
+    {
+      "domaine": "peuples",
+      "libelle": "Statut des peuples non humains",
+      "options": [
+        {
+          "id": "egaux-en-droit",
+          "nom": "Égaux en droit"
+        },
+        {
+          "id": "toleres",
+          "nom": "Tolérés"
+        },
+        {
+          "id": "sujets-de-seconde-classe",
+          "nom": "Sujets de seconde classe"
+        },
+        {
+          "id": "exclus-ou-pourchasses",
+          "nom": "Exclus ou pourchassés"
+        }
+      ]
+    },
+    {
+      "domaine": "necromancie",
+      "libelle": "Arts interdits",
+      "options": [
+        {
+          "id": "peine-de-mort",
+          "nom": "Peine de mort"
+        },
+        {
+          "id": "toleres-en-secret",
+          "nom": "Tolérés en secret"
+        },
+        {
+          "id": "licites",
+          "nom": "Licites"
+        }
+      ]
+    },
+    {
+      "domaine": "citoyennete",
+      "libelle": "Statut des cultures",
+      "options": [
+        {
+          "id": "pacte-entre-les-peuples",
+          "nom": "Pacte entre les peuples"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "college-des-mages",
+      "nom": "Collège des mages",
+      "type": "milieu",
+      "veut": "monopole de la magie, crédits de recherche"
+    },
+    {
+      "id": "ordres-de-chevalerie",
+      "nom": "Ordres de chevalerie",
+      "type": "milieu",
+      "veut": "honneur, croisades, terres"
+    },
+    {
+      "id": "clerge-d-un-dieu-actif",
+      "nom": "Clergé d'un dieu actif",
+      "type": "milieu",
+      "veut": "obéissance aux signes divins"
+    },
+    {
+      "id": "peuples-anciens",
+      "nom": "Peuples anciens",
+      "type": "milieu",
+      "veut": "respect des pactes, terres sacrées",
+      "conditions": {
+        "cultureNonHumaine": true
+      }
+    },
+    {
+      "id": "guildes-d-aventuriers",
+      "nom": "Guildes d'aventuriers",
+      "type": "milieu",
+      "veut": "primes, libre passage"
+    },
+    {
+      "id": "chasseurs-de-sorcieres",
+      "nom": "Chasseurs de sorcières",
+      "type": "ideologique",
+      "veut": "éradiquer la magie dangereuse"
+    },
+    {
+      "id": "cultes-interdits",
+      "nom": "Cultes interdits",
+      "porteurs": "fidèles cachés",
+      "type": "ideologique",
+      "veut": "servir une puissance proscrite"
+    }
+  ],
+  "strates": [
+    {
+      "id": "mages",
+      "nom": "Mages"
+    },
+    {
+      "id": "peuples-non-humains",
+      "nom": "Peuples non humains"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "artisanat-enchante",
+      "nom": "Artisanat enchanté"
+    },
+    {
+      "id": "alchimie",
+      "nom": "Alchimie"
+    },
+    {
+      "id": "composants-magiques",
+      "nom": "Composants magiques"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "mages-de-bataille",
+      "nom": "Mages de bataille"
+    },
+    {
+      "id": "ordres-militaires",
+      "nom": "Ordres militaires"
+    },
+    {
+      "id": "creatures-et-montures",
+      "nom": "Créatures et montures"
+    },
+    {
+      "id": "pactes-avec-des-peuples-allies",
+      "nom": "Pactes avec des peuples alliés"
+    }
+  ]
+}

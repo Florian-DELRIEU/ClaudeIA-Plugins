@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Faits extraits de la carte (moteur/faits.json), écrits par gmw_faits.py, jamais à la main",
+  "x-gmworlds": {
+    "type": "faits",
+    "version": "1.0"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "genere",
+    "carte",
+    "economieCalculee",
+    "etats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-faits/1\\.\\d+$"
+    },
+    "plugin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genere": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "x-forme": "AAAA-MM-JJTHH:MM:SS"
+    },
+    "carte": {
+      "type": "object",
+      "required": [
+        "fichier",
+        "versionFMG",
+        "empreinte"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fichier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionFMG": {
+          "type": "string",
+          "minLength": 1
+        },
+        "annee": {
+          "type": "integer"
+        },
+        "ere": {
+          "type": "string"
+        },
+        "empreinte": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "x-forme": "sha256:<64 caractères hexadécimaux>"
+        }
+      }
+    },
+    "economieCalculee": {
+      "type": "boolean"
+    },
+    "regles": {
+      "type": "object"
+    },
+    "guerres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b"
+        ],
+        "properties": {
+          "a": {
+            "type": "integer"
+          },
+          "b": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "avertissements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "etats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/etat"
+      }
+    }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": [
+        "id",
+        "nom",
+        "part",
+        "classe"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nom": {
+          "type": "string"
+        },
+        "part": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cellules": {
+          "type": "integer"
+        },
+        "classe": {
+          "type": "string",
+          "enum": [
+            "unanime",
+            "dominante",
+            "relative",
+            "minorite",
+            "trace"
+          ]
+        }
+      }
+    },
+    "etat": {
+      "type": "object",
+      "required": [
+        "id",
+        "nom",
+        "population",
+        "forces",
+        "puissance",
+        "diplomatie",
+        "statut"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population": {
+          "type": "object",
+          "required": [
+            "totale"
+          ],
+          "properties": {
+            "totale": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "urbaine": {
+              "type": "integer"
+            },
+            "rurale": {
+              "type": "integer"
+            }
+          }
+        },
+        "villes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cultures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "religions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "statut": {
+          "type": "string",
+          "enum": [
+            "en-guerre",
+            "en-paix"
+          ]
+        },
+        "guerres": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "forces": {
+          "type": "object",
+          "required": [
+            "effectif",
+            "regiments",
+            "rang"
+          ],
+          "properties": {
+            "effectif": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "partPopulation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "partDepenses": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "regiments": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "formationsNavales": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rang": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "finances": {
+          "type": "object",
+          "properties": {
+            "recettes": {
+              "type": "number"
+            },
+            "solde": {
+              "type": "number"
+            },
+            "rangRecettes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rangSolde": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "corruptionPct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "taxeVentes": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "capitation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "depenses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "poste",
+                  "montant",
+                  "part"
+                ],
+                "properties": {
+                  "poste": {
+                    "type": "string"
+                  },
+                  "montant": {
+                    "type": "number"
+                  },
+                  "part": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "puissance": {
+          "type": "object",
+          "required": [
+            "indice",
+            "rang",
+            "sur",
+            "categorie"
+          ],
+          "properties": {
+            "indice": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rang": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sur": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "categorie": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "diplomatie": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "etat",
+              "statutFMG"
+            ],
+            "properties": {
+              "etat": {
+                "type": "integer"
+              },
+              "statutFMG": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

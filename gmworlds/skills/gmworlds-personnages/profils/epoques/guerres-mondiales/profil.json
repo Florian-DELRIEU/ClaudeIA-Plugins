@@ -1,0 +1,339 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "guerres-mondiales",
+  "type": "epoque",
+  "nom": "Guerres mondiales",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron",
+  "description": "Idéologies devenues États, économies de guerre, fronts et occupations : l'industrie fait la guerre et la guerre fait l'industrie.",
+  "technologie": {
+    "niveau": "moteur, char, avion, radio, chimie industrielle",
+    "effets": [
+      "guerre totale : toute l'économie mobilisable",
+      "bombardement de l'arrière",
+      "propagande de masse"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "État",
+    "souverain": "chef de l'État",
+    "province": "région",
+    "regiment": "division",
+    "flotte": "flotte"
+  },
+  "regimes": [
+    {
+      "id": "democratie-liberale",
+      "nom": "Démocratie libérale",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "monarchie-constitutionnelle",
+      "nom": "Monarchie constitutionnelle",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "regime-fasciste",
+      "nom": "Régime fasciste",
+      "legislatifs": [
+        "parti-unique"
+      ],
+      "loisTypiques": {
+        "suffrage": "aucun",
+        "presse": "propagande-d-etat"
+      }
+    },
+    {
+      "id": "etat-communiste",
+      "nom": "État communiste",
+      "legislatifs": [
+        "parti-unique",
+        "soviets"
+      ],
+      "loisTypiques": {
+        "economie": "economie-planifiee"
+      }
+    },
+    {
+      "id": "dictature-militaire",
+      "nom": "Dictature militaire",
+      "legislatifs": [
+        "junte"
+      ]
+    },
+    {
+      "id": "monarchie-autoritaire",
+      "nom": "Monarchie autoritaire",
+      "legislatifs": [
+        "conseil-de-la-couronne"
+      ]
+    },
+    {
+      "id": "gouvernement-d-occupation",
+      "nom": "Gouvernement d'occupation",
+      "legislatifs": [
+        "administration-militaire"
+      ],
+      "conditions": {
+        "occupe": true
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "masculin",
+          "nom": "Masculin"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "mobilisation",
+      "libelle": "Mobilisation",
+      "options": [
+        {
+          "id": "volontaires",
+          "nom": "Volontaires"
+        },
+        {
+          "id": "conscription-limitee",
+          "nom": "Conscription limitée"
+        },
+        {
+          "id": "service-etendu",
+          "nom": "Service étendu"
+        },
+        {
+          "id": "mobilisation-totale",
+          "nom": "Mobilisation totale"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-civile",
+          "nom": "Économie civile"
+        },
+        {
+          "id": "economie-de-guerre-partielle",
+          "nom": "Économie de guerre partielle"
+        },
+        {
+          "id": "economie-de-guerre-totale",
+          "nom": "Économie de guerre totale"
+        },
+        {
+          "id": "economie-planifiee",
+          "nom": "Économie planifiée"
+        }
+      ]
+    },
+    {
+      "domaine": "presse",
+      "libelle": "Presse",
+      "options": [
+        {
+          "id": "liberte-de-la-presse",
+          "nom": "Liberté de la presse"
+        },
+        {
+          "id": "censure-de-guerre",
+          "nom": "Censure de guerre"
+        },
+        {
+          "id": "propagande-d-etat",
+          "nom": "Propagande d'État"
+        }
+      ]
+    },
+    {
+      "domaine": "police",
+      "libelle": "Police politique",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "surveillance",
+          "nom": "Surveillance"
+        },
+        {
+          "id": "terreur",
+          "nom": "Terreur"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "industriels-de-l-armement",
+      "nom": "Industriels de l'armement",
+      "type": "milieu",
+      "veut": "commandes d'État, réarmement"
+    },
+    {
+      "id": "etat-major",
+      "nom": "État-major",
+      "type": "milieu",
+      "veut": "budget, autonomie, doctrine"
+    },
+    {
+      "id": "syndicats",
+      "nom": "Syndicats",
+      "type": "milieu",
+      "veut": "salaires, conditions de travail"
+    },
+    {
+      "id": "paysannerie",
+      "nom": "Paysannerie",
+      "type": "milieu",
+      "veut": "prix agricoles, moins de réquisitions"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes",
+      "type": "milieu",
+      "veut": "ordre, épargne, stabilité"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "place de la religion"
+    },
+    {
+      "id": "parti-unique",
+      "nom": "Parti unique",
+      "type": "milieu",
+      "veut": "monopole du pouvoir",
+      "conditions": {
+        "regime": [
+          "regime-fasciste",
+          "etat-communiste"
+        ]
+      }
+    },
+    {
+      "id": "fascistes",
+      "nom": "Fascistes",
+      "type": "ideologique",
+      "veut": "État total, nation, guerre"
+    },
+    {
+      "id": "communistes",
+      "nom": "Communistes",
+      "type": "ideologique",
+      "veut": "révolution, propriété collective"
+    },
+    {
+      "id": "democrates",
+      "nom": "Démocrates",
+      "type": "ideologique",
+      "veut": "élections, libertés"
+    },
+    {
+      "id": "resistance",
+      "nom": "Résistance",
+      "type": "ideologique",
+      "veut": "chasser l'occupant",
+      "conditions": {
+        "occupe": true
+      }
+    }
+  ],
+  "strates": [
+    {
+      "id": "elites",
+      "nom": "Élites"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes"
+    },
+    {
+      "id": "ouvriers",
+      "nom": "Ouvriers"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    },
+    {
+      "id": "fonctionnaires",
+      "nom": "Fonctionnaires"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "industrie-lourde",
+      "nom": "Industrie lourde"
+    },
+    {
+      "id": "armement",
+      "nom": "Armement"
+    },
+    {
+      "id": "mines-et-petrole",
+      "nom": "Mines et pétrole"
+    },
+    {
+      "id": "chimie",
+      "nom": "Chimie"
+    },
+    {
+      "id": "transports",
+      "nom": "Transports"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "mobilisation-generale",
+      "nom": "Mobilisation générale"
+    },
+    {
+      "id": "volontaires",
+      "nom": "Volontaires"
+    },
+    {
+      "id": "milices-du-parti",
+      "nom": "Milices du parti"
+    }
+  ]
+}

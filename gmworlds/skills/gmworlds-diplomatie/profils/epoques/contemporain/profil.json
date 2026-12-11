@@ -1,0 +1,314 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "contemporain",
+  "type": "epoque",
+  "nom": "Contemporain",
+  "herite": "socle",
+  "inspiration": "Hearts of Iron moderne (ex. Millennium Dawn)",
+  "description": "États, marchés, réseaux, milices et opinions instantanées : sanctions et soutiens indirects précèdent ou remplacent les armées.",
+  "technologie": {
+    "niveau": "informatique, réseaux, satellites, armes guidées, nucléaire",
+    "effets": [
+      "information instantanée",
+      "guerre hybride et cyber",
+      "dissuasion nucléaire possible"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "État",
+    "souverain": "chef de l'État",
+    "province": "région",
+    "regiment": "brigade",
+    "flotte": "marine"
+  },
+  "regimes": [
+    {
+      "id": "democratie-parlementaire",
+      "nom": "Démocratie parlementaire",
+      "legislatifs": [
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "democratie-presidentielle",
+      "nom": "Démocratie présidentielle",
+      "legislatifs": [
+        "congres-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "regime-hybride",
+      "nom": "Régime hybride",
+      "legislatifs": [
+        "parlement-controle"
+      ]
+    },
+    {
+      "id": "autocratie",
+      "nom": "Autocratie",
+      "legislatifs": [
+        "parlement-croupion"
+      ]
+    },
+    {
+      "id": "republique-islamique-ou-theocratie",
+      "nom": "République islamique ou théocratie",
+      "legislatifs": [
+        "conseil-religieux",
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "junte-militaire",
+      "nom": "Junte militaire",
+      "legislatifs": [
+        "junte"
+      ]
+    },
+    {
+      "id": "etat-failli",
+      "nom": "État failli",
+      "legislatifs": [],
+      "conditions": {
+        "stabiliteMax": "faible"
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "elections-controlees",
+          "nom": "Élections contrôlées"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "medias",
+      "libelle": "Médias",
+      "options": [
+        {
+          "id": "medias-d-etat",
+          "nom": "Médias d'État"
+        },
+        {
+          "id": "medias-sous-pression",
+          "nom": "Médias sous pression"
+        },
+        {
+          "id": "medias-libres",
+          "nom": "Médias libres"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-dirigee",
+          "nom": "Économie dirigée"
+        },
+        {
+          "id": "capitalisme-d-etat",
+          "nom": "Capitalisme d'État"
+        },
+        {
+          "id": "economie-de-marche",
+          "nom": "Économie de marché"
+        }
+      ]
+    },
+    {
+      "domaine": "protection-sociale",
+      "libelle": "Protection sociale",
+      "options": [
+        {
+          "id": "aucune",
+          "nom": "Aucune"
+        },
+        {
+          "id": "minimale",
+          "nom": "Minimale"
+        },
+        {
+          "id": "etat-providence",
+          "nom": "État-providence"
+        }
+      ]
+    },
+    {
+      "domaine": "surveillance",
+      "libelle": "Surveillance",
+      "options": [
+        {
+          "id": "encadree-par-la-loi",
+          "nom": "Encadrée par la loi"
+        },
+        {
+          "id": "etendue",
+          "nom": "Étendue"
+        },
+        {
+          "id": "generalisee",
+          "nom": "Généralisée"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "grandes-entreprises",
+      "nom": "Grandes entreprises",
+      "type": "milieu",
+      "veut": "marchés ouverts, impôts bas"
+    },
+    {
+      "id": "oligarques",
+      "nom": "Oligarques",
+      "type": "milieu",
+      "veut": "rentes, protection du pouvoir"
+    },
+    {
+      "id": "armee-et-services",
+      "nom": "Armée et services",
+      "type": "milieu",
+      "veut": "budget, influence"
+    },
+    {
+      "id": "syndicats",
+      "nom": "Syndicats",
+      "type": "milieu",
+      "veut": "salaires, protection sociale"
+    },
+    {
+      "id": "haute-fonction-publique",
+      "nom": "Haute fonction publique",
+      "type": "milieu",
+      "veut": "stabilité, prérogatives"
+    },
+    {
+      "id": "autorites-religieuses",
+      "nom": "Autorités religieuses",
+      "type": "milieu",
+      "veut": "morale, place de la religion"
+    },
+    {
+      "id": "societe-civile-et-ong",
+      "nom": "Société civile et ONG",
+      "type": "milieu",
+      "veut": "droits, transparence"
+    },
+    {
+      "id": "mouvement-ecologiste",
+      "nom": "Mouvement écologiste",
+      "type": "ideologique",
+      "veut": "transition, protection de la nature"
+    },
+    {
+      "id": "populistes",
+      "nom": "Populistes",
+      "type": "ideologique",
+      "veut": "contre les élites"
+    },
+    {
+      "id": "separatistes",
+      "nom": "Séparatistes",
+      "type": "ideologique",
+      "veut": "indépendance d'une région"
+    }
+  ],
+  "strates": [
+    {
+      "id": "elites",
+      "nom": "Élites"
+    },
+    {
+      "id": "classes-moyennes",
+      "nom": "Classes moyennes"
+    },
+    {
+      "id": "classes-populaires",
+      "nom": "Classes populaires"
+    },
+    {
+      "id": "paysans",
+      "nom": "Paysans"
+    },
+    {
+      "id": "exclus-et-precaires",
+      "nom": "Exclus et précaires"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "industrie",
+      "nom": "Industrie"
+    },
+    {
+      "id": "energie",
+      "nom": "Énergie"
+    },
+    {
+      "id": "services",
+      "nom": "Services"
+    },
+    {
+      "id": "finance",
+      "nom": "Finance"
+    },
+    {
+      "id": "technologies",
+      "nom": "Technologies"
+    },
+    {
+      "id": "tourisme",
+      "nom": "Tourisme"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armee-professionnelle",
+      "nom": "Armée professionnelle"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "reservistes",
+      "nom": "Réservistes"
+    },
+    {
+      "id": "societes-militaires-privees",
+      "nom": "Sociétés militaires privées"
+    },
+    {
+      "id": "milices",
+      "nom": "Milices"
+    }
+  ]
+}

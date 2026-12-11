@@ -1,0 +1,48 @@
+---
+name: gmworlds-economie
+description: "Décide l'économie d'un État d'une carte Azgaar's Fantasy Map Generator (FMG) pour le moteur gmworlds, sans modifier la carte : orientation économique, secteurs clés (agriculture, mines, commerce maritime, banque…) avec tendance, atout durable, et la section finances (recettes, solde, rangs, corruption, taxes, dépenses triées) remplie avec les chiffres de la carte. Écrit les sections economie et finances de moteur/etats/<id>-<slug>.json. Déclencher pour « de quoi vit tel État ? », « secteurs clés », « orientation économique », « atout durable », « finances de la fiche », domaine économie de gmworlds. Expliquer ou modifier l'économie FMG de la carte (taxes, budget, embargos, prix des biens) → azgaars-economie ; tirer un événement économique → jdr:gm-worlds."
+---
+
+# gmworlds — économie et finances d'un État
+
+Domaine `economie` (ordre 20) : sections `economie` (Structure, jugement) et `finances` (Conjoncture, carte + règle). Dépend des faits et de `politique.lois`.
+
+Outils : `scripts/` (Python ≥ 3.10), lancés depuis le dossier du skill ; `python` sous Windows. Lire d'abord `references/jugement.md`.
+
+## Faits utiles
+
+`biomes`, `ports`, `typeFMG`, urbanisation, `industrie`, `villes`, `finances` (recettes, rang, solde, corruption, taxe sur les ventes, capitation, droit de marché, dépenses, commerce et embargos), `guerres`, et les lois déjà écrites (fiscalité, commerce, travail, colonies).
+
+## Méthode
+
+1. **Finances** : ne rien décider. `--squelette` donne tous les chiffres ; passer `"finances": {}` (le script les remplit, triés). `dette` seulement si un **lore** de Florian l'établit (`{"texte": …, "source": "lore"}`) : jamais déduite du solde (le « trésor » de FMG est un solde du jour, pas une réserve). Économie non calculée dans la carte : la section reste sans chiffres (renvoyer à FMG, Tools → Regenerate → Economy).
+2. **Secteurs clés** : 2 à 4 secteurs de `profil.secteurs`, chacun justifié par un fait :
+   - biomes forestiers ou tropicaux → agriculture ou cultures de rente, bois ;
+   - ports nombreux ou `typeFMG` Naval → commerce maritime ;
+   - `industrie` ≥ 0,5 et urbanisation ≥ 15 % → textile ou industrie lourde ;
+   - recettes au premier rang et villes nombreuses → banque ;
+   - relief, biomes froids ou arides → mines.
+   `note` : une phrase concrète (où, quoi, pour qui) ; `tendance` selon la conjoncture (guerre et embargos → commerce `↓` ; armement → industrie `↑`).
+3. **Orientation** : une phrase qui dit le modèle (agrarienne et exportatrice, marchande et maritime, industrielle protégée…), cohérente avec les lois de commerce et de fiscalité.
+4. **Atout durable** : ce qui reste un avantage même en crise (un port en eau profonde, des terres riches, le crédit de ses banquiers…), tiré d'un fait de la carte.
+5. Pour les fragilités (solde négatif, corruption élevée, armée qui absorbe le budget) : les noter dans `note` d'un secteur ou laisser la synthèse les reprendre ; ne pas inventer de chiffre.
+
+## Sortie (domaine `economie`)
+
+```json
+{
+  "economie": {
+    "orientation": "…",
+    "secteurs": [{"id": "agriculture", "nom": "Agriculture", "note": "…", "tendance": "→"}],
+    "atoutDurable": "…"
+  },
+  "finances": {}
+}
+```
+
+```
+python3 scripts/gmw_section.py "<moteur>" <ETAT> economie --squelette
+python3 scripts/gmw_section.py "<moteur>" <ETAT> economie --entree decision.json
+```
+
+Contrôles : chiffres = carte (V03), chiffre absent reste absent (V04), dépenses triées (V07), secteurs connus du profil (V11). Erreur = rien n'est écrit.

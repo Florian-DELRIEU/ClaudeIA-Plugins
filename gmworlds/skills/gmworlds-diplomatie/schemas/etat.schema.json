@@ -1,0 +1,1056 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
+  "x-gmworlds": {
+    "type": "etat",
+    "version": "1.0"
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "nom",
+    "generation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "pattern": "^gmworlds-etat/1\\.\\d+$"
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "numéro FMG de l'État ; l'État 0 (terres neutres) n'a pas de fiche"
+    },
+    "nom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "identite": {
+      "type": "object",
+      "description": "Structure — nom, forme FMG, capitale, population, villes, culture et religion dominantes",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nomComplet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "forme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capitale": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "population": {
+          "type": "object",
+          "required": [
+            "totale"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "totale": {
+              "type": "number"
+            },
+            "urbaine": {
+              "type": "number"
+            },
+            "rurale": {
+              "type": "number"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          },
+          "description": "en habitants, valeurs de la carte"
+        },
+        "villes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cultureDominante": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "fraction de 0 à 1"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "religionDominante": {
+          "type": "object",
+          "required": [
+            "nom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "fraction de 0 à 1"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "politique": {
+      "type": "object",
+      "description": "Structure — régime, souverain, gouvernement de fait, pouvoir législatif, lois",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "regime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regimeId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "id du régime dans le profil résolu"
+        },
+        "souverain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gouvernement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legislatif": {
+          "type": "object",
+          "required": [
+            "organe"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "organe": {
+              "type": "string",
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "designation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "lois": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "domaine",
+              "regime"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "domaine": {
+                "type": "string",
+                "minLength": 1
+              },
+              "option": {
+                "type": "string",
+                "minLength": 1,
+                "description": "id de l'option dans le profil"
+              },
+              "regime": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consequence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "description": "Dynamique — groupes d'intérêt",
+      "required": [
+        "meta",
+        "groupes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "groupes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "type",
+              "orientation",
+              "poids",
+              "tendance",
+              "position"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "milieu",
+                  "ideologique"
+                ]
+              },
+              "porteurs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "orientation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "poids": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "position": {
+                "type": "string",
+                "enum": [
+                  "pouvoir",
+                  "opposition",
+                  "reprimee",
+                  "toleree"
+                ]
+              },
+              "libellePosition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "societe": {
+      "type": "object",
+      "description": "Structure — synthèse, strates, cultures et religions",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "synthese": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "cultures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "statut"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "statut": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "religions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom",
+              "statut"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "statut": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "economie": {
+      "type": "object",
+      "description": "Structure — orientation, secteurs clés, atout durable",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "orientation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secteurs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tendance": {
+                "$ref": "#/$defs/tendance"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "atoutDurable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "finances": {
+      "type": "object",
+      "description": "Conjoncture — chiffres de la carte ; un chiffre absent reste absent",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "recettes": {
+          "type": "number"
+        },
+        "rangRecettes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "solde": {
+          "type": "number"
+        },
+        "rangSolde": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "corruptionPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detourne": {
+          "type": "number"
+        },
+        "taxeVentes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "capitation": {
+          "type": "number"
+        },
+        "depenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "poste",
+              "montant"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "poste": {
+                "type": "string",
+                "minLength": 1
+              },
+              "montant": {
+                "type": "number"
+              },
+              "part": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction de 0 à 1"
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "dette": {
+          "type": "object",
+          "required": [
+            "texte",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "texte": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "culture": {
+      "type": "object",
+      "description": "Structure — arts, sciences, traditions, rayonnement",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "arts": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sciences": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rayonnement": {
+          "type": "object",
+          "required": [
+            "niveau"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "niveau": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tendance": {
+              "$ref": "#/$defs/tendance"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "militaire": {
+      "type": "object",
+      "description": "Structure — régime de recrutement permanent, doctrine",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "recrutement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recrutementId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doctrine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "forces": {
+      "type": "object",
+      "description": "Conjoncture — chiffres de la carte",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "effectif": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partPopulation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "rang": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "regiments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formationsNavales": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partDepenses": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "fraction de 0 à 1"
+        },
+        "emploi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "diplomatie": {
+      "type": "object",
+      "description": "Conjoncture — par État : statut FMG, relation, attitude, mesure commerciale",
+      "required": [
+        "meta",
+        "relations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "etat",
+              "statutFMG"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "etat": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statutFMG": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attitude": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mesureCommerciale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "personnages": {
+      "type": "object",
+      "description": "Structure — fiches de banque/personnages.md liées à l'État",
+      "required": [
+        "meta",
+        "fiches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "fiches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "nom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "synthese": {
+      "type": "object",
+      "description": "Conjoncture — puissance, atouts, fragilités, climat, statut",
+      "required": [
+        "meta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "puissance": {
+          "type": "object",
+          "required": [
+            "categorie",
+            "rang",
+            "sur"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "categorie": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rang": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sur": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "indice": {
+              "type": "number"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "atouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fragilites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "climat": {
+          "type": "object",
+          "required": [
+            "humeur"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "humeur": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cause": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tendance": {
+              "$ref": "#/$defs/tendance"
+            },
+            "autres": {
+              "type": "object",
+              "description": "champs libres d'une extension (D17)"
+            }
+          }
+        },
+        "statut": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "evenements": {
+      "type": "object",
+      "description": "Événements — en cours, liens vers les fichiers d'événements d'Azgaars",
+      "required": [
+        "meta",
+        "liste"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/meta"
+        },
+        "liste": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "titre",
+              "resume"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "titre": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lien": {
+                "type": "string",
+                "pattern": "^evenements/[^/\\\\]+\\.md$",
+                "x-forme": "evenements/<nom>.md, chemin relatif"
+              },
+              "resume": {
+                "type": "string",
+                "minLength": 1
+              },
+              "autres": {
+                "type": "object",
+                "description": "champs libres d'une extension (D17)"
+              }
+            }
+          }
+        },
+        "autres": {
+          "type": "object",
+          "description": "champs libres d'une extension (D17)"
+        }
+      }
+    },
+    "autres": {
+      "type": "object",
+      "description": "champs libres d'une extension (D17)"
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "description": "provenance de la section",
+      "required": [
+        "source",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ],
+          "x-message": "meta.source doit être une de ces valeurs, ou une liste de ces valeurs : carte, regle, jugement, lore, banque, correction."
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "carte",
+        "regle",
+        "jugement",
+        "lore",
+        "banque",
+        "correction"
+      ]
+    },
+    "tendance": {
+      "type": "string",
+      "enum": [
+        "↑++",
+        "↑+",
+        "↑",
+        "↑−",
+        "→",
+        "↓−",
+        "↓",
+        "↓+",
+        "↓++"
+      ],
+      "x-indice": "Les signes moins sont le caractère « − » (U+2212), pas le tiret « - »."
+    }
+  }
+}

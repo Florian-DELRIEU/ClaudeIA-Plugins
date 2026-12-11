@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.5.0 — 11/12/2026
+- 8 skills de domaine : `gmworlds-politique` (identité, régime, lois, puis scène politique), `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages` (fiches au format jdr:gm-caractere dans `banque/personnages.md`), `-synthese` ; descriptions < 1 024 caractères avec renvois vers Azgaars et jdr.
+- Méthode de jugement commune : `references/jugement.md` (entrées, mode création, méthode en cinq temps, lecture des indices de la carte, cohérence, frontières).
+- Écriture validée d'une section : `gmw/sections.py` (chiffres de la carte, provenance) et `scripts/gmw_section.py` (`--squelette`, `--entree`, `--essai`) : carte puis corrections, schéma, vérificateur ; erreur = fiche précédente gardée.
+- Essai : Mshiris, Ferevilia et Kuilaumia générés en mode création sur Aganland, vérificateur sans erreur.
+
 ## 0.4.0 — 11/12/2026
 - Faits de la carte : `gmw/faits.py`, `scripts/gmw_faits.py` → `moteur/faits.json` (schéma `faits`) : rangs, indice et catégorie de puissance, parts de cultures et religions, forces, finances, diplomatie, commerce ; contrôle de chaque champ lu.
 - Règles en données : `regles.json` (seuils déduits des 23 notes d'Aganland), `gmw/regles.py`, `references/regles.md`.

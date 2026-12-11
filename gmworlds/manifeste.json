@@ -10,5 +10,94 @@
     "domaines.json": "domaines.json",
     "regles.json": "regles.json"
   },
-  "skills": {}
+  "skills": {
+    "gmworlds-politique": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-economie": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-societe": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-culture": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-militaire": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-diplomatie": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-personnages": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ],
+    "gmworlds-synthese": [
+      "lib/",
+      "scripts/",
+      "schemas/",
+      "profils/",
+      "domaines.json",
+      "regles.json",
+      "references/format-moteur.md",
+      "references/regles.md",
+      "references/jugement.md"
+    ]
+  }
 }

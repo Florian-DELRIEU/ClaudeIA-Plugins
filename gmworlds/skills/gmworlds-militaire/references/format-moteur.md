@@ -1,0 +1,178 @@
+# Format du dossier `moteur/` — contrat gmworlds ↔ Azgaars
+
+Version du contrat : **1.0** (gmworlds 0.2.0). Ce document fait foi avec les schémas de `schemas/`.
+
+Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire les notes HTML, sans jamais appeler le moteur. Le moteur ne modifie jamais la carte.
+
+## 1. Arborescence
+
+```
+<Monde>/
+  <Monde>.map                carte actuelle (jamais modifiée par le moteur)
+  moteur/
+    index.json               point d'entrée : version, carte lue, profils, liste des fiches
+    README.md                échelles et sens de lecture
+    profil.json              profil résolu utilisé pour cette génération
+    faits.json               faits extraits de la carte (script, jamais à la main)
+    corrections.json         décisions de Florian, gagnent toujours
+    propositions.md          changements de Structure ou de banque en attente d'accord
+    etats/<id>-<slug>.json   une fiche par État (ex. 24-mshiris.json)
+    banque/                  ancienne banque docs/, noms de fichiers inchangés
+      relations.csv  attitudes.csv  liens-dirigeants.csv  personnages.md
+    tableaux/                tableaux croisés dérivés des fiches (régénérés, jamais édités)
+      puissance.csv  finances.csv
+    extensions/*.json        lois, régimes, groupes… propres à ce monde
+    archives/<n>-<AAAA-MM-JJ>/  fiches et index de la génération précédente
+```
+
+- `<id>` : numéro FMG de l'État. L'État 0 (terres neutres) n'a pas de fiche. Les numéros ne sont pas contigus : toujours identifier par numéro, jamais par position.
+- `<slug>` : nom en minuscules sans accents, mots séparés par des tirets (`gmw.chemins.slug`).
+
+## 2. Versions
+
+- Chaque fichier JSON porte `"format": "gmworlds-<type>/<MAJEUR>.<MINEUR>"`. Types : `etat`, `index`, `corrections`, `profil`, `faits` (ajouté en gmworlds 0.3.0).
+- **MINEUR + 1** : un champ facultatif est ajouté. Un lecteur plus ancien accepte le fichier ; les champs qu'il ne connaît pas deviennent des avertissements.
+- **MAJEUR + 1** : rupture. Un lecteur qui ne connaît pas ce MAJEUR **refuse** le fichier et le dit.
+- Validateur : `gmw/schema.py` (`python schema.py fichier.json`). Il refuse aussi un champ inconnu de la même version (faute de frappe) : un champ propre à une extension va dans `autres`.
+
+## 3. Règles communes
+
+- **JSON** : UTF-8 sans BOM, indentation 2, clés en français sans accents en camelCase, nombres bruts (`140.28`, jamais `"140,3"`). La mise en forme française est le travail d'Azgaars.
+- **Fractions** (`part`, `taxeVentes`, `partPopulation`, `partDepenses`) : de 0 à 1. Seul `corruptionPct` est en pourcentage (0 à 100).
+- **Chiffre absent** : le champ est omis, jamais mis à zéro (ex. économie non calculée dans la carte).
+- **CSV** : séparateur `;`, UTF-8 avec BOM, fins de ligne CRLF, aucun `;` ni retour à la ligne dans un texte (Excel en français).
+- **Couche** : chaque section appartient à une seule couche (tableau du §4). Elle décide si le moteur peut la réécrire seul : Structure seulement avec l'accord de Florian, Dynamique par glissements limités, Conjoncture et Événements recalculés librement.
+- **Provenance** : chaque section porte `meta` : `source` (une valeur ou une liste de valeurs parmi `carte`, `regle`, `jugement`, `lore`, `banque`, `correction`), `generation` (entier ≥ 1), `note` facultative.
+- **Extensibilité (D17)** : les listes (lois, groupes, strates, secteurs…) acceptent toute valeur définie dans le profil résolu ; chaque section et chaque élément acceptent un objet libre `autres`. Un lecteur affiche les entrées qu'il ne connaît pas de façon générique (libellé + valeur), sans les ignorer ni planter.
+
+## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.0`)
+
+Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections facultatives (une fiche en cours de génération est valide) ; `autres`.
+
+| Section | Couche | Source habituelle | Champs (tous facultatifs sauf mention) |
+|---|---|---|---|
+| `identite` | Structure | carte + jugement | `nom`, `nomComplet`, `forme`, `capitale {id, nom*}`, `population {totale*, urbaine, rurale}`, `villes`, `cultureDominante {id, nom*, part}`, `religionDominante {id, nom*, part}` |
+| `politique` | Structure | jugement | `regime`, `regimeId`, `souverain`, `gouvernement`, `legislatif {organe*, id, designation}`, `lois [{domaine*, option, regime*, consequence}]` |
+| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, orientation*, poids*, tendance*, position*, libellePosition}]` |
+| `societe` | Structure | carte + jugement | `synthese`, `strates [{id, nom*, part, tendance, note}]`, `cultures [{id, nom*, part, statut*}]`, `religions [{id, nom*, part, statut*}]` |
+| `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, tendance}]`, `atoutDurable` |
+| `finances` | Conjoncture | carte + règle | `recettes`, `rangRecettes`, `solde`, `rangSolde`, `corruptionPct`, `detourne`, `taxeVentes`, `capitation`, `depenses [{poste*, montant*, part}]`, `dette {texte*, source*}` |
+| `culture` | Structure | jugement | `arts`, `sciences`, `traditions`, `rayonnement {niveau*, tendance, note}` |
+| `militaire` | Structure | jugement | `recrutement`, `recrutementId`, `doctrine` |
+| `forces` | Conjoncture | carte + règle | `effectif`, `partPopulation`, `rang`, `regiments`, `formationsNavales`, `partDepenses`, `emploi` |
+| `diplomatie` | Conjoncture | carte + banque | `relations*` `[{etat*, nom, statutFMG*, relation, attitude, mesureCommerciale}]` |
+| `personnages` | Structure | banque | `fiches*` `[{nom*, role}]` : noms des fiches de `banque/personnages.md` |
+| `synthese` | Conjoncture | règle + jugement | `puissance {categorie*, rang*, sur*, indice}`, `atouts [texte]`, `fragilites [texte]`, `climat {humeur*, cause, tendance}`, `statut` |
+| `evenements` | Événements | lore | `liste*` `[{titre*, lien, resume*}]`, `lien` = `evenements/<nom>.md` (relatif à la carte) |
+
+`*` = obligatoire. Chaque section exige aussi `meta`.
+
+### Valeurs fermées
+
+- `scene.groupes[].position` : `pouvoir`, `opposition`, `reprimee`, `toleree` (mêmes clés que `notes_etat.py` d'Azgaars).
+- `scene.groupes[].type` : `milieu`, `ideologique`.
+- Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
+- `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
+
+Les règles de cohérence (poids de la scène qui totalisent 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V14 de `references/regles.md`).
+
+### Exemple (extrait)
+
+```json
+{
+  "format": "gmworlds-etat/1.0",
+  "id": 24,
+  "nom": "Mshiris",
+  "generation": 1,
+  "scene": {
+    "meta": {"source": "jugement", "generation": 1},
+    "groupes": [
+      {"nom": "Cour du grand-duc", "type": "milieu", "orientation": "Maintenir l'autorité d'Obafemi II",
+       "poids": 30, "tendance": "→", "position": "pouvoir", "libellePosition": "Au pouvoir"}
+    ]
+  },
+  "finances": {
+    "meta": {"source": "carte", "generation": 1},
+    "recettes": 140.28, "rangRecettes": 16, "solde": -16.51, "rangSolde": 23,
+    "depenses": [{"poste": "armee", "montant": 84.4, "part": 0.63}],
+    "dette": {"texte": "Dette croissante auprès des banquiers fereviliens", "source": "lore"}
+  }
+}
+```
+
+L'exemple complet est `tests/exemples/24-mshiris.json`.
+
+## 5. Point d'entrée — `index.json` (`gmworlds-index/1.0`)
+
+| Champ | Contenu |
+|---|---|
+| `plugin`* | `gmworlds <version>` qui a écrit le dossier |
+| `generation`*, `genere`* | numéro de génération, date-heure `AAAA-MM-JJTHH:MM:SS` |
+| `mode`* | `creation`, `actualisation` ou `recalcul` |
+| `carte`* | `fichier`*, `versionFMG`*, `annee`, `ere`, `empreinte`* (`sha256:<64 hex>` du fichier `.map`) |
+| `profils`* | ids des profils empilés, dans l'ordre |
+| `etats`* | `[{id, nom, fichier, origine}]`, `fichier` = `etats/<id>-<slug>.json` |
+| `banque` | `origine` (`docs` : copiée de `docs/` ; `moteur` : valeurs initiales du moteur), `copieeLe` |
+| `verification` | `erreurs`, `avertissements` (nombres) |
+| `avertissements` | textes, dont l'avertissement de version de carte (une fois par génération) |
+
+**Règle de lecture pour Azgaars** : utiliser `moteur/` seulement si `index.json` existe, si son MAJEUR est connu et si `carte.empreinte` égale l'empreinte de la carte ouverte. Sinon, le signaler et proposer une actualisation ; ne rien remplacer sans l'accord de Florian.
+
+## 6. Corrections — `corrections.json` (`gmworlds-corrections/1.0`)
+
+```json
+{
+  "format": "gmworlds-corrections/1.0",
+  "corrections": [
+    {"etat": 24, "champ": "politique.regime", "valeur": "Grand-duché constitutionnel", "depuis": "2026-12-12", "note": "choix de Florian"},
+    {"etat": 24, "champ": "scene.groupes[nom=Armée].poids", "valeur": 15, "depuis": "2026-12-12"},
+    {"etat": 5, "champ": "politique.lois[domaine=suffrage]", "verrou": true, "depuis": "2026-12-12"}
+  ]
+}
+```
+
+- `valeur` impose une valeur ; `verrou: true` fige la valeur actuelle. Chaque correction a l'un ou l'autre.
+- `champ` : chemin à points ; `[clé=valeur]` choisit un élément de liste.
+- Les corrections gagnent toujours : elles sont appliquées après chaque décision du moteur, puis les domaines dépendants sont recalculés. Une proposition de `propositions.md` acceptée par Florian devient une correction.
+
+## 7. Profil — `profil.json` (`gmworlds-profil/1.0`)
+
+Racine : `id` (minuscules, chiffres, tirets), `type` (`socle`, `epoque`, `univers`, `genre`, `extension`, `monde`), `nom` ; puis `herite`, `inspiration`, `technologie {niveau, effets}`, `vocabulaire`, `regimes`, `lois [{domaine, libelle, options}]`, `groupes`, `strates`, `secteurs`, `recrutement`, `echelles`, `retirer`.
+
+- Élément (régime, groupe, option…) : `id`, `nom`, puis au besoin `conditions`, `effets`, `obsolete`, et tout champ utile au jugement. Une liste simple peut contenir des textes.
+- Un `id` publié ne change jamais : on le marque `"obsolete": true`.
+- Une liste ajoutée par une extension (nouveau domaine) est acceptée.
+- Profils livrés : `profils/socle/`, `profils/epoques/<id>/`, `profils/univers/<id>/`, `profils/genres/<id>/` (chacun `profil.json` + `profil.md`) ; `gmw_profil.py --lister` les liste.
+- Héritage et empilement (`gmw_profil.py --resoudre ID [ID…] --moteur DOSSIER`, module `gmw/profils.py`) :
+  - `herite` applique d'abord le parent ; les profils demandés s'appliquent dans l'ordre, puis `moteur/extensions/*.json` (ordre alphabétique) ;
+  - `retirer` s'applique avant les ajouts : `"id"` (toutes les listes, options de loi comprises), `"regimes:id"` (une liste), `"lois.<domaine>:id"` (une option d'un domaine) ;
+  - liste : un élément de même clé (`id`, sinon `domaine`, sinon le texte) remplace l'ancien à sa place, les autres s'ajoutent ; pour une loi de même domaine, les champs sont remplacés et les `options` s'ajoutent ;
+  - objet : fusion champ par champ (texte remplacé, liste unie), sauf `echelles` où chaque échelle se remplace en entier ; texte de premier niveau : le dernier gagne.
+- Profil résolu (`moteur/profil.json`) : même format, `type: "monde"`, `herite: null`, `id` = id demandé (plusieurs : joints par `--`), `nom` = noms joints par ` + `, `pile` = ids appliqués dans l'ordre, sans `retirer`.
+
+## 8. Banque et tableaux croisés (CSV)
+
+- `banque/relations.csv` et `banque/attitudes.csv` : matrices asymétriques, en-tête `Vue de \ Vers` (ligne = vue de, colonne = vers). Si la banque existe, elle fait foi et ne change que par proposition acceptée.
+- Échelles (placées dans le profil `socle`, qu'un univers peut adapter) :
+  - Relation : Guerre, Hostile, Froide, Correcte, Cordiale, Amicale, Alliée ; hors échelle : Suzerain / Vassal, Tuteur / Sous tutelle.
+  - Attitude : Belliqueuse, Hostile, Méfiante, Indifférente, Cordiale, Coopérative ; tutelle : Dominatrice, Protectrice, Loyale, Conciliante, Émancipatrice.
+  - Lien entre personnages : nature (Famille, Dynastie, Politique, Financière, Militaire, Religieuse, Personnelle, Autre), affinité (Inimitié → Confiance), emprise (Aucune, Influence, Emprise).
+- `tableaux/puissance.csv` : `id;etat;population;puissance_militaire;recettes;industrie;indice;rang;categorie`
+- `tableaux/finances.csv` : `id;etat;recettes;rang_recettes;solde;rang_solde;corruption_pct;taxe_ventes;capitation;part_armee`
+- Les tableaux sont régénérés depuis les fiches, jamais édités à la main.
+
+## 9. Faits — `faits.json` (`gmworlds-faits/1.0`)
+
+Écrit par `gmw_faits.py` depuis la carte, **jamais à la main** ; relu par le moteur et le vérificateur. Calculs et seuils : `references/regles.md`.
+
+- Racine : `format`, `plugin`, `genere`, `carte {fichier, versionFMG, annee, ere, empreinte}`, `economieCalculee`, `regles` (rappel de la formule et des catégories), `guerres [{a, b}]`, `etats`, `avertissements`.
+- Par État (`etats[]`, identifié par `id`) : `nom`, `nomComplet`, `forme`, `formeFMG`, `typeFMG`, `capitale {id, nom}`, `population {totale, urbaine, rurale}`, `villes`, `ports`, `provinces`, `cultures` et `religions` `[{id, nom, part, cellules, classe}]` (classe : `unanime`, `dominante`, `relative`, `minorite`, `trace`), `biomes`, `industrie`, `agressivite`, `stabiliteEstimee` (estimations d'Azgaars), `guerres`, `statut` (`en-guerre`, `en-paix`), `forces {effectif, partPopulation, puissanceMilitaire, regiments, formationsNavales, alerte, partDepenses, rang}`, `finances {recettes, rangRecettes, solde, rangSolde, corruptionPct, detourne, taxeVentes, capitation, droitMarche, depensesTotal, depenses [{poste, montant, part}], commerce [{etat, taux}], commerceParBien}` (absent si l'économie n'est pas calculée), `puissance {indice, indiceExact, rang, sur, categorie}`, `diplomatie [{etat, nom, statutFMG}]`.
+- Postes de dépense : `armee`, `cour`, `administration`, `infrastructures`.
+
+## 10. Extensions d'un monde — `extensions/*.json`
+
+Même format qu'un profil (`gmworlds-profil/1.0`, `type: monde`), appliquées après le profil résolu avec les règles d'empilement du §7 (`retirer` compris) (D17). Le vérificateur les relit à chaque contrôle : une extension ajoutée après la résolution est prise en compte. Clés facultatives en plus : `regles` (surcharge de `regles.json`), `domaines` (ajout ou retrait d'un domaine, forme de `domaines.json`). Détail : `references/regles.md`, section 7.
+
+## 11. Fichiers encore à préciser
+
+`propositions.md` et `README.md` de `moteur/` (étape 10) : leur format sera ajouté ici, en MINEUR + 1 si un fichier existant change.

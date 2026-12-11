@@ -1,0 +1,17 @@
+# Profil — Moyen Âge
+
+Type : époque · hérite de `socle` · inspiration : Crusader Kings. Source de départ : pack `jdr:gm-worlds` `epoques/moyen-age/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+
+## Ton
+Une société d'ordres, de serments et de lignages : le pouvoir se partage entre le roi, les grands vassaux, l'Église et les villes. Rien n'est centralisé, tout se négocie ; les grandes affaires se règlent par des mariages et des morts.
+
+## Conseils de jugement
+- Un grand État a des vassaux puissants : la loi « pouvoir des vassaux » rarement centralisée.
+- Villes nombreuses et commerce : chartes de franchise, bourgeoisie et guildes pèsent.
+- La religion d'État est la règle ; le pluralisme demande une raison (frontière religieuse, conquête récente).
+
+## Clichés à éviter
+- Le chevalier uniformément noble, ou uniformément brute
+- L'Église uniformément corrompue, ou uniformément sage
+- Un Moyen Âge de boue et de bûchers seulement : il y a des foires, des universités, des chartes
+- Le roi tout-puissant qui commande à toutes les provinces

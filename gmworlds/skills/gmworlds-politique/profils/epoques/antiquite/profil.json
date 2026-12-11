@@ -1,0 +1,320 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "antiquite",
+  "type": "epoque",
+  "nom": "Antiquité",
+  "herite": "socle",
+  "inspiration": "Imperator: Rome",
+  "description": "Cités, tribus, royaumes hellénistiques et républiques : citoyenneté, esclavage et dette sont des questions de pouvoir.",
+  "technologie": {
+    "niveau": "âge du fer : bronze et fer, galères, routes pavées, écriture réservée aux élites",
+    "effets": [
+      "nouvelles lentes (semaines)",
+      "armées saisonnières, logistique par fourrage",
+      "sièges longs"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "cité ou royaume",
+    "souverain": "roi ou magistrat suprême",
+    "province": "satrapie ou province",
+    "regiment": "légion ou phalange",
+    "flotte": "escadre de galères"
+  },
+  "regimes": [
+    {
+      "id": "monarchie-hellenistique",
+      "nom": "Monarchie hellénistique",
+      "legislatifs": [
+        "conseil-des-amis"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-toleree"
+      },
+      "conditions": {
+        "urbanisationMin": 0.1
+      }
+    },
+    {
+      "id": "republique-aristocratique",
+      "nom": "République aristocratique",
+      "legislatifs": [
+        "senat",
+        "assemblees-citoyennes"
+      ],
+      "loisTypiques": {
+        "citoyennete": "cultures-tolerees"
+      },
+      "conditions": {
+        "commerce": true
+      }
+    },
+    {
+      "id": "democratie-de-cite",
+      "nom": "Démocratie de cité",
+      "legislatifs": [
+        "assemblee-citoyenne"
+      ],
+      "conditions": {
+        "tailleMax": "petite"
+      }
+    },
+    {
+      "id": "royaume-tribal",
+      "nom": "Royaume tribal",
+      "legislatifs": [
+        "conseil-des-anciens"
+      ],
+      "loisTypiques": {
+        "justice": "justice-coutumiere"
+      },
+      "conditions": {
+        "urbanisationMax": 0.1
+      }
+    },
+    {
+      "id": "theocratie-de-temple",
+      "nom": "Théocratie de temple",
+      "legislatifs": [
+        "college-sacerdotal"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "empire",
+      "nom": "Empire",
+      "legislatifs": [
+        "senat-consultatif",
+        "conseil-imperial"
+      ],
+      "conditions": {
+        "tailleMin": "grande"
+      }
+    },
+    {
+      "id": "ligue-de-cites",
+      "nom": "Ligue de cités",
+      "legislatifs": [
+        "conseil-federal"
+      ]
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "esclavage",
+      "libelle": "Esclavage",
+      "options": [
+        {
+          "id": "esclavage-de-masse",
+          "nom": "Esclavage de masse"
+        },
+        {
+          "id": "esclavage-domestique",
+          "nom": "Esclavage domestique"
+        },
+        {
+          "id": "servitude-pour-dettes",
+          "nom": "Servitude pour dettes"
+        },
+        {
+          "id": "esclavage-aboli",
+          "nom": "Esclavage aboli"
+        }
+      ]
+    },
+    {
+      "domaine": "citoyennete-civique",
+      "libelle": "Accès à la citoyenneté",
+      "options": [
+        {
+          "id": "citoyennete-de-naissance-fermee",
+          "nom": "Citoyenneté de naissance fermée"
+        },
+        {
+          "id": "citoyennete-accordee-aux-allies",
+          "nom": "Citoyenneté accordée aux alliés"
+        },
+        {
+          "id": "citoyennete-etendue-aux-provinces",
+          "nom": "Citoyenneté étendue aux provinces"
+        }
+      ]
+    },
+    {
+      "domaine": "dette",
+      "libelle": "Dette des citoyens",
+      "options": [
+        {
+          "id": "esclavage-pour-dettes",
+          "nom": "Esclavage pour dettes"
+        },
+        {
+          "id": "remise-des-dettes-ponctuelle",
+          "nom": "Remise des dettes ponctuelle"
+        },
+        {
+          "id": "dette-encadree-par-la-loi",
+          "nom": "Dette encadrée par la loi"
+        }
+      ]
+    },
+    {
+      "domaine": "succession",
+      "libelle": "Succession",
+      "options": [
+        {
+          "id": "hereditaire",
+          "nom": "Héréditaire"
+        },
+        {
+          "id": "elective",
+          "nom": "Élective"
+        },
+        {
+          "id": "adoption",
+          "nom": "Adoption"
+        },
+        {
+          "id": "acclamation-par-l-armee",
+          "nom": "Acclamation par l'armée"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "aristocratie-terrienne",
+      "nom": "Aristocratie terrienne",
+      "type": "milieu",
+      "veut": "garder terres, esclaves et magistratures"
+    },
+    {
+      "id": "marchands-et-armateurs",
+      "nom": "Marchands et armateurs",
+      "type": "milieu",
+      "veut": "routes sûres, ports ouverts, impôts légers",
+      "conditions": {
+        "commerce": true
+      }
+    },
+    {
+      "id": "plebe-urbaine",
+      "nom": "Plèbe urbaine",
+      "type": "milieu",
+      "veut": "pain, jeux, remise des dettes",
+      "conditions": {
+        "urbanisationMin": 0.15
+      }
+    },
+    {
+      "id": "clerge-des-temples",
+      "nom": "Clergé des temples",
+      "type": "milieu",
+      "veut": "offrandes, terres sacrées, rôle dans les décisions"
+    },
+    {
+      "id": "veterans-et-armee",
+      "nom": "Vétérans et armée",
+      "type": "milieu",
+      "veut": "terres, butin, solde"
+    },
+    {
+      "id": "chefs-de-clans",
+      "nom": "Chefs de clans",
+      "type": "milieu",
+      "veut": "autonomie locale, butin",
+      "conditions": {
+        "urbanisationMax": 0.15
+      }
+    },
+    {
+      "id": "partisans-de-la-reforme-agraire",
+      "nom": "Partisans de la réforme agraire",
+      "porteurs": "tribuns et petits paysans",
+      "type": "ideologique",
+      "veut": "partager les terres publiques"
+    },
+    {
+      "id": "philosophes-et-ecoles",
+      "nom": "Philosophes et écoles",
+      "type": "ideologique",
+      "veut": "influence sur l'éducation des élites"
+    }
+  ],
+  "strates": [
+    {
+      "id": "aristocratie",
+      "nom": "Aristocratie"
+    },
+    {
+      "id": "citoyens",
+      "nom": "Citoyens"
+    },
+    {
+      "id": "affranchis",
+      "nom": "Affranchis"
+    },
+    {
+      "id": "etrangers-residents",
+      "nom": "Étrangers résidents"
+    },
+    {
+      "id": "paysans-libres",
+      "nom": "Paysans libres"
+    },
+    {
+      "id": "esclaves",
+      "nom": "Esclaves"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "agriculture",
+      "nom": "Agriculture"
+    },
+    {
+      "id": "elevage",
+      "nom": "Élevage"
+    },
+    {
+      "id": "mines",
+      "nom": "Mines"
+    },
+    {
+      "id": "artisanat",
+      "nom": "Artisanat"
+    },
+    {
+      "id": "commerce-maritime",
+      "nom": "Commerce maritime"
+    },
+    {
+      "id": "butin-et-tributs",
+      "nom": "Butin et tributs"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "levee-des-citoyens",
+      "nom": "Levée des citoyens"
+    },
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    },
+    {
+      "id": "contingents-allies",
+      "nom": "Contingents alliés"
+    },
+    {
+      "id": "clienteles-armees",
+      "nom": "Clientèles armées"
+    }
+  ]
+}

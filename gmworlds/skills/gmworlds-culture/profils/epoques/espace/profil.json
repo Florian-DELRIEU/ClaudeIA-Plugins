@@ -1,0 +1,315 @@
+{
+  "format": "gmworlds-profil/1.0",
+  "id": "espace",
+  "type": "epoque",
+  "nom": "Espace",
+  "herite": "socle",
+  "inspiration": "Stellaris",
+  "description": "Empires stellaires, premiers contacts, mégastructures et crises galactiques : la distance remplace la frontière. SF générique.",
+  "technologie": {
+    "niveau": "voyage supraluminique, colonies sur plusieurs mondes, IA, flottes spatiales",
+    "effets": [
+      "un monde pèse comme une province, un secteur comme un royaume",
+      "logistique et énergie décisives",
+      "premiers contacts possibles"
+    ]
+  },
+  "vocabulaire": {
+    "etat": "empire ou système",
+    "ville": "colonie ou station",
+    "capitale": "monde-capitale",
+    "souverain": "dirigeant",
+    "province": "secteur",
+    "regiment": "armée planétaire",
+    "flotte": "flotte"
+  },
+  "regimes": [
+    {
+      "id": "democratie-stellaire",
+      "nom": "Démocratie stellaire",
+      "legislatifs": [
+        "assemblee-galactique",
+        "parlement-elu"
+      ],
+      "loisTypiques": {
+        "suffrage": "universel"
+      }
+    },
+    {
+      "id": "oligarchie",
+      "nom": "Oligarchie",
+      "legislatifs": [
+        "conseil-des-directeurs"
+      ]
+    },
+    {
+      "id": "empire-dictatorial",
+      "nom": "Empire dictatorial",
+      "legislatifs": [
+        "conseil-imperial"
+      ]
+    },
+    {
+      "id": "megacorporation",
+      "nom": "Mégacorporation",
+      "legislatifs": [
+        "conseil-d-administration"
+      ],
+      "loisTypiques": {
+        "economie": "corporatisme"
+      }
+    },
+    {
+      "id": "theocratie-spirituelle",
+      "nom": "Théocratie spirituelle",
+      "legislatifs": [
+        "synode"
+      ],
+      "loisTypiques": {
+        "religion": "religion-etat-exclusive"
+      }
+    },
+    {
+      "id": "conscience-collective",
+      "nom": "Conscience collective",
+      "legislatifs": [],
+      "conditions": {
+        "espece": "collective"
+      }
+    },
+    {
+      "id": "intelligence-artificielle-souveraine",
+      "nom": "Intelligence artificielle souveraine",
+      "legislatifs": [],
+      "conditions": {
+        "espece": "machine"
+      }
+    }
+  ],
+  "lois": [
+    {
+      "domaine": "suffrage",
+      "libelle": "Suffrage",
+      "options": [
+        {
+          "id": "aucun",
+          "nom": "Aucun"
+        },
+        {
+          "id": "citoyens-seulement",
+          "nom": "Citoyens seulement"
+        },
+        {
+          "id": "universel",
+          "nom": "Universel"
+        }
+      ]
+    },
+    {
+      "domaine": "especes",
+      "libelle": "Droits des espèces",
+      "options": [
+        {
+          "id": "citoyennete-pour-toutes",
+          "nom": "Citoyenneté pour toutes"
+        },
+        {
+          "id": "residence",
+          "nom": "Résidence"
+        },
+        {
+          "id": "servitude",
+          "nom": "Servitude"
+        },
+        {
+          "id": "exclusion",
+          "nom": "Exclusion"
+        }
+      ]
+    },
+    {
+      "domaine": "ia",
+      "libelle": "Intelligence artificielle",
+      "options": [
+        {
+          "id": "interdite",
+          "nom": "Interdite"
+        },
+        {
+          "id": "encadree",
+          "nom": "Encadrée"
+        },
+        {
+          "id": "droits-des-synthetiques",
+          "nom": "Droits des synthétiques"
+        }
+      ]
+    },
+    {
+      "domaine": "economie",
+      "libelle": "Économie",
+      "options": [
+        {
+          "id": "economie-planifiee",
+          "nom": "Économie planifiée"
+        },
+        {
+          "id": "marche-regule",
+          "nom": "Marché régulé"
+        },
+        {
+          "id": "corporatisme",
+          "nom": "Corporatisme"
+        }
+      ]
+    },
+    {
+      "domaine": "expansion",
+      "libelle": "Expansion",
+      "options": [
+        {
+          "id": "repli",
+          "nom": "Repli"
+        },
+        {
+          "id": "colonisation-prudente",
+          "nom": "Colonisation prudente"
+        },
+        {
+          "id": "expansion-agressive",
+          "nom": "Expansion agressive"
+        }
+      ]
+    }
+  ],
+  "groupes": [
+    {
+      "id": "amiraute",
+      "nom": "Amirauté",
+      "type": "milieu",
+      "veut": "flottes, budget"
+    },
+    {
+      "id": "corporations",
+      "nom": "Corporations",
+      "type": "milieu",
+      "veut": "marchés, contrats, ressources"
+    },
+    {
+      "id": "colons-des-marges",
+      "nom": "Colons des marges",
+      "type": "milieu",
+      "veut": "autonomie, protection"
+    },
+    {
+      "id": "bureaucratie-centrale",
+      "nom": "Bureaucratie centrale",
+      "type": "milieu",
+      "veut": "contrôle, unité"
+    },
+    {
+      "id": "scientifiques",
+      "nom": "Scientifiques",
+      "type": "milieu",
+      "veut": "recherche, accès aux reliques"
+    },
+    {
+      "id": "clerge",
+      "nom": "Clergé",
+      "type": "milieu",
+      "veut": "foi, rites"
+    },
+    {
+      "id": "xenophiles",
+      "nom": "Xénophiles",
+      "type": "ideologique",
+      "veut": "ouverture aux autres espèces"
+    },
+    {
+      "id": "xenophobes",
+      "nom": "Xénophobes",
+      "type": "ideologique",
+      "veut": "pureté, fermeture"
+    },
+    {
+      "id": "separatistes-de-colonie",
+      "nom": "Séparatistes de colonie",
+      "type": "ideologique",
+      "veut": "indépendance d'un monde"
+    }
+  ],
+  "strates": [
+    {
+      "id": "dirigeants",
+      "nom": "Dirigeants"
+    },
+    {
+      "id": "specialistes",
+      "nom": "Spécialistes"
+    },
+    {
+      "id": "ouvriers",
+      "nom": "Ouvriers"
+    },
+    {
+      "id": "esclaves-ou-serviteurs",
+      "nom": "Esclaves ou serviteurs"
+    },
+    {
+      "id": "robots",
+      "nom": "Robots"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "energie",
+      "nom": "Énergie"
+    },
+    {
+      "id": "minerais",
+      "nom": "Minerais"
+    },
+    {
+      "id": "nourriture",
+      "nom": "Nourriture"
+    },
+    {
+      "id": "alliages",
+      "nom": "Alliages"
+    },
+    {
+      "id": "biens-de-consommation",
+      "nom": "Biens de consommation"
+    },
+    {
+      "id": "recherche",
+      "nom": "Recherche"
+    },
+    {
+      "id": "commerce-interstellaire",
+      "nom": "Commerce interstellaire"
+    }
+  ],
+  "recrutement": [
+    {
+      "id": "armees-de-defense-planetaire",
+      "nom": "Armées de défense planétaire"
+    },
+    {
+      "id": "armee-de-metier",
+      "nom": "Armée de métier"
+    },
+    {
+      "id": "conscription",
+      "nom": "Conscription"
+    },
+    {
+      "id": "robots-de-guerre",
+      "nom": "Robots de guerre"
+    },
+    {
+      "id": "mercenaires",
+      "nom": "Mercenaires"
+    }
+  ]
+}
