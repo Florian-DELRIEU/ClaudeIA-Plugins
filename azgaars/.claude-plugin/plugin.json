@@ -1,6 +1,6 @@
 {
   "name": "azgaars",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Lit, édite et répare les sauvegardes .map d'Azgaar's Fantasy Map Generator (FMG 1.159.0) et répond aux questions sur l'éditeur : lecture, comparaison ; édition des entités, de la diplomatie, de la Chronique, des annotations, des armées et de l'économie ; batailles ; notes et lore ; réparations ; notes à remettre à jour après une modification (changelog à valider) ; mise à jour pour une nouvelle version de FMG.",
   "author": {
     "name": "Florian DELRIEU"

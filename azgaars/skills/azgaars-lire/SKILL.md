@@ -48,6 +48,7 @@ Le fichier peut être compressé (gzip) ou encodé en base64 : les outils le lis
 | Différences entre deux versions | `fmg_diff.py AVANT APRÈS` (`--blocks-only`, `--max 200`) |
 | Bloc brut de la table | `fmg_extract.py CARTE block:NOM` (noms dans `references/format-1.159.md`) |
 | Relations entre États, liens entre personnages (banque `moteur/banque/`, sinon `docs/`) | `docs_relations.py --map CARTE noms…` (section 6) |
+| Partis et mouvements politiques d'un État (moteur gmworlds, noms seulement) | `moteur_partis.py --map CARTE État…` ou `--tous` (rien sans `moteur/` ni sections `partis`/`mouvements`) |
 
 Familles de `fmg_extract.py` :
 

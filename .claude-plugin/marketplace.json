@@ -18,7 +18,7 @@
       "name": "azgaars",
       "source": "./azgaars",
       "description": "Lit, édite et répare les sauvegardes .map d'Azgaar's Fantasy Map Generator (FMG 1.159.0) : entités, diplomatie, armées, économie, batailles, notes et lore.",
-      "version": "1.13.0"
+      "version": "1.14.0"
     },
     {
       "name": "orbat-tools",
@@ -30,7 +30,7 @@
       "name": "gmworlds",
       "source": "./gmworlds",
       "description": "Moteur d'États pour les cartes Azgaar's Fantasy Map Generator : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages) dans un dossier moteur/ lu par Azgaars. Profils d'époque et d'univers en données.",
-      "version": "0.13.0"
+      "version": "0.14.0"
     }
   ]
 }

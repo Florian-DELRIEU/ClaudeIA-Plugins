@@ -39,8 +39,8 @@ from notes_etat import (PALETTE, POSITIONS, RELATIONS, badge, barre, encart, ent
                         tableau, tableau_texte, titre)
 
 MAJEURS_CONNUS = {1}
-SECTIONS_CONNUES = {"identite", "politique", "scene", "societe", "economie", "finances", "culture",
-                    "militaire", "forces", "diplomatie", "personnages", "synthese", "evenements"}
+SECTIONS_CONNUES = {"identite", "politique", "scene", "partis", "mouvements", "societe", "economie", "finances",
+                    "culture", "militaire", "forces", "diplomatie", "personnages", "synthese", "evenements"}
 RACINE = {"format", "id", "nom", "generation", "autres"}
 POSTES = {"armee": "Armée et marine", "cour": "Cour et clergé", "administration": "Administration",
           "infrastructures": "Travaux et infrastructures"}
@@ -49,6 +49,15 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 COULEUR_RELATION = {"Guerre": "guerre", "Hostile": "mefiance", "Froide": "mefiance",
                     "Correcte": "neutre", "Cordiale": "amis", "Amicale": "amis", "Alliée": "amis"}
 LIBELLE_RELATION = {"Guerre": "En guerre contre"}
+# Noms seulement, jamais de chiffres à l'affichage (poids, soutien en %).
+NIVEAUX = {"dominant": "Dominant", "puissant": "Puissant", "influent": "Influent", "marginal": "Marginal", "infime": "Infime"}
+APPROBATIONS = {"radical": "Radical", "hostile": "Hostile", "mecontent": "Mécontent", "neutre": "Neutre",
+                "satisfait": "Satisfait", "favorable": "Favorable", "loyal": "Loyal"}
+MODES_PARTIS = {"interdits": "partis interdits", "unique": "parti unique", "factions-tolerees": "factions tolérées",
+                "restreint": "partis restreints", "libre": "partis libres"}
+RADICALISMES = {"passif": "Passif", "agitateur": "Agitateur", "protestataire": "Protestataire", "emeutier": "Émeutier"}
+EFFETS = {"renforce": "renforce", "affaiblit": "affaiblit", "radicalise": "radicalise", "divise": "divise",
+          "ralliement": "rallie"}
 
 
 # --- Lecture du dossier moteur/ -----------------------------------------------------------------
@@ -202,6 +211,79 @@ def rang(n) -> str:
     return f"{n}{'er' if n == 1 else 'e'}"
 
 
+def niveau_de(poids: float) -> str:
+    """Niveau d'influence (gmworlds regles.json › scene.niveaux) quand la fiche ne l'écrit pas."""
+    for nom, mini in (("dominant", 40), ("puissant", 20), ("influent", 5), ("marginal", 1)):
+        if poids >= mini:
+            return nom
+    return "infime"
+
+
+def _cap(t: str) -> str:
+    return t[:1].upper() + t[1:] if t else t
+
+
+def approbations_html(groupes: list[dict]) -> str:
+    """Approbation des groupes d'intérêt (fiche 1.2), par noms seulement. Vide si aucune n'est donnée."""
+    lignes = [[gr["nom"], NIVEAUX.get(gr.get("niveau") or niveau_de(gr["poids"]), ""), APPROBATIONS.get(gr.get("approbation"), ""), gr.get("raison", "")]
+              for gr in sorted(groupes, key=lambda x: -x["poids"]) if gr.get("approbation")]
+    if not lignes:
+        return ""
+    return espace() + tableau_texte([["Groupe", "Influence", "Approbation du pouvoir", "Pourquoi"]] + lignes,
+                                    ["24%", "12%", "16%", None])
+
+
+def partis_html(partis: dict | None, groupes: list[dict]) -> str:
+    """Encadré « Partis » : mode des partis, élections, puis un tableau. Rien si la section est absente."""
+    if not isinstance(partis, dict) or not partis:
+        return ""
+    noms = {gr["id"]: gr["nom"] for gr in groupes}
+    poids = {gr["id"]: gr.get("poids", 0) for gr in groupes}
+    mode = MODES_PARTIS.get(partis.get("modePartis"), joli(partis.get("modePartis") or ""))
+    ans = partis.get("electionsAns")
+    chapeau = f"Régime des partis : {mode}" + (f" · élections tous les {ans} ans" if ans else " · pas d'élections")
+    liste = partis.get("partis") or []
+    out = [titre("Partis"), f"<p>{esc(_cap(chapeau))}.</p>"]
+    if not liste:
+        out.append("<p>Aucun parti déclaré.</p>")
+    else:
+        lignes = [["Parti", "Groupes réunis", "Ce qu'il défend", "Influence", "Position"]]
+        for pa in liste:
+            _, libelle = POSITIONS.get(pa.get("position"), ("#555555", pa.get("position", "")))
+            couleur = POSITIONS.get(pa.get("position"), ("#555555", ""))[0]
+            chef = f"<br><em>{esc(pa['chef'])}</em>" if pa.get("chef") else ""
+            lignes.append([esc(pa["nom"]) + chef, esc(", ".join(noms.get(i, i) for i in pa.get("groupes", []))),
+                           esc(pa.get("plateforme", "")), esc(NIVEAUX.get(pa.get("niveau") or niveau_de(sum(poids.get(i, 0) for i in pa.get("groupes", []))), "")),
+                           f'{pastille(couleur)} {esc(pa.get("libellePosition") or _cap(libelle))}'])
+        out.append(tableau(lignes, ["20%", "20%", "28%", "10%", "22%"]))
+    out.append(autres(partis))
+    return "".join(out)
+
+
+def mouvements_html(mouvements: dict | None, groupes: list[dict], lois_profil: dict | None = None) -> str:
+    """Encadré « Mouvements politiques » : noms (radicalisme, tendance), jamais le soutien en %. Rien si absent."""
+    liste = (mouvements or {}).get("mouvements") if isinstance(mouvements, dict) else None
+    if not liste:
+        return ""
+    noms = {gr["id"]: gr["nom"] for gr in groupes}
+    lois_profil = lois_profil or {}
+    lignes = [["Mouvement", "Orientation et demandes", "Radicalisme", "Tendance", "Pressions sur les groupes"]]
+    for mv in liste:
+        dem = []
+        for d in mv.get("demandes") or []:
+            infos = lois_profil.get(d.get("domaine", "")) or {}
+            dem.append(f"{infos.get('libelle') or joli(d.get('domaine', ''))} : "
+                       f"{(infos.get('options') or {}).get(d.get('option')) or joli(d.get('option', ''))}")
+        texte = esc(mv.get("orientation", "")) + (f"<br><em>Demande : {esc(' ; '.join(dem))}</em>" if dem else "")
+        press = "<br>".join(f"{esc(EFFETS.get(x.get('effet'), x.get('effet', '')))} {esc(noms.get(x.get('groupe'), x.get('groupe', '')))}"
+                            + (f" ({esc(x['pourquoi'])})" if x.get("pourquoi") else "")
+                            for x in mv.get("pressions") or [])
+        pos = f"<br>{esc(mv['libellePosition'])}" if mv.get("libellePosition") else ""
+        lignes.append([esc(mv["nom"]) + pos, texte, esc(RADICALISMES.get(mv.get("radicalisme"), "")),
+                       esc(mv.get("tendance", "→")), press])
+    return titre("Mouvements politiques") + tableau(lignes, ["18%", "32%", "11%", "9%", "30%"]) + autres(mouvements)
+
+
 # --- Construction de la note --------------------------------------------------------------------
 
 def construire(fiche: dict, index: dict | None = None, lois_profil: dict | None = None) -> str:
@@ -310,7 +392,12 @@ def construire(fiche: dict, index: dict | None = None, lois_profil: dict | None 
             **({"libelle_position": gr["libellePosition"]} if gr.get("libellePosition") else {}))
             for i, gr in enumerate(sorted(groupes, key=lambda x: -x["poids"]))]))
         p.append(legende_scene())
+        p.append(approbations_html(groupes))
         p.append(autres(scene))
+
+    # Partis et mouvements (Dynamique) : sections facultatives de la fiche 1.2
+    p.append(partis_html(g("partis"), groupes))
+    p.append(mouvements_html(g("mouvements"), groupes, lois_profil))
 
     # Population et société (Structure)
     if soc.get("strates") or soc.get("cultures") or soc.get("religions"):

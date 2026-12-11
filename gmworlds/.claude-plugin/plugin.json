@@ -1,6 +1,6 @@
 {
   "name": "gmworlds",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Moteur d'États pour les cartes d'Azgaar's Fantasy Map Generator (FMG) : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse) dans un dossier moteur/ que le plugin Azgaars lit pour écrire les notes. Profils d'époque et d'univers en données. Distinct du skill jdr:gm-worlds (tirages d'événements).",
   "author": {
     "name": "Florian DELRIEU"

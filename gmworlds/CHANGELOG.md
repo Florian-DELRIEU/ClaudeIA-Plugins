@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.14.0 — 11/12/2026
+- Partis et mouvements, lot C : essai de génération (Mshiris, Amaia, Tseia, Ferevilia) vérifié par V01 à V25, 0 erreur, 0 avertissement ; Azgaars 1.14.0 affiche les nouvelles sections (test `tests/test_azgaars_partis.py`, 209 tests OK). Aucun changement de code gmworlds.
+
 ## 0.13.0 — 11/12/2026
 - Partis et mouvements, lot B : skill **`gmworlds-partis`** (décrit par jugement le mode des partis permis par le régime, les partis qui regroupent des groupes de la scène, puis les mouvements : type du profil, soutien, radicalisme, demandes en vraies lois du profil, pressions). Le domaine `partis` (ordre 72) lui est rattaché au lieu de `gmworlds-politique` (`domaines.json`, `manifeste.json`).
 - Vérificateur **V19 à V25** : V19 (un groupe dans un seul parti, groupes existants, niveau du parti), V20 (mode admis par le régime, interdits, unique, plafond), V21 (un parti et ses groupes du même côté du pouvoir), V22 (type et catégorie du profil, soutien au moins égal au seuil de maintien, demandes = lois du profil, pressions sur des groupes existants), V23 et V24 (mouvement dangereux oublié de la synthèse, demandes déjà la loi, radicalisme sans écart), V25 (approbation : radical au pouvoir absent de la synthèse, loyal alors que son mouvement conteste une loi) ; V16 contrôle aussi le nombre de mouvements.
