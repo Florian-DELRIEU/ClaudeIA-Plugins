@@ -1,6 +1,6 @@
 ---
 name: gmworlds-culture
-description: "Décide la vie culturelle d'un État d'une carte Azgaar's Fantasy Map Generator (FMG) pour le moteur gmworlds, sans modifier la carte : arts, sciences et savoirs, traditions, rayonnement (niveau et tendance), cohérents avec l'époque, l'économie et la culture dominante. Écrit la section culture de moteur/etats/<id>-<slug>.json. Déclencher pour « vie culturelle de tel État », « arts et sciences », « traditions », « rayonnement culturel », « prestige », domaine culture de gmworlds. Ne pas confondre avec les cultures FMG (peuples) de la carte : leur liste → azgaars-lire, leur statut dans l'État → gmworlds-societe ; tirer un événement culturel → jdr:gm-worlds."
+description: "Décide la vie culturelle d'un État d'une carte Azgaar's Fantasy Map Generator (FMG) pour le moteur gmworlds, sans modifier la carte : arts, sciences et savoirs, traditions, rayonnement (niveau et tendance), cohérents avec l'époque, l'économie et la culture dominante. Écrit la section culture de moteur/etats/{id}-{slug}.json. Déclencher pour « vie culturelle de tel État », « arts et sciences », « traditions », « rayonnement culturel », « prestige », domaine culture de gmworlds. Ne pas confondre avec les cultures FMG (peuples) de la carte : leur liste → azgaars-lire, leur statut dans l'État → gmworlds-societe ; tirer un événement culturel → jdr:gm-worlds."
 ---
 
 # gmworlds — culture d'un État (arts, sciences, traditions, rayonnement)

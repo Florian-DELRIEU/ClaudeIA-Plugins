@@ -1,6 +1,6 @@
 ---
 name: gmworlds-societe
-description: "Décide la société d'un État d'une carte Azgaar's Fantasy Map Generator (FMG) pour le moteur gmworlds, sans modifier la carte : synthèse sociale, strates (aristocratie, bourgeoisie, ouvriers, paysans… selon le profil d'époque) avec part et tendance, statut de chaque culture et religion (dominante, tolérée, persécutée…) avec leur part du territoire tirée de la carte. Écrit la section societe de moteur/etats/<id>-<slug>.json. Déclencher pour « structure sociale de tel État », « quelles strates ? », « statut des minorités », « place de la religion », domaine société de gmworlds. Lister les cultures ou religions de la carte → azgaars-lire ; les modifier dans la carte → azgaars-editer ; tirer un événement social → jdr:gm-worlds."
+description: "Décide la société d'un État d'une carte Azgaar's Fantasy Map Generator (FMG) pour le moteur gmworlds, sans modifier la carte : synthèse sociale, strates (aristocratie, bourgeoisie, ouvriers, paysans… selon le profil d'époque) avec part et tendance, statut de chaque culture et religion (dominante, tolérée, persécutée…) avec leur part du territoire tirée de la carte. Écrit la section societe de moteur/etats/{id}-{slug}.json. Déclencher pour « structure sociale de tel État », « quelles strates ? », « statut des minorités », « place de la religion », domaine société de gmworlds. Lister les cultures ou religions de la carte → azgaars-lire ; les modifier dans la carte → azgaars-editer ; tirer un événement social → jdr:gm-worlds."
 ---
 
 # gmworlds — société d'un État

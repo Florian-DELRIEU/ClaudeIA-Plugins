@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.14.1 — 12/12/2026
+- Descriptions des skills : les chevrons (`<id>-<slug>`, `<domaine>`) sont remplacés par des accolades, refusés par claude.ai (balises XML).
+
 ## 0.14.0 — 11/12/2026
 - Partis et mouvements, lot C : essai de génération (Mshiris, Amaia, Tseia, Ferevilia) vérifié par V01 à V25, 0 erreur, 0 avertissement ; Azgaars 1.14.0 affiche les nouvelles sections (test `tests/test_azgaars_partis.py`, 209 tests OK). Aucun changement de code gmworlds.
 
