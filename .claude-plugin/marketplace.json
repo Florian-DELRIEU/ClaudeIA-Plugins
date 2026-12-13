@@ -11,8 +11,8 @@
     {
       "name": "jdr",
       "source": "./jdr",
-      "description": "Boîte à outils de Maître du Jeu : narrateur systémique, oracle, packs d'univers et d'époque, mémoire de campagne, générateur, caractère des personnages, cartes tactiques.",
-      "version": "0.10.0"
+      "description": "Boîte à outils de Maître du Jeu : narrateur systémique, oracle, packs d'univers et d'époque, mémoire de campagne, générateur, caractère des personnages, cartes tactiques, fiches de personnage.",
+      "version": "0.11.0"
     },
     {
       "name": "azgaars",
