@@ -28,17 +28,22 @@ Inspiration : RimWorld et Dwarf Fortress (stats précises qui découlent de qual
 
 ### Base : moyenne pondérée des attributs
 
-Répartir **4 parts** entre les attributs utiles. Une moyenne pondérée fait compter certains
-attributs plus que d'autres.
+La base se calcule par **parts**, pas par moyenne simple : on répartit **4 parts** entre les
+attributs de la stat. Plus un attribut a de parts, plus il compte.
 
-| Parts | Usage |
+**Base = somme (parts × attribut) / 4**, arrondie à l'entier inférieur.
+
+| Parts | Effet |
 |---|---|
-| 4 | un seul attribut |
-| 3 + 1 | un principal, un secondaire |
-| 2 + 2 | moyenne simple |
-| 2 + 1 + 1 | trois attributs |
+| 4 | un seul attribut compte |
+| 3 + 1 | un attribut principal, un secondaire |
+| 2 + 2 | les deux comptent pareil (moyenne simple) |
+| 2 + 1 + 1 | un principal et deux secondaires |
 
-Base = somme (parts × attribut) / 4, arrondie à l'entier inférieur.
+**Exemple** : Armes longues = 3 Agilité + 1 Perception, car le tir dépend surtout de la main
+et un peu de la visée. Pour Gideon (Agilité 45, Perception 50) :
+(3 × 45 + 1 × 50) / 4 = 185 / 4 = 46,25, soit une base de **46**. Avec une affinité de +15,
+son score est **61**.
 
 Une stat dérivée se calcule **depuis les attributs seulement**, jamais depuis une autre stat
 (pas de calculs en cascade).
