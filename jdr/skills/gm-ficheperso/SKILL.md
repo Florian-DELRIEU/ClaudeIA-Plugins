@@ -1,6 +1,6 @@
 ---
 name: gm-ficheperso
-description: "Construit les statistiques d'un personnage de JDR, quel que soit le jeu : attributs, stats dérivées calculées par moyenne pondérée, affinités positives ou négatives, bonus et malus fixes. Déclencher pour /gm-ficheperso, « crée une fiche de personnage », « fais la fiche de stats de X », « calcule ses stats », « définis les statistiques du jeu », « comment construire cette stat ? », ajouter ou équilibrer une stat ou une affinité, adapter la méthode à un univers. Caractère et façon de parler → gm-caractere ; sauvegarde → gm-memoire ; PNJ improvisé → gm-generateur ; conduite de partie → gm-basic."
+description: "Construit les statistiques d'un personnage de JDR, quel que soit le jeu : attributs, stats dérivées calculées par moyenne pondérée, affinités positives ou négatives, bonus et malus fixes. Déclencher pour /gm-ficheperso, « crée une fiche de personnage », « fais la fiche de stats de X », « calcule ses stats », « définis les statistiques du jeu », « comment construire cette stat ? », ajouter ou équilibrer une stat ou une affinité, faire progresser un personnage après une mission, adapter la méthode à un univers. Caractère et façon de parler → gm-caractere ; sauvegarde → gm-memoire ; PNJ improvisé → gm-generateur ; conduite de partie → gm-basic."
 ---
 
 # GM Fiche de personnage — construire les statistiques
@@ -71,13 +71,45 @@ l'histoire du personnage (ne pas séparer don inné et entraînement).
   proposer 0 à défaut.
 - **Familles** : avec beaucoup de stats, donner une affinité à la famille (mêlée, tir,
   social…), puis ne noter que les exceptions.
-- **Progression** : l'entraînement en jeu fait monter l'affinité de **+5** à la fois.
+- L'échelle de −20 à +20 vaut **à la création seulement** : la progression en campagne peut la
+  dépasser.
 
 ### Bonus et malus
 
 - Un trait modifie une ou deux stats, pas dix.
 - Une blessure donne un malus fixe (−10, −20) à toutes les stats qui dépendent de la partie
   touchée : c'est le rôle de la colonne « Affectée par » des recettes.
+
+## Progression en campagne
+
+Elle se décide **après les missions, au jugement du MJ**, selon ce qui a été fait. Pas de points
+libres à répartir.
+
+### Stats : seulement celles qui ont été utilisées
+
+Le gain s'ajoute à l'affinité. Son palier dépend du **score avant le gain** (base + affinité,
+sans bonus ni malus de situation).
+
+| Score avant le gain | Gain |
+|---|---|
+| 70 ou moins | **+5** |
+| 71 à 80 | **+3** |
+| 81 ou plus | **+1** |
+
+Exemple : 61 → 66 → 71 → 74 → 77 → 80 → 83 → 84. Le score reste plafonné à 95.
+
+Utiliser des armes à feu contre des zombies peut faire monter le tir, pas l'Agilité
+directement ni une stat qui n'a pas servi.
+
+### Attributs : beaucoup plus lentement
+
+- **+1 point** à la fois, au jugement du MJ, quand ce qui a été fait pendant les missions le
+  justifie nettement (compétences liées à l'attribut beaucoup sollicitées). Aucun nombre de
+  missions fixe.
+- Ils peuvent aussi monter ou **baisser** pour une raison d'histoire : long entraînement,
+  blessure grave.
+- Après un changement, **recalculer la base** de toutes les stats liées.
+- Pourquoi si lent : un attribut fait varier beaucoup de stats d'un coup.
 
 ## La recette d'une stat
 
