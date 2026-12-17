@@ -141,6 +141,7 @@ Champs normalisés, lus par `/parametres` (registre `gm-basic/references/paramet
 | `jets` | `joueur`, `mj` | `joueur` | Qui lance les dés de compétence |
 | `proposition_save` | `oui`, `non` | `oui` | Le MJ propose ou non un `/save` aux jalons |
 | `fermete` | 1 à 3 | 2 | Jusqu'où les PNJ résistent (`/gm-caractere`) |
+| `sante` | objet `{"M1": "simple", "M3": "detaille"}` (modules M1 à M11, mode `simple` ou `detaille`) | `{}` (aucun module) | Modules optionnels de santé (`gm-ficheperso/references/sante.md`, commande `/sante`) |
 
 Un champ absent prend sa valeur par défaut.
 
@@ -167,6 +168,12 @@ maniérismes, et deux blocs souvent oubliés :
 
 `historique_depenses` sur les points de destin sert à justifier le solde. Sans lui,
 le compteur devient contestable.
+
+Bloc facultatif `etat` : état de santé détaillé du personnage, rempli seulement pour les
+modules actifs de `regles_maison.sante` (capacités, blessures, douleur, perte de sang,
+maladies, substances, toxicité, prothèses, humeur, besoins, passions, suppression). Format
+dans `gm-ficheperso/references/sante.md`. Absent = aucun suivi. Champ ajouté sans changer le
+schéma `gm-memoire/1.1` : un champ absent prend sa valeur par défaut.
 
 ---
 

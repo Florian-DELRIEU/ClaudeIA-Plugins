@@ -1,6 +1,6 @@
 ---
 name: gm-ficheperso
-description: "Construit les statistiques d'un personnage de JDR, quel que soit le jeu : attributs, stats dérivées calculées par moyenne pondérée, affinités positives ou négatives, bonus et malus fixes. Déclencher pour /gm-ficheperso, « crée une fiche de personnage », « fais la fiche de stats de X », « calcule ses stats », « définis les statistiques du jeu », « comment construire cette stat ? », ajouter ou équilibrer une stat ou une affinité, faire progresser un personnage après une mission, adapter la méthode à un univers. Caractère et façon de parler → gm-caractere ; sauvegarde → gm-memoire ; PNJ improvisé → gm-generateur ; conduite de partie → gm-basic."
+description: "Construit les statistiques d'un personnage de JDR, quel que soit le jeu : attributs, stats dérivées calculées par moyenne pondérée, affinités positives ou négatives, bonus et malus fixes. Déclencher pour /gm-ficheperso, « crée une fiche de personnage », « fais la fiche de stats de X », « calcule ses stats », « définis les statistiques du jeu », « comment construire cette stat ? », ajouter ou équilibrer une stat ou une affinité, faire progresser un personnage après une mission, adapter la méthode à un univers ; santé détaillée du personnage (module optionnel : /sante, capacités, blessures localisées, saignement, maladies, substances, humeur…). Caractère et façon de parler → gm-caractere ; sauvegarde → gm-memoire ; PNJ improvisé → gm-generateur ; conduite de partie → gm-basic."
 ---
 
 # GM Fiche de personnage — construire les statistiques
@@ -110,6 +110,22 @@ directement ni une stat qui n'a pas servi.
   blessure grave.
 - Après un changement, **recalculer la base** de toutes les stats liées.
 - Pourquoi si lent : un attribut fait varier beaucoup de stats d'un coup.
+
+## Santé détaillée (module optionnel)
+
+La règle simple ci-dessus reste la règle par défaut. Une gestion plus fine du corps et de
+l'esprit, inspirée de RimWorld, existe en **11 modules** (capacités, blessures localisées,
+saignement, soins et infection, maladies, substances, toxicité, prothèses, humeur et besoins,
+passions et rouille, suppression au feu).
+
+- **Tout est désactivé par défaut.** Florian choisit les modules, en ajoute ou en retire
+  pendant la partie avec `/sante` (`/sante(+M3)`, `/sante(-M3)`, `/sante(base)`,
+  `/sante(état)`).
+- **Ne lire `references/sante.md` que si un module est actif ou si `/sante` est tapé.** Les
+  modules actifs sont dans `regles_maison.sante` de la sauvegarde ; absent = aucun module.
+- Avec un module actif, la colonne « Affectée par » des recettes désigne des **capacités**
+  (Manipulation, Vue…) et non des parties du corps ; la stat prend le plus fort malus.
+- Valeurs = repères indicatifs, le MJ garde le jugement. Les malus restent fixes, par pas de 5.
 
 ## La recette d'une stat
 

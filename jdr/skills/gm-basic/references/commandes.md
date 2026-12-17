@@ -278,3 +278,22 @@ paramètre. Règles complètes → `parametres.md`.
 | `/parametres(nom=valeur)` | Changer un paramètre |
 | `/parametres(listes+=ref:poids)` · `(listes-=ref)` | Ajouter, repondérer ou retirer une liste de mots |
 
+---
+
+## `/sante` · `/sante(+M3)` · `/sante(-M3)` · `/sante(état)`
+
+**Effet** : Gère les modules optionnels de santé et d'état du personnage (M1 à M11), tous
+désactivés par défaut : les activer, les retirer, changer leur mode (simple ou détaillé), ou
+afficher l'état de santé du personnage. Écrit dans `regles_maison.sante` au prochain `/save`.
+Règles et modules complets → `gm-ficheperso`, `references/sante.md` (à lire seulement si un
+module est actif ou si `/sante` est tapé).
+
+| Appel | Effet |
+|-------|-------|
+| `/sante` | Liste les modules, leur mode et ceux en pause |
+| `/sante(+M3)` · `/sante(+M1,M2,M3)` | Active des modules (mode simple) |
+| `/sante(M3=detaille)` | Change le mode d'un module |
+| `/sante(-M3)` · `/sante(-M3, effacer)` | Retire un module (en gardant ou en effaçant son état) |
+| `/sante(base)` · `/sante(tout=off)` | Noyau léger M1, M2, M3, M5 · tout retirer |
+| `/sante(état)` | Affiche l'état de santé du personnage |
+

@@ -138,6 +138,14 @@ def calculer(args) -> dict:
                 v, o = reglages_mots["seeds_probabilite"], "sauvegarde"
             elif pid == "listes_projet" and "listes_projet" in reglages_mots:
                 v, o = oui_non(reglages_mots["listes_projet"]), "sauvegarde"
+            elif pid == "sante":
+                lu = lire_chemin(camp, p["emplacement"]) if camp else ABSENT
+                if isinstance(lu, dict) and lu:
+                    noms = {"simple": "simple", "detaille": "détaillé", "détaillé": "détaillé"}
+                    v = " · ".join(f"{m} {noms.get(str(mode), mode)}" for m, mode in sorted(lu.items()))
+                    o = "sauvegarde"
+                else:
+                    v, o = defaut(g, p)
             else:
                 lu = lire_chemin(camp, p["emplacement"]) if camp else ABSENT
                 acc = [str(a) for a in p.get("accepte", [])]

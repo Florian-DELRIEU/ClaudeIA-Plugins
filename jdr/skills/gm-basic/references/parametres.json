@@ -72,6 +72,15 @@
           "description": "Le MJ propose un /save en une ligne aux moments clés. Non : il ne le propose plus, tu sauvegardes quand tu veux.",
           "commande": "/parametres(proposition_save=…)",
           "regle": "gm-memoire, cycle-sauvegarde.md"
+        },
+        {
+          "id": "sante",
+          "emplacement": "regles_maison.sante",
+          "defaut": "aucun module",
+          "accepte_texte": "modules M1 à M11, chacun off · simple · détaillé (ex. M1 simple · M3 détaillé)",
+          "description": "Modules optionnels de santé et d'état du personnage (capacités, blessures, saignement, maladies, substances, humeur, passions, suppression). Tous désactivés par défaut ; on les active ou on les retire en cours de partie.",
+          "commande": "/sante(+M3) · /sante(-M3) · /sante(M3=detaille)",
+          "regle": "gm-ficheperso, references/sante.md"
         }
       ]
     },
