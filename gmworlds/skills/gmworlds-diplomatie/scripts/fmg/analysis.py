@@ -1,6 +1,6 @@
 """Interprétation stratégique d'une carte, en lecture seule.
 
-Portage de la couche d'analyse de l'ancien `azgaar_lib`, sur les champs natifs de FMG 1.159 :
+Portage de la couche d'analyse de l'ancien `azgaar_lib`, sur les champs natifs de FMG 1.163 :
 les finances viennent de `state.economy`, l'année de `settings.lore.calendar`, les effectifs
 sont convertis des points en hommes. Tout est recalculé à chaque appel à partir du fichier :
 aucune mémoire, aucune écriture.
@@ -25,7 +25,7 @@ def state_provinces(m, state: dict) -> list[int]:
 
 def biome_names(m) -> list[str]:
     """Noms des biomes, rangés par identifiant."""
-    biomes = m.get("biomes")
+    biomes = entities.biomes(m)
     names = [""] * (max((b.get("i", 0) for b in biomes), default=-1) + 1)
     for biome in biomes:
         names[biome["i"]] = biome.get("name", f"biome#{biome['i']}")

@@ -4,10 +4,11 @@ Elle remplace l'ancienne chronique des relations (`states[0].diplomacy`) et les 
 états. Chaque entrée est un événement daté : guerre, bataille, alliance, vassalité ou événement
 libre. Une guerre, une alliance ou une vassalité **en cours** suit la diplomacie : elle commence
 quand deux états prennent la relation (`Enemy`, `Ally`, `Vassal`/`Suzerain`) et finit quand ils la
-quittent (`Events.followRelations`). Une entrée générée porte `auto: true` tant que l'utilisateur
+quittent (`Events.followRelations`). Depuis FMG 1.162.0, l'utilisateur peut aussi en ajouter, en
+finir ou en rouvrir à la main, sans effet sur la diplomatie. Une entrée générée porte `auto: true` tant que l'utilisateur
 ne l'a pas modifiée.
 
-Portage de `src/model/story/events.ts` et `src/model/story/dates.ts` (FMG 1.159.0). Chaque
+Portage de `src/model/story/events.ts` et `src/model/story/dates.ts` (FMG 1.163.0). Chaque
 fonction cite celle qu'elle porte (D20).
 """
 from __future__ import annotations
@@ -365,8 +366,9 @@ def add_event(m, event: dict) -> int:
     `defenders` (guerre, bataille), `states` (alliance : deux états ; événement libre : facultatif),
     `suzerain` et `vassal` (vassalité), `cell`, `x`, `y` et `winner` (bataille écrite à la main).
 
-    Une guerre, une alliance ou une vassalité ajoutée à la main est **finie** (`end` obligatoire) :
-    celle qui est en cours suit la diplomatie (`set_relation`). Une bataille écrite à la main n'a pas
+    Sans `end`, l'événement est en cours. Depuis FMG 1.162.0, une guerre, une alliance ou une
+    vassalité peut être ajoutée en cours à la main ; elle ne change pas la diplomatie : pour que les
+    états soient vraiment en guerre, utilise `set_relation`. Une bataille écrite à la main n'a pas
     de rediffusion : pour une bataille jouée, utilise le simulateur de FMG.
     """
     if not isinstance(event, dict):
@@ -389,9 +391,6 @@ def add_event(m, event: dict) -> int:
             del added["note"]
     added["i"] = _last_id(m) + 1
     _validate(m, added)
-    if added["type"] in RELATION_TYPES and not added.get("auto") and "end" not in added:
-        raise EditError("Une guerre, une alliance ou une vassalité ajoutée à la main est finie : donne-lui une fin "
-                        "(end). Celle qui est en cours suit la relation des deux états (set_relation).")
     if "tags" in added:
         added["tags"] = parse_tags(added["tags"])
     _insert(m, added)
@@ -420,12 +419,6 @@ def _retype(m, event: dict, kind: str) -> dict:
     """`Events.retype` (`events.ts:690`)."""
     if event.get("type") == "battle" and "replay" in event:
         raise EditError("Une bataille jouée reste une bataille : sa rediffusion en est une.")
-    if event.get("type") in RELATION_TYPES and "end" not in event:
-        raise EditError("Une guerre, une alliance ou une vassalité en cours suit la relation de ses états et garde "
-                        "son genre.")
-    if kind in RELATION_TYPES and "end" not in event:
-        raise EditError("Une guerre, une alliance ou une vassalité posée à la main est finie : donne d'abord une fin "
-                        "à l'événement.")
     # new Set([type, ...tags]), puis delete(ancien genre) et delete("custom")
     tags = [t for t in dict.fromkeys([kind, *(event.get("tags") or [])]) if t not in (event.get("type"), "custom")]
     base = {"i": event["i"], "name": event["name"], "start": event["start"]}
@@ -456,9 +449,9 @@ def update_event(m, event_id: int, patch: dict) -> None:
     """`Events.update` (`events.ts:244`) : change un événement, qui devient celui de l'utilisateur
     (`auto` retiré). Une valeur `None` efface un champ facultatif.
 
-    Une guerre, une alliance ou une vassalité **en cours** ne finit que par la diplomatie
-    (`set_relation`), et ses chefs ne changent pas ; une bataille jouée garde ses camps, son
-    résultat et son lieu.
+    Depuis FMG 1.162.0, une guerre, une alliance ou une vassalité peut être finie (`end`) ou rouverte
+    (`end` à `None`) à la main ; la diplomatie des états n'en est pas changée (`set_relation`). Une
+    bataille jouée garde ses camps, son résultat et son lieu.
     """
     if not isinstance(patch, dict):
         raise EditError("Les changements sont un objet {champ: valeur}.")
@@ -500,7 +493,6 @@ def update_event(m, event_id: int, patch: dict) -> None:
     if nxt.get("type") == "custom":
         nxt.pop("act", None)
 
-    _guard_relation(event, nxt)
     _validate(m, nxt)
     lst = _touch(m)
     position = next(i for i, e in enumerate(lst) if e is event)
@@ -512,45 +504,39 @@ def update_event(m, event_id: int, patch: dict) -> None:
 
 
 def _move_end(start: str, end: str, moved: str) -> str:
-    """`Events.moveEnd`."""
+    """`Events.moveEnd` (`events.ts:657`, FMG 1.162.0) : une fin que le début dépasse garde ses années
+    d'écart avec lui, ou tombe au même moment si l'événement durait moins d'un an."""
     if end == start:
         return moved
     minutes = _minutes_between(start, end)
-    if minutes is None or minutes >= 1440:
+    if minutes is not None and minutes < 1440:
+        return moved if _minutes_between(moved, moved) is None else _add_minutes(moved, minutes)
+    if _compare_loosely(end, moved) >= 0:
         return end
-    return moved if _minutes_between(moved, moved) is None else _add_minutes(moved, minutes)
+    last = require_date(end)
+    shifted = _write({**last, "year": last["year"] + require_date(moved)["year"] - require_date(start)["year"]})
+    return shifted if _compare_loosely(shifted, moved) >= 0 else moved
 
 
-def _guard_relation(event: dict, nxt: dict) -> None:
-    """`Events.guardRelation` (`events.ts:614`)."""
-    if event.get("type") not in RELATION_TYPES:
-        return
-    if "end" in event:
-        if "end" not in nxt:
-            raise EditError("Une guerre, une alliance ou une vassalité finie ne peut pas redevenir en cours : change "
-                            "plutôt la relation des deux états.")
-        return
-    if "end" in nxt:
-        raise EditError("Une guerre, une alliance ou une vassalité en cours finit par la relation de ses états "
-                        "(set_relation), pas par une date de fin.")
-    if event["type"] == "war" and nxt.get("type") == "war" and (
-            (nxt.get("attackers") or [None])[0] != (event.get("attackers") or [None])[0]
-            or (nxt.get("defenders") or [None])[0] != (event.get("defenders") or [None])[0]):
-        raise EditError("Les chefs d'une guerre en cours suivent leur relation et ne changent pas.")
-    if event["type"] == "alliance" and nxt.get("type") == "alliance" and nxt.get("states") != event.get("states"):
-        raise EditError("Une alliance en cours suit la relation de ses états.")
-    if event["type"] == "vassalage" and nxt.get("type") == "vassalage" and (
-            nxt.get("suzerain") != event.get("suzerain") or nxt.get("vassal") != event.get("vassal")):
-        raise EditError("Une vassalité en cours suit la relation de ses états.")
+def _held_by_relation(m, event: dict) -> bool:
+    """La relation actuelle des états fait-elle vivre cet événement en cours ?"""
+    if event["type"] == "war":
+        pairs = [(a, d) for a in event.get("attackers") or [] for d in event.get("defenders") or []]
+    elif event["type"] == "alliance":
+        pairs = [tuple(event.get("states") or [0, 0])]
+    else:
+        pairs = [(event.get("suzerain"), event.get("vassal"))]
+    return any(RELATION_KINDS.get(_relation(m, a, b)) == event["type"] for a, b in pairs)
 
 
 def remove_event(m, event_id: int) -> list[int]:
-    """`Events.remove` (`events.ts:254`) : retire un événement avec ses parties ; rend les numéros
-    retirés. Une guerre, une alliance ou une vassalité en cours reviendrait au prochain changement de
-    relation : pour la finir, change la relation (`set_relation`)."""
+    """`Events.remove` (`events.ts:272`) : retire un événement avec ses parties ; rend les numéros
+    retirés. Plus strict que FMG : une guerre, une alliance ou une vassalité en cours que la diplomatie
+    des deux états soutient encore est refusée, car elle manquerait à l'histoire ; pour la finir,
+    change la relation (`set_relation`)."""
     event = get_event(m, event_id)
-    if event.get("type") in RELATION_TYPES and "end" not in event:
-        raise EditError("Cet événement est en cours et suit la diplomatie : FMG le recréerait. Pour le finir, "
+    if event.get("type") in RELATION_TYPES and "end" not in event and _held_by_relation(m, event):
+        raise EditError("Cet événement est en cours et la diplomatie des états le soutient. Pour le finir, "
                         "change la relation des deux états (set_relation).")
     ids = {event["i"], *(p["i"] for p in parts(m, event["i"]))}
     _remove_ids(m, ids)

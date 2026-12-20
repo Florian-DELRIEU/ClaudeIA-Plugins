@@ -92,10 +92,13 @@ def charger_carte(chemin: str | os.PathLike) -> Carte:
         avertissements.append(
             f"Carte en version {fmg.version_text}, plus récente que la version connue ({SUPPORTED_VERSION}) : "
             "structure reconnue et lue en lecture seule ; le sens d'un champ a pu changer.")
+    elif not fmg.readable:
+        raise ErreurCarte(fmg.read_only_reason or f"{chemin.name} : carte illisible.")
     elif statut == "older":
+        limites = " ; ".join(fmg.conversion_remarks)
         avertissements.append(
-            f"Carte en version {fmg.version_text}, plus ancienne que la version connue ({SUPPORTED_VERSION}) : "
-            "certains champs peuvent manquer ; Azgaars (azgaars-reparer) sait la mettre à jour.")
+            f"Carte en version {fmg.version_text}, plus ancienne que la version connue ({SUPPORTED_VERSION}) : lue après "
+            "conversion en mémoire" + (f" ({limites})" if limites else "") + ". La ré-enregistrer dans FMG la met à jour.")
     for d in fmg.diagnostics:
         if d["level"] == "warning" and d["code"] not in ("NEWER_VERSION", "OLD_FORMAT"):
             avertissements.append(d["message"])

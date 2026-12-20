@@ -2,7 +2,7 @@
 
 Tout vient de la carte (D5), lue en lecture seule (D2) ; les seuils viennent de `regles.json`.
 Chaque champ lu dans la carte est contrôlé (présence et type) : la carte de test est en FMG 1.161,
-plus récente que la bibliothèque (1.159), et le sens d'un champ a pu changer. Un champ manquant
+plus récente que la bibliothèque (1.163), et le sens d'un champ a pu changer. Un champ manquant
 ou d'un type inattendu donne un avertissement, une fois par génération, et le chiffre reste absent.
 
 Un chiffre absent reste absent : si l'économie n'est pas calculée, `finances` est omis et les

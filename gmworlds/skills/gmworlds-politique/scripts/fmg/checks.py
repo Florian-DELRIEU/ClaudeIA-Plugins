@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
-from . import layout
+from . import entities
 
 __all__ = ["Diagnostic", "run_checks", "has_errors", "new_diagnostics", "OFFLINE_RULES", "BENCH_ONLY_RULES",
            "STRUCTURE_RULES"]
@@ -61,6 +61,7 @@ CATALOG: dict[str, tuple[str, str, str]] = {
     "CHECK_CRASH": (ERROR, "fichier", "Contrôle interrompu par une donnée inattendue"),
     # --- réparations que FMG ferait au chargement ---
     "REPAIR_RIVER_SHORT": (ERROR, "rivers", "Rivière de moins de 2 cellules (FMG la supprimerait)"),
+    "REPAIR_RIVER_CELLS": (WARNING, "rivers, cell_r", "Rivière passant par des cellules qui ne lui sont pas rattachées (FMG 1.163 les marque)"),
     "REPAIR_CELL_RIVER": (ERROR, "cell_r", "Cellules rattachées à une rivière inexistante"),
     "REPAIR_BURG_LOCK": (ERROR, "burgs", "Ville 0 ou ville supprimée marquée verrouillée"),
     "REPAIR_BURG_PLACE": (ERROR, "burgs", "Ville sans cellule ou sans coordonnées (FMG la supprimerait)"),
@@ -115,6 +116,7 @@ CATALOG: dict[str, tuple[str, str, str]] = {
     "DIPLOMACY_LENGTH": (WARNING, "states", "Liste de relations plus courte ou plus longue que la liste des états"),
     "EVENT_STATE": (WARNING, "events", "Événement qui nomme un état absent de la carte"),
     "UNIT_TRAITS": (ERROR, "settings", "Type d'unité sans caractéristiques de combat (attack, defense, speed, range, morale)"),
+    "CULTURE_BASE": (WARNING, "cultures", "Culture dont la base de noms n'existe pas (FMG prend alors la première)"),
     "MARKER_CELL": (ERROR, "markers", "Marqueur sur une cellule hors de la carte"),
     "CELL_GOOD": (ERROR, "cell_good", "Gisement d'un bien absent des réglages"),
     "CELL_MARKET": (WARNING, "cell_market", "Cellules rattachées à un marché inexistant"),
@@ -176,12 +178,16 @@ def _alive(items, identifier) -> bool:
     return isinstance(entity, dict) and bool(entity.get("i")) and not entity.get("removed")
 
 
+# Données qu'une ancienne carte n'avait pas, ou que `legacy.py` ne convertit pas : pas des défauts.
+_NOT_CONVERTED = ("feature-data", "LAYERS_ACTIVE", "burg-markets", "ECONOMY_NOT_COMPUTED")
+
+
 def run_checks(m) -> list[Diagnostic]:
     """Tous les diagnostics d'une carte, erreurs d'abord. Ne modifie rien."""
     report = _Report()
     for d in m.diagnostics:
         report.note(d["level"], d["code"], d["message"])
-    if m.block_count != layout.BLOCK_COUNT or m.version_status in ("unknown", "older"):
+    if not m.readable:
         return report.diagnostics()  # la table des blocs ne s'applique pas : diagnostic de structure seul
     structure = m.structure_report()
     for _, message in structure:
@@ -198,6 +204,9 @@ def run_checks(m) -> list[Diagnostic]:
         _check_entities(m, report)
     except Exception as error:  # noqa: BLE001 - un diagnostic ne doit jamais planter
         report.fail("CHECK_CRASH", f"{type(error).__name__} : {error}")
+    if m.converted:  # FMG répare une ancienne carte en l'ouvrant : ses défauts sont à savoir, pas bloquants
+        return [d._replace(level=WARNING) if d.level == ERROR and d.code != "CHECK_CRASH" else d
+                for d in report.diagnostics() if d.code not in _NOT_CONVERTED]
     return report.diagnostics()
 
 
@@ -227,6 +236,9 @@ def _check_shapes(m) -> list[str]:  # noqa: C901 - une forme après l'autre
     population = units.get("population") if isinstance(units, dict) else None
     if not isinstance(population, dict) or not _is_number(population.get("scale")):
         bad.append("settings.units.population.scale : absent ou non numérique")
+    biomes = settings.get("biomes")
+    if not isinstance(biomes, list) or not biomes or any(not isinstance(b, dict) or not _is_int(b.get("i")) for b in biomes):
+        bad.append("settings.biomes : liste de biomes absente ou mal formée")
     for key in ("goods", "transports"):
         items = settings.get(key) or []
         if not isinstance(items, list):
@@ -328,13 +340,14 @@ def _check_entities(m, report: _Report) -> None:  # noqa: C901 - une règle apr�
     markers, zones, markets = m.get("markers"), m.get("zones"), m.get("markets")
     cell_burg, cell_biome = m.get("cell_burg"), m.get("cell_biome")
     cell_routes, cell_market = m.get("cell_routes"), m.get("cell_market")
+    water = entities.water_biomes(m)
 
     def valid(cell) -> bool:
         return isinstance(cell, int) and not isinstance(cell, bool) and 0 <= cell < n
 
     def land(cell) -> bool:
-        # FMG teste la hauteur, absente du fichier ; le biome 0 (« Marine ») en tient lieu
-        return valid(cell) and cell_biome[cell] != 0
+        # FMG teste la hauteur, absente du fichier ; un biome d'eau (types : water) en tient lieu
+        return valid(cell) and cell_biome[cell] not in water
 
     # --- identifiants ------------------------------------------------------------------------
     for name, items in (("states", states), ("burgs", burgs), ("provinces", provinces),
@@ -382,6 +395,10 @@ def _check_entities(m, report: _Report) -> None:  # noqa: C901 - une règle apr�
             inside = bool(end) and 0 < end[0] < width and 0 < end[1] < height
             if outlet < len(cells) - 1 or inside:
                 fail("river-outlet", river["i"])
+    cell_river = m.get("cell_r")
+    for river in rivers:  # map-repair.ts:71, FMG 1.163.0
+        if any(land(cell) and not cell_river[cell] for cell in river.get("cells") or [] if cell != -1):
+            fail("REPAIR_RIVER_CELLS", river["i"])
     invalid_rivers = {river for river in set(m.get("cell_r")) if river and river not in river_ids}
     for river in sorted(invalid_rivers):
         fail("REPAIR_CELL_RIVER", river)
@@ -545,7 +562,7 @@ def _check_entities(m, report: _Report) -> None:  # noqa: C901 - une règle apr�
             fail("MARKER_CELL", marker.get("i"))
 
     # --- histoire (bloc 56, FMG 1.159 : Events.repair, events.ts:333) ------------------------
-    history = m.get("events") if m.block_count > 56 else []
+    history = m.get("events")
     event_ids = set()
     for event in history:
         identifier = event.get("i")
@@ -568,6 +585,10 @@ def _check_entities(m, report: _Report) -> None:  # noqa: C901 - une règle apr�
         if isinstance(unit, dict) and "power" not in unit and not all(k in unit for k in
                                                                       ("attack", "defense", "speed", "range", "morale")):
             fail("UNIT_TRAITS", unit.get("name"))
+    known_bases = {base["id"] for base in entities.name_bases(m)}
+    for culture in _entities(cultures):
+        if culture.get("base") not in known_bases:
+            fail("CULTURE_BASE", f"culture {culture['i']} → {culture.get('base')!r}")
     transports = {transport.get("name") for transport in settings.get("transports", [])}
     for journey in m.get("journeys"):
         segments = journey.get("segments") or []

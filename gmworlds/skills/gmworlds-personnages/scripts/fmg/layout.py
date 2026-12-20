@@ -1,7 +1,9 @@
-"""Table des 57 blocs d'une sauvegarde FMG 1.159.0 (la 1.158.0 en avait 56 : la 1.159.0 ajoute le bloc 56, l'histoire).
+"""Table des 57 blocs d'une sauvegarde FMG 1.163.0.
+
+La 1.163.0 vide les blocs 3 et 31 : biomes et bases de noms sont dans les réglages (bloc 1).
 
 Une sauvegarde `.map` est une suite de blocs séparés par CRLF. Leur ordre est fixé par le
-tableau `mapData` de `src/services/io/save.ts` (lignes 161 à 219 au commit épinglé), et leur
+tableau `mapData` de `src/services/io/save.ts` (lignes 147 à 205 au commit épinglé), et leur
 lecture par `src/services/io/load.ts`. Cette table dit, pour chaque bloc : ce qu'il contient,
 comment il se lit, et ce que la lib a le droit d'y écrire.
 
@@ -63,8 +65,8 @@ class Block(NamedTuple):
 
     @property
     def save_line(self) -> int:
-        """Ligne du bloc dans save.ts : `mapData` s'ouvre à la ligne 161."""
-        return 162 + self.index
+        """Ligne du bloc dans save.ts : `mapData` s'ouvre à la ligne 147."""
+        return 148 + self.index
 
     @property
     def source(self) -> str:
@@ -77,85 +79,85 @@ def _cells(index, name, dtype, per, category, write, expr, load_line, about) -> 
 
 
 BLOCKS: tuple[Block, ...] = (
-    Block(0, "header", TEXT, HEADER, WRITE_NONE, "params", 220,
+    Block(0, "header", TEXT, HEADER, WRITE_NONE, "params", 207,
           "version|licence|date|seed|largeur|hauteur|identifiant de carte"),
-    Block(1, "settings", JSON, PRIMARY, WRITE_API, "settings", 285,
-          "réglages de la carte : unités, biens, types d'unités militaires, ères, groupes de villes…"),
+    Block(1, "settings", JSON, PRIMARY, WRITE_API, "settings", 281,
+          "réglages de la carte : unités, climat, biomes, bases de noms, biens, types d'unités militaires, ères, groupes de villes…"),
     Block(2, "legacy_coordinates", EMPTY, OBSOLETE, WRITE_NONE, '""', 0,
           "anciennes coordonnées, désormais dans settings.geography.coordinates"),
-    Block(3, "biomes", JSON, PRIMARY, WRITE_NONE, "biomes", 322,
-          "biomes ; lecture seule en v1"),
+    Block(3, "legacy_biomes", EMPTY, OBSOLETE, WRITE_NONE, '""', 0,
+          "anciens biomes, désormais settings.biomes (FMG 1.163.0) ; voir entities.biomes"),
     Block(4, "legacy_notes", EMPTY, OBSOLETE, WRITE_NONE, '""', 0,
           "anciennes notes, désormais portées par chaque entité (champ note)"),
     Block(5, "svg", SVG, VESTIGE, WRITE_NONE, "serializedSVG", 0,
           "image SVG : FMG l'écrit encore mais ne la relit pas, et annonce sa suppression"),
-    Block(6, "grid", JSON, GEOMETRY, WRITE_NONE, "gridGeneral", 311,
+    Block(6, "grid", JSON, GEOMETRY, WRITE_NONE, "gridGeneral", 306,
           "grille : spacing, cellsX, cellsY, boundary, points, features"),
-    _cells(7, "grid_h", "u8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.h", 315, "hauteur"),
-    _cells(8, "grid_prec", "u8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.prec", 316, "précipitations"),
-    _cells(9, "grid_f", "u16", GRID, GEOMETRY, WRITE_NONE, "grid.cells.f", 317, "élément géographique de la grille"),
-    _cells(10, "grid_t", "i8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.t", 318, "distance à la côte"),
-    _cells(11, "grid_temp", "i8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.temp", 319, "température"),
-    Block(12, "features", JSON, GEOMETRY, WRITE_NONE, "packFeatures", 340,
+    _cells(7, "grid_h", "u8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.h", 310, "hauteur"),
+    _cells(8, "grid_prec", "u8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.prec", 311, "précipitations"),
+    _cells(9, "grid_f", "u16", GRID, GEOMETRY, WRITE_NONE, "grid.cells.f", 312, "élément géographique de la grille"),
+    _cells(10, "grid_t", "i8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.t", 313, "distance à la côte"),
+    _cells(11, "grid_temp", "i8", GRID, GEOMETRY, WRITE_NONE, "grid.cells.temp", 314, "température"),
+    Block(12, "features", JSON, GEOMETRY, WRITE_NONE, "packFeatures", 317,
           "éléments géographiques : océans, îles, lacs"),
-    Block(13, "cultures", JSON, PRIMARY, WRITE_API, "cultures", 341, "cultures"),
-    Block(14, "states", JSON, MIXED, WRITE_API, "states", 342,
+    Block(13, "cultures", JSON, PRIMARY, WRITE_API, "cultures", 318, "cultures"),
+    Block(14, "states", JSON, MIXED, WRITE_API, "states", 319,
           "états, avec leurs régiments (military) et leur économie ; depuis la 1.159.0, l'état 0 n'a plus de chronique"),
-    Block(15, "burgs", JSON, MIXED, WRITE_API, "burgs", 343, "villes"),
-    _cells(16, "cell_biome", "u8", PACK, GEOMETRY, WRITE_NONE, "pack.cells.biome", 350, "biome"),
-    _cells(17, "cell_burg", "u16", PACK, INDEX, WRITE_MAINTENANCE, "pack.cells.burg", 351,
+    Block(15, "burgs", JSON, MIXED, WRITE_API, "burgs", 320, "villes"),
+    _cells(16, "cell_biome", "u8", PACK, GEOMETRY, WRITE_NONE, "pack.cells.biome", 327, "biome"),
+    _cells(17, "cell_burg", "u16", PACK, INDEX, WRITE_MAINTENANCE, "pack.cells.burg", 328,
            "ville de la cellule : index inverse de burgs[].cell"),
-    _cells(18, "cell_conf", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.conf", 352, "confluence"),
-    _cells(19, "cell_culture", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.culture", 353, "culture"),
-    _cells(20, "cell_fl", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.fl", 354, "débit"),
-    _cells(21, "cell_pop", "f32", PACK, GEOMETRY, WRITE_NONE, "pop", 355,
+    _cells(18, "cell_conf", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.conf", 329, "confluence"),
+    _cells(19, "cell_culture", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.culture", 330, "culture"),
+    _cells(20, "cell_fl", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.fl", 331, "débit"),
+    _cells(21, "cell_pop", "f32", PACK, GEOMETRY, WRITE_NONE, "pop", 332,
            "population rurale, en points, arrondie à 4 décimales"),
-    _cells(22, "cell_r", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.r", 356, "rivière"),
+    _cells(22, "cell_r", "u16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.r", 333, "rivière"),
     Block(23, "legacy_cell_road", EMPTY, OBSOLETE, WRITE_NONE, "[]", 0, "ancien pack.cells.road"),
-    _cells(24, "cell_s", "i16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.s", 358, "attrait de la cellule"),
-    _cells(25, "cell_state", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.state", 359, "état"),
-    _cells(26, "cell_religion", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.religion", 360, "religion"),
-    _cells(27, "cell_province", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.province", 363, "province"),
+    _cells(24, "cell_s", "i16", PACK, GEOMETRY, WRITE_NONE, "pack.cells.s", 335, "attrait de la cellule"),
+    _cells(25, "cell_state", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.state", 336, "état"),
+    _cells(26, "cell_religion", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.religion", 337, "religion"),
+    _cells(27, "cell_province", "u16", PACK, PAINT, WRITE_MAINTENANCE, "pack.cells.province", 338, "province"),
     Block(28, "legacy_cell_crossroad", EMPTY, OBSOLETE, WRITE_NONE, "[]", 0, "ancien pack.cells.crossroad"),
-    Block(29, "religions", JSON, PRIMARY, WRITE_API, "religions", 344, "religions"),
-    Block(30, "provinces", JSON, PRIMARY, WRITE_API, "provinces", 345, "provinces"),
-    Block(31, "name_bases", TEXT, PRIMARY, WRITE_NONE, "namesData", 386,
-          "bases de noms, séparées par / et | ; lecture seule en v1"),
-    Block(32, "rivers", JSON, GEOMETRY, WRITE_NONE, "rivers", 346, "rivières"),
+    Block(29, "religions", JSON, PRIMARY, WRITE_API, "religions", 321, "religions"),
+    Block(30, "provinces", JSON, PRIMARY, WRITE_API, "provinces", 322, "provinces"),
+    Block(31, "legacy_name_bases", EMPTY, OBSOLETE, WRITE_NONE, '""', 0,
+          "anciennes bases de noms, désormais settings.nameBases (FMG 1.160.0) ; voir entities.name_bases"),
+    Block(32, "rivers", JSON, GEOMETRY, WRITE_NONE, "rivers", 323, "rivières"),
     Block(33, "legacy_rulers", EMPTY, OBSOLETE, WRITE_NONE, '""', 0, "anciennes règles, désormais measurers"),
-    Block(34, "fonts", JSON, DERIVED, WRITE_NONE, "fonts", 295,
+    Block(34, "fonts", JSON, DERIVED, WRITE_NONE, "fonts", 291,
           "polices utilisées : recalculées à chaque sauvegarde à partir des styles et des notes"),
-    Block(35, "markers", JSON, PRIMARY, WRITE_API, "markers", 347, "marqueurs"),
-    Block(36, "cell_routes", JSON, DERIVED, WRITE_NONE, "cellRoutes", 368,
+    Block(35, "markers", JSON, PRIMARY, WRITE_API, "markers", 324, "marqueurs"),
+    Block(36, "cell_routes", JSON, DERIVED, WRITE_NONE, "cellRoutes", 341,
           "liaisons cellule → cellule → route"),
-    Block(37, "routes", JSON, GEOMETRY, WRITE_NONE, "routes", 348, "routes"),
-    Block(38, "zones", JSON, MIXED, WRITE_API, "zones", 349,
+    Block(37, "routes", JSON, GEOMETRY, WRITE_NONE, "routes", 325, "routes"),
+    Block(38, "zones", JSON, MIXED, WRITE_API, "zones", 326,
           "zones, dont les rebelles ; les cellules sont de la géométrie"),
-    Block(39, "ice", JSON, GEOMETRY, WRITE_NONE, "ice", 369, "glace"),
-    _cells(40, "cell_good", "u16", PACK, PRIMARY, WRITE_API, "pack.cells.good", 370,
+    Block(39, "ice", JSON, GEOMETRY, WRITE_NONE, "ice", 342, "glace"),
+    _cells(40, "cell_good", "u16", PACK, PRIMARY, WRITE_API, "pack.cells.good", 343,
            "gisement de bien ; en v1, seulement l'ajout ponctuel d'un gisement"),
-    Block(41, "legacy_goods", EMPTY, OBSOLETE, WRITE_NONE, '""', 371, "anciens biens, désormais settings.goods"),
-    Block(42, "markets", JSON, MIXED, WRITE_API, "markets", 372, "marchés"),
-    Block(43, "deals", JSON, DERIVED, WRITE_MAINTENANCE, "deals", 373,
+    Block(41, "legacy_goods", EMPTY, OBSOLETE, WRITE_NONE, '""', 0, "anciens biens, désormais settings.goods"),
+    Block(42, "markets", JSON, MIXED, WRITE_API, "markets", 345, "marchés"),
+    Block(43, "deals", JSON, DERIVED, WRITE_MAINTENANCE, "deals", 346,
           "échanges : [ville, marché, bien, type, unités, prix, taxe, tarif, transport]"),
-    _cells(44, "cell_market", "u16", PACK, DERIVED, WRITE_NONE, "pack.cells.market", 374, "marché de la cellule"),
+    _cells(44, "cell_market", "u16", PACK, DERIVED, WRITE_NONE, "pack.cells.market", 347, "marché de la cellule"),
     Block(45, "legacy_custom_icons", EMPTY, OBSOLETE, WRITE_NONE, '""', 0,
           "anciennes icônes, désormais settings.customIcons"),
-    Block(46, "measurers", JSON, PRIMARY, WRITE_API, "measurers", 377, "règles de mesure"),
-    Block(47, "added_labels", JSON, PRIMARY, WRITE_API, "labels", 378,
+    Block(46, "measurers", JSON, PRIMARY, WRITE_API, "measurers", 350, "règles de mesure"),
+    Block(47, "added_labels", JSON, PRIMARY, WRITE_API, "labels", 351,
           "étiquettes ajoutées à la main ; celles des entités sont dans state.label et burg.label"),
-    Block(48, "styles", JSON, PRIMARY, WRITE_NONE, "styleData", 399, "styles ; lecture seule en v1"),
-    Block(49, "relief", JSON, GEOMETRY, WRITE_NONE, "relief", 379, "icônes de relief"),
-    Block(50, "layers", JSON, PRIMARY, WRITE_API, "layers", 405, "calques : order et active"),
-    Block(51, "graph_override", JSON, GEOMETRY, WRITE_NONE, "graphOverride", 406,
+    Block(48, "styles", JSON, PRIMARY, WRITE_NONE, "styleData", 363, "styles ; lecture seule en v1"),
+    Block(49, "relief", JSON, GEOMETRY, WRITE_NONE, "relief", 352, "icônes de relief"),
+    Block(50, "layers", JSON, PRIMARY, WRITE_API, "layers", 369, "calques : order et active"),
+    Block(51, "graph_override", JSON, GEOMETRY, WRITE_NONE, "graphOverride", 370,
           "sommets déplacés à la main"),
-    Block(52, "journeys", JSON, MIXED, WRITE_API, "journeys", 380,
+    Block(52, "journeys", JSON, MIXED, WRITE_API, "journeys", 353,
           "voyages ; les segments et leurs points sont de la géométrie"),
-    Block(53, "legends", JSON, PRIMARY, WRITE_API, "legends", 381, "légendes"),
-    _cells(54, "cell_prosperity", "u8", PACK, DERIVED, WRITE_NONE, "pack.cells.prosperity", 375, "prospérité"),
-    _cells(55, "cell_development", "u8", PACK, PRIMARY, WRITE_MAINTENANCE, "pack.cells.development", 376,
+    Block(53, "legends", JSON, PRIMARY, WRITE_API, "legends", 354, "légendes"),
+    _cells(54, "cell_prosperity", "u8", PACK, DERIVED, WRITE_NONE, "pack.cells.prosperity", 348, "prospérité"),
+    _cells(55, "cell_development", "u8", PACK, PRIMARY, WRITE_MAINTENANCE, "pack.cells.development", 349,
            "développement ; entretien seulement : remis à 0 quand une ville supprimée laisse sa cellule vide"),
-    Block(56, "events", JSON, PRIMARY, WRITE_API, "events", 382,
+    Block(56, "events", JSON, PRIMARY, WRITE_API, "events", 355,
           "histoire de la carte (Chronique) : guerres, batailles, alliances, vassalités, événements libres ; "
           "FMG 1.159.0"),
 )
@@ -200,8 +202,6 @@ DERIVED_FIELDS: dict[str, dict[str, str]] = {
     },
     "cultures": {"cells": "statistique", "area": "statistique", "rural": "statistique", "urban": "statistique"},
     "religions": {"cells": "statistique", "area": "statistique", "rural": "statistique", "urban": "statistique"},
-    "biomes": {"cells": "ignoré au chargement", "area": "ignoré au chargement",
-               "rural": "ignoré au chargement", "urban": "ignoré au chargement"},
     "markets": {
         "goods": "stocks et prix, sortie de l'économie",
         "feePaid": "sortie de l'économie",
@@ -258,7 +258,7 @@ WRITE_LABELS = {WRITE_API: "oui", WRITE_MAINTENANCE: "entretien seulement", WRIT
 
 
 def markdown_table() -> str:
-    """La table des blocs en Markdown, pour `docs/format-1.159.md` (un test garde les deux alignés)."""
+    """La table des blocs en Markdown, pour `docs/format-1.163.md` (un test garde les deux alignés)."""
     lines = [
         "| Bloc | Nom | Contenu | Forme | Catégorie | Écriture | Source |",
         "|---|---|---|---|---|---|---|",

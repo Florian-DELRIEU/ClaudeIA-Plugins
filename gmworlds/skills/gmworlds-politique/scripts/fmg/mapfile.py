@@ -6,7 +6,9 @@ Principes :
 - on n'écrit jamais sur le fichier d'origine, ni sur un fichier existant ;
 - la lib refuse d'écrire ce que FMG recalcule (catégories de `layout.py`, décision D6) ;
 - une carte d'une autre version que la version supportée est en lecture seule, sauf la fenêtre
-  de compatibilité des versions plus récentes (décision D5).
+  de compatibilité des versions plus récentes (décision D5) ;
+- une carte plus ancienne (à partir de la 1.108) se lit à travers une conversion en mémoire
+  (`legacy.py`) : `get` rend la forme actuelle, `raw_block` les octets du fichier.
 """
 from __future__ import annotations
 
@@ -32,7 +34,11 @@ STALE_ECONOMY_WARNING = (
 
 OLDER_MESSAGE = (
     "Cette carte est en version {version}, plus ancienne que la version supportée ({supported}). "
-    "Je peux la lire pour un diagnostic, pas l'éditer : ouvre-la dans FMG, qui la migre, puis ré-enregistre-la."
+    "Je peux la lire, pas l'éditer : pour la modifier, ouvre-la dans FMG, qui la migre, puis ré-enregistre-la."
+)
+OLDER_UNREADABLE_MESSAGE = (
+    "Cette carte est en version {version}, plus ancienne que la version supportée ({supported}), et je ne sais pas "
+    "lire son contenu : {why}. Ouvre-la dans FMG, qui la migre, puis ré-enregistre-la."
 )
 NEWER_MESSAGE = (
     "⚠️ Cette carte est en version {version}, plus récente que la version supportée ({supported}).\n"
@@ -111,7 +117,9 @@ class FmgMap:
             if fixed != content and len(fixed.split(b"\r\n")) == layout.BLOCK_COUNT:
                 blocks = fixed.split(b"\r\n")
                 self._note("warning", "SVG_CRLF", "Fins de ligne CRLF dans le SVG : normalisées en LF, comme le fait FMG.")
-        self._raw: list[bytes] = blocks
+        self._file_blocks: list[bytes] = blocks  # les blocs du fichier, tels quels
+        self._raw: list[bytes] = blocks          # ceux que la table décrit : convertis pour une ancienne carte
+        self.conversion_remarks: list[str] = []  # ancienne carte : ce qui manque ou n'est pas converti
         self._lf_only = len(blocks) == 1 and content.count(b"\n") >= layout.BLOCK_COUNT - 1
         self._cache: dict[int, object] = {}
         self._dirty: set[int] = set()
@@ -122,6 +130,7 @@ class FmgMap:
         self.version = parse_version(header[0])
         self.header = dict(zip(("version", "license", "date", "seed", "width", "height", "map_id"), header))
         self._allow_newer = allow_newer
+        self._readable = len(blocks) == layout.BLOCK_COUNT and self.version_status in ("supported", "newer")
         self.writable, self.read_only_reason = self._decide_writable()
 
     # --- Construction ------------------------------------------------------------------------
@@ -147,7 +156,14 @@ class FmgMap:
             self._note("error", "BAD_HEADER", reason)
             return False, reason
         if self.version < supported:
-            reason = OLDER_MESSAGE.format(version=self.version_text, supported=SUPPORTED_VERSION)
+            from . import legacy  # import tardif : legacy se sert des modules d'entités
+
+            try:
+                self._raw, self.conversion_remarks = legacy.convert(self._file_blocks, self.version)
+                self._readable = True
+                reason = OLDER_MESSAGE.format(version=self.version_text, supported=SUPPORTED_VERSION)
+            except legacy.LegacyError as error:
+                reason = OLDER_UNREADABLE_MESSAGE.format(version=self.version_text, supported=SUPPORTED_VERSION, why=error)
             self._note("warning", "OLD_FORMAT", f"Ancien format ({count} blocs). " + reason)
             return False, reason
         if count != layout.BLOCK_COUNT:
@@ -195,12 +211,23 @@ class FmgMap:
 
     @property
     def block_count(self) -> int:
-        return len(self._raw)
+        """Nombre de blocs du fichier (39 à 57 selon la version)."""
+        return len(self._file_blocks)
+
+    @property
+    def readable(self) -> bool:
+        """`get` s'applique-t-il ? Vrai pour la version supportée, une plus récente de même structure
+        et une ancienne carte que `legacy.py` sait convertir."""
+        return self._readable
+
+    @property
+    def converted(self) -> bool:
+        """Ancienne carte lue à travers une conversion en mémoire (voir `conversion_remarks`)."""
+        return self._readable and self.version_status == "older"
 
     def _index(self, key: int | str) -> int:
         index = layout.index_of(key)
-        if self.version_status in ("older", "unknown"):
-            # même au bon nombre de blocs, le sens des champs a pu changer (régiments en hommes avant 1.157.0…)
+        if self.version_status in ("older", "unknown") and not self._readable:
             raise ReadOnlyError(
                 f"Carte en version « {self.version_text[:20]} » : la table des blocs de la version "
                 f"{SUPPORTED_VERSION} ne s'y applique pas. Ouvre-la dans FMG, qui la migre, puis "
@@ -214,11 +241,12 @@ class FmgMap:
         return index
 
     def raw_block(self, number: int) -> bytes:
-        """Octets d'un bloc par sa position, quelle que soit la version de la carte."""
-        return self._raw[number]
+        """Octets d'un bloc du fichier par sa position, quelle que soit la version de la carte."""
+        return self._file_blocks[number]
 
     def raw(self, key: int | str) -> bytes:
-        """Octets d'origine d'un bloc de la table (`"burgs"` ou 15)."""
+        """Octets d'un bloc de la table (`"burgs"` ou 15) ; convertis à la forme actuelle pour une
+        ancienne carte."""
         return self._raw[self._index(key)]
 
     def get(self, key: int | str):
@@ -393,7 +421,10 @@ class FmgMap:
 
         Refuse d'écrire un sous-champ dérivé d'un bloc mixte que l'édition n'a pas autorisé
         (`allow_derived`), et ajoute `economy` à `stale` si une entrée de l'économie a changé.
+        Une ancienne carte rend le fichier d'origine : sa conversion ne s'écrit jamais.
         """
+        if self.converted:
+            return b"\r\n".join(self._file_blocks)
         blocks = list(self._raw)
         for index in sorted(self._cache):
             block = layout.BLOCKS[index]

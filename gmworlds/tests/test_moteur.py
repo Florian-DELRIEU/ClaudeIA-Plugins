@@ -82,6 +82,9 @@ class BoutEnBout(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_parcours(self):
+        version = io.charger_carte(self.carte).fmg
+        if version.version_status != "supported":  # l'étape 3 écrit une carte modifiée : impossible sur une autre version
+            self.skipTest(f"GMW_CARTE_TEST en {version.version_text} : ré-enregistre-la dans la version de FMG visée par fmg/")
         m = self.m
         # 1. création : fiche déjà complète → rien à faire ; terminer → 0 erreur
         c = moteur.preparer(self.carte, m, ["ere-industrielle"], "gmworlds 0.6.0", etats=[24])

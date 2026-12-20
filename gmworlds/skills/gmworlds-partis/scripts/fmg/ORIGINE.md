@@ -5,12 +5,12 @@ Ne jamais modifier ces fichiers ici : `construire.py --verifier` refuse toute di
 
 | Élément | Valeur |
 |---|---|
-| Plugin d'origine | azgaars 1.10.1 (dépôt ClaudeIA-Plugins, `azgaars/skills/*/scripts/fmg/`, les 11 copies sont identiques) |
-| Commit du dépôt pour cette copie | a6a97df (10/12/2026) |
-| Version de FMG supportée | 1.159.0 (`SUPPORTED_VERSION`) |
-| Commit FMG de référence | 27f484f36a7570ca3698c0758f9a751acc0db92d (`FMG_COMMIT`) |
-| Copiée le | 11/12/2026 |
-| Empreinte de l'arbre (hors ce fichier) | sha256:496a46094394b96190a0c6fd6974aebb9b5d0175c4a25e24651b8efe1491502d |
+| Plugin d'origine | azgaars 1.15.0 (dépôt ClaudeIA-Plugins, `azgaars/skills/*/scripts/fmg/`, les 11 copies sont identiques) |
+| Commit du dépôt pour cette copie | celui d'azgaars 1.15.0 (20/12/2026) |
+| Version de FMG supportée | 1.163.0 (`SUPPORTED_VERSION`) ; lecture des cartes depuis la 1.108 (`legacy.py`) |
+| Commit FMG de référence | 6724489453d619e035779b131d612e0676ac5eb4 (`FMG_COMMIT`) |
+| Copiée le | 20/12/2026 |
+| Empreinte de l'arbre (hors ce fichier) | sha256:e62d07d62224f3ccf339040b4d070a02b96a9471840886398c5876d818904cba |
 
 L'empreinte se calcule avec `construire.empreinte_dossier()` : chemins relatifs triés et contenus, sans `__pycache__`.
 

@@ -114,8 +114,10 @@ class FaitsAganland(unittest.TestCase):
                 self.assertEqual(f["puissance"]["categorie"], notes[i])
 
     def test_avertissement_de_version_une_seule_fois(self):
-        versions = [a for a in self.faits["avertissements"] if "plus récente" in a]
-        self.assertEqual(len(versions), 1)
+        # « plus récente » ou « plus ancienne » que la bibliothèque, selon la carte de test ; jamais deux fois
+        versions = [a for a in self.faits["avertissements"] if a.startswith("Carte en version")]
+        supportee = self.carte.fmg.version_status == "supported"
+        self.assertEqual(len(versions), 0 if supportee else 1)
 
     def test_script_ecrit_faits_json_sans_toucher_la_carte(self):
         avant = self.carte.empreinte

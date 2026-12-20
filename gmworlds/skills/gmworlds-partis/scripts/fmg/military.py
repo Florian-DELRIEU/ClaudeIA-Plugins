@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+from .climate_data import KOPPEN_CODES
 from .entities import living, population_scale
 from .fmg_rules import EditError, is_safe_html, parse_tags, require_name, require_number_range, require_plain_text, rn
 
@@ -105,7 +106,10 @@ def troops_power(m, regiment: dict) -> float:
 
 def upkeep(m, state: dict) -> float:
     """`getUpkeep` (`:706`) : part de l'entretien que l'état paie, de 0 à 1 ; 1 sans économie
-    calculée, pour l'état 0 ou une anarchie."""
+    calculée, pour l'état 0 ou une anarchie. Depuis FMG 1.162.0, `state.upkeep` (de 0 à 1), réglé
+    par l'utilisateur, l'emporte sur le calcul."""
+    if state and state.get("upkeep") is not None:
+        return state["upkeep"]
     if not state or not state.get("i") or state.get("removed") or state.get("form") == "Anarchy" or not m.get("deals"):
         return 1.0
     need = sum(troops_power(m, r) for r in state.get("military") or []) * UPKEEP_COST
@@ -463,7 +467,7 @@ def set_regiment_tags(m, state_id: int, regiment_id: int, tags) -> None:
 
 _UNIT_FIELDS = ("icon", "name", "rural", "urban", "crew", "attack", "defense", "speed", "range", "morale", "type",
                 "separate")  # options-schema.ts:74, FMG 1.159.0
-_UNIT_LISTS = ("biomes", "states", "cultures", "religions", "goods")
+_UNIT_LISTS = ("koppen", "states", "cultures", "religions", "goods")  # koppen remplace biomes (FMG 1.163.0)
 
 
 def _check_unit_type(m, unit) -> dict:
@@ -480,6 +484,9 @@ def _check_unit_type(m, unit) -> dict:
     elif "power" in unit:
         raise EditError("Depuis FMG 1.159.0, un type d'unité n'a plus de champ power : sa puissance se calcule "
                         "à partir de attack, defense, speed, range et morale.")
+    if "biomes" in unit:
+        raise EditError("Depuis FMG 1.163.0, un type d'unité se limite à des climats de Köppen (koppen, une liste de "
+                        "codes comme [\"Cfb\", \"Dfb\"]), plus à des biomes.")
     unknown = set(unit) - set(_UNIT_FIELDS) - set(_UNIT_LISTS)
     if unknown:
         raise EditError(f"Champs inconnus pour un type d'unité : {', '.join(sorted(unknown))}.")
@@ -502,7 +509,11 @@ def _check_unit_type(m, unit) -> dict:
     if isinstance(unit["separate"], bool) or not isinstance(unit["separate"], int):
         raise EditError("separate doit être un nombre entier (0 ou 1).")
     for field in _UNIT_LISTS:
-        if field in unit:
+        if field == "koppen" and field in unit:
+            values = unit[field]
+            if not isinstance(values, list) or any(value not in KOPPEN_CODES for value in values):
+                raise EditError(f"koppen est une liste de classes de Köppen : {', '.join(KOPPEN_CODES)}.")
+        elif field in unit:
             values = unit[field]
             if not isinstance(values, list) or any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in values):
                 raise EditError(f"{field} est une liste de numéros (entiers positifs).")

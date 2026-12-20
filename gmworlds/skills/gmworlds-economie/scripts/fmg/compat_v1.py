@@ -1,7 +1,7 @@
 """Compatibilité avec l'ancien `azgaar_lib` (skill /azgaars), pour /gm-worlds. **Lecture seule.**
 
 `AzgaarMap` expose les fonctions de lecture de l'ancienne lib, avec les mêmes signatures et les
-mêmes unités (effectifs en hommes), sur une carte FMG 1.159.
+mêmes unités (effectifs en hommes), sur une carte FMG 1.163.
 
 Les écritures de l'ancienne API (`save`, `set_options`, `mark_dirty`…) lèvent
 `CompatReadOnlyError`. /gm-worlds rangeait son état et sa chronique dans l'ancien bloc des
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import analysis, economy, entities, layout, military
+from . import analysis, economy, entities, military
 from .mapfile import FmgMap, MapError
 
 __all__ = ["AzgaarMap", "CompatReadOnlyError"]
@@ -25,7 +25,7 @@ WRITE_REFUSAL = (
     "d'abord décider où ranger ses données (correctif à venir)."
 )
 
-# anciens noms de blocs par cellule → noms de la table 1.159
+# anciens noms de blocs par cellule → noms de la table 1.163
 _CELL_NAMES = {
     "cells_biome": "cell_biome", "cells_burg": "cell_burg", "cells_conf": "cell_conf",
     "cells_culture": "cell_culture", "cells_fl": "cell_fl", "cells_pop": "cell_pop", "cells_r": "cell_r",
@@ -50,7 +50,7 @@ def _refuse(name: str):
 
 class AzgaarMap:
     def __init__(self, fmg_map: FmgMap):
-        if fmg_map.block_count != layout.BLOCK_COUNT or fmg_map.version_status in ("older", "unknown"):
+        if not fmg_map.readable:
             raise MapError(fmg_map.read_only_reason or "Carte non reconnue.")
         self.map = fmg_map
         self.source = str(fmg_map.path) if fmg_map.path else None

@@ -4,8 +4,8 @@ Bibliothèque standard de Python seulement : elle doit tourner partout, y compri
 ne peut être installé.
 """
 
-SUPPORTED_VERSION = "1.159.0"
-FMG_COMMIT = "27f484f36a7570ca3698c0758f9a751acc0db92d"
+SUPPORTED_VERSION = "1.163.0"
+FMG_COMMIT = "6724489453d619e035779b131d612e0676ac5eb4"
 
 from .mapfile import FmgMap, MapError, ReadOnlyError, WriteForbiddenError  # noqa: E402
 
