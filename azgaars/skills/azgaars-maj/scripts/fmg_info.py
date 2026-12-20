@@ -37,7 +37,9 @@ def collect(m: FmgMap, top: int) -> dict:
         "writable": m.writable,
         "read_only_reason": m.read_only_reason,
     }
-    if m.block_count != layout.BLOCK_COUNT or m.version_status in ("older", "unknown"):
+    if m.converted:
+        info["conversion_remarks"] = m.conversion_remarks
+    if not m.readable:
         return info
     diagnostics = run_checks(m)
     info["errors"] = [d.render() for d in diagnostics if d.level == "error"]
@@ -147,6 +149,9 @@ def render(info: dict) -> str:
         lines.append(f"  {s['i']:>3}  {s['name']} ({s['form']}) — capitale {s['capital']}, {number(s['population'])} hab., "
                      f"{s['burgs']} villes, {s['regiments']} régiments ({number(s['troops'])} hommes){treasury}")
     lines.append("")
+    if info.get("conversion_remarks"):
+        lines.append("Ancienne carte, lue à travers une conversion en mémoire. À savoir :")
+        lines += [f"  - {remark}" for remark in info["conversion_remarks"]]
     for warning in info.get("warnings", []):
         lines.append(f"Avertissement {warning}")
     lines.append("Diagnostic : aucune erreur." if not info.get("errors") else "Diagnostic : ERREURS, voir fmg_check.py.")

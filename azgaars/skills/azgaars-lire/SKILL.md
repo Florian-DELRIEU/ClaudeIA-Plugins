@@ -1,11 +1,11 @@
 ---
 name: azgaars-lire
-description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.159) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (gm-worlds)."
+description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (gm-worlds)."
 ---
 
 # Azgaars — lire une carte FMG
 
-Ce skill **lit** une sauvegarde `.map` d'Azgaar's Fantasy Map Generator (FMG) au format **1.159.0** et en rend le contenu en français. Il n'écrit **jamais** de carte.
+Ce skill **lit** une sauvegarde `.map` d'Azgaar's Fantasy Map Generator (FMG) au format **1.163.0** et en rend le contenu en français. Il n'écrit **jamais** de carte.
 
 Tous les outils sont dans le dossier `scripts/` de ce skill. Ils n'utilisent que la bibliothèque standard de Python (3.10 ou plus récent) : rien à installer.
 
@@ -27,9 +27,10 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
 
    | Version de la carte | Ce que tu fais |
    |---|---|
-   | 1.159.0 (supportée) | Toutes les commandes de ce skill |
-   | Plus ancienne | Seuls `fmg_info.py` et `fmg_check.py` répondent ; les autres outils refusent la carte. Dis : « Ouvre-la dans FMG, qui la met au format, puis ré-enregistre-la et renvoie-la-moi. » N'essaie pas de lire les blocs à la main : leur ordre et leurs unités ont changé (régiments en hommes avant 1.157) |
-   | Plus récente | La lecture fonctionne si la carte a 57 blocs. Silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.159.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition |
+   | 1.163.0 (supportée) | Toutes les commandes de ce skill |
+   | Plus ancienne, depuis la 1.108 | Toutes les commandes de lecture répondent : la carte est convertie en mémoire, le fichier n'est pas touché. Cite les limites que `fmg_info.py` affiche (« À savoir ») quand elles touchent la question : une donnée absente n'est pas nulle. Pour **modifier** la carte : « Ouvre-la dans FMG, qui la met au format, puis ré-enregistre-la et renvoie-la-moi. » |
+   | Avant la 1.108 | Seuls `fmg_info.py` et `fmg_check.py` répondent. Même conseil : la ré-enregistrer dans FMG |
+   | Plus récente | La lecture fonctionne si la carte a 57 blocs. Silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.163.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition |
 
 4. Si `fmg_info.py` rend « ILLISIBLE » ou si le diagnostic signale une **erreur**, arrête-toi : propose `azgaars-reparer` s'il est installé ; sinon, explique le diagnostic et conseille de charger la carte dans FMG (qui répare ce qu'il peut au chargement), puis de la ré-enregistrer.
 
@@ -46,7 +47,7 @@ Le fichier peut être compressé (gzip) ou encodé en base64 : les outils le lis
 | Analyse stratégique, rapport de situation | `fmg_extract.py CARTE snapshot` |
 | Santé de la carte | `fmg_check.py CARTE` |
 | Différences entre deux versions | `fmg_diff.py AVANT APRÈS` (`--blocks-only`, `--max 200`) |
-| Bloc brut de la table | `fmg_extract.py CARTE block:NOM` (noms dans `references/format-1.159.md`) |
+| Bloc brut de la table | `fmg_extract.py CARTE block:NOM` (noms dans `references/format-1.163.md`) |
 | Relations entre États, liens entre personnages (banque `moteur/banque/`, sinon `docs/`) | `docs_relations.py --map CARTE noms…` (section 6) |
 | Partis et mouvements politiques d'un État (moteur gmworlds, noms seulement) | `moteur_partis.py --map CARTE État…` ou `--tous` (rien sans `moteur/` ni sections `partis`/`mouvements`) |
 
@@ -57,7 +58,8 @@ Familles de `fmg_extract.py` :
 | `states` | Nom, forme, capitale, population, villes, provinces, régiments, effectifs, taxes, trésor | oui |
 | `burgs` | Villes : état, culture, habitants, port, bâtiments, position, production | oui |
 | `provinces` | Nom, état, capitale | oui |
-| `cultures`, `religions` | Type, base de noms ou divinité, centre | non |
+| `cultures`, `religions` | Type, base de noms (identifiant) ou divinité, centre | non |
+| `biomes`, `name_bases` | Biomes (cellules, types, règles de climat) ; bases de noms et cultures qui s'en servent | non |
 | `regiments` | Régiments avec effectifs **en hommes** par type d'unité | oui |
 | `units` | Types d'unités définis dans les réglages, avec leurs caractéristiques de combat (attack, defense, speed, range, morale) et leur puissance calculée (`power`) | non |
 | `events` | Histoire de la carte (Chronique, FMG 1.159) : guerres, batailles, alliances, vassalités, événements libres, avec dates, camps, vainqueur, notes ; `played` dit si une bataille a une rediffusion (jamais sortie : trop lourde) | oui |
@@ -90,7 +92,7 @@ Avant de commenter une sortie, lis la section utile de `references/lecture-detai
 | Sortie | À retenir | Section (lignes) |
 |---|---|---|
 | `snapshot` | Statut diplomatique et guerres = **faits** de la carte ; guerres `generated` = histoire générée par FMG, pas le travail de Florian ; puissance, industrie, agressivité, stabilité = **indices calculés** par le plugin, à présenter comme estimations avec leur base ; relief approché. Histoire d'une guerre : `events --state N` | 1 (5–12) |
-| `fmg_diff.py` | Notes plus à jour → `azgaars-maj`. Blocs 0 et 5 = bruit ; bloc « dérivé » = recalcul de FMG ; 57 blocs exigés des deux côtés | 2 (13–21) |
+| `fmg_diff.py` | Notes plus à jour → `azgaars-maj`. Blocs 0 et 5 = bruit ; bloc « dérivé » = recalcul de FMG ; une ancienne carte est comparée après conversion | 2 (13–21) |
 | `fmg_check.py` | ERREUR → proposer `azgaars-reparer` ; avertissement = toléré par FMG, pas alarmant ; codes 0/1/2/3 ; règles géométriques non vérifiables ici | 3 (22–28) |
 | Question hors fichier | Cellule d'un point, voisins, hauteur, dessin SVG, historique des modifications : **dis-le franchement** plutôt que de deviner | 4 (29–35) |
 | Pièges | `removed: true` écarté, élément 0 réservé ; numéros `i` ≠ rangs ; notes HTML rendues en texte ; sortie UTF-8 | 6 (43–48) |
@@ -136,9 +138,9 @@ Si le skill visé n'est pas installé, réponds ici à tout ce qui est lecture, 
 
 ## 8. Références
 
-- `references/format-1.159.md` : les 57 blocs, leurs catégories, le schéma de chaque entité, les règles d'intégrité. Pour une question sur un champ précis ou pour `block:NOM`, cherche la section dans `references/sommaires/format-1.159.md` et lis seulement ces lignes (Read, `offset`/`limit`).
+- `references/format-1.163.md` : les 57 blocs, leurs catégories, le schéma de chaque entité, les règles d'intégrité. Pour une question sur un champ précis ou pour `block:NOM`, cherche la section dans `references/sommaires/format-1.163.md` et lis seulement ces lignes (Read, `offset`/`limit`).
 - `references/banque-docs.md` : banque du monde (`moteur/banque/`, sinon `docs/`) : quand la consulter sans demande, comment, cas limites, règles d'écriture.
-- `references/constats.md` : faits vérifiés sur FMG 1.159 (comportement au chargement, cartes qui enfreignent déjà les règles de FMG, fiabilité des positions).
+- `references/constats.md` : faits vérifiés sur FMG (comportement au chargement, cartes qui enfreignent déjà les règles de FMG, fiabilité des positions).
 - `references/lecture-details.md` : texte complet sur `snapshot`, `fmg_diff.py`, `fmg_check.py`, limites du fichier, unités, pièges.
 
 ## 9. Forme de la réponse

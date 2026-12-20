@@ -1,12 +1,50 @@
-# Format des sauvegardes `.map` — FMG 1.159.0
+# Format des sauvegardes `.map` — FMG 1.163.0
 
-Référence : Azgaar's Fantasy Map Generator au commit `27f484f36a7570ca3698c0758f9a751acc0db92d` (étiquette `v1.159.0`, 2026-11-26). Les renvois `fichier:ligne` désignent ce commit (quelques renvois d'opérations restées identiques gardent le numéro de ligne de la 1.158.0). Les exemples viennent de cartes générées (Nucaland, Cercy, Solevoli) et de cartes enregistrées en 1.159.0 (Aganland, avec trois batailles jouées dans le nouveau simulateur).
+Référence : Azgaar's Fantasy Map Generator au commit `6724489453d619e035779b131d612e0676ac5eb4` (étiquette `v1.163.0`, 2026-12-19). La table des blocs (section 2) cite ce commit. Les renvois `fichier:ligne` des sections 4 à 7 désignent, sauf mention contraire, le code de la 1.159.0 : les fonctions citées gardent leur nom, leur ligne a pu bouger. Les exemples viennent de cartes générées (Nucaland, Cercy, Solevoli) et d'Aganland.
 
 Hiérarchie des sources : code de FMG > wiki > changelog > mémoire.
 
-## 0. Ce qui change entre la 1.158.0 et la 1.159.0
+## 0. Ce qui change entre la 1.159.0 et la 1.163.0
 
-**Le format change** : un **57ᵉ bloc** (n° 56, `events`) contient l'histoire de la carte, la **Chronique**. Un palier de migration (`auto-update.ts:2324`, `migrateHistory`) convertit à l'ouverture d'une carte ancienne les `campaigns` des états et la chronique des relations (`states[0].diplomacy`) en événements, puis les supprime. Une carte 1.158.0 (56 blocs) est donc **ancienne** pour le plugin : lecture seule, à ouvrir et ré-enregistrer dans FMG 1.159. Deux cartes enregistrées en 1.159.0 se relisent à l'octet par la lib, et les éditions de l'histoire ont été comparées à l'octet avec le code de FMG lui-même (voir `constats.md`).
+**Le format change, à nombre de blocs égal (57)** : les **biomes** (bloc 3) et les **bases de noms** (bloc 31) sont maintenant dans les réglages (bloc 1, `biomes` et `nameBases`) ; leurs anciens blocs sont vides. Le climat est refait, et ce qui dépendait d'un numéro de biome dépend d'une **classe de Köppen** (« Cfb », « BWh »…). Migrations : `src/services/migrations/map-update.ts` et `options-update.ts`, qui remplacent `auto-update.ts`.
+
+| Sujet | Depuis | Changement | Effet sur le plugin |
+|---|---|---|---|
+| Biomes | 1.163.0 | `settings.biomes` ; champs nouveaux `types` (`water`, `desert`, `forest`, `wetland`, `ice`, `nomadic`) et `rules` (climats, altitude, température, pluie qui donnent ce biome à la génération). La mer se reconnaît au type `water`, plus au numéro 0 | `entities.biomes(m)`, famille `biomes` de `fmg_extract.py` ; « terrestre » = biome sans le type `water` |
+| Bases de noms | 1.160.0 | `settings.nameBases` ne garde que les bases ajoutées ou modifiées ; les autres sont fournies avec FMG. `culture.base` est un **identifiant** (`"french"`), plus un numéro | `entities.name_bases(m)`, famille `name_bases` ; `set_culture_base(culture, "french")` |
+| Noms porteurs de sens (« Semantic names ») | 1.160.0 | champ facultatif `meaning` sur villes, états, provinces, rivières et éléments géographiques : ce que le nom veut dire (`pattern`, `tokens`, `origin` = base) ; réglage `settings.names.mode` (`semantic`, `chain`, `pick`). Renommer à la main fait un nom propre : `{"pattern":"proper","tokens":["~Nom"],"origin":base}` | `rename` pose ce sens comme FMG |
+| Nom complet d'un état | 1.160.0 | un état dont le nom contient déjà sa forme (« Nugas Ulus ») garde ce nom ; un même nom donne toujours le même adjectif (tirage propre au nom) | `state_full_name`, `get_adjective` portés à l'identique, tirage compris |
+| Types d'unités, groupes de villes | 1.163.0 | liste `biomes` → `koppen` (codes de classes) | `set_unit_type` accepte `koppen`, refuse `biomes` |
+| Groupe d'une ville | 1.163.0 | un groupe peut dépendre du climat de la cellule, que FMG calcule mois par mois et n'enregistre pas | `set_capital` et tout recalcul de groupe sont **refusés** quand le groupe dépend du climat |
+| Biens | 1.163.0 | `biomeOutput` → `koppenOutput` ; multiplicateur `biome` → `koppen` ; distribution : `biome(…)` → `koppen("Cfb", "D")`, et `minPrec(mm)`, `maxPrec(mm)` en plus | `set_good_production`, `add_good`, `check_distribution` ; les anciennes écritures sont refusées avec l'équivalent |
+| Histoire | 1.162.0 | une guerre, une alliance ou une vassalité peut être ajoutée en cours, finie, rouverte ou changée de camp à la main, sans effet sur la diplomatie ; un début déplacé après la fin entraîne la fin | `add_event`, `update_event` |
+| Entretien d'un état | 1.162.0 | `state.upkeep` (0 à 1), réglé par l'utilisateur, l'emporte sur le calcul | lu (`upkeepSet`) et pris en compte dans les forces ; pas d'opération pour le régler |
+| Zones | 1.162.0 | `impassable: true` : les routes contournent la zone | lu ; pas d'opération |
+| Climat et calendrier | 1.163.0 | `climate.winds` : vents par latitude (`{latitude, direction}`) ; `monsoons`, `gyres`, `anomalies` ; `lore.calendar.month` et `day` | lus dans `block:settings` |
+| Calques | 1.163.0 | `koppen`, `winds`, `currents` en plus | acceptés par `set_active_layers` (la liste vient de la carte) |
+| Réparations au chargement | 1.163.0 | les cellules d'une rivière qui ne lui sont pas rattachées le deviennent | `REPAIR_RIVER_CELLS` (avertissement) |
+
+### Anciennes versions : ce que la lib sait lire
+
+Un bloc ajouté l'a toujours été **à la fin** : un numéro garde son sens d'une version à l'autre. Nombre de blocs : **39** en 1.108, **46** en 1.134, **53** en 1.152, **56** en 1.157 et 1.158, **57** depuis la 1.159.
+
+Une carte de la **1.108 à la 1.162** se lit à travers une conversion **en mémoire** (`lib/fmg/legacy.py`), qui porte les migrations déterministes de FMG : `m.get("…")` rend la forme actuelle, `m.raw_block(n)` les octets du fichier, `m.converted` vaut vrai et `m.conversion_remarks` dit ce qui manque. Elle reste **en lecture seule** : pour l'éditer, l'ouvrir dans FMG puis la ré-enregistrer. Avant la 1.108, seul le diagnostic répond.
+
+| Donnée ancienne | Jusqu'à | Conversion |
+|---|---|---|
+| Réglages en texte séparé par des barres, options en JSON au 20ᵉ champ ; coordonnées au bloc 2 | 1.151 | `settings` |
+| Biens au bloc 41 ; effectifs des régiments **en hommes** ; taxes et trésor directement sur l'état ; échanges un par un | 1.156 | `settings.goods` ; points ; `state.economy` ; échanges sommés |
+| Notes au bloc 4 (`{id, name, legend}`) | 1.151 | sur l'entité décrite |
+| Biomes en texte (couleurs, habitabilité, noms) | 1.138 | liste de biomes |
+| Groupe de chaque ville écrit seulement dans le dessin | 1.108 | `burg.group` |
+| Règles de mesure en texte au bloc 33 | 1.137 | bloc 46 |
+| `campaigns` des états, chronique sur `states[0].diplomacy` | 1.158 | événements (guerres connues et « Relations history ») |
+
+Ne sont **pas** convertis, et sont annoncés absents : ce que FMG calcule, tire au hasard ou invente pour une ancienne carte (économie avant la 1.124, développement, budgets, dates des conflits sans date), et ce qui n'était que dans le dessin (étiquettes libres avant la 1.140, calques avant la 1.144, légendes avant la 1.156, glace avant la 1.111).
+
+## 0 bis. Ce qui avait changé entre la 1.158.0 et la 1.159.0
+
+**Le format change** : un **57ᵉ bloc** (n° 56, `events`) contient l'histoire de la carte, la **Chronique**. Un palier de migration (`auto-update.ts:2324`, `migrateHistory`) convertit à l'ouverture d'une carte ancienne les `campaigns` des états et la chronique des relations (`states[0].diplomacy`) en événements, puis les supprime. Deux cartes enregistrées en 1.159.0 se relisent à l'octet par la lib, et les éditions de l'histoire ont été comparées à l'octet avec le code de FMG lui-même (voir `constats.md`).
 
 | Sujet | Changement | Effet sur le plugin |
 |---|---|---|
@@ -23,15 +61,15 @@ Hiérarchie des sources : code de FMG > wiki > changelog > mémoire.
 
 ## 1. Structure du fichier
 
-- Le fichier est du texte UTF-8, **57 blocs séparés par `\r\n`** (CRLF), sans CRLF final (56 jusqu'à la 1.158.0).
+- Le fichier est du texte UTF-8, **57 blocs séparés par `\r\n`** (CRLF), sans CRLF final (moins avant la 1.159.0 : voir « Anciennes versions »).
 - Seul le bloc 5 (SVG) contient des sauts de ligne, et ce sont des `\n` simples. **Toujours lire en binaire et découper sur `b"\r\n"`** : un découpage sur `\n` ou une lecture en mode texte casse le fichier.
 - FMG accepte aussi le même contenu compressé en gzip, ou encodé en base64 quand les 10 premiers caractères ne contiennent pas `|` (`load.ts:209-229`).
-- FMG refuse un fichier de moins de 10 blocs, une version antérieure à 0.70.0 et une version plus récente que la sienne. Une version plus ancienne que la sienne passe par ses migrations (`auto-update.ts`).
+- FMG refuse un fichier de moins de 10 blocs, une version antérieure à 0.70.0 et une version plus récente que la sienne. Une version plus ancienne que la sienne passe par ses migrations (`src/services/migrations/`).
 
 ### En-tête (bloc 0)
 
 ```
-1.159.0|File can be loaded in azgaar.github.io/Fantasy-Map-Generator|2026-11-26|563328767|1920|911|1794528346771
+1.163.0|File can be loaded in azgaar.github.io/Fantasy-Map-Generator|2026-12-20|563328767|1920|911|1794528346771
 ```
 
 Version, licence, date, seed, largeur, hauteur, identifiant de carte (horodatage de création). La date est écrite **sans zéros de remplissage** : « 2026-1-5 » est possible. FMG réécrit l'en-tête à chaque sauvegarde ; la lib n'y touche jamais.
@@ -43,63 +81,63 @@ Cette table est produite par `lib/fmg/layout.py`. `python cli/fmg_layout_check.p
 <!-- table-des-blocs:debut -->
 | Bloc | Nom | Contenu | Forme | Catégorie | Écriture | Source |
 |---|---|---|---|---|---|---|
-| 0 | `header` | version\|licence\|date\|seed\|largeur\|hauteur\|identifiant de carte | text | en-tête | non | save.ts:162, load.ts:220 |
-| 1 | `settings` | réglages de la carte : unités, biens, types d'unités militaires, ères, groupes de villes… | json | primaire | oui | save.ts:163, load.ts:285 |
-| 2 | `legacy_coordinates` | anciennes coordonnées, désormais dans settings.geography.coordinates | empty | obsolète | non | save.ts:164, jamais relu |
-| 3 | `biomes` | biomes ; lecture seule en v1 | json | primaire | non | save.ts:165, load.ts:322 |
-| 4 | `legacy_notes` | anciennes notes, désormais portées par chaque entité (champ note) | empty | obsolète | non | save.ts:166, jamais relu |
-| 5 | `svg` | image SVG : FMG l'écrit encore mais ne la relit pas, et annonce sa suppression | svg | vestige | non | save.ts:167, jamais relu |
-| 6 | `grid` | grille : spacing, cellsX, cellsY, boundary, points, features | json | géométrie | non | save.ts:168, load.ts:311 |
-| 7 | `grid_h` | hauteur | csv u8, par cellule (grid) | géométrie | non | save.ts:169, load.ts:315 |
-| 8 | `grid_prec` | précipitations | csv u8, par cellule (grid) | géométrie | non | save.ts:170, load.ts:316 |
-| 9 | `grid_f` | élément géographique de la grille | csv u16, par cellule (grid) | géométrie | non | save.ts:171, load.ts:317 |
-| 10 | `grid_t` | distance à la côte | csv i8, par cellule (grid) | géométrie | non | save.ts:172, load.ts:318 |
-| 11 | `grid_temp` | température | csv i8, par cellule (grid) | géométrie | non | save.ts:173, load.ts:319 |
-| 12 | `features` | éléments géographiques : océans, îles, lacs | json | géométrie | non | save.ts:174, load.ts:340 |
-| 13 | `cultures` | cultures | json | primaire | oui | save.ts:175, load.ts:341 |
-| 14 | `states` | états, avec leurs régiments (military) et leur économie ; depuis la 1.159.0, l'état 0 n'a plus de chronique | json | mixte | oui | save.ts:176, load.ts:342 |
-| 15 | `burgs` | villes | json | mixte | oui | save.ts:177, load.ts:343 |
-| 16 | `cell_biome` | biome | csv u8, par cellule (pack) | géométrie | non | save.ts:178, load.ts:350 |
-| 17 | `cell_burg` | ville de la cellule : index inverse de burgs[].cell | csv u16, par cellule (pack) | index dérivé | entretien seulement | save.ts:179, load.ts:351 |
-| 18 | `cell_conf` | confluence | csv u16, par cellule (pack) | géométrie | non | save.ts:180, load.ts:352 |
-| 19 | `cell_culture` | culture | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:181, load.ts:353 |
-| 20 | `cell_fl` | débit | csv u16, par cellule (pack) | géométrie | non | save.ts:182, load.ts:354 |
-| 21 | `cell_pop` | population rurale, en points, arrondie à 4 décimales | csv f32, par cellule (pack) | géométrie | non | save.ts:183, load.ts:355 |
-| 22 | `cell_r` | rivière | csv u16, par cellule (pack) | géométrie | non | save.ts:184, load.ts:356 |
-| 23 | `legacy_cell_road` | ancien pack.cells.road | empty | obsolète | non | save.ts:185, jamais relu |
-| 24 | `cell_s` | attrait de la cellule | csv i16, par cellule (pack) | géométrie | non | save.ts:186, load.ts:358 |
-| 25 | `cell_state` | état | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:187, load.ts:359 |
-| 26 | `cell_religion` | religion | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:188, load.ts:360 |
-| 27 | `cell_province` | province | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:189, load.ts:363 |
-| 28 | `legacy_cell_crossroad` | ancien pack.cells.crossroad | empty | obsolète | non | save.ts:190, jamais relu |
-| 29 | `religions` | religions | json | primaire | oui | save.ts:191, load.ts:344 |
-| 30 | `provinces` | provinces | json | primaire | oui | save.ts:192, load.ts:345 |
-| 31 | `name_bases` | bases de noms, séparées par / et \| ; lecture seule en v1 | text | primaire | non | save.ts:193, load.ts:386 |
-| 32 | `rivers` | rivières | json | géométrie | non | save.ts:194, load.ts:346 |
-| 33 | `legacy_rulers` | anciennes règles, désormais measurers | empty | obsolète | non | save.ts:195, jamais relu |
-| 34 | `fonts` | polices utilisées : recalculées à chaque sauvegarde à partir des styles et des notes | json | dérivé | non | save.ts:196, load.ts:295 |
-| 35 | `markers` | marqueurs | json | primaire | oui | save.ts:197, load.ts:347 |
-| 36 | `cell_routes` | liaisons cellule → cellule → route | json | dérivé | non | save.ts:198, load.ts:368 |
-| 37 | `routes` | routes | json | géométrie | non | save.ts:199, load.ts:348 |
-| 38 | `zones` | zones, dont les rebelles ; les cellules sont de la géométrie | json | mixte | oui | save.ts:200, load.ts:349 |
-| 39 | `ice` | glace | json | géométrie | non | save.ts:201, load.ts:369 |
-| 40 | `cell_good` | gisement de bien ; en v1, seulement l'ajout ponctuel d'un gisement | csv u16, par cellule (pack) | primaire | oui | save.ts:202, load.ts:370 |
-| 41 | `legacy_goods` | anciens biens, désormais settings.goods | empty | obsolète | non | save.ts:203, load.ts:371 |
-| 42 | `markets` | marchés | json | mixte | oui | save.ts:204, load.ts:372 |
-| 43 | `deals` | échanges : [ville, marché, bien, type, unités, prix, taxe, tarif, transport] | json | dérivé | entretien seulement | save.ts:205, load.ts:373 |
-| 44 | `cell_market` | marché de la cellule | csv u16, par cellule (pack) | dérivé | non | save.ts:206, load.ts:374 |
-| 45 | `legacy_custom_icons` | anciennes icônes, désormais settings.customIcons | empty | obsolète | non | save.ts:207, jamais relu |
-| 46 | `measurers` | règles de mesure | json | primaire | oui | save.ts:208, load.ts:377 |
-| 47 | `added_labels` | étiquettes ajoutées à la main ; celles des entités sont dans state.label et burg.label | json | primaire | oui | save.ts:209, load.ts:378 |
-| 48 | `styles` | styles ; lecture seule en v1 | json | primaire | non | save.ts:210, load.ts:399 |
-| 49 | `relief` | icônes de relief | json | géométrie | non | save.ts:211, load.ts:379 |
-| 50 | `layers` | calques : order et active | json | primaire | oui | save.ts:212, load.ts:405 |
-| 51 | `graph_override` | sommets déplacés à la main | json | géométrie | non | save.ts:213, load.ts:406 |
-| 52 | `journeys` | voyages ; les segments et leurs points sont de la géométrie | json | mixte | oui | save.ts:214, load.ts:380 |
-| 53 | `legends` | légendes | json | primaire | oui | save.ts:215, load.ts:381 |
-| 54 | `cell_prosperity` | prospérité | csv u8, par cellule (pack) | dérivé | non | save.ts:216, load.ts:375 |
-| 55 | `cell_development` | développement ; entretien seulement : remis à 0 quand une ville supprimée laisse sa cellule vide | csv u8, par cellule (pack) | primaire | entretien seulement | save.ts:217, load.ts:376 |
-| 56 | `events` | histoire de la carte (Chronique) : guerres, batailles, alliances, vassalités, événements libres ; FMG 1.159.0 | json | primaire | oui | save.ts:218, load.ts:382 |
+| 0 | `header` | version\|licence\|date\|seed\|largeur\|hauteur\|identifiant de carte | text | en-tête | non | save.ts:148, load.ts:207 |
+| 1 | `settings` | réglages de la carte : unités, climat, biomes, bases de noms, biens, types d'unités militaires, ères, groupes de villes… | json | primaire | oui | save.ts:149, load.ts:281 |
+| 2 | `legacy_coordinates` | anciennes coordonnées, désormais dans settings.geography.coordinates | empty | obsolète | non | save.ts:150, jamais relu |
+| 3 | `legacy_biomes` | anciens biomes, désormais settings.biomes (FMG 1.163.0) ; voir entities.biomes | empty | obsolète | non | save.ts:151, jamais relu |
+| 4 | `legacy_notes` | anciennes notes, désormais portées par chaque entité (champ note) | empty | obsolète | non | save.ts:152, jamais relu |
+| 5 | `svg` | image SVG : FMG l'écrit encore mais ne la relit pas, et annonce sa suppression | svg | vestige | non | save.ts:153, jamais relu |
+| 6 | `grid` | grille : spacing, cellsX, cellsY, boundary, points, features | json | géométrie | non | save.ts:154, load.ts:306 |
+| 7 | `grid_h` | hauteur | csv u8, par cellule (grid) | géométrie | non | save.ts:155, load.ts:310 |
+| 8 | `grid_prec` | précipitations | csv u8, par cellule (grid) | géométrie | non | save.ts:156, load.ts:311 |
+| 9 | `grid_f` | élément géographique de la grille | csv u16, par cellule (grid) | géométrie | non | save.ts:157, load.ts:312 |
+| 10 | `grid_t` | distance à la côte | csv i8, par cellule (grid) | géométrie | non | save.ts:158, load.ts:313 |
+| 11 | `grid_temp` | température | csv i8, par cellule (grid) | géométrie | non | save.ts:159, load.ts:314 |
+| 12 | `features` | éléments géographiques : océans, îles, lacs | json | géométrie | non | save.ts:160, load.ts:317 |
+| 13 | `cultures` | cultures | json | primaire | oui | save.ts:161, load.ts:318 |
+| 14 | `states` | états, avec leurs régiments (military) et leur économie ; depuis la 1.159.0, l'état 0 n'a plus de chronique | json | mixte | oui | save.ts:162, load.ts:319 |
+| 15 | `burgs` | villes | json | mixte | oui | save.ts:163, load.ts:320 |
+| 16 | `cell_biome` | biome | csv u8, par cellule (pack) | géométrie | non | save.ts:164, load.ts:327 |
+| 17 | `cell_burg` | ville de la cellule : index inverse de burgs[].cell | csv u16, par cellule (pack) | index dérivé | entretien seulement | save.ts:165, load.ts:328 |
+| 18 | `cell_conf` | confluence | csv u16, par cellule (pack) | géométrie | non | save.ts:166, load.ts:329 |
+| 19 | `cell_culture` | culture | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:167, load.ts:330 |
+| 20 | `cell_fl` | débit | csv u16, par cellule (pack) | géométrie | non | save.ts:168, load.ts:331 |
+| 21 | `cell_pop` | population rurale, en points, arrondie à 4 décimales | csv f32, par cellule (pack) | géométrie | non | save.ts:169, load.ts:332 |
+| 22 | `cell_r` | rivière | csv u16, par cellule (pack) | géométrie | non | save.ts:170, load.ts:333 |
+| 23 | `legacy_cell_road` | ancien pack.cells.road | empty | obsolète | non | save.ts:171, jamais relu |
+| 24 | `cell_s` | attrait de la cellule | csv i16, par cellule (pack) | géométrie | non | save.ts:172, load.ts:335 |
+| 25 | `cell_state` | état | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:173, load.ts:336 |
+| 26 | `cell_religion` | religion | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:174, load.ts:337 |
+| 27 | `cell_province` | province | csv u16, par cellule (pack) | géométrie (peinture) | entretien seulement | save.ts:175, load.ts:338 |
+| 28 | `legacy_cell_crossroad` | ancien pack.cells.crossroad | empty | obsolète | non | save.ts:176, jamais relu |
+| 29 | `religions` | religions | json | primaire | oui | save.ts:177, load.ts:321 |
+| 30 | `provinces` | provinces | json | primaire | oui | save.ts:178, load.ts:322 |
+| 31 | `legacy_name_bases` | anciennes bases de noms, désormais settings.nameBases (FMG 1.160.0) ; voir entities.name_bases | empty | obsolète | non | save.ts:179, jamais relu |
+| 32 | `rivers` | rivières | json | géométrie | non | save.ts:180, load.ts:323 |
+| 33 | `legacy_rulers` | anciennes règles, désormais measurers | empty | obsolète | non | save.ts:181, jamais relu |
+| 34 | `fonts` | polices utilisées : recalculées à chaque sauvegarde à partir des styles et des notes | json | dérivé | non | save.ts:182, load.ts:291 |
+| 35 | `markers` | marqueurs | json | primaire | oui | save.ts:183, load.ts:324 |
+| 36 | `cell_routes` | liaisons cellule → cellule → route | json | dérivé | non | save.ts:184, load.ts:341 |
+| 37 | `routes` | routes | json | géométrie | non | save.ts:185, load.ts:325 |
+| 38 | `zones` | zones, dont les rebelles ; les cellules sont de la géométrie | json | mixte | oui | save.ts:186, load.ts:326 |
+| 39 | `ice` | glace | json | géométrie | non | save.ts:187, load.ts:342 |
+| 40 | `cell_good` | gisement de bien ; en v1, seulement l'ajout ponctuel d'un gisement | csv u16, par cellule (pack) | primaire | oui | save.ts:188, load.ts:343 |
+| 41 | `legacy_goods` | anciens biens, désormais settings.goods | empty | obsolète | non | save.ts:189, jamais relu |
+| 42 | `markets` | marchés | json | mixte | oui | save.ts:190, load.ts:345 |
+| 43 | `deals` | échanges : [ville, marché, bien, type, unités, prix, taxe, tarif, transport] | json | dérivé | entretien seulement | save.ts:191, load.ts:346 |
+| 44 | `cell_market` | marché de la cellule | csv u16, par cellule (pack) | dérivé | non | save.ts:192, load.ts:347 |
+| 45 | `legacy_custom_icons` | anciennes icônes, désormais settings.customIcons | empty | obsolète | non | save.ts:193, jamais relu |
+| 46 | `measurers` | règles de mesure | json | primaire | oui | save.ts:194, load.ts:350 |
+| 47 | `added_labels` | étiquettes ajoutées à la main ; celles des entités sont dans state.label et burg.label | json | primaire | oui | save.ts:195, load.ts:351 |
+| 48 | `styles` | styles ; lecture seule en v1 | json | primaire | non | save.ts:196, load.ts:363 |
+| 49 | `relief` | icônes de relief | json | géométrie | non | save.ts:197, load.ts:352 |
+| 50 | `layers` | calques : order et active | json | primaire | oui | save.ts:198, load.ts:369 |
+| 51 | `graph_override` | sommets déplacés à la main | json | géométrie | non | save.ts:199, load.ts:370 |
+| 52 | `journeys` | voyages ; les segments et leurs points sont de la géométrie | json | mixte | oui | save.ts:200, load.ts:353 |
+| 53 | `legends` | légendes | json | primaire | oui | save.ts:201, load.ts:354 |
+| 54 | `cell_prosperity` | prospérité | csv u8, par cellule (pack) | dérivé | non | save.ts:202, load.ts:348 |
+| 55 | `cell_development` | développement ; entretien seulement : remis à 0 quand une ville supprimée laisse sa cellule vide | csv u8, par cellule (pack) | primaire | entretien seulement | save.ts:203, load.ts:349 |
+| 56 | `events` | histoire de la carte (Chronique) : guerres, batailles, alliances, vassalités, événements libres ; FMG 1.159.0 | json | primaire | oui | save.ts:204, load.ts:355 |
 <!-- table-des-blocs:fin -->
 
 ### Catégories
@@ -122,7 +160,7 @@ Cette table est produite par `lib/fmg/layout.py`. `python cli/fmg_layout_check.p
 
 FMG reconstruit le graphe des cellules au chargement (`load.ts:307-317`). **Ne sont pas sauvegardés** : la position des cellules, leurs voisins, leur hauteur, l'élément géographique de chaque cellule du graphe « pack », les sommets. Conséquences :
 - on ne peut pas calculer hors de FMG quelle cellule contient un point (x, y) ;
-- on ne peut pas savoir si une cellule est terrestre autrement que par son biome (bloc 16, 0 = mer) ;
+- on ne peut pas savoir si une cellule est terrestre autrement que par son biome (bloc 16 ; un biome de `types` `water` est de l'eau), ni connaître son climat mois par mois, donc sa classe de Köppen ;
 - le champ `feature` d'une ville ne peut pas être recalculé.
 
 Le SVG (bloc 5) n'est **jamais relu** : FMG redessine la carte entière à partir des données (`load.ts:304`). Un texte périmé dans le SVG est sans effet.
@@ -146,7 +184,7 @@ FMG recalcule ces champs. La lib les lit, mais ne les écrit pas librement.
 | 15 villes | `group` | Tiré des règles de `settings.burgs.groups`, sauf choix explicite |
 | 30 provinces | `pole`, `area`, `rural`, `urban`, `burgs` | Géométrie et statistiques de l'éditeur |
 | 13 cultures, 29 religions | `cells`, `area`, `rural`, `urban` | Statistiques des éditeurs |
-| 3 biomes | `cells`, `area`, `rural`, `urban` | Supprimés au chargement s'ils existent |
+| 1 réglages | `biomes[].cells`, `area`, `rural`, `urban` | Retirés au chargement d'une ancienne carte s'ils existent |
 | 42 marchés | `goods` (stocks et prix), `feePaid`, `rural` | Sorties de l'économie |
 | 38 zones | `cells` | Géométrie |
 | 52 voyages | `segments` | Géométrie (tracé) |
@@ -238,13 +276,13 @@ Liste d'événements **rangés par date de début** (à date égale, dans l'ordr
 - **Champs communs** : `i`, `type`, `name`, `start`, `end` (absent tant que l'événement dure), `parent` (l'événement dont il fait partie : la guerre d'une bataille), `note` (HTML des notes), `tags`, `auto` (`true` tant que l'événement est généré et non modifié ; une modification le retire).
 - **Dates** (`dates.ts`) : texte `"120"`, `"120-03"`, `"120-03-14"` ou `"120-03-14T10:00"` ; année négative avant l'ère ; calendrier de 365 jours sans jour bissextile. Une partie absente compte comme la première pour l'ordre. Une fin ne précède jamais le début (comparées à la précision de la moins précise).
 - **Par genre** : guerre et bataille `attackers`, `defenders` (numéros d'états ; le premier est le chef) ; alliance `states` (deux états) ; vassalité `suzerain`, `vassal` ; événement libre `states` facultatif et, s'il vient d'un acte généré, `act` (« capital:21 », « cession:12 », « independence:4 », « annexation:3 ») ; bataille `cell`, `x`, `y`, `winner` (`attackers`, `defenders` ou `null`), `status` (deux phrases), et pour une bataille jouée `replay` (la recette pour la rejouer : troupes, dés, météo, ordres) et `regiments`.
-- **Relations en cours** : une guerre, une alliance ou une vassalité sans fin **suit la diplomatie** (`followRelations`). On ne la finit ni ne change ses chefs à la main ; une guerre ajoutée à la main est finie. Une bataille jouée garde ses camps, son résultat et son lieu.
-- **Année courante** : `settings.lore.calendar.year`. Changer l'année dans l'éditeur du lore décale toute l'histoire (`Events.shiftYears`).
+- **Relations en cours** : une guerre, une alliance ou une vassalité sans fin **suit la diplomatie** (`followRelations`) : changer la relation l'ouvre ou la finit. Depuis la 1.162.0, on peut aussi en ajouter, en finir, en rouvrir une ou changer ses camps à la main ; la diplomatie des états n'en est pas changée. Une bataille jouée garde ses camps, son résultat et son lieu.
+- **Année courante** : `settings.lore.calendar.year` (avec `month` et `day` depuis la 1.163.0, qui ne datent que le climat affiché). Changer l'année dans l'éditeur du lore décale toute l'histoire (`Events.shiftYears`).
 
 ### Province (bloc 30), culture (bloc 13), religion (bloc 29)
 
 - Province : `i`, `state`, `center` (cellule), `burg` (ville capitale, 0 si aucune), `name`, `formName`, `fullName`, `color`, `coa`, `tags` ; facultatifs `note`, `label`, `lock`, `removed`.
-- Culture : `i`, `name`, `base` (base de noms), `shield`, `code`, `center` (cellule), `color`, `type`, `expansionism`, `development`, `origins`, `tags` ; facultatifs `note`, `lock`, `removed`.
+- Culture : `i`, `name`, `base` (identifiant d'une base de noms, comme `"french"` ; un numéro avant la 1.160.0), `shield`, `code`, `center` (cellule), `color`, `type`, `expansionism`, `development`, `origins`, `tags` ; facultatifs `note`, `lock`, `removed`.
 - Religion : `i`, `name`, `type`, `form`, `deity`, `culture`, `center` (cellule), `color`, `code`, `expansion`, `expansionism`, `origins`, `tags` ; facultatifs `note`, `lock`, `removed`.
 
 ### Marqueur (bloc 35, type `Marker`, `markers-generator.ts:82`)
@@ -294,15 +332,17 @@ Chaque point est `[x, y, cellule]`. Voyage : `i`, `name`, `type`, `color`, `segm
 
 ### Réglages (bloc 1)
 
-Clés : `burgs`, `climate`, `coastline`, `cultures`, `customIcons`, `eras`, `geography`, `goods`, `graph`, `labels`, `lore`, `military`, `relief`, `seed`, `style`, `transports`, `units`.
+Clés : `biomes`, `burgs`, `climate`, `coastline`, `cultures`, `customIcons`, `eras`, `geography`, `goods`, `graph`, `labels`, `lore`, `military`, `nameBases`, `names`, `relief`, `seed`, `style`, `transports`, `units`.
 
 FMG relit les réglages à travers un schéma (`options-model.ts:351-353`). **Une valeur invalide peut être remplacée en silence par la valeur par défaut**, et l'ordre des clés est normalisé à la sauvegarde suivante.
 
 Type d'unité militaire (`military.units[]`) :
 
 ```json
-{"icon":"glyph-2694-fe0f","name":"infantry","rural":0.25,"urban":0.2,"crew":1,"attack":1,"defense":1,"speed":4.3,"range":0,"morale":1,"type":"melee","separate":0,"goods":[59]}
+{"icon":"glyph-2694-fe0f","name":"infantry","rural":0.25,"urban":0.2,"crew":1,"attack":1,"defense":1,"speed":4.3,"range":0,"morale":1,"type":"melee","separate":0,"koppen":["Cfb","Dfb"],"goods":[59]}
 ```
+
+`koppen` (classes de Köppen où l'unité est levée), `states`, `cultures`, `religions` et `goods` sont facultatifs.
 
 Depuis la 1.159.0, `power` est remplacé par `attack`, `defense`, `speed` (km/h), `range` (m) et `morale` (≥ 0), dans cet ordre (`options-schema.ts:74`). Types par défaut : levées 0,5/0,5/4,3/0/0,5 ; infanterie 1/1/4,3/0/1 ; archers 1,1/0,42/4,3/160/0,8 ; cavalerie 1,5/1,4/12,6/0/1,2 ; artillerie 16/3,1/1,8/380/0,8 ; flotte 46/31,2/3,1/270/1. Le `type` (melee, ranged, mounted, machinery, naval, armored, aviation, magical, levies) dit comment l'unité se comporte au combat.
 
@@ -310,10 +350,25 @@ Bien (`goods[]`) :
 
 ```json
 {"i":1,"name":"Wood","tags":["construction","fuel"],"icon":"goods-wood","color":"#966F33","value":1,
- "carriage":0.5,"deposits":[2,4],"distribution":"biome(5, 6, 7, 8, 9)","unit":"pile",
+ "carriage":0.5,"deposits":[2,4],"distribution":"koppen(\"Af\", \"Am\", \"C\", \"D\")","unit":"pile",
  "demandCoverage":{"utilities":0.4,"construction":0.8},"multipliers":{"cultureType":{"Hunting":2}},
- "biomeOutput":{"5":0.05,"6":0.03,"7":0.08,"8":0.08,"9":0.1}}
+ "koppenOutput":{"Af":0.07,"Cfb":0.06,"Dfc":0.1}}
 ```
+
+`koppenOutput` : unités qu'un point de population rurale produit par jour, selon la classe de Köppen de sa cellule (avant la 1.163.0 : `biomeOutput`, par numéro de biome).
+
+Biome (`biomes[]`, indexé par `i`) :
+
+```json
+{"i":3,"name":"Savanna","color":"#d2d082","habitability":22,"development":-1,"iconsDensity":120,"icons":{"acacia":{"weight":1},"grass":{"weight":9}},
+ "cost":60,"rules":[{"koppen":["BSh"]},{"koppen":["Aw"],"prec":[null,1300]}]}
+```
+
+`types` (absent : terre ordinaire) et `rules` sont facultatifs. Une règle donne le biome à la génération quand tout ce qu'elle nomme est vrai : `koppen`, `height` (20 à 100), `temp` (°C de l'année), `prec` (mm par an), où `null` ouvre une borne. Changer une règle ne change pas les cellules déjà peintes.
+
+Classes de Köppen : `Af Am Aw` (tropical), `BWh BWk` (désert), `BSh BSk` (semi-aride), `Csa` à `Cfc` (tempéré), `Dsa` à `Dfd` (continental), `ET EF` (polaire).
+
+Base de noms (`nameBases[]`) : `id`, `name`, `length` ([min, max]), `places.names`, et facultatifs `waters`, `people`, `rules`, `lexicon`, `patterns`, `grammar`, `extends`.
 
 Champ optionnel depuis la 1.158.0 : `depositYield` (nombre ≥ 0, placé juste après `deposits`), le multiplicateur de ce que donne chaque gisement. Absent = 1, et jamais écrit pour un bien sans distribution. Depuis la 1.159.0 : `clustering` (0 à 1, juste après `depositYield`), la chance qu'un gisement tombe à côté du précédent ; absent = 0,5, et jamais écrit sans distribution. Distribution : fonctions `minPop(n)` et `maxPop(n)` en plus (population rurale de la cellule).
 
@@ -325,14 +380,14 @@ Règle (D20 du plan) : avant d'écrire une opération, lire la fonction FMG corr
 
 | Opération | Fonction FMG | Effets de FMG | Porté par la lib |
 |---|---|---|---|
-| Renommer une ville | `Burgs.rename` (`burgs-generator.ts:963`) | nom non vide (espaces retirés) ; `label.text` suit s'il existe | **oui** : `rename("burg", …)` |
+| Renommer une ville | `Burgs.rename` (`burgs-generator.ts:963`) | nom non vide (espaces retirés) ; `meaning` devient un nom propre dans la base de la culture (1.160) ; `label.text` suit s'il existe | **oui** : `rename("burg", …)` |
 | Population d'une ville | `Burgs.setPopulation` (`:971`) | habitants ≥ 0 ; points = habitants / échelle / taux d'urbanisation, arrondi à 4 décimales | **oui** : `set_burg_population` |
 | Type d'une ville | `Burgs.setType` (`:986`) | un des 7 types de culture | **oui** : `set_type("burg", …)` |
 | Bâtiment d'une ville | `Burgs.setBuilding` (`:991`) | citadelle, plaza, bidonville, temple, murs (0 ou 1) ; refuse de retirer la plaza d'un centre de marché | **oui** : `set_burg_building` |
 | Culture d'une ville | `Burgs.setCulture` (`:1000`) | refuse une culture absente ou supprimée | **oui** : `set_burg_culture` |
 | Groupe d'une ville | `Burgs.setGroup` (`:980`) | un groupe existant et non supprimé | **oui** : `set_burg_group` |
 | Port | `Burgs.setPort` (`:1007`) | retirer : `port = 0` ; ajouter : plan d'eau tiré de la géométrie | **retirer seulement** ; ajouter un port demande la géométrie → FMG |
-| Capitale | `Burgs.setCapital` (`:1034`) | refusé en terres neutres ; rien si déjà capitale ; acte inscrit dans l'histoire (`Events.logAct`, « X moves its capital to Y », 1.159) ; `state.capital`, `state.center` = cellule de la ville, `capital` des deux villes, `group` recalculé pour les deux (`defineGroup`, `:540`, qui lit les groupes des réglages, le biome et la religion de la cellule, et le rang de population) | **oui** : `set_capital`, avec portage de `defineGroup` |
+| Capitale | `Burgs.setCapital` (`:1034`) | refusé en terres neutres ; rien si déjà capitale ; acte inscrit dans l'histoire (`Events.logAct`, « X moves its capital to Y », 1.159) ; `state.capital`, `state.center` = cellule de la ville, `capital` des deux villes, `group` recalculé pour les deux (`defineGroup`, `:540`, qui lit les groupes des réglages, le climat de Köppen et la religion de la cellule, et le rang de population) | **oui** : `set_capital`, avec portage de `defineGroup` ; refusé si le groupe d'une des deux villes dépend du climat, absent du fichier |
 | Ajustements d'une ville | `Burgs.setAdjustments` (`:1080`) | lignes `{name, value}` ; nom texte (espaces retirés), valeur arrondie au centième ; effet à la prochaine régénération de l'économie | **oui** : `set_adjustments` ; économie marquée périmée |
 | Verrou, lien | `Burgs.setLocked` (`:1085`), `setLink` (`:1092`) | `lock` ajouté ou retiré ; lien `http(s)://` ou retiré | **oui** : `set_locked`, `set_burg_link` |
 | Blason | `Emblems.set` (`emblems-generator.ts:518`) | ville, état ou province vivants ; blason héraldique dans le vocabulaire du générateur (`requireHeraldic`, `:591` : teintures, écu, partition, lignes, pièces, meubles) ou `{icon}` d'une icône connue ; la place de l'emblème (`size`, `x`, `y`) est conservée | **oui** : `set_emblem` ; listes extraites du code par `tools/extract_heraldry.py`. Comme FMG, refuse le meuble `inescutcheon` que FMG génère pourtant lui-même (vérifié au banc) |
@@ -346,15 +401,15 @@ Règle (D20 du plan) : avant d'écrire une opération, lire la fonction FMG corr
 | Culture, type, expansionnisme d'un état | `setCulture` (`:1202`), `setType` (`:1209`), `setExpansionism` (`:1214`) | culture vivante ; un des 7 types ; 0 à 99 | **oui** |
 | Relation diplomatique | `States.setRelation` (`:1196`) | deux états vivants et différents ; relation connue ; relation inverse (Vassal ↔ Suzerain) ; si la relation change, `Events.followRelations` (`events.ts:413`) : guerre, alliance ou vassalité ouverte, rouverte (finie aujourd'hui) ou finie à l'année courante ; un événement généré commencé aujourd'hui est retiré | **oui** : `set_relation` (comparé à l'octet avec FMG) |
 | Chronique (jusqu'à la 1.158) | `States.setChronicleEntry` | retirée en 1.159.0 | `set_chronicle_entry` refuse et renvoie aux événements |
-| Ajouter un événement | `Events.add` (`events.ts:228`) | nom, genre, dates valides ; parent existant ; camps en numéros d'états ; une bataille a un lieu ; une relation ajoutée à la main est finie ; étiquettes normalisées ; rangé par date | **oui** : `add_event` (une bataille écrite à la main reçoit `winner` et `status`, comme l'éditeur) |
-| Modifier un événement | `Events.update` (`:244`) | champs permis seulement ; une relation en cours ne finit pas et ne change pas de chefs ; une bataille jouée garde camps, résultat, lieu ; changer de genre garde nom, dates, parent, note ; l'événement devient celui de l'utilisateur (`auto` retiré) | **oui** : `update_event`, `set_event_note` (comparé à l'octet avec FMG) |
-| Supprimer un événement | `Events.remove` (`:254`) | avec ses parties | **oui** : `remove_event` ; refuse une relation en cours, que FMG recréerait au prochain changement de relation |
+| Ajouter un événement | `Events.add` (`events.ts:228`) | nom, genre, dates valides ; parent existant ; camps en numéros d'états ; une bataille a un lieu ; sans fin, l'événement est en cours (relations comprises, 1.162) ; étiquettes normalisées ; rangé par date | **oui** : `add_event` (une bataille écrite à la main reçoit `winner` et `status`, comme l'éditeur) |
+| Modifier un événement | `Events.update` (`:244`) | champs permis seulement ; un début déplacé après la fin entraîne la fin (1.162) ; une bataille jouée garde camps, résultat, lieu ; changer de genre garde nom, dates, parent, note ; l'événement devient celui de l'utilisateur (`auto` retiré) | **oui** : `update_event`, `set_event_note` (comparé à l'octet avec FMG) |
+| Supprimer un événement | `Events.remove` (`:254`) | avec ses parties | **oui** : `remove_event` ; plus strict que FMG : refuse une relation en cours que la diplomatie des états soutient encore |
 | Supprimer un état | `States.remove` (`:1342`) | villes rendues neutres, capitale déclassée, provinces supprimées, cellules à 0, voisins, tarifs, **statistiques recalculées** (`collectStatistics`, surfaces des cellules) | **non** : les statistiques demandent la géométrie → FMG |
 | Créer un état | `States.add` (`:1261`) | demande des cellules | **hors périmètre** (D17) → FMG |
 | Province : nom, couleur, nom complet, forme | `Provinces.rename` (`provinces-generator.ts:343`), `recolor`, `setFullName`, `setForm` | comme pour un état ; nom complet = « nom forme » | **oui** |
 | Capitale de province | `Provinces.setCapital` (`:374`) | ville vivante située dans la province (bloc 27) ; `burg` et `center` | **oui** : `set_province_capital` |
 | Supprimer une province | `Provinces.remove` (`:460`) | cellules de la province à 0 ; retirée de la liste de son état ; remplacée par `{i, removed}` | **oui** |
-| Culture : nom, ascendance, couleur, type, base de noms, expansionnisme, développement | `Cultures.rename` (`cultures-generator.ts:1540`) à `setDevelopment` (`:1582`) | nom et code abrégé recalculé (`abbreviate`) ; base de noms existante ; 0 à 99 ; développement entier de 1 à 100 | **oui** |
+| Culture : nom, ascendance, couleur, type, base de noms, expansionnisme, développement | `Cultures.rename` (`cultures-generator.ts:1540`) à `setDevelopment` (`:1582`) | nom et code abrégé recalculé (`abbreviate`) ; base de noms existante, par son identifiant (1.160) ; 0 à 99 ; développement entier de 1 à 100 | **oui** |
 | Supprimer une culture | `Cultures.remove` (`:1595`) | refus pour la culture 0 ; villes, états, religions et cellules passés à 0 ; `removed` ; origines des autres cultures nettoyées | **oui** |
 | Religion : nom, couleur, divinité, type, forme, expansion, expansionnisme | `Religions.rename` (`religions-generator.ts:1278`) à `setExpansionism` (`:1314`) | nom et code abrégé ; divinité vide → `null` ; type et expansion dans leurs listes | **oui** |
 | Supprimer une religion | `Religions.remove` (`:1321`) | refus pour la religion 0 ; cellules à 0 ; `removed` ; origines nettoyées | **oui** |
@@ -365,7 +420,7 @@ Règle (D20 du plan) : avant d'écrire une opération, lire la fonction FMG corr
 | Déplacer, base | `Military.move`, `setBase` (`:854`, `:870`) | x, y (ou bx, by) au centième ; **la cellule ne change pas** | **oui**, sur une position empruntée |
 | Scinder | `Military.split` (`:904`) | deux moitiés (hommes arrondis à l'inférieur) ; le nouveau régiment 6 unités plus bas, au centième (plus si la place est prise) ; `i` = plus grand + 1 ; note tirée au hasard | **oui** : `split_regiment` ; sans note inventée |
 | Rattacher, dissoudre | `Military.attach` (`:944`), `remove` (`:791`) | troupes ajoutées à la cible ; note de fusion datée ; régiment retiré ; 1.159 : ses batailles passent à la cible (`moveRegiments`) ou l'oublient (`dropRegiments`) | **oui** |
-| Types d'unités | `Military.setRoster` (`military-generator.ts:255`) et schéma `militaryUnit` des réglages (`options-schema.ts:74`, 1.159) ; un type invalide ferait remettre les types par défaut au chargement (`parseSections`) | champs icon, name, rural, urban (≥ 0), crew (> 0), attack, defense, speed, range, morale (≥ 0), type, separate (entier), listes biomes, states, cultures, religions, goods ; un type à `power` seul converti (`upgradeLegacyMilitaryUnit`) | **oui** : `set_unit_type` (ajoute ou remplace par nom ; clés écrites dans l'ordre du schéma, que FMG impose au chargement), `rename_unit_type` (les régiments suivent le nouveau nom, gardent troupes et ordre des unités), `remove_unit_type` (refusé si des troupes de ce type restent, ou pour le dernier type ; retire des régiments les clés à 0 de ce type). Les trois font suivre aux régiments restés sur leur emblème par défaut (`recompose`, `getEmblem` `:976` : type qui pèse le plus en troupes × puissance depuis la 1.159, port comparé avec FMG sur les 111 régiments d'Aganland). Écart : FMG supprime en silence les troupes d'un type retiré et dissout les régiments vidés ; la lib refuse tant qu'il reste des troupes. Pas de relevé automatique des types changés (`raiseUnits`) : il faut régénérer le Militaire dans FMG |
+| Types d'unités | `Military.setRoster` (`military-generator.ts:255`) et schéma `militaryUnit` des réglages (`options-schema.ts:74`, 1.159) ; un type invalide ferait remettre les types par défaut au chargement (`parseSections`) | champs icon, name, rural, urban (≥ 0), crew (> 0), attack, defense, speed, range, morale (≥ 0), type, separate (entier), listes koppen (au lieu de biomes, 1.163), states, cultures, religions, goods ; un type à `power` seul converti (`upgradeLegacyMilitaryUnit`) | **oui** : `set_unit_type` (ajoute ou remplace par nom ; clés écrites dans l'ordre du schéma, que FMG impose au chargement), `rename_unit_type` (les régiments suivent le nouveau nom, gardent troupes et ordre des unités), `remove_unit_type` (refusé si des troupes de ce type restent, ou pour le dernier type ; retire des régiments les clés à 0 de ce type). Les trois font suivre aux régiments restés sur leur emblème par défaut (`recompose`, `getEmblem` `:976` : type qui pèse le plus en troupes × puissance depuis la 1.159, port comparé avec FMG sur les 111 régiments d'Aganland). Écart : FMG supprime en silence les troupes d'un type retiré et dissout les régiments vidés ; la lib refuse tant qu'il reste des troupes. Pas de relevé automatique des types changés (`raiseUnits`) : il faut régénérer le Militaire dans FMG |
 | Poser un marqueur | `Markers.place` (`markers-generator.ts:287`) | cellule tirée de (x, y) ; x, y arrondis au centième ; un type configuré par FMG (39 types : ruines, volcans…) génère nom et légende au hasard ; un type libre exige une note ; icône « ❓ » par défaut ; `i` = dernier + 1 | **types libres seulement**, sur une position empruntée (D16) : `annotations.add_marker` ; un type configuré → FMG |
 | Modifier un marqueur | `Markers.rename`, `setType`, `setIcon`, `setHidden`, `setPinned`, `setLocked`, `setAppearance` (`:220-285`) | nom et type non vides ; icône : identifiant gardé, texte converti en glyphe ; apparence bornée (taille 1-500, icône 1-50, décalages 0-100, épingle connue, couleurs HEX), `null` rend la valeur par défaut | **oui** |
 | Déplacer un marqueur | `Markers.move` (`:244`) | cellule tirée de (x, y) ; x, y arrondis au dixième | **oui**, sur une position empruntée |
@@ -382,7 +437,7 @@ Règle (D20 du plan) : avant d'écrire une opération, lire la fonction FMG corr
 | Corruption, budget, licence de marché | `States.setCorruption`, `setBudget`, `setMarketFee` (`:1486-1511`) | pourcentages entiers de 0 à 100 (cour, administration, infrastructure, armée) ; licence ≥ 0, arrondie | **oui** |
 | Tarifs | `States.setTariffs` (`:1513`) | règles `{states, goods, rate}` ; états et biens inconnus retirés en silence ; règle vide abandonnée ; taux de 0 à 10 au dix-millième, ou « embargo ». Depuis la 1.158 la règle s'applique à l'état de la **ville** qui importe (voir section 0) | **oui** : `set_tariffs` |
 | Ajustements d'un état | `States.setAdjustments` (`:1588`) | comme pour une ville | **oui** : `entities.set_adjustments("state", …)` |
-| Réglages d'un bien | `Goods.rename`, `setIcon`, `recolor`, `setPrice`, `setCarriage`, `setDevelopment`, `setUnit`, `setTags`, `setProduction` (`goods-generator.ts:197-326`) | validations de chaque champ ; règles de production : gisements [min, max], rendement des gisements (`depositYield`, ≥ 0, 1.158), regroupement (`clustering`, 0 à 1, 1.159), recettes de biens existants, production par biome, multiplicateurs, couverture des besoins | **oui** |
+| Réglages d'un bien | `Goods.rename`, `setIcon`, `recolor`, `setPrice`, `setCarriage`, `setDevelopment`, `setUnit`, `setTags`, `setProduction` (`goods-generator.ts:197-326`) | validations de chaque champ ; règles de production : gisements [min, max], rendement des gisements (`depositYield`, ≥ 0, 1.158), regroupement (`clustering`, 0 à 1, 1.159), recettes de biens existants, production par climat de Köppen (`koppenOutput`, 1.163), multiplicateurs, couverture des besoins | **oui** |
 | Ajouter un bien | éditeur des biens (`good-editor.ts`, création ; pas de fonction du modèle) | numéro : à partir du dernier bien, le premier libre qu'aucun type d'unité n'équipe ; ordre des champs de l'éditeur (`depositYield` juste après `deposits`, écrit seulement avec une distribution et s'il diffère de 1) ; gisements placés au hasard (`regeneratePlacement`) | **oui** : `add_good`, sans placement au hasard (gisements posés par `add_deposit`). La **distribution** (code que FMG exécute) n'est acceptée que si elle suit en entier la grammaire des distributions de FMG (appels de `getMethods`, `&&`, `||`, `!`, parenthèses ; chiffres et blancs ASCII). Écarts mineurs avec l'éditeur : transport par défaut = valeur / 10 (l'éditeur reprend celui d'un bien par défaut du même nom), multiplicateurs gardés tels que donnés |
 | Poser, retirer un gisement | placement de FMG, ou peinture dans l'éditeur des biens (`goods-editor.ts:595`) | numéro du bien dans le bloc 40 ; la peinture rend aussi le bien visible sur le calque des biens | **oui** : `add_deposit` (cellule libre seulement, sans changer l'affichage), `remove_deposit` |
 | Marché : nom, couleur | `Markets.rename`, `recolor` (`markets-generator.ts:260-275`) | nom vide → celui de la ville centre ; couleur HEX ou hachure | **oui** |
@@ -415,6 +470,7 @@ Règle (D20 du plan) : avant d'écrire une opération, lire la fonction FMG corr
 | Supprime une province rattachée à un état absent ou supprimé | `REPAIR_PROVINCE_STATE` |
 | Supprime une route de moins de 2 points, et les liaisons vers une route inexistante | `REPAIR_ROUTE_SHORT`, `REPAIR_ROUTE_LINK` |
 | Renumérote les marqueurs au même identifiant | `REPAIR_MARKER_ID` |
+| 1.163 : rattache à une rivière les cellules qu'elle traverse et qui ne lui étaient pas attribuées | `REPAIR_RIVER_CELLS` (avertissement : la hauteur de la cellule n'est pas dans le fichier) |
 | 1.159 : retire les points d'une rivière qui n'en a pas autant que de cellules | `REPAIR_RIVER_POINTS` |
 | 1.159 : retire les liaisons de route depuis ou vers une cellule absente | `REPAIR_ROUTE_CELL` |
 | 1.159 : histoire : renumérote un événement au numéro invalide ou en double, retire le lien vers un événement ou un régiment absent | `REPAIR_EVENT_ID`, `REPAIR_EVENT_PARENT`, `REPAIR_EVENT_REGIMENT` |
@@ -466,7 +522,7 @@ La lib reprend, sous le même nom, 23 règles calculables sans la géométrie de
 | `lake-links` | Un lac est relié à des rivières existantes | avertissement |
 | `feature-data` | Un élément géographique a un nom, et un groupe s'il n'est pas un océan | avertissement |
 
-« Terrestre » est approché par le biome : le biome 0 est la mer. FMG teste la hauteur, que le fichier ne contient pas.
+« Terrestre » est approché par le biome : un biome dont les `types` contiennent `water` est de l'eau. FMG teste la hauteur, que le fichier ne contient pas.
 
 **Onze règles demandent la géométrie et ne se vérifient qu'au banc ou dans FMG** : `burg-positions` (une ville est dans sa cellule), `burg-features`, `marker-cells` (un marqueur est dans sa cellule), `journey-points`, `journey-steps`, `route-points`, `route-steps`, `route-cache`, `river-points`, `river-ownership`, `river-sea`.
 
@@ -475,8 +531,9 @@ La lib reprend, sous le même nom, 23 règles calculables sans la géométrie de
 | Code | Sens | Niveau |
 |---|---|---|
 | `BLOCK_COUNT`, `BAD_HEADER`, `STRUCTURE` | Nombre de blocs, en-tête, bloc illisible, valeur hors de la plage de son type, `NaN` | erreur |
-| `OLD_FORMAT`, `NEWER_VERSION` | Version autre que la version supportée | avertissement |
-| `NEWER_VERSION_UNKNOWN_LAYOUT` | Version plus récente dont la structure n'est pas celle de la 1.159 (nombre de blocs, bloc illisible) : rien n'est lu au-delà | erreur |
+| `OLD_FORMAT`, `NEWER_VERSION` | Version autre que la version supportée. Une ancienne carte est contrôlée après conversion : ses défauts, que FMG répare en l'ouvrant, sont tous des avertissements | avertissement |
+| `CULTURE_BASE` | Culture dont la base de noms n'existe pas (FMG prend alors la première) | avertissement |
+| `NEWER_VERSION_UNKNOWN_LAYOUT` | Version plus récente dont la structure n'est pas celle de la 1.163 (nombre de blocs, bloc illisible) : rien n'est lu au-delà | erreur |
 | `CONTAINER` | Fichier fourni en gzip ou en base64 : il est lu, et serait réécrit en clair | information |
 | `SVG_CRLF` | Fins de ligne CRLF dans le dessin (bloc 5) : normalisées en LF à la lecture, comme FMG | avertissement |
 | `ENTITY_SHAPE` | Une entité n'a pas la forme minimale que supposent les règles (élément vide, `i` absent, `u` d'un régiment mal typé, échange qui n'a pas 9 nombres, réglage indispensable absent) ; les règles ne sont alors pas évaluées | erreur |
@@ -490,7 +547,7 @@ La lib reprend, sous le même nom, 23 règles calculables sans la géométrie de
 | `LAYERS_ACTIVE` | Calque actif absent de la liste des calques | erreur |
 | `REGIMENT_TOTAL`, `UNKNOWN_UNIT` | Total d'un régiment différent de la somme de ses unités ; type d'unité absent des réglages | avertissement |
 | `STATE_CULTURE`, `DIPLOMACY_LENGTH`, `CELL_MARKET`, `JOURNEY_CELL`, `JOURNEY_TRANSPORT` | Références douteuses sans effet connu sur le chargement | avertissement |
-| `UNIT_TRAITS` | Type d'unité sans caractéristiques de combat (ni `power` ancien, ni les cinq champs 1.159) | erreur |
+| `UNIT_TRAITS` | Type d'unité sans caractéristiques de combat (ni `power` ancien, ni les cinq champs actuels) | erreur |
 | `EVENT_STATE` | Événement qui nomme un état absent de la carte | avertissement |
 | `ECONOMY_NOT_COMPUTED` | Aucune ville n'a de production : les valeurs économiques sont absentes, pas nulles | avertissement |
 
@@ -503,7 +560,7 @@ La lib reprend, sous le même nom, 23 règles calculables sans la géométrie de
 - **Fins de ligne** : lecture binaire, découpage sur `b"\r\n"`. Jamais de mode texte, jamais de `splitlines()`.
 - **Surrogates isolés** : des notes de marqueurs contiennent des moitiés de caractères UTF-16, écrites `\ud802` dans le JSON. Les relire puis les réécrire demande de les ré-échapper ; les afficher demande `errors="backslashreplace"`.
 - **Nombres** : FMG écrit ses nombres comme JavaScript. `0.00001` s'écrit `0.00001` (Python écrirait `1e-05`). `NaN` et `Infinity` n'existent pas en JSON : FMG ne relirait pas le fichier.
-- **Ordre des clés** : JavaScript range d'abord les clés entières, en ordre croissant, puis les autres dans l'ordre d'insertion. À respecter quand on ajoute une clé à `market.goods`, `biomeOutput` ou aux liaisons de routes.
+- **Ordre des clés** : JavaScript range d'abord les clés entières, en ordre croissant, puis les autres dans l'ordre d'insertion. À respecter quand on ajoute une clé à `market.goods`, à un multiplicateur par numéro ou aux liaisons de routes.
 - **Élément 0** de forme variable, tableaux non indexés par `i`, entités `removed` : voir la section 5.
 - **Régénérations** (`src/app/map-commands.ts`) : régénérer l'Économie recalcule production, échanges et trésoreries, et ne touche jamais aux armées. Régénérer les États ou le Militaire recrée tous les régiments. Régénérer les Villes reconstruit les marchés et recalcule la production. Rien n'est recalculé à un simple chargement.
 - **Carte incohérente acceptée** : FMG charge sans erreur ni réparation une ville dont la cellule ne correspond pas au bloc 17. Seul son vérificateur d'intégrité le signale.

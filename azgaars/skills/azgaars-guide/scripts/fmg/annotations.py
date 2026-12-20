@@ -95,8 +95,7 @@ def notes(m) -> list[dict]:
     collect("journey", m.get("journeys"))
     collect("market", m.get("markets"), lambda e: e.get("name") or f"marché {e.get('i')}")
     collect("label", m.get("added_labels"), lambda e: (e.get("label") or {}).get("text"))
-    if m.block_count > 56:  # FMG 1.159 : les événements de l'histoire ont aussi une note
-        collect("event", m.get("events"))
+    collect("event", m.get("events"))  # FMG 1.159 : les événements de l'histoire ont aussi une note
     return result
 
 

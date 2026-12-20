@@ -107,12 +107,11 @@ def snapshot(m) -> dict:
             snap["zone"][z["i"]] = {"name": z.get("name"), "type": z.get("type"),
                                     "cells": len(z.get("cells") or []), "hidden": bool(z.get("hidden")),
                                     "note": z.get("note", "")}
-    if m.block_count > 56:
-        for e in events.events(m):
-            snap["event"][e.get("i")] = {"name": e.get("name"), "type": e.get("type"), "start": e.get("start"),
-                                         "end": e.get("end"), "winner": e.get("winner"),
-                                         "states": sorted(events.states_of(e)), "generated": bool(e.get("auto")),
-                                         "note": e.get("note", "")}
+    for e in events.events(m):
+        snap["event"][e.get("i")] = {"name": e.get("name"), "type": e.get("type"), "start": e.get("start"),
+                                     "end": e.get("end"), "winner": e.get("winner"),
+                                     "states": sorted(events.states_of(e)), "generated": bool(e.get("auto")),
+                                     "note": e.get("note", "")}
     from fmg import annotations  # noqa: E402  (import tardif : seul usage)
     snap["notes"] = annotations.notes(m)
     snap["stateNames"] = names
@@ -490,9 +489,13 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     try:
         ma, mb = FmgMap.load(args.reference), FmgMap.load(args.actuelle)
-        if ma.block_count != mb.block_count:
-            raise MapError(f"les deux cartes n'ont pas le même nombre de blocs ({ma.block_count} et {mb.block_count}) : "
-                           "ré-enregistre la plus ancienne dans la même version de FMG.")
+        for carte in (ma, mb):
+            if not carte.readable:
+                raise MapError(carte.read_only_reason or "carte illisible.")
+        if min(ma.version, mb.version) < (1, 159, 0) <= max(ma.version, mb.version):
+            raise MapError(f"les cartes sont en {ma.version_text} et {mb.version_text} : avant la 1.159, l'histoire n'avait "
+                           "pas la même forme et chaque guerre passerait pour un changement. Ré-enregistre la plus "
+                           "ancienne dans FMG.")
         before, after = snapshot(ma), snapshot(mb)
     except MapError as error:
         print(f"ERREUR : {error}", file=sys.stderr)

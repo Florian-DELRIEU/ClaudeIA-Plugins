@@ -112,3 +112,29 @@ Commit `27f484f36a7570ca3698c0758f9a751acc0db92d` (étiquette `v1.159.0`, 2026-1
 **Non fait ici** : le banc de rechargement complet dans l'application (charger une carte éditée dans FMG puis la ré-enregistrer) n'a pas pu être lancé depuis le chat ; `split_regiment`, `set_capital` (groupe des villes) et `clustering` n'ont pas été confrontés à FMG au-delà de la lecture du code.
 
 **Cartes 1.158.0** : désormais « plus anciennes », donc en lecture seule (56 blocs, sans histoire). Les ouvrir et les ré-enregistrer dans FMG 1.159 suffit : FMG convertit leurs guerres, vassalités et chronique.
+
+## Mise à jour vers FMG 1.163.0 (2026-12-20)
+
+Commit `6724489453d619e035779b131d612e0676ac5eb4` (étiquette `v1.163.0`, 2026-12-19), comparé au commit `27f484f` de la 1.159.0. Les versions 1.160.0 à 1.162.1 sont couvertes par la même comparaison.
+
+**Cartes** : 12 cartes au format 1.163.0, écrites par FMG 1.163.0 servi en local : une carte neuve, et onze cartes de versions plus anciennes qu'il a migrées (1.108.12, 1.134.0, 1.152.1, quatre en 1.157.0, une en 1.158.0, une en 1.159.0, deux en 1.161.0, dont celles de Florian). Aucune n'a encore été enregistrée depuis le site de FMG.
+- 57 blocs, table conforme (57/57, types 20/20), aucun diagnostic d'erreur ;
+- tous les blocs relus puis réécrits par la lib redonnent le fichier à l'octet ;
+- FMG recharge et ré-enregistre à l'identique (blocs 0 et 5 à part) neuf d'entre elles. Pour les trois venues d'avant la 1.153 (1.108.12, 1.134.0, 1.152.1), il réordonne des clés du bloc 1 (groupes d'étiquettes) au premier ré-enregistrement, sans qu'on les ait éditées.
+
+**Banc différentiel dans l'application** (FMG 1.163.0 piloté dans Edge) : 61 éditions jouées par FMG et par la lib sur quatre cartes (neuve, 1.157.0, 1.161.0 et 1.134.0 migrées). 60 fichiers identiques à l'octet, blocs 0 et 5 à part ; le 61ᵉ diffère par le seul réordonnancement ci-dessus. Les 61 fichiers de la lib se rechargent sans réparation ni règle d'intégrité de plus que leur source. Couvert : noms et sens, adjectifs, base de culture, capitale, villes, états, provinces, cultures, religions, régiments, types d'unités, biens par climat, gisements, histoire, diplomatie, marqueurs, zones, étiquettes, règles, légendes, calques, finances, tarifs, marchés.
+
+**Adjectifs d'états** : `getAdjective` tire au sort dans une suite propre au nom (FNV-1a puis mulberry32). Le portage donne le même adjectif que FMG pour 1 508 noms sur 1 508.
+
+**Anciennes cartes** (`legacy.py`), comparées à la carte migrée par FMG, pour 11 cartes : états, provinces, cultures, religions, régiments, marqueurs, zones, rivières, routes et notes identiques ; villes identiques, sauf `production` sur la carte 1.108.12 (FMG écrit une liste vide, la lib laisse le champ absent). Écarts voulus :
+- histoire : la lib garde toutes les guerres passées (FMG n'en garde qu'un échantillon) et n'invente pas de date pour les conflits et vassalités qui n'en ont pas ;
+- marchés et biens d'une carte d'avant la 1.124 : absents (FMG les génère) ;
+- densité des icônes de biomes, prix du transport et développement des biens d'avant la 1.157 : non calculés ;
+- règles sonores des bases de noms personnalisées : non converties.
+
+Ne sont pas confrontées à une vraie carte les versions intermédiaires sans carte de test (1.109 à 1.133, 1.135 à 1.151, 1.153 à 1.156, 1.160, 1.162) : elles suivent les mêmes paliers.
+
+**Constats sur FMG**
+- La classe de Köppen d'une cellule n'est pas dans le fichier : FMG la tire du climat de chaque mois, qu'il recalcule au chargement. Le fichier ne garde que la température et la pluie de l'année (blocs 8 et 11).
+- Les versions 1.108.12 et 1.134.0 n'ont pas d'étiquette : commits `538cc34` et `4b89b39`.
+- `isSafeHtml` (contrôle des notes) est identique à la 1.159.0.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rapport de force avant une bataille, et batailles déjà livrées, d'après une sauvegarde FMG 1.159.
+"""Rapport de force avant une bataille, et batailles déjà livrées, d'après une sauvegarde FMG 1.163.
 
 Usage :
     python fmg_bataille.py "Ma carte.map" --attaquants 6:2 6:1 --defenseurs 21:0
@@ -27,11 +27,10 @@ from _common import bootstrap
 
 bootstrap()
 
-from fmg import FmgMap, MapError, events, military  # noqa: E402
+from fmg import FmgMap, MapError, entities, events, military  # noqa: E402
 from fmg.entities import population_scale  # noqa: E402
 
-FORESTS = ("Tropical seasonal forest", "Temperate deciduous forest", "Tropical rainforest", "Temperate rainforest",
-           "Taiga", "Wetland")  # wiki, Battle types, Ambush
+COVER_TYPES = {"forest", "wetland"}  # wiki, Battle types, Ambush : un biome se reconnaît à ses types (FMG 1.163)
 TYPES_FR = {"field": "bataille rangée", "naval": "bataille navale", "air": "bataille aérienne",
             "landing": "débarquement", "siege": "siège", "bombardment": "bombardement", "ambush": "embuscade"}
 WEATHER_FR = {"clear": "temps clair", "rain": "pluie", "heavyRain": "forte pluie", "snow": "neige", "fog": "brouillard"}
@@ -90,12 +89,12 @@ def battle_place(m, defender: dict) -> dict:
     burgs = m.get("burgs")
     burg = burgs[burg_id] if burg_id and burg_id < len(burgs) and isinstance(burgs[burg_id], dict) else None
     biome_id = m.get("cell_biome")[cell] if isinstance(cell, int) and 0 <= cell < m.cells else 0
-    biomes = m.get("biomes")
-    biome = biomes[biome_id]["name"] if biome_id < len(biomes) else "?"
+    ground = next((b for b in entities.biomes(m) if b.get("i") == biome_id), {})
+    biome = ground.get("name", "?")
     routes = m.get("cell_routes") or {}
     return {"cell": cell, "burg": burg.get("name") if burg else None, "walls": bool(burg and burg.get("walls")),
             "port": bool(burg and burg.get("port")), "citadel": bool(burg and burg.get("citadel")),
-            "biome": biome, "road": str(cell) in routes and bool(routes[str(cell)]),
+            "biome": biome, "cover": bool(COVER_TYPES & set(ground.get("types") or [])), "road": str(cell) in routes and bool(routes[str(cell)]),
             "river": bool(m.get("cell_r")[cell]) if isinstance(cell, int) and 0 <= cell < m.cells else False}
 
 
@@ -114,7 +113,7 @@ def battle_type(m, attacker: dict, defender: dict, place: dict, ratio: float) ->
         return "siege", f"le défenseur est dans {place['burg']}, ville fortifiée"
     if a_naval and not d_naval:
         return "bombardment", "une flotte sans troupes attaque un régiment à terre"
-    if place["biome"] in FORESTS and not place["burg"] and ratio < 0.75 and place["road"]:
+    if place["cover"] and not place["burg"] and ratio < 0.75 and place["road"]:
         return "ambush", (f"le défenseur, plus faible (moins des trois quarts de la puissance de l'attaquant), "
                           f"tient un {place['biome']} traversé par une route")
     return "field", "aucune des conditions précédentes"
@@ -264,7 +263,7 @@ def render_battles(rows: list[dict]) -> str:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Rapport de force et batailles livrées (FMG 1.159).")
+    parser = argparse.ArgumentParser(description="Rapport de force et batailles livrées (FMG 1.163).")
     parser.add_argument("map")
     parser.add_argument("--attaquants", nargs="+", default=[])
     parser.add_argument("--defenseurs", nargs="+", default=[])

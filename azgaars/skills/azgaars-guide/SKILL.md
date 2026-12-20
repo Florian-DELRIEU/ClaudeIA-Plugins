@@ -1,6 +1,6 @@
 ---
 name: azgaars-guide
-description: "Répond aux questions d'usage d'Azgaar's Fantasy Map Generator (FMG), l'éditeur de cartes, depuis son wiki officiel versionné (1.159.0), jamais de mémoire : interface, menus, outils, raccourcis, Omnibar, options, styles, import et export, cartes de hauteur, cultures, armées et batailles, économie, marqueurs, voyages, nouveautés, sauvegarde et chargement, même sans fichier .map. Pour « comment faire X dans Azgaar », « avec la souris », « c'est quoi l'Omnibar », « comment créer un état dans FMG ». Travail sur un fichier .map : les autres skills azgaars (lire, editer, annotations, militaire, economie, reparer) ; mise à jour du plugin : azgaars-version."
+description: "Répond aux questions d'usage d'Azgaar's Fantasy Map Generator (FMG), l'éditeur de cartes, depuis son wiki officiel versionné (1.163.0), jamais de mémoire : interface, menus, outils, raccourcis, Omnibar, options, styles, import et export, cartes de hauteur, cultures, armées et batailles, économie, marqueurs, voyages, nouveautés, sauvegarde et chargement, même sans fichier .map. Pour « comment faire X dans Azgaar », « avec la souris », « c'est quoi l'Omnibar », « comment créer un état dans FMG ». Travail sur un fichier .map : les autres skills azgaars (lire, editer, annotations, militaire, economie, reparer) ; mise à jour du plugin : azgaars-version."
 ---
 
 # Azgaars — guide de l'éditeur FMG
@@ -18,7 +18,7 @@ Ordre des sources quand elles divergent : code de FMG (relevés dans `references
 
 ## 2. Version
 
-La copie du wiki correspond à FMG **1.159.0**. Si Florian dit utiliser une version plus récente, ou si une carte jointe est plus récente (`python3 scripts/fmg_info.py "CARTE"`) : réponds avec le wiki présent en le signalant (« d'après le wiki de la 1.159.0 »). Ne propose `azgaars-version` que si Florian le demande ou si l'écart est notable (structure de carte non reconnue, ou Changelog touchant le format de sauvegarde) ; sinon ne parle pas de mise à jour du plugin.
+La copie du wiki correspond à FMG **1.163.0**. Si Florian dit utiliser une version plus récente, ou si une carte jointe est plus récente (`python3 scripts/fmg_info.py "CARTE"`) : réponds avec le wiki présent en le signalant (« d'après le wiki de la 1.163.0 »). Ne propose `azgaars-version` que si Florian le demande ou si l'écart est notable (structure de carte non reconnue, ou Changelog touchant le format de sauvegarde) ; sinon ne parle pas de mise à jour du plugin.
 
 ## 3. Index : quelle page pour quelle question
 
@@ -34,11 +34,13 @@ Pages `references/wiki/<Page>.md` :
 - Heightmap-customization, Heightmap-template-editor, Heightmap-image-overlay : carte de hauteur (éditeur, pinceaux, modèles, image superposée).
 - Coastline-Editor, River-Editor, Wrap-Tool : côtes, rivières, déformer la carte.
 - Geographical-Features-Overview : éléments géographiques (îles, lacs, océans).
+- Climate : climat (vents, courants, saisons, moussons, anomalies), éditeur de climat, classes de Köppen, biomes et leurs règles, éditeur du monde.
+- Names : noms de lieux porteurs de sens, bases de noms, éditeur de bases, sens d'un nom.
 - Culture-sets, Culture-types : jeux de cultures, types de culture.
 - Military-Forces : armées (types d'unités, levée, éditeur de régiments).
 - Battle-Simulator : simulateur de batailles (terrain, bataillons, généraux, tactiques, météo, ordres, exports, résultat) ; les règles en détail : passer aussi par `azgaars-bataille`.
 - Chronicle : histoire de la carte (Chronique, guerres, batailles enregistrées, rediffusions, éditeur d'événements).
-- Economy : biens, marchés, journée économique, taxes, budget, prospérité. Goods-spread-functions : répartition des gisements (fonctions de distribution).
+- Economy : biens, marchés, journée économique, taxes, budget, prospérité, répartition des gisements (« Deposits and distributions »).
 - Development : développement des cellules et des cultures.
 - Markers : marqueurs. Journeys : voyages. Emblems : blasons (Armoria, image). Icons : jeux d'icônes, émojis, icônes personnalisées.
 - Map-embellishments : habillage (hachures, vagues, relief illustré, étiquettes).
@@ -51,7 +53,7 @@ Pages `references/wiki/<Page>.md` :
 
 - **Régénérer l'Économie ne touche pas aux régiments ; régénérer les États ou le Militaire les recrée tous.** Depuis la 1.158, valider l'éditeur des types d'unités garde les régiments (un dialogue propose *Update*, *Regenerate* ou *Keep*). (Code de FMG, voir `references/constats.md`, « Régénérations ».)
 - L'économie est la photographie d'une journée type : elle ne change que lorsqu'on la régénère (Tools → Regenerate → Economy).
-- Une carte d'une ancienne version est mise au format par FMG quand il l'ouvre : il suffit de la ré-enregistrer. Depuis la 1.159, c'est ainsi qu'une carte gagne son histoire (Chronique) et que ses types d'unités reçoivent attack, defense, speed, range et morale.
+- Une carte d'une ancienne version est mise au format par FMG quand il l'ouvre : il suffit de la ré-enregistrer. Depuis la 1.159, c'est ainsi qu'une carte gagne son histoire (Chronique) et que ses types d'unités reçoivent attack, defense, speed, range et morale ; depuis la 1.163, que ses biens, ses types d'unités et ses groupes de villes passent des biomes aux climats de Köppen (les cellules gardent leur biome).
 
 ## 5. Hors du périmètre : quand renvoyer vers un autre skill
 

@@ -12,7 +12,7 @@ Exemple : `set_unit_type({"name": "elephants", "icon": "🐘", "rural": 0.01, "u
 - caractéristiques de combat de FMG 1.159, toutes ≥ 0 : `attack`, `defense`, `speed` (km/h en bataille), `range` (portée de tir en mètres, 0 au corps à corps), `morale` (1 = ordinaire, plus bas rompt plus tôt) ;
 - `type` : melee, ranged, mounted, machinery, naval, armored, aviation, magical ou levies, d'après `references/wiki/Military-Forces.md` ;
 - `separate` : 0 ou 1 (unités à part, comme une flotte) ;
-- en option, les listes `biomes`, `states`, `cultures`, `religions`, `goods` (numéros des biens qui l'équipent).
+- en option, les listes `koppen` (classes de Köppen où l'unité est levée, comme `["Cfb", "Dfb"]` ; remplace `biomes` depuis FMG 1.163), `states`, `cultures`, `religions`, `goods` (numéros des biens qui l'équipent).
 
 Un champ inconnu ou invalide est refusé : FMG remplacerait en silence tous les types par ceux par défaut.
 

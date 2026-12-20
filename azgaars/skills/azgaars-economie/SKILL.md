@@ -1,6 +1,6 @@
 ---
 name: azgaars-economie
-description: "Explique et modifie (dans un nouveau fichier) l'économie d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.159) : dette d'une ville ou d'un État, peut-il payer ou financer la guerre, d'où vient un prix, production d'une région ; taxes, corruption, budget, licence de marché, tarifs, embargos, ajustements de revenu ; biens (ajout, prix, transport, unité, production), gisements, nom et couleur d'un marché. Ex. « monte les taxes à 10 % » ou « embargo sur le fer ». Pour lever ou dissoudre un régiment, laisse la main à azgaars-militaire ; liste de chiffres, azgaars-lire ; villes, États, diplomatie, azgaars-editer."
+description: "Explique et modifie (dans un nouveau fichier) l'économie d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.163) : dette d'une ville ou d'un État, peut-il payer ou financer la guerre, d'où vient un prix, production d'une région ; taxes, corruption, budget, licence de marché, tarifs, embargos, ajustements de revenu ; biens (ajout, prix, transport, unité, production), gisements, nom et couleur d'un marché. Ex. « monte les taxes à 10 % » ou « embargo sur le fer ». Pour lever ou dissoudre un régiment, laisse la main à azgaars-militaire ; liste de chiffres, azgaars-lire ; villes, États, diplomatie, azgaars-editer."
 ---
 
 # Azgaars — comprendre et modifier l'économie d'une carte FMG
@@ -18,7 +18,7 @@ Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le
 ## 1. Règles communes (à suivre à chaque édition)
 
 1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. Erreur (code 1) : arrête-toi et propose `azgaars-reparer` s'il est installé. Code 3 : ancienne version, lecture seule.
-2. **Carte plus récente** que 1.159.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; **attends la confirmation explicite** de Florian avant `--allow-newer`.
+2. **Carte plus récente** que 1.163.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; **attends la confirmation explicite** de Florian avant `--allow-newer`.
 3. **Éditer uniquement par `scripts/fmg_edit.py`**, jamais en modifiant le texte du fichier.
 4. **Nouveau fichier**, relu et contrôlé par la commande.
 5. **Rapport d'édition** : ce qui a changé, et l'avertissement suivant chaque fois que la commande le donne (toute édition d'une entrée de l'économie ; pas pour un nom, une icône, une couleur ou une unité de bien, ni pour un nom ou une couleur de marché) :
@@ -87,11 +87,11 @@ Détails (tarifs depuis FMG 1.158, production, `clustering`, `depositYield`, dis
 | Valeur, transport | `set_good_price(bien, valeur)`, `set_good_carriage(bien, prix)` |
 | Développement minimal | `set_good_development(bien, 0 à 100)` — 0 retire la condition |
 | Unité, tags | `set_good_unit(bien, "baril")`, `set_good_tags(bien, ["luxe"])` |
-| Règles de production | `set_good_production(bien, {deposits, depositYield, biomeOutput, multipliers, demandCoverage, recipes, clustering})` — une clé à `null` est retirée (section 3 des détails) |
+| Règles de production | `set_good_production(bien, {deposits, depositYield, koppenOutput, multipliers, demandCoverage, recipes, clustering})` — une clé à `null` est retirée (section 3 des détails) |
 | Poser un gisement | `add_deposit(bien, cellule)` — cellule libre seulement |
 | Retirer un gisement | `remove_deposit(cellule)` |
 
-La **distribution** d'un bien (champ `distribution` d'`add_good`) est une expression que FMG **exécute** : seules ses fonctions sont acceptées (section 4 des détails, `references/wiki/Goods-spread-functions.md`).
+La **distribution** d'un bien (champ `distribution` d'`add_good`) est une expression que FMG **exécute** : seules ses fonctions sont acceptées (section 4 des détails ; wiki `references/wiki/Economy.md`, « Deposits and distributions »). **Depuis FMG 1.163, un bien suit les climats de Köppen, plus les biomes** : `koppen("Cfb", "D")` au lieu de `biome(…)`, `koppenOutput` au lieu de `biomeOutput`. Si Florian parle d'un biome, traduis avec la table de la section 4 des détails et dis-le.
 
 ### Marchés
 
@@ -129,4 +129,4 @@ Skill absent : dis comment le faire dans FMG.
 
 ## 8. Références
 
-`references/sante-financiere.md` (grille, § 2 bis) ; `references/economie-operations.md` (détails, § 4) ; `references/format-1.159.md` : section 6 (opérations), schémas des biens, marchés et échanges (bloc 43 : `[ville, marché, bien, type, unités, prix, taxe, tarif, transport]`), lignes dans `references/sommaires/format-1.159.md` ; wiki : `references/wiki/Economy.md` (par section, § 2), `references/wiki/Goods-spread-functions.md`, `references/wiki/Development.md` (développement des cellules et des cultures).
+`references/sante-financiere.md` (grille, § 2 bis) ; `references/economie-operations.md` (détails, § 4) ; `references/format-1.163.md` : section 6 (opérations), schémas des biens, marchés et échanges (bloc 43 : `[ville, marché, bien, type, unités, prix, taxe, tarif, transport]`), lignes dans `references/sommaires/format-1.163.md` ; wiki : `references/wiki/Economy.md` (par section, § 2), `references/wiki/Development.md` (développement des cellules et des cultures).

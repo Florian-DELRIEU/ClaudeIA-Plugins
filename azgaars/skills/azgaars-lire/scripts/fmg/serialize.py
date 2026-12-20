@@ -192,7 +192,7 @@ def set_key(d: dict, key: str, value) -> None:
     """`d[key] = value`, en laissant le dictionnaire dans l'ordre où JavaScript l'écrirait.
 
     Sans cela, une clé entière ajoutée en fin de dictionnaire (un bien dans `market.goods`, un
-    biome dans `biomeOutput`) sortirait à une place que FMG ne produit jamais.
+    état dans `multipliers.state`) sortirait à une place que FMG ne produit jamais.
     """
     if not isinstance(key, str):
         raise TypeError(f"clé d'objet non textuelle : {key!r}")

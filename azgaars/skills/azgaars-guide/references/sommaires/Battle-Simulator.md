@@ -1,6 +1,6 @@
 # Sommaire de `references/wiki/Battle-Simulator.md`
 
-374 lignes · md5 70542840 · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
+374 lignes · md5 779a3916 · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
 Lire une section : outil Read avec `offset` = première ligne et `limit` = nombre de lignes indiqué.
 
 | Lignes | Nb | Section |

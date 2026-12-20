@@ -12,6 +12,7 @@ import math
 import re
 from typing import NamedTuple
 
+from .climate_data import KOPPEN_CODES, KOPPEN_GROUPS
 from .entities import living
 from .fmg_rules import (CULTURE_TYPES, EditError, js_round, parse_tags, require_color, require_name, require_plain_text,
                         require_one_of, rn)
@@ -164,8 +165,9 @@ def trade_flows_by_state(m) -> dict[str, float]:
 EXPENSES = ("court", "administration", "infrastructure", "military")  # data/expenses.ts:2
 DEMAND_PRIORITY = ("food", "utilities", "construction", "military", "luxury")  # economy/demand.ts:5
 # goods-generator.ts:147 (getMethods) : les seules fonctions qu'une distribution peut appeler
-DISTRIBUTION_METHODS = ("random", "nth", "minPop", "maxPop", "minHabitability", "habitability", "elevation", "biome",
-                        "minHeight", "maxHeight", "minTemp", "maxTemp", "shore", "type", "river")  # minPop, maxPop : 1.159
+DISTRIBUTION_METHODS = ("random", "nth", "minPop", "maxPop", "minHabitability", "habitability", "elevation", "koppen",
+                        "minHeight", "maxHeight", "minTemp", "maxTemp", "minPrec", "maxPrec", "shore", "type",
+                        "river")  # koppen (au lieu de biome), minPrec, maxPrec : 1.163
 _HATCH_FILL = re.compile(r"^url\(#(hatch\d+)(?:-([\da-f]{6}))?(?:-s([5-9]\d|1\d\d|200))?\)$")  # color-utils.ts:36
 _DISTRIBUTION_TOKEN = re.compile(r"""[ \t]*(?:(?P<name>[A-Za-z_][A-Za-z0-9_]*)|(?P<number>-?[0-9]+(?:\.[0-9]+)?)|(?P<string>"[A-Za-z_ -]*"|'[A-Za-z_ -]*')|(?P<op>&&|\|\||!|\(|\)|,))""")
 
@@ -359,6 +361,10 @@ def set_good_tags(m, good_id: int, tags: list) -> None:
     _good(m, good_id)["tags"] = parse_tags(tags)
 
 
+_NO_BIOME = ("Depuis FMG 1.163.0, un bien suit les climats de Köppen, plus les biomes : écris koppenOutput "
+             "({\"Cfb\": 0.05}) et le multiplicateur koppen.")
+
+
 def _check_production(m, rules: dict, own_id: int | None) -> dict:
     """Validations de `Goods.setProduction` (`:250`)."""
     if not isinstance(rules, dict):
@@ -377,6 +383,9 @@ def _check_production(m, rules: dict, own_id: int | None) -> dict:
 
     def is_id(key: str) -> bool:
         return bool(re.fullmatch(r"\d+", key))
+
+    def is_koppen(key: str) -> bool:
+        return key in KOPPEN_CODES
 
     for key, value in rules.items():
         if value is None:
@@ -403,29 +412,33 @@ def _check_production(m, rules: dict, own_id: int | None) -> dict:
                     raise EditError("Chaque recette a au moins un ingrédient.")
                 if any(not amount for amount in recipe.values()):
                     raise EditError("Les quantités d'une recette sont positives.")
+        elif key == "koppenOutput":
+            record(value, "La production par climat (Köppen)", is_koppen)
         elif key == "biomeOutput":
-            record(value, "La production par biome", is_id)
+            raise EditError(_NO_BIOME)
         elif key == "demandCoverage":
             record(value, "La couverture des besoins", lambda k: k in DEMAND_PRIORITY)
         elif key == "multipliers":
             if not isinstance(value, dict):
                 raise EditError("Les multiplicateurs sont un objet.")
             dimensions = {"cultureType": lambda k: k in CULTURE_TYPES, "culture": is_id, "state": is_id,
-                          "religion": is_id, "biome": is_id, "zone": is_id}
+                          "religion": is_id, "koppen": is_koppen, "zone": is_id}
             for dimension, factors in value.items():
+                if dimension == "biome":
+                    raise EditError(_NO_BIOME)
                 if dimension not in dimensions:
                     raise EditError(f"Multiplicateur inconnu : {dimension} ; connus : {', '.join(dimensions)}.")
                 record(factors, f"Le multiplicateur {dimension}", dimensions[dimension])
         else:
             raise EditError(f"Règle de production inconnue : {key} ; connues : deposits, depositYield, clustering, "
-                            "recipes, biomeOutput, multipliers, demandCoverage.")
+                            "recipes, koppenOutput, multipliers, demandCoverage.")
     return rules
 
 
 def set_good_production(m, good_id: int, rules: dict) -> None:
     """`Goods.setProduction` (`:254`) : gisements, rendement des gisements (`depositYield`, FMG 1.158),
-    regroupement des gisements (`clustering`, de 0 à 1, FMG 1.159), recettes, production par biome, multiplicateurs, couverture des besoins ; une clé à `None` est
-    retirée."""
+    regroupement des gisements (`clustering`, de 0 à 1, FMG 1.159), recettes, production par climat
+    de Köppen (`koppenOutput`, FMG 1.163), multiplicateurs, couverture des besoins ; une clé à `None` est retirée."""
     _check_production(m, rules, good_id)
     m.mark_dirty("settings")
     good = _good(m, good_id)
@@ -463,11 +476,11 @@ def check_distribution(code: str) -> str:
         argument   := nombre | texte entre guillemets
 
     où `fonction` est l'une de `getMethods` (`goods-generator.ts:147`). Chiffres et blancs ASCII
-    seulement. Une expression toujours vraie (« 5 ») ou mal formée (« biome(5) biome(6) ») est
+    seulement. Une expression toujours vraie (« 5 ») ou mal formée (« river() river() ») est
     refusée : FMG lèverait une erreur au milieu d'une régénération des gisements.
     """
     if not isinstance(code, str) or not code.strip():
-        raise EditError("La distribution est une expression non vide, comme « biome(5, 6) && random(30) ».")
+        raise EditError("La distribution est une expression non vide, comme « koppen(\"Cfb\", \"D\") && random(30) ».")
     tokens = _distribution_tokens(code)
     position = 0
 
@@ -504,16 +517,24 @@ def check_distribution(code: str) -> str:
             take("op", ")")
             return
         if not peek("name"):
-            fail("une fonction (biome(…), random(…)…) ou une parenthèse")
+            fail("une fonction (koppen(…), random(…)…) ou une parenthèse")
         name = take("name")
+        if name == "biome":
+            raise EditError(_NO_BIOME + " Dans une distribution : koppen(\"Cfb\", \"D\").")
         if name not in DISTRIBUTION_METHODS:
             raise EditError(f"Fonction de distribution inconnue : {name}.")
         take("op", "(")
+        first = position
         if not peek("op", ")"):
             argument()
             while peek("op", ","):
                 take("op", ",")
                 argument()
+        if name == "koppen":  # une classe (« Cfb ») ou un groupe (« C », « BW »), entre guillemets
+            for kind, value in tokens[first:position]:
+                if kind != "op" and not (kind == "string" and value[1:-1] in KOPPEN_CODES + KOPPEN_GROUPS):
+                    raise EditError(f"koppen({value}) : écris une classe ou un groupe de Köppen entre guillemets, "
+                                    "comme \"Cfb\", \"BW\" ou \"D\".")
         take("op", ")")
 
     def argument() -> None:
@@ -531,7 +552,7 @@ def check_distribution(code: str) -> str:
 
 _GOOD_ORDER = ("i", "name", "tags", "icon", "color", "value", "carriage", "development", "deposits", "depositYield",
                "clustering", "unit",
-               "demandCoverage", "multipliers", "distribution", "biomeOutput", "recipes")
+               "demandCoverage", "multipliers", "distribution", "koppenOutput", "recipes")
 
 
 def next_good_id(m) -> int:
@@ -552,13 +573,15 @@ def add_good(m, definition: dict) -> int:
     Champs : name, tags, icon, color, value, carriage, development, deposits, depositYield (gardé
     seulement s'il y a une distribution et qu'il diffère de 1, comme l'éditeur), clustering (gardé
     seulement s'il y a une distribution et qu'il diffère de 0.5), unit, demandCoverage,
-    multipliers, distribution, biomeOutput, recipes. Les gisements ne sont pas placés au hasard
+    multipliers, distribution, koppenOutput, recipes. Les gisements ne sont pas placés au hasard
     comme dans FMG : on les pose avec `add_deposit`.
     """
     from .annotations import icon_reference
 
     if not isinstance(definition, dict):
         raise EditError("Un bien est un objet {name, icon, color, value, carriage…}.")
+    if "biomeOutput" in definition:
+        raise EditError(_NO_BIOME)
     unknown = set(definition) - set(_GOOD_ORDER)
     if unknown:
         raise EditError(f"Champs inconnus pour un bien : {', '.join(sorted(unknown))}.")
@@ -578,7 +601,7 @@ def add_good(m, definition: dict) -> int:
             raise EditError("Le développement doit être un nombre entier de 0 à 100.")
         good["development"] = development
     production = {key: definition[key] for key in ("deposits", "depositYield", "clustering", "demandCoverage", "multipliers",
-                                                   "biomeOutput", "recipes")
+                                                   "koppenOutput", "recipes")
                   if definition.get(key) is not None}
     _check_production(m, production, identifier)
     distribution = definition.get("distribution")
@@ -599,8 +622,8 @@ def add_good(m, definition: dict) -> int:
         good["multipliers"] = copy.deepcopy(definition["multipliers"])
     if distribution:
         good["distribution"] = distribution
-    if definition.get("biomeOutput"):
-        good["biomeOutput"] = copy.deepcopy(definition["biomeOutput"])
+    if definition.get("koppenOutput"):
+        good["koppenOutput"] = copy.deepcopy(definition["koppenOutput"])
     if definition.get("recipes"):
         good["recipes"] = copy.deepcopy(definition["recipes"])
     m.mark_dirty("settings")

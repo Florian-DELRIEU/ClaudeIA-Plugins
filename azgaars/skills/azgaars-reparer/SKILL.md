@@ -28,7 +28,7 @@ python3 scripts/fmg_check.py "CARTE"
 
 Les **avertissements** ne bloquent pas : beaucoup de cartes sorties de FMG en portent (ville hors du réseau de routes, par exemple). Une **ERREUR** est un défaut que FMG corrigerait au chargement ou qui casse une référence.
 
-Explique chaque erreur en clair, à partir de son code et de `references/format-1.159.md`, section 7 (lignes 395–500 : réparations de FMG, règles d'intégrité, contrôles de la lib ; lis seulement la sous-section utile, sommaire `references/sommaires/format-1.159.md`).
+Explique chaque erreur en clair, à partir de son code et de `references/format-1.163.md`, section 7 (lignes 450–557 : réparations de FMG, règles d'intégrité, contrôles de la lib ; lis seulement la sous-section utile, sommaire `references/sommaires/format-1.163.md`).
 
 ## 2. Réparer
 
@@ -70,8 +70,8 @@ Après le chargement dans FMG, fais ré-enregistrer la carte puis relance le dia
 
 ## 4. Ancienne version ou version plus récente
 
-- **Plus ancienne** que 1.159.0 : le plugin la lit pour un diagnostic seulement. FMG la met au format quand il l'ouvre : « Ouvre-la dans FMG, puis ré-enregistre-la et renvoie-la-moi. » Rien d'autre n'est à réparer avant.
-- **Plus récente** : silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.159.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition.
+- **Plus ancienne** que 1.163.0 : elle n'est pas abîmée pour autant. Depuis la 1.108, `azgaars-lire` sait la lire (convertie en mémoire) ; le diagnostic donne alors de simples avertissements. Elle ne se répare ni ne s'édite ici : FMG la met au format quand il l'ouvre. « Ouvre-la dans FMG, puis ré-enregistre-la et renvoie-la-moi. »
+- **Plus récente** : silence par défaut sur la mise à jour du plugin : FMG sort une version tous les quelques jours, un simple écart de version n'est pas un problème. Ne mentionne la mise à jour (et ne propose `azgaars-version`) que si l'écart est **notable** : structure non reconnue (autre nombre de blocs, ou code `NEWER_VERSION_UNKNOWN_LAYOUT`), erreur du diagnostic, ou entrée de `azgaars-version/references/wiki/Changelog.md` entre 1.163.0 et la version de la carte qui touche le format de sauvegarde ou une migration de données. Si un champ précis paraît incohérent, consulte ce Changelog avant de conclure. Sinon : aucun avertissement, aucune proposition.
 
 ## 5. Pièges
 
@@ -90,5 +90,5 @@ Après le chargement dans FMG, fais ré-enregistrer la carte puis relance le dia
 ## 7. Références
 
 - `references/details.md` : A réparations sûres en détail ; B ce que FMG répare ou non ; C fichier illisible.
-- `references/format-1.159.md` : structure du fichier (sections 1–2, lignes 24–133) et section 7 (lignes 395–500).
+- `references/format-1.163.md` : structure du fichier (sections 1–2, lignes 62–171) et section 7 (lignes 450–557).
 - `references/constats.md` : ce que FMG fait d'une carte incohérente (il la charge sans erreur ; seule sa vérification la signale).

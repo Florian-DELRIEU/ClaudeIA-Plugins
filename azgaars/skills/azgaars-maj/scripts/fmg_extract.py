@@ -11,7 +11,10 @@ Usage :
 est refusé.
 
 Familles : states, burgs, provinces, cultures, religions, regiments, units, markers, zones,
-markets, goods, journeys, events (histoire, FMG 1.159), notes, positions, snapshot, block:<nom>.
+markets, goods, journeys, events (histoire, la Chronique), biomes, name_bases (bases de noms), notes,
+positions, snapshot, block:<nom>.
+
+Une carte plus ancienne (à partir de la 1.108) est lue à travers une conversion en mémoire.
 
 Les populations sont en habitants et les effectifs en hommes (la conversion depuis les points
 de la carte est faite ici). Lecture seule.
@@ -51,7 +54,7 @@ def states(m, state=None):
             "cells": s.get("cells"), "area": s.get("area"), "burgs": s.get("burgs"),
             "provinces": len(analysis.state_provinces(m, s)),
             "regiments": len(s.get("military") or []), "troops": military.state_troops(m, s),
-            "alert": s.get("alert"), "expansionism": s.get("expansionism"),
+            "alert": s.get("alert"), "upkeepSet": s.get("upkeep"), "expansionism": s.get("expansionism"),
             "salesTax": finance.get("salesTax"), "pollTax": finance.get("pollTax"),
             "treasury": finance.get("treasury") if computed else None,
             "collected": finance.get("collected") if computed else None,
@@ -112,8 +115,8 @@ def regiments(m, state=None):
 
 
 def units(m, state=None):
-    """Types d'unités, avec leur puissance calculée (`power`, FMG 1.159 : tirée de attack, defense,
-    speed, range et morale)."""
+    """Types d'unités, avec leur puissance calculée (`power` : tirée de attack, defense, speed, range
+    et morale) et leurs climats de Köppen éventuels (`koppen`, FMG 1.163)."""
     return [{**{k: v for k, v in unit.items()}, "power": round(military.unit_power(unit), 3)}
             for unit in military.unit_types(m)]
 
@@ -152,7 +155,8 @@ def markers(m, state=None):
 
 def zones(m, state=None):
     return [{"i": z.get("i"), "name": z.get("name"), "type": z.get("type"), "cells": len(z.get("cells") or []),
-             "color": z.get("color"), "tags": z.get("tags") or [], "note": z.get("note", "")}
+             "color": z.get("color"), "impassable": bool(z.get("impassable")), "tags": z.get("tags") or [],
+             "note": z.get("note", "")}
             for z in annotations.zones(m)]
 
 
@@ -174,6 +178,25 @@ def goods(m, state=None):
     return [{"i": g["i"], "name": g.get("name"), "value": g.get("value"), "unit": g.get("unit"),
              "carriage": g.get("carriage"), "tags": g.get("tags") or [], "distribution": g.get("distribution"),
              "deposits": g.get("deposits")} for g in economy.goods(m).values()]
+
+
+def biomes(m, state=None):
+    """Biomes de la carte, avec leur nombre de cellules et leurs règles de climat (Köppen, FMG 1.163)."""
+    counts: dict[int, int] = {}
+    for value in m.get("cell_biome"):
+        counts[value] = counts.get(value, 0) + 1
+    return [{"i": b.get("i"), "name": b.get("name"), "color": b.get("color"), "cells": counts.get(b.get("i"), 0),
+             "habitability": b.get("habitability"), "cost": b.get("cost"), "types": b.get("types") or [],
+             "rules": b.get("rules") or [], "removed": bool(b.get("removed")), "note": b.get("note", "")}
+            for b in entities.biomes(m)]
+
+
+def name_bases(m, state=None):
+    """Bases de noms : identifiant (celui de `set_culture_base`), et cultures qui s'en servent."""
+    used: dict[str, list[str]] = {}
+    for c in entities.cultures(m):
+        used.setdefault(c.get("base"), []).append(c.get("name"))
+    return [{**base, "cultures": used.get(base["id"], [])} for base in entities.name_bases(m)]
 
 
 def journeys(m, state=None):
@@ -199,7 +222,8 @@ def snapshot(m, state=None):
 FAMILIES = {
     "states": states, "burgs": burgs, "provinces": provinces, "cultures": cultures, "religions": religions,
     "regiments": regiments, "units": units, "markers": markers, "zones": zones, "markets": markets,
-    "goods": goods, "journeys": journeys, "events": event_list, "notes": notes, "positions": position_list, "snapshot": snapshot,
+    "goods": goods, "journeys": journeys, "events": event_list, "biomes": biomes, "name_bases": name_bases,
+    "notes": notes, "positions": position_list, "snapshot": snapshot,
 }
 
 

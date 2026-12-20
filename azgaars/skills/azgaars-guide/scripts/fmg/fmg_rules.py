@@ -240,53 +240,75 @@ def _land(noun: str) -> str:
     if len(noun) > 9:
         return noun[:-4]
     root = trim_vowels(noun[:-4], 0)
-    if len(root) < 3:
+    if len(root) < 4 or not any(char in _VOWELS for char in root.lower()):
         return f"{noun}ic"
-    if len(root) < 4:
-        return f"{root}lish"
     return f"{root}ish"
 
 
 def _os(noun: str) -> str:
     root = trim_vowels(noun[:-2], 0)
-    return noun[:-1] if len(root) < 4 else f"{root}ian"
+    return noun[:-1] if len(root) < 3 else f"{root}ian"
 
 
 def _es(noun: str) -> str:
     root = trim_vowels(noun[:-2], 0)
-    return noun[:-1] if len(root) > 7 else f"{root}ian"
+    return noun if len(root) > 7 else f"{root}ian"
 
 
-# (condition, action) dans l'ordre de FMG. Les probabilités de FMG (0,8, 0,25, 0,5 pour les
-# dernières règles) sont ignorées : la première règle qui convient s'applique toujours, ce qui
-# est l'un des résultats que FMG peut donner.
+# (probabilité, condition, action) dans l'ordre de FMG 1.163.0 (`language-utils.ts:33`)
 _ADJECTIVE_RULES = (
-    (r" Guo$", lambda n: n[:-4]),
-    (r"orszag$", lambda n: f"{n}ian" if len(n) < 9 else n[:-6]),
-    (r"stan$", lambda n: f"{n}i" if len(n) < 9 else trim_vowels(n[:-4])),
-    (r"land$", _land),
-    (r"que$", lambda n: re.sub(r"que$", "can", n)),
-    (r"a$", lambda n: f"{n}n"),
-    (r"o$", lambda n: re.sub(r"o$", "an", n)),
-    (r"u$", lambda n: f"{n}an"),
-    (r"i$", lambda n: f"{n}an"),
-    (r"e$", lambda n: f"{n}an"),
-    (r"ay$", lambda n: f"{n}an"),
-    (r"os$", _os),
-    (r"es$", _es),
-    (r"l$", lambda n: f"{n}ese"),
-    (r"n$", lambda n: f"{n}ese"),
-    (r"ad$", lambda n: f"{n}ian"),
-    (r"an$", lambda n: f"{n}ian"),
-    (r"^[a-zA-Z]{6}$", lambda n: f"{trim_vowels(n[:-1])}ish"),
-    (r"^[a-zA-Z]{0,7}$", lambda n: f"{trim_vowels(n)}an"),
+    (1, r" Guo$", lambda n: n[:-4]),
+    (1, r"orsz[aá]g$", lambda n: f"{n}ian" if len(n) < 9 else n[:-6]),
+    (1, r"stan$", lambda n: f"{n}i"),
+    (1, r"land$", _land),
+    (1, r"que$", lambda n: re.sub(r"que$", "can", n)),
+    (1, r"(?:shire|czyzna|[^aeiou]en)$", lambda n: n),
+    (1, r"[^aeouy]e$", lambda n: re.sub(r"i?e$", "ian", n, count=1)),
+    (1, r"a$", lambda n: f"{n}n"),
+    (1, r"o$", lambda n: re.sub(r"o$", "an", n)),
+    (1, r"u$", lambda n: f"{n}an"),
+    (1, r"i$", lambda n: f"{n}an"),
+    (1, r"e$", lambda n: f"{n}an"),
+    (1, r"ay$", lambda n: f"{n}an"),
+    (1, r"os$", _os),
+    (1, r"es$", _es),
+    (0.8, r"l$", lambda n: f"{n}ese"),
+    (0.8, r"n$", lambda n: f"{n}ese"),
+    (0.8, r"ad$", lambda n: f"{n}ian"),
+    (0.8, r"an$", lambda n: f"{n}ian"),
+    (0.25, r"^[a-zA-Z]{6}$", lambda n: f"{trim_vowels(n[:-1])}ish"),
+    (0.5, r"^[a-zA-Z]{0,7}$", lambda n: f"{trim_vowels(n)}an"),
 )
 
 
+def seeded_random(seed: str):
+    """`seededRandom` (`probability-utils.ts:133`) : la suite de nombres que FMG tire d'un texte."""
+    mask = 0xFFFFFFFF
+    state = 0x811C9DC5
+    units = seed.encode("utf-16-le", "surrogatepass")
+    for k in range(0, len(units), 2):  # charCodeAt : des unités UTF-16
+        state = ((state ^ int.from_bytes(units[k:k + 2], "little")) * 0x01000193) & mask
+
+    def draw() -> float:
+        nonlocal state
+        state = (state + 0x6D2B79F5) & mask
+        roll = ((state ^ (state >> 15)) * (state | 1)) & mask
+        roll ^= (roll + (((roll ^ (roll >> 7)) * (roll | 61)) & mask)) & mask
+        return (roll ^ (roll >> 14)) / 0x100000000
+
+    return draw
+
+
 def get_adjective(noun: str) -> str:
-    """`getAdjective`, déterministe (voir `_ADJECTIVE_RULES`)."""
-    for condition, action in _ADJECTIVE_RULES:
-        if re.search(condition, noun):
+    """`getAdjective` (`language-utils.ts:30`, FMG 1.163.0) : un même nom donne toujours le même
+    adjectif, tiré d'une suite qui lui est propre (`seeded("adjective|<nom>")`)."""
+    if re.search(r"[ -]", noun) and not noun.endswith(" Guo"):
+        return noun
+    if len(noun) >= 2 and all(unicodedata.category(c) == "Lu" or c in "0123456789" for c in noun):
+        return noun  # un code ne prend pas de terminaison
+    draw = seeded_random(f"adjective|{noun}")
+    for probability, condition, action in _ADJECTIVE_RULES:
+        if re.search(condition, noun) and (probability >= 1 or draw() < probability):
             return action(noun)
     return noun
 

@@ -1,11 +1,11 @@
 ---
 name: azgaars-editer
-description: "Modifie les entités politiques d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.159), dans un nouveau fichier : renommer ville, état, province, culture, religion ; couleur, forme, type, capitale, population, bâtiments, groupe, blason, tags, notes ; diplomatie, histoire (Chronique) ; supprimer. Ex. « renomme Norkego », « fais de Yeomyard la capitale », « mets ces états en guerre », « supprime cette ville ». Laisse : notes riches, lore du monde → azgaars-note ; marqueurs, zones, voyages, étiquettes, légendes, calques → azgaars-annotations ; régiments → azgaars-militaire ; taxes, budget, ajustements, biens → azgaars-economie ; carte qui ne charge plus → azgaars-reparer ; lecture → azgaars-lire ; FMG sans carte → azgaars-guide."
+description: "Modifie les entités politiques d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163), dans un nouveau fichier : renommer ville, état, province, culture, religion ; couleur, forme, type, capitale, population, bâtiments, groupe, blason, tags, notes ; diplomatie, histoire (Chronique) ; supprimer. Ex. « renomme Norkego », « fais de Yeomyard la capitale », « mets ces états en guerre », « supprime cette ville ». Laisse : notes riches, lore du monde → azgaars-note ; marqueurs, zones, voyages, étiquettes, légendes, calques → azgaars-annotations ; régiments → azgaars-militaire ; taxes, budget, ajustements, biens → azgaars-economie ; carte qui ne charge plus → azgaars-reparer ; lecture → azgaars-lire ; FMG sans carte → azgaars-guide."
 ---
 
 # Azgaars — modifier les entités politiques d'une carte FMG
 
-Ce skill modifie les villes, états, provinces, cultures et religions d'une sauvegarde `.map` de FMG **1.159.0**. Chaque opération reproduit la fonction de FMG correspondante, avec ses validations et ses effets. Il écrit **toujours un nouveau fichier**. Si le skill voisin qui conviendrait n'est pas installé, dis comment faire dans FMG.
+Ce skill modifie les villes, états, provinces, cultures et religions d'une sauvegarde `.map` de FMG **1.163.0**. Chaque opération reproduit la fonction de FMG correspondante, avec ses validations et ses effets. Il écrit **toujours un nouveau fichier**. Si le skill voisin qui conviendrait n'est pas installé, dis comment faire dans FMG.
 
 Les outils sont dans `scripts/` (Python 3.10 ou plus récent, bibliothèque standard seulement). Lance-les depuis le dossier du skill ; `python` au lieu de `python3` sous Windows. Chemins entre guillemets : les noms de cartes contiennent des espaces.
 
@@ -15,8 +15,8 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
 
 ## 1. Règles communes (à suivre à chaque édition)
 
-1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. En cas d'erreur (code 1), arrête-toi et propose `azgaars-reparer` s'il est installé ; code 3 : carte d'une ancienne version, en lecture seule (« ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi »).
-2. **Carte plus récente** que 1.159.0 : `fmg_edit.py` rend le code 4 avec l'avertissement. Montre-le tel quel à Florian et **attends sa confirmation explicite** avant de relancer avec `--allow-newer`.
+1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. En cas d'erreur (code 1), arrête-toi et propose `azgaars-reparer` s'il est installé ; code 3 : carte d'une ancienne version, en lecture seule ; pour l'éditer : « ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi ».
+2. **Carte plus récente** que 1.163.0 : `fmg_edit.py` rend le code 4 avec l'avertissement. Montre-le tel quel à Florian et **attends sa confirmation explicite** avant de relancer avec `--allow-newer`.
 3. **Éditer uniquement par `scripts/fmg_edit.py`** (ou l'API `fmg` qu'il appelle), jamais en modifiant le texte du fichier.
 4. **Nouveau fichier** : par défaut `<nom>_edit-<AAAAMMJJ-HHMM>.map`, dans `/mnt/user-data/outputs/` en chat, à côté de la source ailleurs. La commande relit le fichier écrit et refait le diagnostic.
 5. **Rapport d'édition** à Florian : ce qui a changé, les blocs modifiés, et **tous les avertissements tels quels**, dont « Économie à régénérer ». Le fichier ne garde aucune trace : ton rapport est la seule mémoire.
@@ -71,7 +71,7 @@ python3 scripts/fmg_edit.py "CARTE" --ops editions.json
 | Verrou | `set_locked(kind, id, true/false)` |
 | Ajustements de revenu | `set_adjustments("burg" ou "state", id, [...])` — à laisser à `azgaars-economie` s'il est installé ; **l'économie devient à régénérer** |
 | Diplomatie | `set_relation(état, autre, relation)` — relation inverse posée ; **l'histoire suit** (guerre, alliance, vassalité) |
-| Histoire | `add_event({...})` → numéro (guerre, alliance, vassalité ajoutée = passée, `end` obligatoire) ; `update_event(n, {...})` ; `set_event_note(n, html)` ; `remove_event(n)` (refusé pour une relation en cours) ; lire : `fmg_extract.py CARTE events` |
+| Histoire | `add_event({...})` → numéro (sans `end` : en cours ; une guerre ajoutée ainsi ne change pas la diplomatie) ; `update_event(n, {...})` ; `set_event_note(n, html)` ; `remove_event(n)` (refusé tant que la diplomatie soutient l'événement) ; lire : `fmg_extract.py CARTE events` |
 | Capitale de province | `set_province_capital(province, ville)` — ville dans la province |
 | Culture | `set_culture_ancestry(id, texte)`, `set_culture_base(id, base)`, `set_culture_development(id, 1 à 100)` |
 | Religion | `set_religion_deity(id, nom)` (`""` la retire), `set_religion_form(id, "Monotheism")`, `set_religion_expansion(id, "global" \| "state" \| "culture")` |
@@ -110,4 +110,4 @@ Créer ou déplacer une ville, en faire un port, créer un état, une province, 
 ## 8. Références
 
 - `references/operations.md` : A opérations en détail et exemple ; B refus et opérations à faire dans FMG ; C pièges rares.
-- `references/format-1.159.md`, lu par section (sommaire `references/sommaires/format-1.159.md`) : section 6 (lignes 322–394), fonction FMG de chaque opération ; « Histoire » (lignes 225–243), champs des événements. `references/constats.md` : faits vérifiés sur FMG 1.159.
+- `references/format-1.163.md`, lu par section (sommaire `references/sommaires/format-1.163.md`) : section 6 (lignes 377–449), fonction FMG de chaque opération ; « Histoire » (lignes 263–281), champs des événements. `references/constats.md` : faits vérifiés sur FMG.

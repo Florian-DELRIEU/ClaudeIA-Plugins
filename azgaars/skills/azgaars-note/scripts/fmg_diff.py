@@ -100,9 +100,10 @@ def main(argv: list[str]) -> int:
 
     try:
         a, b = FmgMap.load(args.before), FmgMap.load(args.after)
-        if a.block_count != b.block_count or a.block_count != layout.BLOCK_COUNT:
+        if not a.readable or not b.readable:
             message = (f"Comparaison impossible bloc à bloc : {a.block_count} blocs ({a.version_text}) "
-                       f"contre {b.block_count} ({b.version_text}).")
+                       f"contre {b.block_count} ({b.version_text}). "
+                       f"{(b if a.readable else a).read_only_reason or ''}".rstrip())
             print(json.dumps({"comparable": False, "message": message}, ensure_ascii=False) if args.json else message)
             return 1
         different = [i for i in range(layout.BLOCK_COUNT) if a.raw(i) != b.raw(i)]
@@ -111,9 +112,14 @@ def main(argv: list[str]) -> int:
         print(f"ILLISIBLE : {error}")
         return 2
 
+    converted = [m.version_text for m in (a, b) if m.converted]
+    if converted and not args.json:
+        print(f"Carte(s) {', '.join(converted)} convertie(s) en mémoire à la forme actuelle avant la comparaison : "
+              "une différence peut venir du changement de version.")
     if args.json:
         print(json.dumps({
             "comparable": True,
+            "converted": converted,
             "blocks": different,
             "names": {str(i): layout.BLOCKS[i].name for i in different},
             "details": {str(i): {"count": len(lines), "lines": lines[: args.max]} for i, lines in details.items()},

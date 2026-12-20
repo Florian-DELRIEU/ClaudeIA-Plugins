@@ -10,7 +10,9 @@ Compléments du `SKILL.md`, à lire **par section** quand l'étape correspondant
   ouverte. Exporte-la (`export_map`, qui n'écrase rien), puis récupère le fichier pour le script.
   Si un point de restauration sert de référence, `checkpoint_diff` donne un premier aperçu, mais
   le script a besoin de deux fichiers `.map`.
-- Les deux cartes doivent avoir le même nombre de blocs (57 en 1.159). Une carte plus récente que
+- Une ancienne carte (depuis la 1.108) est lue après conversion en mémoire. Seule limite : une carte
+  d'avant la 1.159 ne se compare pas à une carte d'après (l'histoire a changé de forme) ; ré-enregistre
+  la plus ancienne dans FMG. Une carte plus récente que
   la version du plugin se lit sans confirmation (lecture seule) ; signale-le et propose
   `azgaars-version`.
 

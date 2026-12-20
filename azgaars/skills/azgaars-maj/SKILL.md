@@ -22,7 +22,7 @@ Convention de nommage des campagnes (voir `azgaars-note`, section 0) : la carte 
 - **Référence par défaut** : la sauvegarde la plus récente de `sauvegarde/` (année puis mois les plus
   grands dans le nom). Florian peut en désigner une autre. Ne devine jamais la référence.
 - Pas de `sauvegarde/`, FMG ouvert avec le connecteur, nombre de blocs ou version différents :
-  lis la section A (lignes 5–16) de `references/details-maj.md`.
+  lis la section A (lignes 5–18) de `references/details-maj.md`.
 
 ## 1. Outils
 
@@ -46,7 +46,7 @@ correction, réécriture, à relire), sont dans `references/correspondances.md`.
 
 1. Choisis la paire (section 0) et lance `fmg_coherence.py --json`.
 2. Lis chaque constat (champs, types, mentions, diplomatie sans événement, limites du script :
-   section B, lignes 17–37 de `references/details-maj.md`). Pour toute ligne marquée `noteChanged`
+   section B, lignes 19–39 de `references/details-maj.md`). Pour toute ligne marquée `noteChanged`
    (note déjà modifiée depuis la référence), lis la note actuelle : si elle reflète déjà le
    changement, écarte la ligne et dis-le en une phrase sous le changelog.
 3. Pour les lignes « à relire », lis la section concernée de la note. Garde la ligne seulement si
@@ -78,7 +78,7 @@ correction, réécriture, à relire), sont dans `references/correspondances.md`.
 Un tableau numéroté, une ligne par correction, regroupées par élément, les décisions en tête ; les
 « à relire » sans correction sont listées sous le tableau. Gabarit, numérotation, découpage au-delà
 de 25 lignes, fichiers d'événement et fichiers hors carte (seulement sur demande explicite) :
-section C (lignes 38–64) de `references/details-maj.md`, à lire avant de rédiger.
+section C (lignes 40–66) de `references/details-maj.md`, à lire avant de rédiger.
 
 **Lire la réponse de Florian** (réponse libre) :
 - « tout ok » : tout est appliqué, sauf les décisions restées sans réponse.
@@ -96,7 +96,7 @@ section C (lignes 38–64) de `references/details-maj.md`, à lire avant de réd
 - **FMG fermé (fichier), repli** : la source n'est jamais écrasée ; `--dry-run`, puis `--out` vers un
   nouveau fichier ; `fmg_check.py` sans erreur et `fmg_diff.py --blocks-only` limité aux blocs attendus.
 - Tableau détaillé, lignes « banque » dans `moteur/banque/` (sinon `docs/`), HTML des notes, économie à régénérer : section D
-  (lignes 66–83) de `references/details-maj.md`, à lire avant d'écrire.
+  (lignes 68–85) de `references/details-maj.md`, à lire avant d'écrire.
 - **Notes de formation** : elles donnent les effectifs théoriques. Ne les corrige jamais pour des
   pertes ou une réorganisation temporaire, seulement pour un changement permanent que Florian confirme.
 - **Fichier** : propose ensuite de rendre la nouvelle carte actuelle (ranger l'ancienne `<Nom>.map`

@@ -1,6 +1,6 @@
-# Règles du simulateur de bataille de FMG 1.159
+# Règles du simulateur de bataille de FMG 1.163
 
-Synthèse en français de la page *Battle Simulator* du wiki de FMG 1.159.0 (copie fidèle en anglais dans `wiki/Battle-Simulator.md`), du code (`src/model/political/battle/`) et des notes de version (`docs/updates/v1.159.0`). En cas de doute sur un chiffre, la page anglaise fait foi : lis la section citée avant de répondre.
+Synthèse en français de la page *Battle Simulator* du wiki de FMG 1.163.0 (copie fidèle en anglais dans `wiki/Battle-Simulator.md`), du code (`src/model/political/battle/`) et des notes de version (`docs/updates/v1.159.0` ; le simulateur a peu changé jusqu'à la 1.163.0). En cas de doute sur un chiffre, la page anglaise fait foi : lis la section citée avant de répondre.
 
 ## 1. Lancer une bataille
 
@@ -26,7 +26,7 @@ Le genre se change à la main avant le début seulement.
 
 ## 3. Le champ et les troupes
 
-- **Terrain** : la carte autour du point de bataille, à l'échelle réelle : rivières, routes, côtes, villes, pentes ; bois, marais et collines d'après le biome et les hauteurs ; petits reliefs, bosquets, tourbières et méandres ajoutés, **toujours les mêmes au même endroit**. Une ville est à sa vraie taille (environ 100 m² par habitant : 360 m pour 1 000 habitants, 1,6 km pour 20 000), avec murs, tours et portes si elle en a.
+- **Terrain** : la carte autour du point de bataille, à l'échelle réelle : rivières, routes, côtes, villes, pentes ; bois (biome de type forêt : environ 60 % du terrain sous les arbres), marais et collines d'après le type du biome et les hauteurs ; petits reliefs, bosquets, tourbières et méandres ajoutés, **toujours les mêmes au même endroit**. Une ville est à sa vraie taille (environ 100 m² par habitant : 360 m pour 1 000 habitants, 1,6 km pour 20 000), avec murs, tours et portes si elle en a.
 - **Bataillons** : chaque régiment est découpé en bataillons de même taille pour les deux camps : 300 hommes jusqu'à 12 000 hommes au total, 500 de 12 000 à 20 000, 1 000 jusqu'à 40 000, puis autant de milliers qu'il faut pour rester à 40 bataillons (3 000 pour 120 000) ; 200 pour une petite bataille qui ferait moins de 10 bataillons de 300. Un bataillon tient un mètre par homme sur cinq rangs : 60 m de front pour 300, 200 m pour 1 000. Les unités à équipage (cavalerie, artillerie) comptent par leurs hommes.
 - **Rôle d'un bataillon** (d'après le *type* de l'unité, jamais ses chiffres) : cavaliers (*mounted*, *aviation*), tireurs (*ranged*), engins (*machinery*, et *naval* avec une portée), ligne (le reste). Des cavaliers avec une portée (archers montés) tiennent les ailes, tirent et se dérobent devant l'infanterie. *Armored* et *magical* n'ont pas de comportement propre.
 - **Vitesses par défaut** : à pied 1,2 m/s (4,3 km/h), cavalerie 3,5 m/s (12,6 km/h), navires 0,85 m/s, engins 0,5 m/s. Plus lent en forêt et marais, plus vite sur route ; un gué se passe à moins de la moitié de l'allure ; l'eau profonde arrête presque un bataillon.

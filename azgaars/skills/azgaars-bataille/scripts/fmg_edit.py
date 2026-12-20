@@ -64,7 +64,7 @@ ECONOMY_OPS = (
     "recolor_good", "set_good_price", "set_good_carriage", "set_good_development", "set_good_unit", "set_good_tags",
     "set_good_production", "add_good", "add_deposit", "remove_deposit", "rename_market", "recolor_market",
 )
-EVENT_OPS = ("add_event", "update_event", "remove_event", "set_event_note")  # histoire, FMG 1.159.0
+EVENT_OPS = ("add_event", "update_event", "remove_event", "set_event_note")  # histoire (Chronique)
 OPERATIONS = ({name: getattr(entities, name) for name in ENTITY_OPS}
               | {name: getattr(events, name) for name in EVENT_OPS}
               | {name: getattr(economy, name) for name in ECONOMY_OPS}

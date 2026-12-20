@@ -12,7 +12,7 @@ Calque *Military* affiché, clic sur un régiment, *Attack foreign regiment*, cl
 
 ## 2. En direct par le connecteur (voie B, outils `mcp__remote-devices__azgaars__*`, s'ils sont présents)
 
-1. `fmg_status` : la version de FMG ouverte et si l'écriture est permise. Un connecteur qui vise une version plus ancienne refuse d'écrire sur FMG 1.159 tant que Florian n'a pas activé son réglage `allow_newer` : dis-le-lui, n'insiste pas.
+1. `fmg_status` : la version de FMG ouverte et si l'écriture est permise. Un connecteur qui vise une version plus ancienne refuse d'écrire sur une version de FMG plus récente tant que Florian n'a pas activé son réglage `allow_newer` : dis-le-lui, n'insiste pas.
 2. `compare_forces` (lecture seule) : le rapport de force selon FMG lui-même, au lieu choisi.
 3. Propose un point de restauration (`checkpoint_create`) avant une grande bataille.
 4. `resolve_battle` avec `method: "fmg"` : ouvre le **vrai simulateur** dans la fenêtre ; Florian la joue puis *Apply* ; `battle_status` relit l'issue (en cours, annulée, pertes, récit). C'est la seule méthode qui produit une bataille jouée, avec rediffusion.

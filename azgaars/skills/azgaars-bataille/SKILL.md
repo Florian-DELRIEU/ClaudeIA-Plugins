@@ -1,9 +1,9 @@
 ---
 name: azgaars-bataille
-description: "Batailles d'Azgaar's Fantasy Map Generator (FMG 1.159) : simulateur (terrain, bataillons, généraux, tactiques, sièges, débarquements, embuscades, météo, jour et nuit, ordres, fortune, rediffusion) et batailles de la Chronique. Rapport de force, genre de bataille probable, conseils, lire ou raconter une bataille livrée, jouée en direct par le connecteur ou inscrite à la main. Ex. « fais combattre X contre Y », « qui gagnerait ? », « quelle tactique ? », « prépare la bataille de Velca », « comment marche le simulateur ? ». Pour composer ou lever des troupes (effectifs, types d'unités), laisse la main à azgaars-militaire ; payer la guerre, azgaars-economie ; récit long, azgaars-note."
+description: "Batailles d'Azgaar's Fantasy Map Generator (FMG 1.163) : simulateur (terrain, bataillons, généraux, tactiques, sièges, débarquements, embuscades, météo, jour et nuit, ordres, fortune, rediffusion) et batailles de la Chronique. Rapport de force, genre de bataille probable, conseils, lire ou raconter une bataille livrée, jouée en direct par le connecteur ou inscrite à la main. Ex. « fais combattre X contre Y », « qui gagnerait ? », « quelle tactique ? », « prépare la bataille de Velca », « comment marche le simulateur ? ». Pour composer ou lever des troupes (effectifs, types d'unités), laisse la main à azgaars-militaire ; payer la guerre, azgaars-economie ; récit long, azgaars-note."
 ---
 
-# Azgaars — batailles et simulateur de FMG 1.159
+# Azgaars — batailles et simulateur de FMG 1.163
 
 FMG 1.159.0 (novembre 2026) a remplacé l'ancien simulateur (un tableau, deux dés, des phases) par des **batailles animées sur le terrain de la carte** : les régiments sont découpés en bataillons qui marchent, tirent, chargent et fuient, chaque camp est mené par un général qui choisit une tactique, et une bataille appliquée entre dans l'**histoire de la carte** (la Chronique) avec une rediffusion.
 
@@ -38,7 +38,7 @@ Pour expliquer **pourquoi** un général fera ceci ou cela, lis seulement la sec
 Trois voies ; le pas à pas de chacune est dans `references/bataille-procedures.md` (sections 1 à 3).
 
 - **A. Florian la joue dans FMG** (*Attack foreign regiment*, *Start battle*, ✅ applique), puis renvoie la carte enregistrée.
-- **B. En direct par le connecteur** (outils `mcp__remote-devices__azgaars__*`, s'ils sont présents) : `fmg_status` d'abord ; un connecteur plus ancien refuse d'écrire sur FMG 1.159 sans son réglage `allow_newer` : dis-le à Florian, n'insiste pas. Propose un point de restauration avant une grande bataille. Seul `resolve_battle` avec `method: "fmg"` produit une bataille **jouée**, avec rediffusion. `narrative` et `puissance` ne jouent pas : `regiment_notes: false`, résultat jamais présenté comme une simulation ; connecteur d'avant FMG 1.159 : `chronicle: false` aussi, puis voie C.
+- **B. En direct par le connecteur** (outils `mcp__remote-devices__azgaars__*`, s'ils sont présents) : `fmg_status` d'abord ; un connecteur plus ancien refuse d'écrire sur une version de FMG plus récente sans son réglage `allow_newer` : dis-le à Florian, n'insiste pas. Propose un point de restauration avant une grande bataille. Seul `resolve_battle` avec `method: "fmg"` produit une bataille **jouée**, avec rediffusion. `narrative` et `puissance` ne jouent pas : `regiment_notes: false`, résultat jamais présenté comme une simulation ; connecteur d'avant FMG 1.159 : `chronicle: false` aussi, puis voie C.
 - **C. Inscrite à la main dans un nouveau fichier** (récit décidé avec Florian) : pertes par `set_regiment_units` (`azgaars-militaire`) et événement `add_event` de type `battle` (`azgaars-editer`) dans un seul fichier d'éditions (gabarit : section 3 des procédures). Une telle bataille **n'a pas de rediffusion** ; elle apparaît dans la Chronique comme écrite à la main. Essai à blanc `--dry-run`, puis `--out` vers un nouveau fichier.
 
 ## 3. Après la bataille : lire et raconter
@@ -79,4 +79,4 @@ Lis d'abord la section utile de `references/regles.md`, puis celle du wiki angla
 
 ## 7. Références
 
-`references/regles.md` (toutes les règles en français, avec leurs chiffres ; par section) ; `references/bataille-procedures.md` (leviers, voies A, B, C, questions fréquentes, pièges rares) ; wiki FMG 1.159.0 (anglais, licence MIT) : `references/wiki/Battle-Simulator.md`, `references/wiki/Chronicle.md` ; `references/format-1.159.md` : section 5 « Histoire » (événement de bataille, l. 225–243) et section 6 (opérations, l. 322–394).
+`references/regles.md` (toutes les règles en français, avec leurs chiffres ; par section) ; `references/bataille-procedures.md` (leviers, voies A, B, C, questions fréquentes, pièges rares) ; wiki FMG 1.163.0 (anglais, licence MIT) : `references/wiki/Battle-Simulator.md`, `references/wiki/Chronicle.md` ; `references/format-1.163.md` : section 5 « Histoire » (événement de bataille, l. 225–243) et section 6 (opérations, l. 322–394).

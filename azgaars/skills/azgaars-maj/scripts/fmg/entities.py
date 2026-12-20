@@ -4,16 +4,17 @@ Lecture : toutes les fonctions de lecture prennent une carte `FmgMap` et ne modi
 dictionnaires rendus sont ceux de la carte : ne pas les modifier directement.
 
 Édition (section « Édition », étape E11) : chaque fonction porte les validations et les effets
-de la fonction FMG citée dans sa documentation (D20, table de `docs/format-1.159.md`). Elles
+de la fonction FMG citée dans sa documentation (D20, table de `docs/format-1.163.md`). Elles
 marquent elles-mêmes les blocs modifiés ; il reste à appeler `m.save(nouveau_chemin)`.
 """
 from __future__ import annotations
 
+import bisect
 import copy
 import math
 import re
 
-from . import heraldry_data, layout
+from . import climate_data, heraldry_data, layout
 from .fmg_rules import (ADJECTIVE_FORMS, BUILDINGS, CULTURE_TYPES, RELIGION_EXPANSIONS, RELIGION_TYPES, STATE_FORMS,
                         EditError, abbreviate, escape_html, get_adjective, is_safe_html, js_truthy, parse_tags,
                         icon_kind, replace_whole_word, require_adjustments, require_color, require_name, require_plain_text,
@@ -22,7 +23,8 @@ from .fmg_rules import (ADJECTIVE_FORMS, BUILDINGS, CULTURE_TYPES, RELIGION_EXPA
 __all__ = [
     "living", "states", "burgs", "provinces", "cultures", "religions", "get", "find",
     "population_scale", "urbanization_rate", "burg_inhabitants", "state_inhabitants",
-    "map_name", "calendar", "burgs_by_state", "capital_of", "relation", "NotFound",
+    "map_name", "calendar", "biomes", "water_biomes", "name_bases", "burgs_by_state", "capital_of", "relation",
+    "NotFound",
     # édition (E11)
     "EditError", "NotSupported", "rename", "recolor", "set_tags", "set_note", "set_locked", "set_emblem", "set_type",
     "set_expansionism", "set_burg_population", "set_burg_building", "set_burg_culture", "set_burg_group",
@@ -125,8 +127,28 @@ def map_name(m) -> str:
     return m.get("settings").get("lore", {}).get("name") or ""
 
 
+def biomes(m) -> list[dict]:
+    """Biomes de la carte (`settings.biomes` depuis FMG 1.163.0, le bloc 3 avant)."""
+    value = m.get("settings").get("biomes")
+    return [b for b in value if isinstance(b, dict)] if isinstance(value, list) else []
+
+
+def water_biomes(m) -> set[int]:
+    """Numéros des biomes d'eau (`types` contient « water ») ; le 0 (« Marine ») à défaut."""
+    return {b["i"] for b in biomes(m) if "water" in (b.get("types") or []) and "i" in b} or {0}
+
+
+def name_bases(m) -> list[dict]:
+    """Bases de noms utilisables, `[{"id", "name", "custom"}]` : celles fournies avec FMG, puis
+    celles de la carte (`settings.nameBases`, ajoutées ou modifiées par l'utilisateur)."""
+    own = {b["id"]: b for b in m.get("settings").get("nameBases") or [] if isinstance(b, dict) and b.get("id")}
+    shipped = [{"id": i, "name": own.get(i, {}).get("name", i), "custom": i in own} for i in climate_data.NAME_BASE_IDS]
+    return shipped + [{"id": i, "name": b.get("name"), "custom": True} for i, b in own.items()
+                      if i not in climate_data.NAME_BASE_IDS]
+
+
 def calendar(m) -> dict:
-    """`{"year", "era", "eraShort"}` de la carte."""
+    """`{"year", "month", "day", "era", "eraShort"}` de la carte (mois et jour : FMG 1.163.0)."""
     return dict(m.get("settings").get("lore", {}).get("calendar") or {})
 
 
@@ -222,8 +244,12 @@ def _living_populations(m) -> list:
 
 
 def define_group(m, burg: dict, populations: list) -> None:
-    """`Burgs.defineGroup` (`burgs-generator.ts:540`) : premier groupe actif qui convient, dans
-    l'ordre des réglages ; sinon le groupe par défaut. Une ville verrouillée garde son groupe."""
+    """`Burgs.defineGroup` (`burgs-generator.ts:548`) : premier groupe actif qui convient, dans
+    l'ordre des réglages ; sinon le groupe par défaut. Une ville verrouillée garde son groupe.
+
+    Depuis FMG 1.163.0, un groupe peut être réservé à des climats de Köppen. FMG calcule la classe
+    d'une cellule à partir du climat de chaque mois, absent du fichier : si le groupe d'une ville
+    en dépend, l'édition est refusée plutôt que devinée."""
     groups = _groups(m)
     if burg.get("lock") and burg.get("group") and any(g.get("name") == burg["group"] for g in groups):
         return
@@ -246,8 +272,9 @@ def define_group(m, burg: dict, populations: list) -> None:
         features = group.get("features")
         if js_truthy(features) and not all(js_truthy(burg.get(name)) == bool(value) for name, value in features.items()):
             continue
-        if js_truthy(group.get("biomes")) and m.get("cell_biome")[cell] not in group["biomes"]:
-            continue
+        koppen = group.get("koppen")
+        if koppen is not None and not koppen:
+            continue  # une liste vide n'accepte aucun climat
         if js_truthy(group.get("states")) and (burg.get("state") or 0) not in group["states"]:
             continue
         if js_truthy(group.get("cultures")) and (burg.get("culture") or 0) not in group["cultures"]:
@@ -255,9 +282,13 @@ def define_group(m, burg: dict, populations: list) -> None:
         if js_truthy(group.get("religions")) and m.get("cell_religion")[cell] not in group["religions"]:
             continue
         if js_truthy(group.get("percentile")):
-            index = populations.index(population) if population in populations else -1
+            index = bisect.bisect_left(populations, population) if population is not None else 0
             if not index >= math.floor(len(populations) * group["percentile"] / 100):
                 continue
+        if koppen and not set(climate_data.KOPPEN_CODES) <= set(koppen):
+            raise NotSupported(f"Le groupe de la ville {burg.get('name')} (n°{burg.get('i')}) dépend du climat de sa "
+                               f"cellule (groupe « {group.get('name')} », réservé à {', '.join(koppen[:4])}…), que le "
+                               "fichier ne contient pas." + _FMG_HINT)
         burg["group"] = group["name"]
         return
 
@@ -273,19 +304,39 @@ def _change_group(m, burg: dict, group: str | None = None) -> None:
 
 # --- Opérations communes à plusieurs entités --------------------------------------------------
 
+def _set_proper_meaning(m, kind: str, entity: dict, name: str) -> None:
+    """`Toponyms.properOf` (`toponyms-generator.ts:556`, FMG 1.160.0) : un nom donné à la main est un
+    nom propre, dans la base de noms de la culture du lieu ; sans culture, il n'a pas de sens noté."""
+    cultures_ = m.get("cultures")
+    if kind == "province":
+        center, owners = entity.get("center"), m.get("cell_culture")
+        culture_id = owners[center] if isinstance(center, int) and 0 <= center < len(owners) else None
+    else:
+        culture_id = entity.get("culture") if kind == "burg" or entity.get("i") else None  # l'état 0 n'est pas un lieu
+    culture = cultures_[culture_id] if isinstance(culture_id, int) and 0 <= culture_id < len(cultures_) else None
+    base = culture.get("base") if isinstance(culture, dict) else None
+    if base is None:
+        entity.pop("meaning", None)
+    else:
+        entity["meaning"] = {"pattern": "proper", "tokens": [f"~{name}"], "origin": base}
+
+
 def rename(m, kind: str, identifier: int, name: str) -> None:
     """Renomme une entité, comme `Burgs.rename`, `States.rename`, `Provinces.rename`,
     `Cultures.rename` ou `Religions.rename`.
 
     Ville : l'étiquette suit. État et province : l'ancien nom est remplacé comme mot entier dans
     le nom complet et l'étiquette ; s'il n'y figure pas, le nom complet est reconstruit. Culture et
-    religion : le code abrégé est recalculé.
+    religion : le code abrégé est recalculé. Depuis FMG 1.160.0, une ville, un état ou une province
+    renommé devient un nom propre (`meaning`), quel que soit le sens de l'ancien nom.
     """
     _touch(m, _collection(kind))
     entity = _entity(m, kind, identifier, allow_zero=kind in ("state", "culture", "religion"))
     new = require_name(name)
     old = entity.get("name")
     entity["name"] = new
+    if kind in ("burg", "state", "province"):
+        _set_proper_meaning(m, kind, entity, new)
     label = entity.get("label") if isinstance(entity.get("label"), dict) else None
     if kind == "burg":
         if label is not None and "text" in label:
@@ -569,10 +620,12 @@ def add_burg(m, *args) -> None:
 # --- États (states-generator.ts) --------------------------------------------------------------
 
 def state_full_name(state: dict) -> str:
-    """`States.getFullName` (`:1142`)."""
+    """`States.getFullName` (`:1143`)."""
     name, form = state.get("name") or "", state.get("formName")
     if not form:
         return name
+    if form in name.split(" "):
+        return name  # FMG 1.160.0 : « Nugas Ulus » garde son nom
     if not name:
         return f"The {form}"
     if form in ADJECTIVE_FORMS and not re.search(r"-| ", name):
@@ -705,11 +758,12 @@ def set_culture_ancestry(m, culture_id: int, ancestry: str) -> None:
         culture.pop("ancestry", None)
 
 
-def set_culture_base(m, culture_id: int, base_id: int) -> None:
-    """`Cultures.setBase` (`:1569`) : numéro d'une base de noms existante (bloc 31)."""
-    count = len(m.get("name_bases").split("/"))
-    if isinstance(base_id, bool) or not isinstance(base_id, int) or not 0 <= base_id < count:
-        raise EditError(f"La base de noms n°{base_id} n'existe pas (il y en a {count}, numérotées à partir de 0).")
+def set_culture_base(m, culture_id: int, base_id: str) -> None:
+    """`Cultures.setBase` (`:1985`) : identifiant d'une base de noms (« french », « nordic »… ou une
+    base de la carte). Depuis FMG 1.160.0, une base se désigne par son identifiant, plus par un numéro."""
+    known = [base["id"] for base in name_bases(m)]
+    if base_id not in known:
+        raise EditError(f"La base de noms {base_id!r} n'existe pas. Identifiants : {', '.join(known)}.")
     _touch(m, "cultures")
     _entity(m, "culture", culture_id, allow_zero=True)["base"] = base_id
 

@@ -1,11 +1,11 @@
 ---
 name: azgaars-militaire
-description: "Modifie les forces armées d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.159), toujours dans un nouveau fichier : lever un régiment ou une flotte sur un lieu connu, effectifs en hommes par type d'unité, renommer, icône, déplacer, base, scinder, rattacher, dissoudre, note ; alerte de guerre ; types d'unités (levées, infanterie, archers…). Ex. « ajoute 500 archers à Bingia », « refais l'armée de Rothamia », « types d'unités médiévaux ». Pour payer l'armée (budget, taxes), laisse la main à azgaars-economie ; batailles, azgaars-bataille ; simple lecture des armées, azgaars-lire. Pas pour une campagne de jeu de rôle (gm-worlds)."
+description: "Modifie les forces armées d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : lever un régiment ou une flotte sur un lieu connu, effectifs en hommes par type d'unité, renommer, icône, déplacer, base, scinder, rattacher, dissoudre, note ; alerte de guerre ; types d'unités (levées, infanterie, archers…). Ex. « ajoute 500 archers à Bingia », « refais l'armée de Rothamia », « types d'unités médiévaux ». Pour payer l'armée (budget, taxes), laisse la main à azgaars-economie ; batailles, azgaars-bataille ; simple lecture des armées, azgaars-lire. Pas pour une campagne de jeu de rôle (gm-worlds)."
 ---
 
 # Azgaars — modifier les forces armées d'une carte FMG
 
-Ce skill modifie les régiments et les types d'unités d'une sauvegarde `.map` de FMG **1.159.0**. Chaque opération reproduit la fonction de FMG correspondante (table de `references/format-1.159.md`, section 6). Il écrit **toujours un nouveau fichier**.
+Ce skill modifie les régiments et les types d'unités d'une sauvegarde `.map` de FMG **1.163.0**. Chaque opération reproduit la fonction de FMG correspondante (table de `references/format-1.163.md`, section 6). Il écrit **toujours un nouveau fichier**.
 
 Outils : `scripts/` (Python ≥ 3.10, bibliothèque standard), lancés depuis le dossier du skill ; `python` sous Windows ; chemins entre guillemets.
 
@@ -15,8 +15,8 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
 
 ## 1. Règles communes (à suivre à chaque édition)
 
-1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. Erreur (code 1) : arrête-toi et propose `azgaars-reparer` s'il est installé. Code 3 : ancienne version, lecture seule (« ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi »).
-2. **Carte plus récente** que 1.159.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; montre-le et **attends la confirmation explicite** de Florian avant `--allow-newer`.
+1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. Erreur (code 1) : arrête-toi et propose `azgaars-reparer` s'il est installé. Code 3 : ancienne version, en lecture seule ; pour l'éditer : « ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi ».
+2. **Carte plus récente** que 1.163.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; montre-le et **attends la confirmation explicite** de Florian avant `--allow-newer`.
 3. **Éditer uniquement par `scripts/fmg_edit.py`**, jamais en modifiant le texte du fichier.
 4. **Nouveau fichier** : `<nom>_edit-<AAAAMMJJ-HHMM>.map` par défaut, dans `/mnt/user-data/outputs/` en chat. La commande relit le fichier écrit et refait le diagnostic.
 5. **Rapport d'édition** : régiments touchés, effectifs avant et après **en hommes**, blocs modifiés, avertissements tels quels.
@@ -113,4 +113,4 @@ Skill absent : dis comment le faire dans FMG.
 
 ## 8. Références
 
-`references/militaire-details.md` (types d'unités, artillerie, écarts avec FMG) ; `references/format-1.159.md` : section 6 (opérations et fonctions FMG, l. 322–394), schéma des régiments (l. 215–224) et des types d'unités (sommaire : `references/sommaires/format-1.159.md`) ; wiki anglais, par section : `references/wiki/Military-Forces.md` pour expliquer comment FMG lève ses armées (part rurale et urbaine, équipement par les biens, alerte) et l'éditeur des régiments (`references/sommaires/Military-Forces.md`), `references/wiki/Battle-Simulator.md` si Florian veut faire combattre des régiments (`references/sommaires/Battle-Simulator.md`).
+`references/militaire-details.md` (types d'unités, artillerie, écarts avec FMG) ; `references/format-1.163.md` : section 6 (opérations et fonctions FMG, l. 377–449), schéma des régiments (l. 253–262) et des types d'unités (sommaire : `references/sommaires/format-1.163.md`) ; wiki anglais, par section : `references/wiki/Military-Forces.md` pour expliquer comment FMG lève ses armées (part rurale et urbaine, équipement par les biens, alerte) et l'éditeur des régiments (`references/sommaires/Military-Forces.md`), `references/wiki/Battle-Simulator.md` si Florian veut faire combattre des régiments (`references/sommaires/Battle-Simulator.md`).

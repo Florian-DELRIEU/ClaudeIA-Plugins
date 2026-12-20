@@ -101,6 +101,11 @@ def main(argv: list[str]) -> int:
         print(f"RÉSULTAT : {errors} erreur(s). Ne pas éditer cette carte ; voir azgaars-reparer.")
     elif regressions:
         print("RÉSULTAT : l'édition a dégradé la carte. Ne pas livrer ce fichier.")
+    elif m.converted:
+        print("RÉSULTAT : lecture seule (ancienne carte, contrôlée après conversion en mémoire). Les défauts signalés "
+              "sont ceux que FMG répare ou recalcule en l'ouvrant. À savoir :")
+        for remark in m.conversion_remarks:
+            print(f"  - {remark}")
     elif m.version_status in ("older", "unknown"):
         print("RÉSULTAT : lecture seule. Seuls l'en-tête et le nombre de blocs ont été examinés : "
               "la table des blocs de la version supportée ne s'applique pas à cette carte.")

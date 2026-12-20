@@ -1,11 +1,11 @@
 # Sommaire de `references/regles.md`
 
-147 lignes · md5 e1e3be27 · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
+147 lignes · md5 e662ca9c · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
 Lire une section : outil Read avec `offset` = première ligne et `limit` = nombre de lignes indiqué.
 
 | Lignes | Nb | Section |
 |---|---:|---|
-| 1–147 | 147 | Règles du simulateur de bataille de FMG 1.159 |
+| 1–147 | 147 | Règles du simulateur de bataille de FMG 1.163 |
 | 5–10 | 6 | · 1. Lancer une bataille |
 | 11–26 | 16 | · 2. Genre de bataille (choisi d'après les deux premiers régiments) |
 | 27–33 | 7 | · 3. Le champ et les troupes |

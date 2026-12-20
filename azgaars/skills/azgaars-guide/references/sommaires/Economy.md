@@ -1,6 +1,6 @@
 # Sommaire de `references/wiki/Economy.md`
 
-231 lignes · md5 9182df38 · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
+289 lignes · md5 9848870e · titres jusqu'au niveau 3 · généré par `construire.py` (ne pas modifier à la main).
 Lire une section : outil Read avec `offset` = première ligne et `limit` = nombre de lignes indiqué.
 
 | Lignes | Nb | Section |
@@ -20,4 +20,9 @@ Lire une section : outil Read avec `offset` = première ligne et `limit` = nombr
 | 165–179 | 15 | Prosperity |
 | 180–194 | 15 | A state's economy |
 | 195–218 | 24 | Shaping the economy for your world |
-| 219–231 | 13 | Questions |
+| 219–232 | 14 | Questions |
+| 233–289 | 57 | Deposits and distributions |
+| 237–248 | 12 | · How placement works |
+| 249–284 | 36 | · Distribution expressions |
+| 273–284 | 12 | · · Köppen classes |
+| 285–289 | 5 | · Examples |

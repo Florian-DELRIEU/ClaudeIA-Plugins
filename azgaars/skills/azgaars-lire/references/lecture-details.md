@@ -17,12 +17,12 @@ Si Florian compare deux cartes pour savoir quelles notes ne sont plus à jour, c
 - Donne d'abord la liste des blocs différents, puis le détail utile.
 - Les blocs **0** (en-tête : la date change à chaque sauvegarde) et **5** (SVG, que FMG ne relit pas) changent presque toujours : signale-les comme du bruit.
 - Lis la **catégorie** affichée de chaque bloc : un bloc « dérivé » qui change veut dire que FMG a recalculé quelque chose (régénération de l'économie, des marchés…), pas que Florian l'a modifié à la main.
-- Les deux cartes doivent avoir 57 blocs chacune (format 1.159) ; sinon l'outil refuse la comparaison bloc à bloc. Une carte 1.158 (56 blocs) se compare après l'avoir ré-enregistrée dans FMG 1.159.
+- Une ancienne carte (depuis la 1.108) est convertie en mémoire avant la comparaison, et l'outil le dit : une différence peut alors venir du changement de version (biomes, climats, histoire), pas d'une modification de Florian. Pour une comparaison nette, compare deux cartes de la même version.
 
 ## 3. Diagnostic (`fmg_check.py`)
 
 - **ERREUR** : la carte risque de mal se charger, ou FMG la modifierait au chargement. Propose `azgaars-reparer` s'il est installé.
-- Code de sortie : 0 aucune erreur, 1 erreur, 2 fichier illisible, 3 carte d'une version plus ancienne (lecture seule).
+- Code de sortie : 0 aucune erreur, 1 erreur, 2 fichier illisible, 3 carte d'une version plus ancienne (lecture seule ; ses défauts sont alors de simples avertissements).
 - **Avertissement** : une incohérence que FMG tolère. Beaucoup de cartes sorties de FMG en portent déjà : ce n'est pas alarmant en soi.
 - Certaines règles de FMG demandent la géométrie des cellules (positions, voisinages) : l'outil les annonce comme non vérifiables ici. Le contrôle final se fait en ouvrant la carte dans FMG.
 

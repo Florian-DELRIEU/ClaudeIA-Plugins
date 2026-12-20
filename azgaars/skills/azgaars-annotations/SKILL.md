@@ -1,11 +1,11 @@
 ---
 name: azgaars-annotations
-description: "Modifie les annotations d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.159), toujours dans un nouveau fichier : marqueurs (poser sur un lieu connu, renommer, icône, apparence, déplacer, supprimer), zones et voyages (nom, type, couleur, masquer, supprimer), étiquettes posées sur la carte, règles de mesure, légendes, calques affichés. Déclencher pour « ajoute un marqueur sur Birton », « renomme le voyage », « ajoute une légende », « affiche le calque des routes ». Pour le texte d'une note, laisse la main à azgaars-note ; villes, états, diplomatie : azgaars-editer ; « comment faire dans l'éditeur » : azgaars-guide."
+description: "Modifie les annotations d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : marqueurs (poser sur un lieu connu, renommer, icône, apparence, déplacer, supprimer), zones et voyages (nom, type, couleur, masquer, supprimer), étiquettes posées sur la carte, règles de mesure, légendes, calques affichés. Déclencher pour « ajoute un marqueur sur Birton », « renomme le voyage », « ajoute une légende », « affiche le calque des routes ». Pour le texte d'une note, laisse la main à azgaars-note ; villes, états, diplomatie : azgaars-editer ; « comment faire dans l'éditeur » : azgaars-guide."
 ---
 
 # Azgaars — modifier les annotations d'une carte FMG
 
-Ce skill modifie les annotations d'une sauvegarde `.map` de FMG **1.159.0** : marqueurs, zones, voyages, étiquettes ajoutées, règles de mesure, légendes, calques. Chaque opération reproduit la fonction de FMG correspondante (table de `references/format-1.159.md`, section 6). Il écrit **toujours un nouveau fichier**.
+Ce skill modifie les annotations d'une sauvegarde `.map` de FMG **1.163.0** : marqueurs, zones, voyages, étiquettes ajoutées, règles de mesure, légendes, calques. Chaque opération reproduit la fonction de FMG correspondante (table de `references/format-1.163.md`, section 6). Il écrit **toujours un nouveau fichier**.
 
 Les outils sont dans `scripts/` (Python 3.10 ou plus récent, bibliothèque standard seulement). Lance-les depuis le dossier du skill ; `python` au lieu de `python3` sous Windows. Chemins entre guillemets.
 
@@ -15,8 +15,8 @@ Carte actuelle `<Nom>.map` = seule base de travail ; sauvegardes `<Nom>-<année>
 
 ## 1. Règles communes (à suivre à chaque édition)
 
-1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. Erreur (code 1) : arrête-toi et propose `azgaars-reparer` s'il est installé. Code 3 : ancienne version, lecture seule (« ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi »).
-2. **Carte plus récente** que 1.159.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; montre-le et **attends la confirmation explicite** de Florian avant `--allow-newer`.
+1. **Diagnostic d'abord** : `python3 scripts/fmg_check.py "CARTE"`. Erreur (code 1) : arrête-toi et propose `azgaars-reparer` s'il est installé. Code 3 : ancienne version, en lecture seule ; pour l'éditer : « ouvre-la dans FMG, ré-enregistre-la, renvoie-la-moi ».
+2. **Carte plus récente** que 1.163.0 : `fmg_edit.py` rend le code 4 avec l'avertissement ; montre-le et **attends la confirmation explicite** de Florian avant `--allow-newer`.
 3. **Éditer uniquement par `scripts/fmg_edit.py`**, jamais en modifiant le texte du fichier.
 4. **Nouveau fichier** : `<nom>_edit-<AAAAMMJJ-HHMM>.map` par défaut, dans `/mnt/user-data/outputs/` en chat. La commande relit le fichier écrit et refait le diagnostic.
 5. **Rapport d'édition** : ce qui a changé, les blocs modifiés, les avertissements tels quels.
@@ -124,7 +124,7 @@ Si le skill visé n'est pas installé, dis comment le faire dans FMG.
 
 ## 7. Références
 
-- `references/format-1.159.md` : section 6, opérations et fonctions FMG ; schémas des marqueurs, zones, voyages, légendes.
+- `references/format-1.163.md` : section 6, opérations et fonctions FMG ; schémas des marqueurs, zones, voyages, légendes.
 - `references/constats.md` : fiabilité des positions empruntées.
 - `references/annotations-details.md` : apparence des marqueurs, calques, pièges en détail.
 - `references/wiki/Markers.md` et `references/wiki/Journeys.md` (wiki de FMG, en anglais) : à lire pour expliquer à Florian ce que font les marqueurs et les voyages dans FMG, ou ce qu'il peut y faire lui-même (placer un marqueur d'un type de FMG, tracer un voyage).
