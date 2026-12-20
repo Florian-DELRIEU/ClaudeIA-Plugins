@@ -1,5 +1,5 @@
 {
-  "format": "gmworlds-etat/1.0",
+  "format": "gmworlds-etat/1.3",
   "id": 24,
   "nom": "Mshiris",
   "generation": 1,
@@ -384,7 +384,8 @@
         "poids": 22,
         "tendance": "↑",
         "position": "pouvoir",
-        "libellePosition": "Au pouvoir (conseil de guerre)"
+        "libellePosition": "Au pouvoir (conseil de guerre)",
+        "niveau": "puissant"
       },
       {
         "id": "clerge",
@@ -395,7 +396,8 @@
         "poids": 15,
         "tendance": "→",
         "position": "toleree",
-        "libellePosition": "Toléré, divisé"
+        "libellePosition": "Toléré, divisé",
+        "niveau": "influent"
       },
       {
         "id": "paysannerie",
@@ -405,7 +407,8 @@
         "poids": 13,
         "tendance": "↑",
         "position": "opposition",
-        "libellePosition": "Opposition sourde"
+        "libellePosition": "Opposition sourde",
+        "niveau": "influent"
       },
       {
         "id": "bourgeoisie",
@@ -416,7 +419,8 @@
         "poids": 12,
         "tendance": "↓",
         "position": "opposition",
-        "libellePosition": "Opposition à la Diète"
+        "libellePosition": "Opposition à la Diète",
+        "niveau": "influent"
       },
       {
         "id": "partisans-d-un-protectorat",
@@ -427,7 +431,8 @@
         "poids": 10,
         "tendance": "↑",
         "position": "toleree",
-        "libellePosition": "Toléré"
+        "libellePosition": "Toléré",
+        "niveau": "influent"
       }
     ]
   },
@@ -451,7 +456,8 @@
         "chef": "Duc Obafemi",
         "position": "pouvoir",
         "libellePosition": "Majorité du cabinet",
-        "niveau": "dominant"
+        "niveau": "dominant",
+        "poids": 50
       },
       {
         "id": "ligue-paysanne",
@@ -464,7 +470,8 @@
         "plateforme": "Fin de la capitation et suffrage élargi.",
         "position": "opposition",
         "libellePosition": "Opposition légale",
-        "niveau": "puissant"
+        "niveau": "puissant",
+        "poids": 25
       }
     ]
   },

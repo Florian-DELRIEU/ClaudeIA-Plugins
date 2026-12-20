@@ -1,6 +1,6 @@
 # Format du dossier `moteur/` — contrat gmworlds ↔ Azgaars
 
-Version du contrat : **1.0** (gmworlds 0.2.0) ; fiche d'État en **1.1** depuis gmworlds 0.11.0 (champs facultatifs ajoutés, une fiche 1.0 reste valide ; un lecteur 1.0 voit les nouveaux champs comme inconnus et les tolère). Ce document fait foi avec les schémas de `schemas/`.
+Version du contrat : **1.0** (gmworlds 0.2.0) ; fiche d'État en **1.3** depuis gmworlds 0.15.0 (1.1 : gmworlds 0.11.0 (champs facultatifs ajoutés, une fiche 1.0 reste valide ; 1.2 : partis et mouvements ; 1.3 : valeurs calculées écrites dans la fiche, voir ci-dessous ; une fiche plus ancienne reste valide, un lecteur plus ancien tolère les champs nouveaux). Ce document fait foi avec les schémas de `schemas/`.
 
 Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire les notes HTML, sans jamais appeler le moteur. Le moteur ne modifie jamais la carte.
 
@@ -45,7 +45,9 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
 - **Provenance** : chaque section porte `meta` : `source` (une valeur ou une liste de valeurs parmi `carte`, `regle`, `jugement`, `lore`, `banque`, `correction`), `generation` (entier ≥ 1), `note` facultative.
 - **Extensibilité (D17)** : les listes (lois, groupes, strates, secteurs…) acceptent toute valeur définie dans le profil résolu ; chaque section et chaque élément acceptent un objet libre `autres`. Un lecteur affiche les entrées qu'il ne connaît pas de façon générique (libellé + valeur), sans les ignorer ni planter.
 
-## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.2`)
+**Valeurs calculées (1.3, gmworlds 0.15.0).** Un lecteur (Azgaars) ne calcule rien : il lit. La fiche porte donc elle-même le `niveau` de chaque groupe de la scène, le `poids` et le `niveau` de chaque parti. Le script `gmw_section.py` les écrit (et les remet à jour après une correction ou un glissement de poids) ; le vérificateur V26 les contrôle.
+
+## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.3`)
 
 Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections facultatives (une fiche en cours de génération est valide) ; `autres`.
 
@@ -53,8 +55,8 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 |---|---|---|---|
 | `identite` | Structure | carte + jugement | `nom`, `nomComplet`, `forme`, `capitale {id, nom*}`, `population {totale*, urbaine, rurale}`, `villes`, `cultureDominante {id, nom*, part}`, `religionDominante {id, nom*, part}` |
 | `politique` | Structure | jugement | `regime`, `regimeId`, `souverain`, `gouvernement`, `legislatif {organe*, id, designation, role}`, `organes [{id, nom*, nature*, composition, designation, role*}]`, `processusLegislatif`, `glossaire [{terme*, definition*}]`, `lois [{domaine*, option, regime*, consequence}]` |
-| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, chef, leviers, revendications [texte], orientation*, poids*, tendance*, position*, libellePosition, niveau, approbation, raison}]` : `niveau` (influence), `approbation` (7 noms) et `raison` sont facultatifs (1.2) |
-| `partis` | Dynamique | jugement | `modePartis*`, `electionsAns` (entier, ou `null` : aucune élection), `partis*` `[{id*, nom*, forme*, groupes*` (ids de groupes de `scene`)`, plateforme, chef, position*, libellePosition, niveau}]` (1.2) |
+| `scene` | Dynamique | jugement | `groupes*` `[{id, nom*, type*, porteurs, chef, leviers, revendications [texte], orientation*, poids*, tendance*, position*, libellePosition, niveau*, approbation, raison}]` : `niveau` (influence, **écrit par le script d'après le poids**, obligatoire en 1.3), `approbation` (7 noms) et `raison` sont facultatifs (1.2) |
+| `partis` | Dynamique | jugement | `modePartis*`, `electionsAns` (entier, ou `null` : aucune élection), `partis*` `[{id*, nom*, forme*, groupes*` (ids de groupes de `scene`)`, plateforme, chef, position*, libellePosition, poids*, niveau*}]` (1.2 ; `poids` et `niveau` écrits par le script en 1.3 : somme des poids des groupes du parti et niveau qui en découle) |
 | `mouvements` | Dynamique | jugement | `mouvements*` `[{id, nom*, type*` (id d'un type du profil)`, categorie*, porteurs, chef, leviers, orientation*, demandes [{domaine*, option*}], soutien*` (% de la population)`, radicalisme*, tendance*, position, libellePosition, pressions [{groupe*, effet*, intensite*, pourquoi}]}]` (1.2) |
 | `societe` | Structure | carte + jugement | `synthese`, `urbanisation`, `tensions [texte]`, `strates [{id, nom*, part, tendance, note, conditions}]`, `cultures [{id, nom*, part, statut*}]`, `religions [{id, nom*, part, statut*}]` |
 | `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, acteurs, tendance}]`, `atoutDurable`, `ressources [texte]`, `echanges`, `infrastructures` |
@@ -80,7 +82,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent environ 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V25 (V19 à V25 : partis, mouvements et approbation, gmworlds 0.13.0) de `references/regles.md`).
+Les règles de cohérence (poids de la scène qui totalisent environ 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V26 (V19 à V25 : partis, mouvements et approbation, gmworlds 0.13.0 ; V26 : valeurs calculées, gmworlds 0.15.0) de `references/regles.md`).
 
 ### Exemple (extrait)
 

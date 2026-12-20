@@ -3,7 +3,7 @@
   "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
   "x-gmworlds": {
     "type": "etat",
-    "version": "1.2"
+    "version": "1.3"
   },
   "type": "object",
   "required": [
@@ -434,7 +434,7 @@
                   "marginal",
                   "infime"
                 ],
-                "description": "niveau d'influence ; le poids doit tomber dans sa fourchette (regles.json › scene.niveaux). Absent : déduit du poids (1.2)"
+                "description": "niveau d'influence ; le poids doit tomber dans sa fourchette (regles.json › scene.niveaux). Écrit par le script (gmw_section.py) depuis 1.3, obligatoire en 1.3 (V26)"
               },
               "approbation": {
                 "type": "string",
@@ -567,7 +567,12 @@
                   "marginal",
                   "infime"
                 ],
-                "description": "niveau donné par la somme des poids de ses groupes ; absent : déduit"
+                "description": "niveau donné par la somme des poids de ses groupes. Écrit par le script depuis 1.3, obligatoire en 1.3 (V26)"
+              },
+              "poids": {
+                "type": "number",
+                "minimum": 0,
+                "description": "somme des poids des groupes du parti, écrite par le script (1.3, V26) : jamais saisie à la main"
               },
               "autres": {
                 "type": "object",

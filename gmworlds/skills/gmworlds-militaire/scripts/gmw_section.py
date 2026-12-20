@@ -14,8 +14,9 @@ Entrée : objet JSON dont les clés sont les sections du domaine (ex. {"identite
 
 Ce que fait le script, dans l'ordre :
 1. complète chaque section avec les chiffres de la carte (la carte gagne toujours) et `meta` ;
-2. applique moteur/corrections.json (les corrections de Florian gagnent) ;
-3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V25) ;
+2. applique moteur/corrections.json (les corrections de Florian gagnent), puis écrit les valeurs
+   calculées : niveau de chaque groupe, poids et niveau de chaque parti (format 1.3) ;
+3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V26) ;
    en cas d'erreur, la fiche précédente est remise et le code de sortie vaut 1 ;
 4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire ;
 5. hors création (index.json en actualisation ou recalcul) : une section Structure déjà écrite ne
@@ -38,7 +39,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
 from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, tableaux, verif  # noqa: E402
 from gmw import regles as _regles  # noqa: E402
 
-FORMAT_ETAT = "gmworlds-etat/1.2"
+FORMAT_ETAT = "gmworlds-etat/1.3"
 
 
 class Erreur(Exception):
@@ -153,6 +154,9 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
     corr = io.lire_json(m.corrections) if m.corrections.is_file() else None
     fiche, changes, avs = corrections.appliquer(fiche, corr, ancienne)
     avertissements += avs
+    # valeurs calculées (niveaux, poids des partis) : écrites par le script, jamais recalculées par les lecteurs (1.3)
+    regles = _regles.charger({"regles": verif.charger_catalogue(m.dossier).regles})
+    _regles.deduire_valeurs(fiche, regles)
     # ordre des clés : celui du contrat
     ordre = ["format", "id", "nom", "generation"] + [s for dom in dependances.charger(m.dossier) for s in dom.get("sections", [])]
     fiche = {k: fiche[k] for k in ordre if k in fiche} | {k: v for k, v in fiche.items() if k not in ordre}

@@ -34,7 +34,7 @@ Rend : nombre de mouvements attendu (`mouvementsMin` à `mouvementsMax`, selon l
    - le nombre de partis ne dépasse pas `max` du régime (V20).
    - Regrouper par affinité d'orientation (conservateurs + propriétaires + clergé ; intelligentsia + bourgeoisie libérale), pas au hasard.
 4. **Forme** : un mot de `profil.partis.formes` (parti, faction de cour, ordre, ligue, clan…), adapté à l'époque. `nom` local, `plateforme` (ce que le parti défend, une phrase concrète), `chef` (nom tiré de la culture ; si un groupe du parti a déjà un `chef`, partir de lui), `libellePosition` en mots du monde.
-5. **Poids et niveau** : un parti n'a **pas de poids saisi**. Son poids est la somme des poids de ses groupes (calculée) ; son `niveau` s'écrit selon cette somme avec les mêmes seuils que les groupes (V19 le vérifie). Un parti de trois groupes marginaux peut être influent.
+5. **Poids et niveau** : un parti n'a **pas de poids saisi**. Son `poids` (somme des poids de ses groupes) et son `niveau` (mêmes seuils que les groupes) sont **écrits par le script** dans la fiche depuis 0.15.0 (format 1.3) : ne pas les saisir. V19 et V26 les vérifient. Un parti de trois groupes marginaux peut être influent.
 
 ## 2. Mouvements
 

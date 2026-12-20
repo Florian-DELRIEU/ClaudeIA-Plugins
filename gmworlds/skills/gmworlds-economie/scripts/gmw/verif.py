@@ -8,7 +8,9 @@ un avertissement, jamais une erreur (plan §7).
 """
 from __future__ import annotations
 
+import copy
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -247,6 +249,43 @@ def _regle_scene(rapport, nom, fiche, regles) -> None:
                             f"fourchette du niveau {niveau} (c'est un poids de niveau {reel}).")
     if not any(g.get("position") in regles["scene"]["positionsPouvoir"] for g in groupes):
         rapport.ajouter("V06", ERREUR, nom, "aucun groupe de la scène politique n'est au pouvoir (position « pouvoir »).")
+
+
+def _liste_partis(fiche: dict) -> list[dict]:
+    section = fiche.get("partis")
+    return (section.get("partis") or []) if isinstance(section, dict) else []
+
+
+def _mineur_fiche(fiche: dict) -> int:
+    """Numéro MINEUR du format d'une fiche (« gmworlds-etat/1.3 » → 3), 0 si illisible."""
+    m = re.search(r"/(\d+)\.(\d+)$", str(fiche.get("format", "")))
+    return int(m.group(2)) if m else 0
+
+
+def _regle_valeurs_calculees(rapport, nom, fiche, regles) -> None:
+    """V26 (0.15.0) : la fiche porte elle-même les valeurs que les lecteurs ne doivent pas recalculer : `niveau` de chaque
+    groupe de la scène, `niveau` et `poids` de chaque parti, justes d'après les poids. Erreur en format 1.3 ou plus ;
+    avertissement pour une fiche plus ancienne (à régénérer)."""
+    gravite = ERREUR if _mineur_fiche(fiche) >= 3 else AVERTISSEMENT
+    copie = copy.deepcopy(fiche)
+    if not _regles.deduire_valeurs(copie, regles):
+        return
+    attendus = {("g", g.get("id")): g for g in (copie.get("scene") or {}).get("groupes") or []}
+    for g in (fiche.get("scene") or {}).get("groupes") or []:
+        voulu = attendus.get(("g", g.get("id")), {}).get("niveau")
+        if voulu and g.get("niveau") != voulu:
+            rapport.ajouter("V26", gravite, nom, f"groupe « {g.get('nom') or g.get('id')} » : niveau "
+                            f"{'absent' if not g.get('niveau') else g['niveau']}, attendu « {voulu} » d'après son poids.")
+    voulus = {p.get("id"): p for p in _liste_partis(copie)}
+    for p in _liste_partis(fiche):
+        v = voulus.get(p.get("id"), {})
+        libelle = p.get("nom") or p.get("id")
+        if p.get("poids") != v.get("poids"):
+            rapport.ajouter("V26", gravite, nom, f"parti « {libelle} » : poids {p.get('poids', 'absent')}, "
+                            f"attendu {v.get('poids'):g} (somme des poids de ses groupes).")
+        if p.get("niveau") != v.get("niveau"):
+            rapport.ajouter("V26", gravite, nom, f"parti « {libelle} » : niveau {p.get('niveau', 'absent')}, "
+                            f"attendu « {v.get('niveau')} ».")
 
 
 def _population(fiche: dict, f: dict | None) -> float | None:
@@ -653,6 +692,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
             _regle_societe(rapport, rel, fiche, f, regles)
         _regle_scene(rapport, rel, fiche, regles)
         _regle_partis(rapport, rel, fiche, regles, cat)
+        _regle_valeurs_calculees(rapport, rel, fiche, regles)
         _regle_mouvements(rapport, rel, fiche, regles, cat)
         _regle_approbation(rapport, rel, fiche, regles, cat)
         _regle_richesse(rapport, rel, fiche, f, regles)

@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.15.0 — 20/12/2026
+- Valeurs calculées écrites dans les fiches (format 1.3), pour qu'Azgaars n'ait plus rien à calculer : `niveau` de chaque groupe de la scène, `poids` (somme des poids de ses groupes) et `niveau` de chaque parti. `gmw_section.py` les écrit après les corrections, `recalculer` les remet à jour, `gmw.regles.deduire_valeurs` fait le calcul.
+- Vérificateur **V26** : ces valeurs doivent être présentes et justes (erreur en format 1.3, avertissement pour une fiche plus ancienne, à régénérer). Schéma `etat` 1.3 (`partis[].poids`), contrat et skills mis à jour, fiche d'essai complète en 1.3, `tests/test_valeurs_calculees.py` (215 tests OK avec carte).
+
 ## 0.14.1 — 12/12/2026
 - Descriptions des skills : les chevrons (`<id>-<slug>`, `<domaine>`) sont remplacés par des accolades, refusés par claude.ai (balises XML).
 

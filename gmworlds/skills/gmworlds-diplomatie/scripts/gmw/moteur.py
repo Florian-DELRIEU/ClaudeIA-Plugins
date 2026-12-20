@@ -357,6 +357,8 @@ def recalculer(m: chemins.Moteur) -> dict:
     archive = archiver(m, index)
     generation = index["generation"] + 1
     domaines = dependances.charger(m.dossier)
+    from . import verif as _verif
+    regles_calc = _regles.charger({"regles": _verif.charger_catalogue(m.dossier).regles})
     travail: dict[str, list[str]] = {}
     for chemin in sorted(m.etats.glob("*.json")):
         fiche = io.lire_json(chemin)
@@ -364,6 +366,7 @@ def recalculer(m: chemins.Moteur) -> dict:
         if not changes:
             continue
         nouvelle["generation"] = generation
+        _regles.deduire_valeurs(nouvelle, regles_calc)     # un poids corrigé change les niveaux (1.3)
         io.ecrire_json(chemin, nouvelle)
         refaire: list[str] = []
         for champ in changes:

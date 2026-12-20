@@ -188,6 +188,31 @@ def poids_parti(parti: dict, groupes: list[dict]) -> float:
     return sum(par_id.get(i, {}).get("poids", 0) for i in parti.get("groupes", []))
 
 
+def deduire_valeurs(fiche: dict, regles: dict) -> list[str]:
+    """Écrit dans la fiche les valeurs calculées que les lecteurs (Azgaars) ne doivent plus recalculer (0.15.0) :
+    `niveau` de chaque groupe de la scène (d'après son poids), `poids` de chaque parti (somme des poids de ses
+    groupes) et `niveau` de chaque parti. Modifie la fiche en place ; rend la liste des champs changés."""
+    changes: list[str] = []
+    groupes = (fiche.get("scene") or {}).get("groupes") or []
+    for g in groupes:
+        if isinstance(g.get("poids"), (int, float)):
+            niveau = niveau_du_poids(g["poids"], regles)
+            if niveau and g.get("niveau") != niveau:
+                g["niveau"] = niveau
+                changes.append(f"scene.groupes[{g.get('id')}].niveau")
+    partis = (fiche.get("partis") or {}).get("partis") if isinstance(fiche.get("partis"), dict) else None
+    for p in partis or []:
+        poids = round(poids_parti(p, groupes), 6)
+        if p.get("poids") != poids:
+            p["poids"] = poids
+            changes.append(f"partis.partis[{p.get('id')}].poids")
+        niveau = niveau_du_poids(poids, regles)
+        if niveau and p.get("niveau") != niveau:
+            p["niveau"] = niveau
+            changes.append(f"partis.partis[{p.get('id')}].niveau")
+    return changes
+
+
 def au_pouvoir(position: str | None, regles: dict) -> bool:
     return position in regles["scene"]["positionsPouvoir"]
 

@@ -25,6 +25,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.11.0 | Fiches plus riches : nombre de groupes d'intérêt selon la taille de l'État et le profil, atouts et fragilités plus nombreux et appuyés sur la carte, qui décide les lois (organes, processus, glossaire), détails dans chaque domaine (fiche 1.1) ; profils plus variés (régimes, organes législatifs, lois, groupes) |
 | 0.12.0 | Partis et mouvements : sections `partis` et `mouvements` de la fiche (format 1.2), niveaux d'influence des groupes (dominant, puissant, influent, marginal, infime), somme des poids « environ 100 » (V05, V16 ajustées), approbation en 7 niveaux nommés, `regimes[].partis` et types de `mouvements` dans les 10 profils ; skill, vérificateur V19 à V25 et essai à venir (0.13.0, 0.14.0) |
 | 0.13.0 | Partis et mouvements, lot B : skill `gmworlds-partis` (domaine `partis` rattaché à lui, plus à `gmworlds-politique`), vérificateur V19 à V25 (partis, mouvements, approbation), inertie de `partis` et `mouvements`, tableaux `partis.csv` et `mouvements.csv`, `--reperes` étendu ; essai et Azgaars à venir (0.14.0) |
+| 0.15.0 | Valeurs calculées écrites dans les fiches (format 1.3) : `niveau` de chaque groupe de la scène, `poids` et `niveau` de chaque parti, écrits par `gmw_section.py` (et remis à jour après une correction) ; vérificateur V26 ; Azgaars n'a plus rien à recalculer (lot 1 à venir) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
