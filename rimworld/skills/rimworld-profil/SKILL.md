@@ -1,109 +1,151 @@
 ---
 name: rimworld-profil
-description: Classe et note les colons RimWorld de Florian selon 4 critères (profil, potentiel, état, valeur réelle), mods compris. Déclencher dès que Florian tape /rimworld-profil, donne les compétences d'un colon (niveaux, flammes, traits, santé, prothèses) ou envoie une capture de sa fiche, ou demande “ ce colon est bon ? ”, “ classe mes colons ”, “ je recrute lequel ? ”, “ je le garde ? ”, “ c'est un spécialiste ou un polyvalent ? ”, “ combien vaut ce colon ? ”. Déclencher aussi pour expliquer, ajuster ou compléter le barème (nouveau trait, implant, gène ou mod). Ne pas utiliser pour l'histoire d'une colonie, qui relève de /rimworld-history.
+description: Décrit un colon RimWorld de Florian par 8 aspects indépendants (niveau, répartition, sommet, potentiel, mental, rendement, corps, disponibilité), mods compris. Déclencher dès que Florian tape /rimworld-profil, donne les compétences d'un colon (niveaux, flammes, traits, santé, prothèses), envoie une capture de sa fiche ou un fichier RimLore, ou demande “ ce colon est bon ? ”, “ classe mes colons ”, “ je recrute lequel ? ”, “ je le garde ? ”, “ comment tu qualifierais X ? ”, “ c'est un spécialiste ou un équilibré ? ”. Déclencher aussi pour créer un colon équilibré, ou pour expliquer, ajuster ou compléter le barème (nouveau trait, implant, gène ou mod). Ne pas utiliser pour l'histoire d'une colonie, qui relève de /rimworld-history.
 ---
 
-# rimworld-profil : classer un colon RimWorld
+# rimworld-profil : décrire un colon RimWorld
 
-**Version 1.0.0** (22 déc. 2026)
+**Version 1.1.0** (22 déc. 2026)
 
-Un colon se décrit par **4 critères** : profil, potentiel, état, valeur réelle. Le jeu n'a aucun classement officiel : les seuils sont un choix assumé, à présenter comme tel.
+Un colon se décrit par **8 aspects indépendants**, chacun avec son adjectif. Il n'y a **pas de note globale** : Florian l'a supprimée, car un talent énorme y cachait un mental désastreux. Ne pas en recalculer une.
+
+La même grille sert aux nouveaux colons et aux anciens. Les seuils sont des choix assumés, à présenter comme tels.
 
 ## Fichiers à consulter
 
-- `references/bareme-etat.md` : points de chaque trait, maladie, prothèse, implant et androïde (jeu de base et mods de Florian). À lire dès qu'un colon a autre chose que des compétences.
-- `references/methode.md` : comment les règles ont été établies, sources, limites. À lire pour expliquer, contester ou modifier le barème.
-- `scripts/profil.py` : fait le calcul. Le lancer plutôt que compter de tête.
+- `references/bareme-etat.md` : points de Mental, Rendement et Corps pour chaque trait, maladie, prothèse, implant et androïde. À lire dès qu'un colon a autre chose que des compétences.
+- `references/methode.md` : comment les règles ont été établies, choix de Florian, pistes abandonnées, limites. À lire pour expliquer ou modifier le barème.
+- `scripts/profil.py` : fait le calcul. Le lancer plutôt que calculer de tête, surtout pour l'écart-type.
 
 ## Déroulement
 
-1. **Relever les données** : les 12 niveaux (Tir, Mêlée, Construction, Minage, Cuisine, Plantes, Animaux, Artisanat, Art, Médecine, Social, Intellectuel), les flammes, les incapacités, les traits, la santé, les implants. Une incapacité compte 0.
-2. **S'il manque quelque chose** : sans les 12 niveaux, le profil n'est pas calculable, donc demander ceux qui manquent. Sans flammes, traits ou santé, calculer le reste et dire ce qui n'est pas compté.
-3. **Chercher les points d'état** dans `references/bareme-etat.md`. Pour un élément absent, appliquer la conversion ci-dessous et signaler que c'est une estimation.
-4. **Lancer le script**, puis présenter le résultat au format prévu plus bas.
+1. **Relever les données** : les 12 niveaux (Tir, Mêlée, Construction, Minage, Cuisine, Agriculture, Animaux, Artisanat, Art, Médecine, Social, Intellectuel), les flammes, les travaux refusés, les traits, la santé, les implants.
+2. **Mettre à 0 toute compétence rendue inutilisable** par une incapacité, même si la fiche affiche un niveau. Exemple : « Actions violentes » met Tir et Mêlée à 0.
+3. **S'il manque quelque chose** : sans les 12 niveaux, demander ceux qui manquent. Sans flammes, traits ou santé, traiter le reste et dire ce qui n'est pas évalué.
+4. **Chercher les points** dans `references/bareme-etat.md`. Pour un élément absent, utiliser la conversion plus bas et signaler l'estimation.
+5. **Lancer le script**, puis présenter le résultat.
 
 ```bash
-python3 scripts/profil.py --niveaux 14,11,4,3,2,2,2,1,1,0,0,0 --simple 1 --double 2 \
-  --etat "Volatil:-15" --etat "Mal de dos:-10"
+python3 scripts/profil.py --niveaux 12,2,1,2,0,7,9,0,4,7,6,6 --flammes 2,0,0,0,0,1,1,0,0,1,0,0 \
+  --mental "Fêtard:10" --incapacites 3
 ```
 
-`--simple` = nombre de 🔥, `--double` = nombre de 🔥🔥, `--sans-apprentissage` pour un androïde de base.
+- `--flammes` : dans le même ordre que les niveaux, 0 (aucune), 1 (🔥) ou 2 (🔥🔥).
+- `--mental`, `--rendement`, `--corps` : `"Nom:points"`, répétables.
+- `--incapacites` : nombre de types de travaux refusés.
+- `--sans-apprentissage` : pour un androïde de base.
 
-## 1. Profil
+## A. Les compétences
 
-Mesures : **moyenne** des 12 niveaux, **points forts** (8 ou plus), **points faibles** (3 ou moins). Lire de haut en bas et garder le premier profil qui correspond.
+### 1. Niveau : la somme des 12 compétences
 
-| Profil | Critères |
-|---|---|
-| 🟣 Élite | Moyenne ≥ 8 et au moins 3 compétences à 12+ |
-| 🔵 Polyvalent | Moyenne ≥ 5 et 4 points faibles maximum |
-| 🎯 Spécialiste | Une compétence à 10+, 2 points forts maximum, au moins 6 points faibles |
-| 🟢 Compétent | Au moins 2 points forts, ou une compétence à 10+ |
-| 🟠 Ordinaire | Moyenne ≥ 3 |
-| 🔴 Incompétent | Tout le reste |
+| Nom | Somme | Repère |
+|---|---|---|
+| Bleu | moins de 30 | 6 % des nouveaux colons |
+| Novice | 30 à 44 | 44 % |
+| Confirmé | 45 à 64 | 46 % |
+| Vétéran | 65 à 89 | 3 %, puis courant après 1 à 5 ans |
+| Expert | 90 à 119 | après 3 à 10 ans de travail intensif |
+| Maître | 120 et plus | environ 10 ans intensifs, ou cas hors norme |
 
-## 2. Potentiel
+### 2. Répartition : l'écart-type absolu des 12 compétences
 
-1 point par 🔥, 3 par 🔥🔥.
+Écart-type de population, arrondi au dixième. **Seul l'écart-type compte** : ne pas le diviser par la moyenne, ne pas regarder le top 3 ni le nombre de compétences hautes.
 
-- 🌱 **Prometteur** : 10 ou plus
-- ➖ **Normal** : 5 à 9
-- 🪨 **Limité** : 0 à 4, et toujours pour un colon qui n'apprend pas (0 point)
+| Nom | Écart-type | Nouveaux colons | Exemple |
+|---|---|---|---|
+| Homogène | moins de 1,5 | 2 % | 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3 |
+| Équilibré | 1,5 à 2,4 | 17 % | 9, 8, 6, 5, 5, 4, 3, 3, 2, 2, 2, 1 |
+| Orienté | 2,5 à 3,1 | 37 % | 11, 11, 5, 5, 5, 5, 5, 5, 2, 2, 2, 2 |
+| Semi-spécialisé | 3,2 à 3,9 | 37 % | 12, 9, 8, 6, 4, 3, 2, 2, 2, 1, 1, 0 |
+| Spécialisé | 4 à 4,9 | 6 % | 16, 12, 8, 5, 3, 3, 2, 2, 1, 1, 0, 0 |
+| Très spécialisé | 5 à 5,9 | < 1 % | 18, 15, 9, 4, 3, 2, 2, 1, 1, 1, 0, 0 |
+| Hyper-spécialisé | 6 à 7,4 | < 1 % | 20, 18, puis dix compétences à 1 |
+| Ultra-spécialisé | 7,5 à 10 | aucun | 20, 20, 18, 3, 2, 2, 1, 1, 1, 0, 0, 0 |
 
-## 3. État
+### 3. Sommet : la meilleure compétence
 
-Somme des points de `references/bareme-etat.md`, **plafonnée à +30** pour que les implants n'écrasent pas les compétences.
+| Nom | Niveau | Nouveaux colons |
+|---|---|---|
+| Débutant | 0 à 4 | 1 % |
+| Amateur | 5 à 7 | 10 % |
+| Professionnel | 8 à 10 | 38 % |
+| Doué | 11 à 13 | 44 % |
+| Virtuose | 14 à 16 | 6 % |
+| Légendaire | 17 à 20 | 1 % |
 
-| Total | Verdict |
-|---|---|
-| −15 ou moins | 🔴 Handicapé |
-| −14 à −5 | 🟠 Fragile |
-| −4 à +4 | ⚪ Neutre |
-| +5 à +14 | 🟢 Avantagé |
-| +15 ou plus | 🔵 Remarquable |
+### 4. Potentiel : les flammes
 
-**Conversion pour un élément absent du barème** (trait, gène, implant) :
-- 1 point par 2,5 % de vitesse de travail ou de manipulation (usage des mains)
-- 1 point par 5 % de déplacement
-- 1 point par point d'humeur, ou par 1 % de seuil de crise mentale (un seuil qui **monte** est un malus)
+1 point par 🔥, 3 par 🔥🔥. **Ignorer les compétences déjà à 15 ou plus** : elles n'ont presque plus de marge.
 
-**Marques à ajouter à côté :**
-- 🔧 **Réparable** : le malus peut être soigné ou remplacé.
-- 🚩 **Alerte** : cas grave (pyromane, volatil, démence, noyau d'IA non entretenu), même si le total est bon.
+| Nom | Points | Nouveaux colons |
+|---|---|---|
+| Figé | 0 à 2 | 3 % |
+| Limité | 3 à 5 | 23 % |
+| Normal | 6 à 9 | 63 % |
+| Prometteur | 10 et plus | 11 % |
 
-Ne pas compter deux fois : un bonus de compétence donné par un trait est déjà dans les niveaux affichés.
+Un colon qui n'apprend pas (androïde de base) est toujours Figé.
 
-## 4. Valeur réelle
+## B. Les bonus et malus
 
-**Total des 12 niveaux + points de potentiel + État**
+Trois totaux séparés, jamais additionnés entre eux :
 
-| Score | Valeur |
-|---|---|
-| Moins de 40 | ⭐ Faible |
-| 40-49 | ⭐⭐ Modeste |
-| 50-59 | ⭐⭐⭐ Correcte |
-| 60-74 | ⭐⭐⭐⭐ Forte |
-| 75 et plus | ⭐⭐⭐⭐⭐ Exceptionnelle |
+| Points | 5. Mental | 6. Rendement | 7. Corps |
+|---|---|---|---|
+| −15 ou moins | Explosif | Très lent | Infirme |
+| −14 à −5 | Fragile | Lent | Diminué |
+| −4 à +4 | Stable | Normal | Sain |
+| +5 à +14 | Serein | Efficace | Résistant |
+| +15 et plus | Imperturbable | Infatigable | Surhumain |
+
+- **Mental** : humeur, crises, addictions, comportements dangereux.
+- **Rendement** : vitesse de travail et manipulation (usage des mains).
+- **Corps** : déplacement, douleur, résistance aux blessures.
+
+**8. Disponibilité** : nombre de types de travaux refusés. Complet (0), Restreint (1), Contraint (2), Bloqué (3 et plus).
+
+**Conversion pour un élément absent du barème :**
+- **Mental** : 1 point par point d'humeur, ou par 1 % de seuil de crise (un seuil qui **monte** est un malus)
+- **Rendement** : 1 point par 2,5 % de vitesse de travail ou de manipulation
+- **Corps** : 1 point par 5 % de déplacement
+
+Un même élément peut compter dans plusieurs aspects, chacun pour son effet propre.
+
+**Marques à ajouter :** 🔧 réparable (soin ou prothèse), 🚩 alerte (pyromane, volatil, démence, forte toxicomanie, noyau d'IA non entretenu).
+
+Ne pas compter deux fois un bonus de compétence donné par un trait : il est déjà dans les niveaux affichés.
 
 ## Présenter le résultat
 
 Réponse courte, en français. Pour un seul colon :
 
-> **Nom : 🎯 Spécialiste · ➖ Normal · 🔴 Handicapé · ⭐ Faible (22)**
-> - **Calcul :** 40 (niveaux) + 7 (potentiel) − 25 (état)
-> - **Points forts :** Médecine 14, Tir 11
-> - **À surveiller :** volatil 🚩, mal de dos 🔧
+> **Nikita : Confirmée, Semi-spécialisée, Douée, potentiel Normal · Sereine, rendement Normal, Saine, Bloquée**
+> - **Chiffres :** somme 56, écart-type 3,6, meilleure compétence Tir 12
+> - **Points forts :** Tir 12 🔥🔥, Animaux 9 🔥
+> - **À surveiller :** refuse le ménage, l'artisanat et la cuisine
 > - **Verdict :** garder ou non, et à quel poste
 
-Pour plusieurs colons : un tableau, une ligne par colon, suivi de la légende des icônes utilisées et des compétences que personne ne couvre.
+Accorder les adjectifs avec le genre du colon. Pour plusieurs colons : un tableau, une ligne par colon, puis les compétences que personne ne couvre.
 
 ## Interpréter
 
-- **Le profil passe avant la note.** Il dit quel poste donner ; la valeur réelle départage surtout deux colons du même profil.
-- **La note sous-estime les spécialistes.** Un 14 en médecine peut être vital si personne d'autre ne soigne. Regarder les manques de la colonie avant de conseiller de refuser quelqu'un.
-- **Les seuils visent des colons à l'arrivée.** Après plusieurs années de jeu, les scores montent : le dire si la colonie est avancée.
-- **Le niveau 8 en gros = bon, 10+ = excellent.** Au-delà de 10, les compétences se dégradent sans pratique.
+- **Croiser Niveau et Répartition.** L'écart-type dit à quel point les compétences sont contrastées, pas combien de métiers le colon possède. Hyper-spécialisé + Maître = fort presque partout, avec des trous. Hyper-spécialisé + Novice = un ou deux métiers, rien d'autre.
+- **Croiser Répartition et Sommet.** Le Sommet dit si le meilleur métier est vraiment excellent.
+- **Un seul sommet plafonne** : 20 et onze zéros donnent 5,5, donc Très spécialisé.
+- **Les anciens montent dans l'échelle de Répartition**, car ils progressent surtout dans leur métier. C'est voulu.
+- **Le Mental vient des traits et de la santé, pas de l'historique.** Si des crises passées sont connues, les signaler à côté.
+- **Regarder les manques de la colonie** avant de conseiller de refuser un colon.
+
+## Créer un colon équilibré
+
+- Somme entre **40 (faible) et 60 (fort)**
+- Écart-type entre **1,5 et 2,4**, donc des forces vers 8 ou 9 plutôt que 11
+- Environ la moitié des compétences vers 5, le reste plus bas pour compenser
+- Une incapacité au maximum
+
+Exemple à 50 : 9, 8, 6, 5, 5, 4, 3, 3, 2, 2, 2, 1. Vérifier avec le script.
 
 ## Faire évoluer le barème
 
-Pour ajouter un mod, lire ses fichiers (méthode dans `references/methode.md`), convertir les effets, puis proposer la ligne à Florian avant de l'ajouter. Toute mise à jour du skill augmente son numéro de version.
+Pour ajouter un mod, suivre `references/methode.md`, puis proposer la ligne à Florian avant de l'ajouter. Toute mise à jour augmente la version du skill et celle du plugin.

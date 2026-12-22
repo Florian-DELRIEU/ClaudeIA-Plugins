@@ -1,80 +1,85 @@
 #!/usr/bin/env python3
-"""Calcule profil, potentiel, état et valeur réelle d'un colon RimWorld."""
+"""Décrit un colon RimWorld par 8 aspects indépendants (sans note globale)."""
 import argparse
+from statistics import pstdev
 
-PLAFOND_ETAT = 30
-
-
-def profil(n):
-    moyenne = sum(n) / 12
-    forts = sum(x >= 8 for x in n)
-    faibles = sum(x <= 3 for x in n)
-    if moyenne >= 8 and sum(x >= 12 for x in n) >= 3:
-        nom = "🟣 Élite"
-    elif moyenne >= 5 and faibles <= 4:
-        nom = "🔵 Polyvalent"
-    elif max(n) >= 10 and forts <= 2 and faibles >= 6:
-        nom = "🎯 Spécialiste"
-    elif forts >= 2 or max(n) >= 10:
-        nom = "🟢 Compétent"
-    elif moyenne >= 3:
-        nom = "🟠 Ordinaire"
-    else:
-        nom = "🔴 Incompétent"
-    return nom, moyenne, forts, faibles
+NIVEAU = [(120, "Maître"), (90, "Expert"), (65, "Vétéran"), (45, "Confirmé"), (30, "Novice"), (0, "Bleu")]
+REPARTITION = [(7.5, "Ultra-spécialisé"), (6, "Hyper-spécialisé"), (5, "Très spécialisé"), (4, "Spécialisé"),
+               (3.2, "Semi-spécialisé"), (2.5, "Orienté"), (1.5, "Équilibré"), (0, "Homogène")]
+SOMMET = [(17, "Légendaire"), (14, "Virtuose"), (11, "Doué"), (8, "Professionnel"), (5, "Amateur"), (0, "Débutant")]
+POTENTIEL = [(10, "Prometteur"), (6, "Normal"), (3, "Limité"), (0, "Figé")]
+DISPONIBILITE = [(3, "Bloqué"), (2, "Contraint"), (1, "Restreint"), (0, "Complet")]
+ETATS = {
+    "mental": ("Explosif", "Fragile", "Stable", "Serein", "Imperturbable"),
+    "rendement": ("Très lent", "Lent", "Normal", "Efficace", "Infatigable"),
+    "corps": ("Infirme", "Diminué", "Sain", "Résistant", "Surhumain"),
+}
 
 
-def palier(valeur, paliers, defaut):
-    return next((nom for seuil, nom in paliers if valeur >= seuil), defaut)
+def palier(valeur, paliers):
+    return next(nom for seuil, nom in paliers if valeur >= seuil)
 
 
-def nombre(x):
-    return f"{x:g}"
+def etat(total, noms):
+    t = round(total)
+    return noms[0 if t <= -15 else 1 if t <= -5 else 2 if t <= 4 else 3 if t <= 14 else 4]
+
+
+def liste(p, texte, nom, maximum):
+    try:
+        v = [int(x) for x in texte.split(",")]
+    except ValueError:
+        p.error(f"{nom} : nombres entiers attendus")
+    if len(v) != 12:
+        p.error(f"{nom} : il faut 12 valeurs, {len(v)} reçues")
+    if min(v) < 0 or max(v) > maximum:
+        p.error(f"{nom} : chaque valeur doit être entre 0 et {maximum}")
+    return v
+
+
+def points(p, elements):
+    res = []
+    for e in elements:
+        nom, _, pts = e.rpartition(":")
+        try:
+            res.append((nom, float(pts.replace("−", "-").replace(",", "."))))
+        except ValueError:
+            p.error(f'élément illisible : "{e}" (attendu "Nom:points")')
+    return res
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--niveaux", required=True, help="12 niveaux séparés par des virgules (incapacité = 0)")
-    p.add_argument("--simple", type=int, default=0, help="nombre de passions à une flamme")
-    p.add_argument("--double", type=int, default=0, help="nombre de passions à deux flammes")
-    p.add_argument("--etat", action="append", default=[], help='"Nom:points", répétable')
-    p.add_argument("--sans-apprentissage", action="store_true", help="colon qui n'apprend pas : potentiel 0")
+    p.add_argument("--niveaux", required=True, help="12 niveaux séparés par des virgules (inutilisable = 0)")
+    p.add_argument("--flammes", help="12 valeurs dans le même ordre : 0, 1 (une flamme) ou 2 (deux flammes)")
+    for a in ETATS:
+        p.add_argument(f"--{a}", action="append", default=[], help='"Nom:points", répétable')
+    p.add_argument("--incapacites", type=int, default=0, help="nombre de types de travaux refusés")
+    p.add_argument("--sans-apprentissage", action="store_true", help="colon qui n'apprend pas : toujours Figé")
     a = p.parse_args()
 
-    try:
-        n = [int(x) for x in a.niveaux.split(",")]
-    except ValueError:
-        p.error("les niveaux doivent être des nombres entiers")
-    if len(n) != 12:
-        p.error(f"il faut 12 niveaux, {len(n)} reçus")
-    if min(n) < 0 or max(n) > 20:
-        p.error("chaque niveau doit être entre 0 et 20")
-    if a.simple < 0 or a.double < 0 or a.simple + a.double > 12:
-        p.error("nombre de passions impossible")
+    n = liste(p, a.niveaux, "niveaux", 20)
+    if a.incapacites < 0:
+        p.error("incapacites : nombre positif attendu")
+    ecart = round(pstdev(n), 1)
 
-    etat = []
-    for e in a.etat:
-        nom, _, pts = e.rpartition(":")
-        try:
-            etat.append((nom, float(pts.replace("−", "-").replace(",", "."))))
-        except ValueError:
-            p.error(f'état illisible : "{e}" (attendu "Nom:points")')
-
-    nom, moyenne, forts, faibles = profil(n)
-    pot = 0 if a.sans_apprentissage else a.simple + 3 * a.double
-    brut = sum(v for _, v in etat)
-    tot = min(brut, PLAFOND_ETAT)
-    score = sum(n) + pot + tot
-
-    print(f"Profil       : {nom} (moyenne {moyenne:.1f}, {forts} points forts, {faibles} points faibles)")
-    print("Potentiel    :", palier(pot, [(10, "🌱 Prometteur"), (5, "➖ Normal")], "🪨 Limité"), f"({pot})")
-    # -15 ou moins = Handicapé ; les bornes suivent les totaux entiers du barème.
-    print("État         :", palier(round(tot), [(15, "🔵 Remarquable"), (5, "🟢 Avantagé"), (-4, "⚪ Neutre"), (-14, "🟠 Fragile")], "🔴 Handicapé"),
-          f"({nombre(tot)}" + (f", plafonné depuis {nombre(brut)})" if brut > tot else ")"))
-    for k, v in etat:
-        print(f"               {v:+g} {k}")
-    print("Valeur réelle:", palier(score, [(75, "⭐⭐⭐⭐⭐ Exceptionnelle"), (60, "⭐⭐⭐⭐ Forte"), (50, "⭐⭐⭐ Correcte"), (40, "⭐⭐ Modeste")], "⭐ Faible"),
-          f"({nombre(score)} = {sum(n)} niveaux + {pot} potentiel {tot:+g} état)")
+    print(f"Niveau        : {palier(sum(n), NIVEAU)} (somme {sum(n)})")
+    print(f"Répartition   : {palier(ecart, REPARTITION)} (écart-type {ecart})")
+    print(f"Sommet        : {palier(max(n), SOMMET)} ({max(n)})")
+    if a.sans_apprentissage:
+        print("Potentiel     : Figé (n'apprend pas)")
+    elif a.flammes is None:
+        print("Potentiel     : non évalué (flammes non fournies)")
+    else:
+        f = liste(p, a.flammes, "flammes", 2)
+        pot = sum((0, 1, 3)[x] for x, niv in zip(f, n) if niv < 15)
+        print(f"Potentiel     : {palier(pot, POTENTIEL)} ({pot})")
+    for nom, noms in ETATS.items():
+        el = points(p, getattr(a, nom))
+        total = sum(v for _, v in el)
+        detail = " : " + ", ".join(f"{k} {v:+g}" for k, v in el) if el else ""
+        print(f"{nom.capitalize():<14}: {etat(total, noms)} ({total:+g}{detail})")
+    print(f"Disponibilité : {palier(a.incapacites, DISPONIBILITE)} ({a.incapacites} refus)")
 
 
 if __name__ == "__main__":
