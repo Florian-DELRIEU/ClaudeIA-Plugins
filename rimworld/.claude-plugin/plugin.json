@@ -1,0 +1,9 @@
+{
+  "name": "rimworld",
+  "version": "0.1.0",
+  "description": "RimWorld : chronique d'une colonie extraite de ses sauvegardes (/rimworld-history) et classement des colons selon leur profil, leur potentiel, leur état et leur valeur réelle, mods compris (/rimworld-profil).",
+  "author": {
+    "name": "Florian"
+  },
+  "keywords": ["rimworld", "colonie", "colons", "sauvegarde", "chronique", "notation", "mods"]
+}

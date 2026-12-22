@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Marketplace personnelle de plug-ins Claude de Florian",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
@@ -31,6 +31,12 @@
       "source": "./gmworlds",
       "description": "Moteur d'États pour les cartes Azgaar's Fantasy Map Generator : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages) dans un dossier moteur/ lu par Azgaars. Profils d'époque et d'univers en données.",
       "version": "0.15.1"
+    },
+    {
+      "name": "rimworld",
+      "source": "./rimworld",
+      "description": "RimWorld : chronique d'une colonie extraite de ses sauvegardes (/rimworld-history) et classement des colons selon leur profil, leur potentiel, leur état et leur valeur réelle, mods compris (/rimworld-profil).",
+      "version": "0.1.0"
     }
   ]
 }
