@@ -1,6 +1,6 @@
 ---
 name: "lore-perso"
-description: "Registre de lore personnel transversal de Florian, organisé par univers (dossiers créés à la volée) — fiches d'entités (personnages, groupes, lieux, objets) et timeline d'événements. Inclut le dossier HUNT (JDR Hunt: Showdown : lore + compendium, sources étiquetées). Déclencher dès que Florian tape /lore-perso, mentionne un fait/personnage/groupe \"canon\" à retenir, demande d'enregistrer un événement de partie (tout jeu confondu : Door Kickers 2, Arma 3, HOI4, Orbat Mapper...), fournit une sauvegarde/screenshot/fichier dont extraire des faits, ou veut consulter le lore existant sur un univers, groupe ou personnage. Déclencher aussi pour \"ajoute ça au lore\", \"c'est canon\", \"retiens ce PNJ\", \"qu'est-ce qu'on sait sur X ?\". NE PAS utiliser pour le lore Warhammer 40K (skill dédié /warhammer40k-lore). Pour un fichier brut (SQF, .map Azgaar, JSON ORBAT), s'articuler avec les skills existants (/sqf, le plugin azgaars, /orbat-json) plutôt que le relire soi-même.\n"
+description: "Registre de lore personnel de Florian, par univers : fiches d'entités et timeline d'événements, plus un dossier concepts/ pour les idées et armes pas encore rattachées à un univers. Inclut le dossier HUNT (JDR Hunt: Showdown : lore + compendium, sources étiquetées). Déclencher dès que Florian tape /lore-perso, mentionne un fait/personnage/groupe \"canon\" à retenir, demande d'enregistrer un événement de partie (tout jeu confondu : Door Kickers 2, Arma 3, HOI4, Orbat Mapper...), fournit une sauvegarde/screenshot/fichier dont extraire des faits, ou veut consulter le lore existant sur un univers, groupe ou personnage. Déclencher aussi pour \"garde cette idée\", \"ajoute ça au lore\", \"c'est canon\", \"retiens ce PNJ\", \"qu'est-ce qu'on sait sur X ?\". NE PAS utiliser pour le lore Warhammer 40K (skill dédié /warhammer40k-lore). Pour un fichier brut (SQF, .map Azgaar, JSON ORBAT), s'articuler avec les skills existants (/sqf, le plugin azgaars, /orbat-json) plutôt que le relire soi-même.\n"
 ---
 
 # Lore Perso
@@ -18,11 +18,28 @@ univers/
   <NOM-UNIVERS>/
     fiches.md      → entités : personnages, groupes, lieux, objets
     timeline.md     → événements, par ordre chronologique
+concepts/
+  README.md        → index de tous les concepts
+  <genre>/<id>/    → idée pas encore rattachée à un univers (armes/, uniformes/, factions/, idees/…)
 ```
 
 - Les univers sont des **dossiers créés à la volée** — pas de liste fixe. Si Florian introduit un nouvel univers, crée le dossier avec les deux fichiers.
 - Un univers déjà connu : `BCFB` (contexte militaire moderne — Door Kickers 2, Arma 3, Orbat Mapper).
 - Un univers **à fichiers multiples** : `HUNT` (adaptation en JDR de Hunt: Showdown 1896) — voir la section dédiée ci-dessous.
+
+## Concepts : les idées sans univers
+
+`concepts/` garde ce que Florian veut conserver sans l'avoir encore placé dans un univers : une arme dessinée, une tenue, une faction, une créature, une simple idée. Un concept n'est **pas un fait** : il n'entre dans aucune timeline.
+
+- **Un dossier par concept**, `concepts/<genre>/<id>/`, avec un `description.md` et, s'il existe, son fichier de travail. Les genres se créent à la volée.
+- **Une ligne par concept** dans `concepts/README.md`.
+- **`description.md`** reprend le format des fiches, avec `Univers : aucun` et `Statut :` vide. Séparer ce que Florian a dit ou validé de ce qui a été inventé pour compléter (ligne « Inventé, à valider »).
+- **Armes** (`concepts/armes/<id>/arme.json`) : fiche de dessin du skill `armurerie` (plugin gmworlds). Pas d'image dans le dossier : elle se régénère avec `armurerie.py <id>`.
+- **Quand un concept rejoint un univers**, à la demande de Florian :
+  1. créer sa fiche dans `univers/<NOM>/fiches.md`, avec le nom et l'histoire propres à cet univers, et « Voir aussi : concepts/<genre>/<id> » ;
+  2. pour une arme, ajouter un habillage au nom de l'univers dans `arme.json` (nom, nation, couleurs, texte) ;
+  3. garder le concept d'origine : il peut servir à un autre univers. Noter dans son `description.md` les univers qui l'utilisent.
+- Ne jamais rattacher un concept à un univers sans que Florian le demande.
 
 ## Univers à fichiers multiples : HUNT
 
@@ -205,4 +222,10 @@ Quand Florian demande ce qu'on sait sur une entité, un univers ou une période 
 
 ## Mise à jour
 
-Après toute modification, rappelle à Florian que le skill doit être re-packagé/réuploadé pour persister (workflow `/maj` habituel), sauf si un outil de mémoire fichier persistant est disponible dans la session.
+Ce registre vit dans le plugin `lore-perso` du dépôt GitHub `Florian-DELRIEU/ClaudeIA-Plugins`. Une modification faite seulement dans la conversation est perdue : après tout ajout demandé par Florian,
+
+1. attacher le dépôt en écriture si besoin, écrire dans `lore-perso/skills/lore-perso/` ;
+2. augmenter la version dans `plugin.json` et `marketplace.json` (nouveau contenu : X ; correction : Y), suivre le `CLAUDE.md` du dépôt, puis commit et push ;
+3. dire ce qui a été ajouté.
+
+**Le dépôt est public** (accepté par Florian le 23/12/2026) : ne jamais y écrire d'information personnelle, et le prévenir avant d'y mettre un contenu qu'il a signalé comme privé. Sans accès au dépôt, donner à Florian le texte à ajouter et le lui dire clairement.

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Marketplace personnelle de plug-ins Claude de Florian",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
@@ -37,6 +37,12 @@
       "source": "./rimworld",
       "description": "RimWorld : chronique d'une colonie extraite de ses sauvegardes (/rimworld-history) et description des colons par 8 aspects (niveau, répartition, sommet, potentiel, mental, rendement, corps, disponibilité), mods compris (/rimworld-profil).",
       "version": "0.3.0"
+    },
+    {
+      "name": "lore-perso",
+      "source": "./lore-perso",
+      "description": "Registre de lore personnel de Florian, tous jeux et univers confondus (hors Warhammer 40K) : fiches d'entités et chronologies par univers, et concepts pas encore rattachés à un univers (armes dessinées, idées).",
+      "version": "0.1.0"
     }
   ]
 }

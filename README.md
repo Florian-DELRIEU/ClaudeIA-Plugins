@@ -2,7 +2,7 @@
 
 Marketplace personnelle de plug-ins Claude (un seul dépôt pour tous les plug-ins).
 
-Plug-ins : `jdr`, `azgaars`, `orbat-tools`, `gmworlds` (en cours), `rimworld` (en cours).
+Plug-ins : `jdr`, `azgaars`, `orbat-tools`, `gmworlds` (en cours), `rimworld` (en cours), `lore-perso` (en cours).
 
 ## Ajouter la marketplace dans Claude
 
