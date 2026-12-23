@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.20.0 — 23/12/2026
+- `planche-uniformes` 1.5.0 : six casques étanches gothiques aux silhouettes distinctes (`vide_combat`, `vide_meurtriere`, `vide_hublots`, `vide_ogive`, `vide_grille`, `vide_mortuaire`) et guide pour les attribuer selon le régiment.
+
 ## 0.19.0 — 23/12/2026
 - `planche-uniformes` 1.4.0 : bras pliés et mains qui tiennent l'arme. Ports `pied`, `bretelle`, `dos`, `patrouille` (remplace l'arme posée sur la poitrine ; `poitrine` reste accepté) et `port_haut`, choisis par Florian. Les bras mécaniques et les avant-bras d'armure suivent la position ; un bouclier impose le port à une main.
 - Exemples variés, test de toutes les armes dans toutes les positions.

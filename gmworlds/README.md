@@ -30,6 +30,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.17.0 | Skill autonome `drapeaux`, séparé de `planche-uniformes` ; dessin commun aux deux dans `commun/dessin/` |
 | 0.18.0 | `planche-uniformes` : lot « science-fiction gothique » (armures, masques, armes laser, tenues par milieu) |
 | 0.19.0 | `planche-uniformes` : bras pliés, cinq façons de porter une arme longue |
+| 0.20.0 | `planche-uniformes` : six casques étanches gothiques |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

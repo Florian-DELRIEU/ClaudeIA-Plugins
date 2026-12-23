@@ -358,6 +358,80 @@ def mitre(ctx, o):
     return "", s + _insigne(ctx, o, 0, 24, 9), -64
 
 
+def _lentille(ctx, x, y, r, cerc, verre):
+    return O(x, y, r, cerc, D + .8) + O(x, y, r * .66, verre, D) + L(f"M{x-r*.34:.1f},{y+r*.1:.1f}L{x+r*.05:.1f},{y-r*.36:.1f}", D, "#fff")
+
+
+def _rivets(ctx, pts):
+    return "".join(O(x * q, y, 2.1, ctx.c("laiton"), F) for x, y in pts for q in ((1, -1) if x else (1,)))
+
+
+def vide_meurtriere(ctx, o):
+    """Heaume de vide : fente lumineuse, front blindé, bas du visage à ouïes."""
+    c, g, v = o("couleur", "gris"), ctx.c(o("garniture", "gris_fonce")), ctx.c(o("visiere", "#e0a531"))
+    s = P("M-40,144H40L52,176H-52Z", g, D + 1) + L("M-46,160H46", D)
+    s += P("M-44,96C-50,40 -36,2 0,2C36,2 50,40 44,96L34,138L16,152H-16L-34,138Z", ctx.c(c))
+    s += P("M-46,74L-40,34C-22,24 22,24 40,34L46,74L10,68L0,76L-10,68Z", g, D + .8) + P("M-38,80L-9,74L0,82L9,74L38,80L37,92C20,88 8,88 0,94C-8,88 -20,88 -37,92Z", v, D + .6)
+    s += L("M-24,102V136M-14,102V144M-4,104V148M4,104V148M14,102V144M24,102V136", 3.4) + P("M-5,2H5V28H-5Z", g, D) + _rivets(ctx, [(34, 46), (37, 60), (22, 38)])
+    return "", s + _insigne(ctx, o, 0, 50, 12), 0
+
+
+def vide_hublots(ctx, o):
+    """Casque de scaphandrier : deux hublots cerclés, tuyaux, collerette boulonnée."""
+    c, g = o("couleur", "gris"), ctx.c(o("garniture", "laiton"))
+    b = "".join(L(f"M{q*34},120C{q*70},126 {q*74},170 {q*66},214", 15) + L(f"M{q*34},120C{q*70},126 {q*74},170 {q*66},214", 10, ctx.c("#6b6b6e")) for q in (1, -1))
+    s = P("M-34,118H34V160H-34Z", ctx.c("gris_fonce"), D) + P("M-46,84C-50,28 -30,0 0,0C30,0 50,28 46,84L40,132C24,150 -24,150 -40,132Z", ctx.c(c)) + L("M0,0V58M-30,16C-22,30 -20,44 -20,58M30,16C22,30 20,44 20,58", F, ctx.ton(c, .55))
+    s += P("M-46,64C-20,54 20,54 46,64V76C20,66 -20,66 -46,76Z", g, D) + mir(_lentille(ctx, 19, 88, 17, g, ctx.c(o("visiere", "#8fc0b0"))))
+    s += P("M-22,110H22L18,144H-18Z", ctx.c("gris_fonce"), D + .8) + O(0, 127, 10, g, D) + L("M-6,122H6M-7,127H7M-6,132H6", F) + mir(O(33, 120, 8, g, D))
+    s += P("M-50,146C-24,160 24,160 50,146L56,170C26,186 -26,186 -56,170Z", g, D + 1) + _rivets(ctx, [(0, 172), (20, 170), (40, 164), (30, 70), (12, 66)])
+    return b, s + _insigne(ctx, o, 0, 34, 11), -2
+
+
+def vide_ogive(ctx, o):
+    """Casque-cathédrale : silhouette en ogive, visière en vitrail."""
+    c, g, v = o("couleur", "gris"), ctx.c(o("garniture", "laiton")), ctx.c(o("visiere", "#e0a531"))
+    s = P("M-42,146H42L54,176H-54Z", g, D + 1) + P("M-46,148V72C-46,30 -20,2 0,-20C20,2 46,30 46,72V148C24,162 -24,162 -46,148Z", ctx.c(c)) + P("M-5,-14H5V34H-5Z", g, D) + O(0, -22, 5, g, D)
+    s += P("M-34,136V80C-34,56 -16,40 0,26C16,40 34,56 34,80V136C16,144 -16,144 -34,136Z", g, D + 1) + P("M-27,130V82C-27,64 -12,50 0,40C12,50 27,64 27,82V130C12,136 -12,136 -27,130Z", v, D)
+    res = "M-9,50V132M9,50V132M-26,110H26M-26,86C-26,78 -18,74 -18,66C-18,74 -9,78 -9,86M-9,80C-9,70 0,66 0,54C0,66 9,70 9,80M26,86C26,78 18,74 18,66C18,74 9,78 9,86"
+    s += L(res, 6) + L(res, 2.8, g) + P("M-34,136V80C-34,56 -16,40 0,26C16,40 34,56 34,80V136C16,144 -16,144 -34,136ZM-27,130C-12,136 12,136 27,130V82C27,64 12,50 0,40C-12,50 -27,64 -27,82Z", g, D, x='fill-rule="evenodd"')
+    s += L("M-22,120L-14,96", D, "#fff") + mir(P("M46,84H56V128H46Z", ctx.c("gris_fonce"), D))
+    return "", s + _insigne(ctx, o, 0, 24, 7), -28
+
+
+def vide_combat(ctx, o):
+    """Casque de fantassin rendu étanche : visière bandeau, masque respiratoire, lampe."""
+    c, g, v = o("couleur", "gris"), ctx.c(o("garniture", "gris_fonce")), ctx.c(o("visiere", "#e0a531"))
+    b = "".join(L(f"M{q*22},128C{q*64},136 {q*70},168 {q*62},206", 13) + L(f"M{q*22},128C{q*64},136 {q*70},168 {q*62},206", 8, ctx.c("#6b6b6e")) for q in (1, -1))
+    s = P("M-36,142H36L46,174H-46Z", g, D + 1) + P("M-47,66H47V104H-47Z", g, D) + P("M-38,60H38V112C36,136 20,150 0,152C-20,150 -36,136 -38,112Z", g)
+    s += P("M-39,72C-18,66 18,66 39,72V98C18,94 -18,94 -39,98Z", v, D + .8) + L("M-30,78L-32,90M-22,76L-25,91", D, "#fff") + P("M-24,106H24L20,140L10,150H-10L-20,140Z", ctx.c(c), D + .8) + P("M-11,112H11V140H-11Z", ctx.c("noir"), D) + L("M-8,118H8M-8,124H8M-8,130H8M-8,136H8", F, "#9a9a9e") + mir(O(25, 128, 9, ctx.c("laiton"), D + .4) + O(25, 128, 4, "none", F))
+    s += P("M-54,92C-56,72 -52,60 -50,46C-46,14 -24,0 0,0C24,0 46,14 50,46C52,60 56,72 54,92L42,88L40,68C20,60 -20,60 -40,68L-42,88Z", ctx.c(c)) + L("M-49,52C-24,42 24,42 49,52M0,2V40", F, ctx.ton(c, .5)) + _rivets(ctx, [(47, 76), (40, 30)])
+    if o("lampe", True):
+        s += P("M40,20H58V38H40Z", g, D) + P("M54,18H62V40H54Z", ctx.c("#e8d48a"), D)
+    return b, s + _insigne(ctx, o, 0, 30, 11), -2
+
+
+def vide_grille(ctx, o):
+    """Cloche d'abordage : hublot unique barré, corps riveté, collerette haute."""
+    c, g = o("couleur", "gris"), ctx.c(o("garniture", "gris_fonce"))
+    s = P("M-50,156V70C-50,24 -30,-4 0,-4C30,-4 50,24 50,70V156C28,170 -28,170 -50,156Z", ctx.c(c)) + P("M-6,-10C-3,-14 3,-14 6,-10L8,40H-8Z", g, D)
+    s += O(0, 88, 38, g, D + 1.2) + O(0, 88, 29, ctx.c(o("visiere", "#e0a531")), D) + L("M-20,78L-10,66", D + .8, "#fff")
+    s += L("M-11,60V116M11,60V116M-29,88H29", 7) + L("M-11,60V116M11,60V116M-29,88H29", 3.4, g)
+    s += "".join(O(33.5 * math.cos(a * math.pi / 4 + .39), 88 + 33.5 * math.sin(a * math.pi / 4 + .39), 2.4, ctx.c("laiton"), F) for a in range(8)) + mir(P("M48,72H62V112H48Z", g, D) + L("M52,80H58M52,88H58M52,96H58M52,104H58", F, "#aaa"))
+    s += P("M-54,142C-26,158 26,158 54,142L58,172C28,188 -28,188 -58,172Z", g, D + 1) + _rivets(ctx, [(0, 170), (22, 168), (43, 161)])
+    return "", s + _insigne(ctx, o, 0, 30, 10), -14
+
+
+def vide_mortuaire(ctx, o):
+    """Capuche pressurisée et masque d'acier mortuaire."""
+    c, m, v = o("couleur", "gris"), o("masque", "acier"), ctx.c(o("visiere", "#d24a36"))
+    b = P("M-52,170C-66,90 -52,2 0,-4C52,2 66,90 52,170Z", ctx.c(c))
+    s = P("M-50,166C-62,84 -48,0 0,-4C48,0 62,84 50,166C28,180 -28,180 -50,166Z", ctx.c(c)) + L("M-44,30C-20,16 20,16 44,30M-53,104C-46,112 -40,114 -36,114M53,104C46,112 40,114 36,114M-46,150C-38,146 -34,144 -28,146M46,150C38,146 34,144 28,146", D, ctx.ton(c, .5))
+    s += P("M0,26C26,26 40,48 39,78C38,96 32,104 28,112L26,142C14,152 -14,152 -26,142L-28,112C-32,104 -38,96 -39,78C-40,48 -26,26 0,26Z", ctx.c(m), D + 1.4)
+    s += mir(P("M6,76C14,66 30,66 33,78C33,92 20,96 11,92C6,88 5,82 6,76Z", ctx.c("noir"), D) + O(20, 81, 6.5, v, D) + L("M10,58C18,52 28,54 34,62", D, ctx.ton(m, .5)))
+    s += P("M0,92L7,106H-7Z", ctx.c("noir"), D) + P("M-20,116H20V138H-20Z", ctx.c("gris_fonce"), D) + L("M-13,117V137M-6.5,117V137M0,117V137M6.5,117V137M13,117V137", D, ctx.ton(m, 1.2)) + mir(O(33, 130, 9, ctx.c("laiton"), D + .4) + O(33, 130, 4, "none", F))
+    return b, s + _insigne(ctx, o, 0, 44, 9), -6
+
+
 def coiffe(ctx, o):
     """Coiffe + options communes à toutes : lunettes relevées sur le front."""
     a, b, top = COIFFES[o.type](ctx, o)
@@ -368,7 +442,7 @@ def coiffe(ctx, o):
     return a, b, top
 
 
-FERMEES = ("heaume", "casque_ferme", "casque_scaphandre")          # cachent entièrement le visage
+FERMEES = ("heaume", "casque_ferme", "casque_scaphandre", "vide_meurtriere", "vide_hublots", "vide_ogive", "vide_combat", "vide_grille", "vide_mortuaire")          # cachent entièrement le visage
 COIFFES = {k: globals()[k] for k in (
     "shako bicorne tricorne bonnet_poil kepi casque_pointe casque_crete casque_plat casque_acier casque_rond casque_moderne casque_cimier "
-    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre").split()}
+    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre vide_meurtriere vide_hublots vide_ogive vide_combat vide_grille vide_mortuaire").split()}

@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.4.0** (23 déc. 2026) : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.5.0** (23 déc. 2026) : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -87,12 +87,25 @@ Un régiment = **un monde d'origine + une référence historique + un détail é
 | Désert | chech, capote claire à `pans_releves`, bandes_molletieres, fusil_laser long |
 | Hiver | chapka ou papakha, veste_matelassee, bottes_souples, grenades à manche |
 | Ruche, atmosphère toxique | casque_joues, masque_gaz + boitier_respirateur, combinaison à `anneaux` |
-| Vide spatial | casque_scaphandre, combinaison à `anneaux`, carapace, jambieres |
+| Vide spatial | un casque `vide_…` (voir ci-dessous), combinaison à `anneaux`, carapace, jambieres |
 | Saut, infiltration | harnais_saut, capuche + respirateur, fusil_laser court |
 | Assaut lourd | plastron_tranchee, masque_acier, bouclier, massue |
 | Sapeur | reservoirs, tablier de cuir, lance_flammes |
 | Parade, vieille noblesse | mitre ou shako, tunique à `patte`, epaulettes, tabard |
 | Officier, prévôt | bicorne, casquette ou mitre, justaucorps ou tunique, cape, sabre, pistolet_laser |
+
+**Casques étanches** : Florian veut des silhouettes très différentes d'un régiment à l'autre. Choisir selon l'histoire du régiment, et ne pas donner le même à deux régiments d'une même planche :
+
+| Casque | Aspect | Convient à |
+|---|---|---|
+| `vide_combat` | casque de troupe, visière bandeau, respirateur | troupe régulière, allure militaire (le préféré de Florian) |
+| `vide_meurtriere` | heaume blindé, fente lumineuse | abordage, infanterie lourde |
+| `vide_hublots` | deux lentilles, tuyaux, laiton | vieux matériel, monde-forge, mineurs |
+| `vide_ogive` | cathédrale, visière en vitrail | croisés, garde d'élite, sergent |
+| `vide_grille` | hublot barré, collerette boulonnée | ouvriers, forçats |
+| `vide_mortuaire` | capuche, masque d'acier en crâne | fanatiques, unité punitive |
+
+Tous acceptent `couleur`, `garniture`, `visiere` et `insigne`. `casque_scaphandre`, plus moderne, va à la science-fiction classique.
 
 Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer un régiment **à lui** (nom, couleurs, emblème, silhouette différents), en partant de la même source historique. Ne pas reproduire l'uniforme, l'aigle ou les insignes d'un régiment ou d'une faction de Games Workshop, et le lui dire en une phrase. Pour ses propres unités, lire d'abord le lore personnel du skill `warhammer40k-lore`.
 
