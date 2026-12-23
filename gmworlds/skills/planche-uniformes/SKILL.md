@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.10.0** (23 déc. 2026) : 27 tenues allemandes 1939-1945 (armée d'essai), recherche qui liste aussi les tenues au-delà des six premières. 1.9.0 : vestes découpées en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) et bas de pantalon, 62 nouveaux ID. 1.8.2 : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
+**Version 1.11.0** (23 déc. 2026) : 19 nouvelles pièces (veste de char, bonnet de marin, casque de vol, short, armes automatiques d'époque…) et 127 tenues des principales armées de 1914-1918 et 1939-1945. 1.10.0 : 27 tenues allemandes 1939-1945 (armée d'essai), recherche qui liste aussi les tenues au-delà des six premières. 1.9.0 : vestes découpées en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) et bas de pantalon, 62 nouveaux ID. 1.8.2 : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -123,6 +123,7 @@ Un **ID** est unique et ne change jamais : `emplacement.famille.precision`, par 
   - `habillage` : nom d'un habillage de la fiche (nation, couleurs) ; `couleurs` : `{"chene": "noir"}` pour recolorer sans toucher au modèle ;
   - `baionnette` ou un autre groupe de la fiche : `true` pour l'ajouter.
   - Une arme nommée ou importante pour le lore mérite sa fiche ; le catalogue suffit pour les autres.
+- **Armes automatiques d'époque** : `arme.pistolet-mitrailleur.…` (pliant, à tambour, monture de bois, à tube) et `arme.mitrailleuse-legere.…` (à bande, chargeur dessus ou dessous, à plateau, à manchon d'eau) pour 1914-1945 ; `mitraillette` et `mitrailleuse` ont une allure plus récente. Formes génériques, pas des copies.
 - **Mélanger les positions** : trois ou quatre par planche selon les rôles, car tout le monde en `patrouille` cacherait les uniformes. Un `bouclier` impose `main` aux armes à feu. Avec `bretelle`, `dos`, `patrouille` et `port_haut`, la baïonnette du fusil et du mousquet est retirée sauf `"baionnette": true`.
 - **Armes ornées** : `"orne": true` sur une arme blanche, réservé aux généraux, chefs et personnages de légende (un ou deux par planche). C'est la **même arme en plus belle** : même lame, mêmes proportions, garde dorée, gravure, petite gemme. Régler `garde`, `poignee`, `gemme`. Florian refuse qu'une version ornée change la nature de l'arme (pas de lame élargie, de pointe fourchue ni de second tranchant). Pas de version ornée pour `pelle` et `massue`.
 - **Liserés partiels** : `"passepoil_col": couleur` sur une veste borde le col seul (`passepoil` borde aussi le devant) ; `"bord": couleur` et `"embleme": "aucun"` sur un brassard.
@@ -171,7 +172,7 @@ Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer
 
 ## Tenues historiques
 
-51 tenues des deux guerres mondiales (dont 30 allemandes de 1939-1945 : armée de terre, Luftwaffe, marine, milice), 5 napoléoniennes, 4 médiévales ou de la Renaissance, plus 5 de science-fiction gothique : `--index tenue`. Elles servent telles quelles, ou de base à une nation fictive (garder la coupe, changer drap, insignes et coiffe). Repères absents des fiches : France, bleu horizon à partir de 1915, kaki en 1940 ; URSS, pattes d'épaule à partir de 1943 ; bersaglier, `plumes` sur le casque italien.
+178 tenues des deux guerres mondiales (France, Royaume-Uni, Allemagne, Russie et URSS, Autriche-Hongrie, Italie, Empire ottoman, États-Unis, Japon, plus quelques autres pays), 5 napoléoniennes, 4 médiévales ou de la Renaissance, plus 5 de science-fiction gothique . Les trouver par `--chercher "armée italienne 14-18"` ou `"tankiste américain"` ; ne pas afficher `--index tenue`, devenu long. Elles servent telles quelles, ou de base à une nation fictive (garder la coupe, changer drap, insignes et coiffe). Repères absents des fiches : France, bleu horizon à partir de 1915, kaki en 1940 ; URSS, pattes d'épaule à partir de 1943 ; bersaglier, `plumes` sur le casque italien.
 
 Pour une tenue réelle, vérifier l'année et les détails par une recherche avant de l'affirmer. Aucun insigne nazi (croix gammée, runes SS) : laisser l'emplacement vide ou mettre un emblème neutre. Les armes sont des modèles génériques, pas des copies de modèles réels.
 

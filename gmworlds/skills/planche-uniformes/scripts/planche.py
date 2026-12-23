@@ -218,7 +218,7 @@ def liste(filtre=None):
         print("\n[emblemes]\n  " + ", ".join([*EMBLEMES, *DOUBLES]) + "\n[drapeau.type]\n  " + ", ".join(FONDS) + "\n[couleurs]\n  " + ", ".join(NOMS) + "\n[peau]\n  " + ", ".join(PEAUX))
 
 
-JAMBES = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"]
+JAMBES = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure", "short"]
 PIEDS = ["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"]
 
 
@@ -272,7 +272,7 @@ def vignette(ctx, c):
     if place == "veste":
         return corp({"veste": {**r, "couleur": "vert_fonce", "revers": "bordeaux"} if t in ("habit", "justaucorps") else {**r, "couleur": "kaki"}, "jambes": {"type": "culotte"}}), 250, 610
     if place == "jambes":
-        return corp({"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {**r, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if t == "kilt" else "gris", "chaussures": "sabatons" if t == "armure" else "bottes"}}), 250, 610
+        return corp({"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {**r, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if t == "kilt" else "gris", "chaussures": "sabatons" if t == "armure" else "brodequins" if t == "short" else "bottes"}}), 250, 610
     if place == "insigne":
         return corp({"veste": {"type": "tunique", "couleur": "gris"}, "jambes": {"couleur": "gris"}, "insignes": [r]}), 250, 610
     return corp({"veste": {"type": "tunique", "couleur": "bleu_horizon"}, "jambes": {"couleur": "bleu_horizon"}, "equipement": [{**r, **({"rouleau": "gris"} if t == "sac" else {})}]}), 250, 610

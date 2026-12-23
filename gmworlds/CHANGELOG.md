@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.26.0 — 23/12/2026
+- `planche-uniformes` 1.11.0, étape 4 (premier lot) : **19 nouvelles pièces**. Casque de vol, casque d'équipage de char, bonnet de marin, col à grands revers, capuche rabattue, fermeture croisée asymétrique, gilet de sauvetage, short, quatre pistolets-mitrailleurs, cinq mitrailleuses légères, deux lance-roquettes (formes génériques).
+- **127 nouvelles tenues** : 63 pour 1914-1918 (France, Royaume-Uni, Australie, Allemagne, Russie, Autriche-Hongrie, Italie, Empire ottoman, États-Unis) et 64 pour 1939-1945 (URSS, Royaume-Uni, États-Unis, France, Italie, Japon). 192 tenues au catalogue.
+- Tenues allemandes de 1939-1945 mises à jour avec ces pièces ; cinq tenues plus anciennes reçoivent une arme automatique d'époque.
+- Recherche : le fantassin passe en tête d'une demande générale ; surnoms des armes reconnus.
+
 ## 0.25.0 — 23/12/2026
 - `planche-uniformes` 1.10.0, étape 3 du catalogue, armée d'essai : **27 nouvelles tenues allemandes 1939-1945** (30 en tout, 65 tenues au catalogue). Armée de terre (1940, 1943, 1945, hiver, désert, montagne, chars, canon d'assaut, appui, génie, radio, santé, prévôté, officier, général), Luftwaffe, marine, milice. Aucun insigne nazi.
 - Recherche : au-delà des six premières, les autres tenues sont listées par leur ID.

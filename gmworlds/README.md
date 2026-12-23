@@ -36,6 +36,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.23.0 | `planche-uniformes` : catalogue avec ID, recherche par pays et époque, tenues prêtes |
 | 0.24.0 | `planche-uniformes` : vestes en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) |
 | 0.25.0 | `planche-uniformes` : 30 tenues allemandes 1939-1945 |
+| 0.26.0 | `planche-uniformes` : principales armées de 14-18 et 39-45 (192 tenues), casques, cols et armes d'époque |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

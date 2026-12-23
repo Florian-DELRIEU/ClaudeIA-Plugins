@@ -153,7 +153,7 @@ class Drapeaux(unittest.TestCase):
         script = UNIFORMES / "scripts" / "planche.py"
         r = lancer(script, "--verifier")
         self.assertEqual((r.returncode, r.stderr), (0, ""), r.stdout)
-        cherche = {"armée allemande années 1940": "tenue.allemagne.fantassin-1943", "tankiste allemand": "tenue.allemagne.tankiste-1940", "infanterie allemande neige": "tenue.allemagne.fantassin-hiver-1943", "casque français 14-18": "casque.acier.francais-1915", "Wehrmacht": "tenue.allemagne.fantassin-1940",
+        cherche = {"armée allemande années 1940": "tenue.allemagne.fantassin-1943", "tankiste allemand": "tenue.allemagne.tankiste-1940", "armée française 1914": "tenue.france.fantassin-1914", "tankiste américain": "tenue.etats-unis.tankiste-1944", "sten": "arme.pistolet-mitrailleur.a-tube", "bonnet de marin": "coiffe.drap.bonnet-marin", "infanterie allemande neige": "tenue.allemagne.fantassin-hiver-1943", "casque français 14-18": "casque.acier.francais-1915", "Wehrmacht": "tenue.allemagne.fantassin-1940",
                    "col ouvert": "col.ouvert.revers", "pantalon à revers": "bas.pantalon.a-revers", "manches retroussées": "manche.retroussee.coude", "manteau fourrure": "col.fourrure.large", "bottes de parachutiste": "chaussure.botte.lacee", "chevalier XIIIe siècle": "tenue.medieval.chevalier-1350",
                    "képi": "coiffe.visiere.kepi", "chapeau de cow-boy": "coiffe.feutre.chapeau-large-bord", "para britannique 1944": "tenue.royaume-uni.parachutiste-1944",
                    "uniforme américain vietnam": "casque.acier.americain-1941"}
@@ -162,7 +162,7 @@ class Drapeaux(unittest.TestCase):
             self.assertEqual(l[0], attendu, q)
             self.assertLessEqual(len(l), 16, q)
         self.assertIn("❌", lancer(script, "--chercher", "kimono").stdout)
-        self.assertIn("🟡", lancer(script, "--chercher", "fantassin japonais hiver").stdout)
+        self.assertIn("🟡", lancer(script, "--chercher", "fantassin polonais hiver").stdout)
 
     def test_id_dans_une_planche(self):
         script = UNIFORMES / "scripts" / "planche.py"

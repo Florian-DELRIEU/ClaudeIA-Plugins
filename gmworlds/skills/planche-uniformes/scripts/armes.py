@@ -361,6 +361,102 @@ def mitrailleuse(ctx, o):
     return a.svg(), 468, "longue"
 
 
+def pistolet_mitrailleur(ctx, o):
+    """Pistolet-mitrailleur des années 1920 à 1950, formes génériques. modele : pliant, tambour, bois ou tube."""
+    m, b, q, a = o("metal", METAL), o("bois", NOYER), o("modele", "pliant"), Pieces(ctx)
+    if q == "pliant":            # crosse en fil d'acier, long chargeur droit
+        a.p("M300,-4H352V4H300Z", m, "M340,-4V4").p("M344,-4L347,-15H351L354,-4Z", m).p("M286,-7H306V7H286Z", m, "M292,-7V7M299,-7V7")
+        a.tige("M18,-2H128M18,8L128,6", 3.4, m).p("M8,-10L20,-8V16L10,34H4Z", m, "M12,-6V20")
+        a.poignee(124, 12, b, 44, 12, 19, 5).pontet(140, 172, 13, m, 16)
+        a.p("M196,10H214L210,98H192Z", CLAIR, "M201,16L198,92M208,16L204,92").p("M190,6H218V26H190Z", m, "M195,8V24M213,8V24")
+        a.p("M122,-9H286V9H222L214,14H128L122,8Z", m, "M122,3H284M176,-9V3M232,-9V9").p("M224,8H262V14H224Z", b).p("M184,-6H214V-1H184Z", NOIR, w=1).p("M158,-9V-16H172L176,-9Z", m)
+        a.vis((132, 7), (180, 9), (246, -3), r=1.9)
+        return a.svg(), 354, "assaut"
+    c0, c1 = _crosse(18, (13, 62), (62, 11), (78, 15), (103, 6), (110, 26), (85, 36))
+    if q == "tube":              # tout métal, crosse en tube, chargeur sur le flanc opposé
+        a.p("M306,-4H326V4H306Z", m).p("M222,-8H310V8H222Z", m, "M230,-8V8").n("".join(f"M{x},{y-2.6}h9v5.2h-9Z" for x in range(238, 302, 16) for y in (-3, 4)))
+        a.tige("M18,-4H112M18,40L96,10", 5, m).p("M8,-10H18L20,48H12Z", m, "M12,-2L15,40")
+        a.pontet(118, 150, 10, m, 18).p("M104,6L118,8L108,40L94,36Z", m, "M101,20L112,24")
+        a.p("M96,-9H226V9H96Z", m, "M96,4H224M104,-9V9M214,-9V9").p("M186,-13H216V13H186Z", CLAIR, "M192,-13V13M210,-13V13").p("M132,-4H180V1H132Z", NOIR, w=1).tige("M160,-2V-12", 3, m)
+        a.p("M212,-8L214,-17H218L221,-8Z", m).vis((110, -4), (201, 0), r=2.4)
+        return a.svg(), 328, "assaut"
+    if q == "bois":              # monture de bois, canon à ailettes, court chargeur droit
+        a.p("M320,-5H344V5H320Z", m, "M326,-5V5M338,-5V5").p("M232,-5H322V5H232Z", m).p("".join(f"M{x},-8h4v16h-4Z" for x in range(238, 300, 8)), m, w=1.1).p("M330,-5L334,-17H338L341,-5Z", m)
+        a.p(f"{c0}H122V24{c1}", b)
+        a.bois(b, "M18,25L72,19", "M20,38L72,27", "M23,51L58,37")
+        a.p("M236,8H296L292,20H284L280,15H268L264,20H252L248,15H240Z", b)
+        a.p("M190,12H212V72H190Z", CLAIR, "M196,16V70M206,16V70").poignee(130, 14, b, 40, 14, 18, 5).pontet(142, 176, 15, m, 15)
+        a.p("M108,-11H226L234,-6V8L226,15H112L106,8Z", m, "M108,3H230M184,-11V15").p("M160,-8H192V-2H160Z", NOIR, w=1).p("M150,-11V-18H162V-11Z", m).p("M112,-11L114,-20H126L128,-11Z", m)
+        a.vis((116, 8), (180, 10), (222, 9), r=2)
+        return a.svg(), 344, "assaut"
+    if q != "tambour":
+        raise Erreur(f"Modèle de pistolet-mitrailleur inconnu : {q!r}. Modèles : pliant, tambour, bois, tube")
+    a.p("M212,-9H322L330,-3V8H212Z", m, "M218,-9V8").n("".join(f"M{x+2},-5h12l-2,6h-12Z" for x in range(226, 312, 19)))       # manchon ajouré, bouche en biseau
+    a.p("M306,-9L309,-20H313L317,-9Z", m)
+    a.p(f"{c0}H206V24H150{c1}", b)
+    a.bois(b, "M18,25L72,19", "M20,38L72,27", "M23,51L58,37", "M112,19H200")
+    _plaque(a, 18, (13, 62), m)
+    a.p("M176,12H212V74H176Z", CLAIR, "M182,12V74M206,12V74M183,60H205M183,66H205").p("M172,17L175,14H179V73H175L172,70Z", CLAIR).p("M209,14H214L217,17V70L214,73H209Z", CLAIR)
+    a.pontet(118, 152, 24, m, 15).p("M100,-6L104,-11H214V10H100Z", m, "M100,4H212M150,-11V4").p("M160,-8H192V-2H160Z", NOIR, w=1).p("M128,-11V-18H142L146,-11Z", m).p("M166,8H222V20H166Z", m, "M172,8V20M216,8V20")
+    a.vis((106, 7), (156, 7), (220, 3), r=1.9)
+    return a.svg(), 330, "assaut"
+
+
+def mitrailleuse_legere(ctx, o):
+    """Fusil-mitrailleur de 1914 à 1945, formes génériques. modele : bande, dessus, plateau, manchon ou boite."""
+    m, b, q, a = o("metal", METAL), o("bois", NOYER), o("modele", "bande"), Pieces(ctx)
+    if q not in ("bande", "dessus", "plateau", "manchon", "boite"):
+        raise Erreur(f"Modèle de mitrailleuse légère inconnu : {q!r}. Modèles : bande, dessus, plateau, manchon, boite")
+    x0 = {"manchon": 404, "plateau": 396}.get(q, 408)
+    for dx in (34, 14):                        # bipied
+        a.p(f"M{x0-4},8L{x0-dx-5},64L{x0-dx+3},66L{x0+5},10Z", m).p(f"M{x0-dx-10},63H{x0-dx+9}V69H{x0-dx-10}Z", m)
+    c0, c1 = _crosse(8, (4, 56), (54, 8), (72, 12), (96, 5), (104, 26), (78, 34))
+    a.p(f"{c0}H126V24{c1}", b)
+    a.bois(b, "M10,22L64,16", "M12,34L62,25", "M14,46L48,34")
+    _plaque(a, 8, (4, 56), m)
+    a.poignee(112, 14, b, 42, 12, 19, 5).pontet(126, 158, 15, m, 16)
+    if q == "manchon":                         # refroidie à l'eau : gros cylindre lisse
+        a.p("M414,-5H448L454,-8V8L448,5H414Z", m, "M440,-5V5").p("M222,-20H408L416,-14V14L408,20H222Z", m, "M230,-20V20M400,-20V20").p("M392,-20V-28H402V-20Z", m).p("M380,-20L384,-34H388L392,-20Z", m)
+        a.p("M168,14H214V60H168Z", o("caisse", "#3f5442"), "M174,20H208V54H174Z")
+    elif q == "plateau":                       # large radiateur, chargeur circulaire vu par la tranche
+        a.p("M410,-6H440V6H410Z", m, "M416,-6V6").p("M214,-16H400L412,-10V10L400,16H214Z", m, "M222,-16V16M392,-16V16M226,-8H390M226,8H390")
+    else:
+        a.p("M392,-5H446V5H392Z", m).p("M440,-5L444,-8H462V8H444L440,5Z", m, "M450,-8V8")
+        if q in ("bande", "boite"):
+            a.p("M214,-13H396V11H214Z", m, "M220,-13V11M390,-13V11").fentes(tuple(range(228, 380, 26)), -6, 18, 8)
+        else:
+            a.p("M214,-8H396V7H214Z", m, "M260,-8V7M330,-8V7").p("M230,12H396V20H230Z", m, "M250,12V20").tige("M300,-8V-26H334", 6, b)
+    if q in ("bande", "plateau", "boite", "dessus"):
+        a.p("M424,-6L427,-20H431L434,-6Z", m)
+    if q == "bande":
+        a.p("M176,14L172,60H180L186,14Z", "#b08d3e", "M174,24H184M173,34H183M173,44H182M172,53H181", w=1.2)
+    elif q == "boite":
+        a.p("M174,14H206L203,72H171Z", CLAIR, "M181,18L178,68M198,18L195,68").p("M226,11H330V24H226Z", b, "M240,17H318")
+    a.p("M100,-12L106,-16H218V16H104L100,10Z", m, "M100,-2H216M160,-16V-2M204,-16V16").p("M172,-11H200V-5H172Z", NOIR, w=1)
+    if q == "bande":
+        a.p("M150,-16L156,-24H210L216,-16Z", m, "M158,-20H208")
+    if q == "dessus":
+        a.p("M170,-14C168,-44 178,-74 196,-92L216,-84C202,-66 194,-42 196,-14Z", CLAIR, "M178,-18C177,-44 186,-68 202,-88M188,-18C187,-42 196,-66 210,-86")
+    if q == "plateau":
+        a.p("M132,-30H232V-17H132Z", m, "M138,-30V-17M226,-30V-17M138,-24H226").p("M174,-36H190V-30H174Z", CLAIR).p("M172,-17H192V-13H172Z", m)
+    a.p("M116,-16L119,-30H124L127,-16Z", m).vis((108, 5), (152, 8), (210, 8), r=2.2)
+    return a.svg(), 462, "longue"
+
+
+def lance_roquettes(ctx, o):
+    """Arme antichar à roquette ou charge creuse, formes génériques. modele : jetable (tube fin, grosse tête) ou tube."""
+    c, a = o("couleur", "#8f8458"), Pieces(ctx)
+    if o("modele", "jetable") == "jetable":
+        a.p("M8,-7H330V7H8Z", c, "M16,-7V7M322,-7V7M60,-7V7")
+        a.p("M326,-9H340L356,-24H392C416,-22 432,-10 438,0C432,10 416,22 392,24H356L340,9H326Z", c, "M356,-24V24M392,-24V24")
+        a.p("M216,-7V-22H232V-7Z", c, "M220,-18H228").p("M196,-7L200,-12H214V-7Z", METAL).p("M2,-9H10V9H2Z", c)
+        return a.svg(), 438, "longue"
+    a.p("M6,-13H470V13H6Z", c, "M26,-13V13M452,-13V13M236,-13V13M246,-13V13").p("M0,-17H14V17H0Z", c).p("M462,-16H476V16H462Z", c)
+    a.poignee(196, 13, NOYER, 42, 8, 18, 5).pontet(212, 240, 14, METAL, 16)
+    a.p("M92,13H164L150,52H132L122,30H100Z", NOYER, "M108,20H150M134,44H148").p("M270,13H290L286,52H272Z", NOYER, "M275,24H286M276,36H285").p("M330,-13L333,-28H338L342,-13Z", METAL).p("M206,-13L209,-24H214L217,-13Z", METAL)
+    return a.svg(), 476, "longue"
+
+
 def _lueur(a, d, l, coeur=None):
     """Partie lumineuse : couleur vive, cœur clair."""
     a.n(d, l, 1.3)
@@ -835,7 +931,7 @@ def etendard(ctx, o):
 
 
 ARMES = {k: globals()[k] for k in (
-    "fusil", "mousquet", "fusil_levier", "fusil_barillet", "fusil_semi", "fusil_assaut", "fusil_compact", "mitraillette", "mitrailleuse", "fusil_energie",
+    "fusil", "mousquet", "fusil_levier", "fusil_barillet", "fusil_semi", "fusil_assaut", "fusil_compact", "mitraillette", "mitrailleuse", "pistolet_mitrailleur", "mitrailleuse_legere", "lance_roquettes", "fusil_energie",
     "fusil_laser", "lance_flammes", "fusil_pompe", "lance_grenades", "pistolet", "pistolet_laser",
     "sabre", "epee", "glaive", "rapiere", "sabre_abordage", "machette", "couteau", "poignard_tranchee", "hache", "masse", "massue", "epee_chaine", "lame_energie",
     "pelle", "lance", "hallebarde", "baton", "etendard")}
@@ -862,12 +958,12 @@ def arme(ctx, spec, ou="arme"):
 
 # Taille réelle : un soldat fait 970 unités pour environ 1,78 m, soit 545 unités par mètre.
 # Fusil 1,10 m sans baïonnette, fusil d'assaut 0,85 m, fusil à pompe 0,90 m, mitrailleuse 1,10 m, sabre 0,95 m…
-ECHELLE = {"fusil": 1.15, "fusil_levier": 1.2, "fusil_barillet": 1.2, "fusil_semi": 1.2, "fusil_compact": 1.2, "mousquet": 1.18, "fusil_assaut": 1.13, "fusil_laser": 1.16, "fusil_energie": 1.12, "fusil_pompe": 1.28, "mitraillette": 1.28,
+ECHELLE = {"pistolet_mitrailleur": 1.3, "mitrailleuse_legere": 1.32, "lance_roquettes": 1.3, "fusil": 1.15, "fusil_levier": 1.2, "fusil_barillet": 1.2, "fusil_semi": 1.2, "fusil_compact": 1.2, "mousquet": 1.18, "fusil_assaut": 1.13, "fusil_laser": 1.16, "fusil_energie": 1.12, "fusil_pompe": 1.28, "mitraillette": 1.28,
            "mitrailleuse": 1.25, "lance_grenades": 1.22, "lance_flammes": 1.14, "pistolet": 1.1, "pistolet_laser": 1.1, "sabre": 1.12, "epee": 1.12,
            "pelle": 1.08, "massue": 1.12, "glaive": 1.1, "rapiere": 1.24, "sabre_abordage": 1.15, "machette": 1.05, "couteau": .88, "poignard_tranchee": .92,
            "hache": 1.1, "masse": 1.12, "epee_chaine": 1.15, "lame_energie": 1.15}
 # prises de main (poignée : distance et retrait sous l'axe ; fût : idem), avant mise à l'échelle
-PRISES = {"fusil": (113, 26, 290, 8), "fusil_levier": (104, 15, 262, 8), "fusil_barillet": (108, 20, 282, 12), "fusil_semi": (112, 28, 290, 8), "fusil_compact": (144, 32, 240, 2),
+PRISES = {"pistolet_mitrailleur": (112, 28, 206, 30), "mitrailleuse_legere": (108, 28, 268, 8), "lance_roquettes": (150, 8, 262, 8), "fusil": (113, 26, 290, 8), "fusil_levier": (104, 15, 262, 8), "fusil_barillet": (108, 20, 282, 12), "fusil_semi": (112, 28, 290, 8), "fusil_compact": (144, 32, 240, 2),
            "mousquet": (112, 26, 300, 6), "fusil_assaut": (112, 32, 262, 6), "fusil_laser": (106, 32, 238, 6), "fusil_energie": (116, 32, 334, 4),
           "fusil_pompe": (93, 24, 264, 10), "mitraillette": (94, 27, 214, 6), "mitrailleuse": (104, 28, 268, 4), "lance_grenades": (106, 32, 259, 26), "lance_flammes": (80, 30, 223, 26)}
 LAME = {"fusil": 120, "mousquet": 130, "fusil_laser": 96}      # part de la baïonnette dans la longueur
@@ -879,12 +975,12 @@ def corps_arme(o, n):
 
 
 # encombrement sous l'axe du canon, pour poser les légendes
-DESSOUS = {"fusil": 74, "mousquet": 74, "fusil_levier": 66, "fusil_barillet": 67, "fusil_semi": 73, "fusil_compact": 86, "fusil_assaut": 100, "mitraillette": 88, "mitrailleuse": 74, "fusil_energie": 66, "fusil_laser": 62, "lance_flammes": 62, "fusil_pompe": 62, "lance_grenades": 62, "pelle": 42, "massue": 36, "hache": 84, "masse": 50, "epee_chaine": 58, "lame_energie": 58, "glaive": 38, "rapiere": 50, "sabre_abordage": 48, "machette": 60, "couteau": 26, "poignard_tranchee": 52, "pistolet_laser": 73, "pistolet": 71, "sabre": 60, "epee": 64,
+DESSOUS = {"pistolet_mitrailleur": 100, "mitrailleuse_legere": 74, "lance_roquettes": 60, "fusil": 74, "mousquet": 74, "fusil_levier": 66, "fusil_barillet": 67, "fusil_semi": 73, "fusil_compact": 86, "fusil_assaut": 100, "mitraillette": 88, "mitrailleuse": 74, "fusil_energie": 66, "fusil_laser": 62, "lance_flammes": 62, "fusil_pompe": 62, "lance_grenades": 62, "pelle": 42, "massue": 36, "hache": 84, "masse": 50, "epee_chaine": 58, "lame_energie": 58, "glaive": 38, "rapiere": 50, "sabre_abordage": 48, "machette": 60, "couteau": 26, "poignard_tranchee": 52, "pistolet_laser": 73, "pistolet": 71, "sabre": 60, "epee": 64,
            "lance": 54, "hallebarde": 42, "baton": 28, "etendard": 14}
 
 
 # ---------------------------------------------------------------- armes décrites par une fiche (skill armurerie)
-DESSUS = {}                 # encombrement au-dessus de l'axe, quand il dépasse celui des armes du catalogue
+DESSUS = {"mitrailleuse_legere": 96}                 # encombrement au-dessus de l'axe, quand il dépasse celui des armes du catalogue
 
 
 def depuis_fiche(spec, dossier="."):

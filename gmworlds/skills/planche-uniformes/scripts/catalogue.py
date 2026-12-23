@@ -138,7 +138,7 @@ def comprendre(q):
 
     def prend(expr):
         nonlocal t
-        m = re.search(rf"(?<![a-z0-9]){re.escape(simple(expr))}(?:e|s|es|x)?(?![a-z0-9])", t)
+        m = re.search(rf"(?<![a-z0-9]){re.escape(simple(expr))}(?:e|s|es|x|ne|nes)?(?![a-z0-9])", t)
         if m:
             t = t[:m.start()] + " " + t[m.end():]
         return bool(m)
@@ -252,7 +252,7 @@ def _trier(r, maxi, max_tenues):
 
     notes = [(c, (x[0] + q, x[1])) for c in [*tenues(), *pieces()] if (q := place(c)) is not None and (x := _note(c, r))]
     if not r["mots"]:                                   # demande générale : le fantassin d'abord
-        notes = [(c, (n + (c.get("role") == "Fantassin"), d)) for c, (n, d) in notes]
+        notes = [(c, (n + 3 * (c.get("role") == "Fantassin"), d)) for c, (n, d) in notes]
     notes.sort(key=lambda cx: (-round(cx[1][0], 1), cx[0]["id"]))
     general = r["pays"] and not r["mots"] and not r["places"] - {"tenue"}      # « armée allemande 1940 » : seulement ce qui est propre au pays
     bon = [c for c, (n, d) in notes if d and not (general and not c["pays"])]
@@ -278,12 +278,16 @@ def rapport(q):
     out = ["Compris : " + (" · ".join(compris) or "rien")]
     if r["sans"]:
         out.append("🟡 Rien d'exact. Approchants sans tenir compte de : " + ", ".join(r["sans"]))
+    st, sp = [], []
     if t:
-        out += ["Tenues prêtes"] + [ligne(c) for c in t]
+        st = ["Tenues prêtes"] + [ligne(c) for c in t]
     if autres:                                          # le reste en une ligne, pour ne rien cacher sans tout décrire
-        out.append(f"  … et {len(autres)} autres : " + ", ".join(c["id"] for c in autres))
+        st.append(f"  … et {len(autres)} autres : " + ", ".join(c["id"] for c in autres))
     if p:
-        out += ["Pièces"] + [ligne(c) for c in p]
+        sp = ["Pièces"] + [ligne(c) for c in p]
+    # « képi » : le mot nomme une pièce, sans pays ni époque ; elle passe avant les tenues qui la portent
+    nomme = not r["pays"] and not r["periode"] and any(m in _mots(c["id"]) for c in p for m, _ in r["mots"])
+    out += sp + st if nomme else st + sp
     if h and len(t) + len(p) < 2:
         out += ["Approchants, d'une autre époque"] + [ligne(c) for c in h]
     if not (t or p or h):

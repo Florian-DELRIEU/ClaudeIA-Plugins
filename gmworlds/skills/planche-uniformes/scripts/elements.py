@@ -4,15 +4,15 @@ from dessin.base import *
 
 COMPOSABLES = ("tunique", "vareuse", "treillis", "bras_de_chemise", "capote", "manteau_cuir", "blouson", "gymnasterka", "blouse_saut", "veste_matelassee")
 A_MANCHES = COMPOSABLES + ("habit", "justaucorps", "dolman", "gambison", "combinaison")
-COLS = ("droit", "rabattu", "ouvert", "haut", "pointes_longues", "fourrure", "roule", "rond", "marin")
+COLS = ("droit", "rabattu", "ouvert", "haut", "pointes_longues", "fourrure", "roule", "rond", "marin", "grands_revers", "capuche")
 MANCHES = ("droite", "ample", "raglan", "bouffante", "creves", "retroussee", "courte", "matelassee", "renfort", "poche")
 POIGNETS = ("ourlet", "droit", "pointe", "patte", "deux_boutons", "chemise", "tricot", "sangle", "fourrure", "mousquetaire")
-FERMETURES = ("boutons", "double", "cachee", "zip", "zip_biais", "patte_courte", "brandebourgs", "plastron", "lacage", "agrafes", "cote")
+FERMETURES = ("boutons", "double", "cachee", "zip", "zip_biais", "patte_courte", "brandebourgs", "plastron", "lacage", "agrafes", "cote", "portefeuille")
 POCHES = ("sans", "quatre", "poitrine", "hanches", "rabats", "rabats_hanches", "fentes", "zip", "cargo", "cartouches")
 BAS = ("taille", "elastique", "hanches", "cuisse", "genou", "mollet", "jupe", "pans", "fendu", "chemise", "basques")
 OURLETS = ("droit", "revers", "sous_pied", "resserre")
 SANS_POIGNET = ("retroussee", "courte")
-HAUT_FERMETURE = {"ouvert": 236, "marin": 264, "pointes_longues": 200, "rabattu": 196, "fourrure": 214}      # où commence la fermeture selon le col
+HAUT_FERMETURE = {"ouvert": 236, "grands_revers": 262, "capuche": 206, "marin": 264, "pointes_longues": 200, "rabattu": 196, "fourrure": 214}      # où commence la fermeture selon le col
 
 CONTOUR = "M22,152C40,166 76,172 104,184C112,188 116,198 118,212C124,280 134,360 140,432C130,440 114,440 98,437L92,436L74,350L70,236L60,190Z"
 
@@ -68,6 +68,18 @@ def col(ctx, nom, o, c, cc, pas):
         ray = ctx.c(o("rayures", "blanc"))
         s = P("M-24,150L0,250L24,150C10,164 -10,164 -24,150Z", ctx.c(o("chemise", "blanc")), D) + L("M-17,180H17M-13,196H13M-9,212H9M-6,226H6", 3.4, ctx.c(o("rayures_maillot", "bleu")))
         return s + mir(P("M22,146L64,168C64,186 60,202 56,212L4,268L0,246L12,190Z", k, D + .6) + L("M58,172C58,186 55,198 51,208L5,258M52,170C52,184 49,195 46,203L8,246", 1.8, ray))
+    if nom == "grands_revers":     # large col et revers couvrant la poitrine
+        ch, cr = ctx.c(o("chemise", "kaki")), o("cravate", "noir")
+        pc = pas or o("passepoil_col")
+        s = P("M-24,150L0,232L24,150C10,164 -10,164 -24,150Z", ch, D) + (P("M-7,172H7L5,184L8,214L0,226L-8,214L-5,184Z", ctx.c(cr), D) if cr else "") + mir(P("M22,148L0,170L8,184L27,164Z", ch, D))
+        s += mir(P("M27,146C44,156 58,172 66,196L46,204L58,216L0,262L-2,240L18,190Z", ctx.c(o("revers", c)), D + .6) + P("M24,145C44,150 64,164 74,186L66,206L46,204L20,178Z", k, D + .6))
+        if pc:
+            s += mir(L("M46,204L66,206L74,186C64,166 46,152 30,147", 2.6, ctx.c(pc)))
+        return s + (mir(P("M40,166L62,180L58,196L38,180Z", ctx.c(o("pattes_col")), F)) if o("pattes_col") else "")
+    if nom == "capuche":           # capuche rabattue autour du cou, cordon
+        s = P("M-22,150L0,200L22,150C10,162 -10,162 -22,150Z", ctx.c(o("chemise", c)), D)
+        s += mir(P("M20,142C44,138 70,150 80,172C70,190 42,204 10,210L0,196L18,160Z", k, T) + L("M28,150C48,152 62,160 68,172C56,184 36,192 14,198", D, ctx.ton(cc, .6)))
+        return s + mir(L("M9,204C10,220 8,232 12,246", 4.4) + L("M9,204C10,220 8,232 12,246", 2, ctx.c("toile")))
     raise Erreur(f"Col inconnu : {nom!r}. Types : {', '.join(COLS)}")
 
 
@@ -185,6 +197,10 @@ def fermeture(ctx, nom, o, c, colt, y1, pas):
     if nom == "agrafes":
         m = ctx.c(o("couleur_agrafes", "argent"))
         return ligne + "".join(P(f"M-16,{y-4}H-3V{y+4}H-16ZM5,{y-4}H18V{y+4}H5Z", m, D) + L(f"M-4,{y}H7", 2.6) for y in haut + suite)
+    if nom == "portefeuille":        # pan croisé presque jusqu'au flanc, boutons cachés (équipages de blindés)
+        h = {"grands_revers": 262, "ouvert": 236}.get(colt, y0)
+        d = f"M0,{h}C-24,{h+18} -40,{h+34} -44,{h+58}V{y1-2}"
+        return L(d, D + .6) + (L(d, 2.2, ctx.c(pas)) if pas else "") + L(f"M-36,{h+60}V{y1-6}", F, ctx.ton(c, .62)) + "".join(btn(x, y, 3) for x, y in ((40, 236), (46, 262), (50, 290)) if colt in ("grands_revers", "ouvert"))
     # cote : boutonnée sur le côté, à la cosaque
     d = f"M20,168C34,186 42,206 43,232V{y1}"
     return L(d, D) + (L(d, 2.4, ctx.c(pas)) if pas else "") + "".join(btn(x, y, 3) for x, y in ((28, 184), (37, 208), (37, 236), (37, 266), (37, 296), (37, 326)))

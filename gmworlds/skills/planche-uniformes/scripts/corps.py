@@ -96,11 +96,11 @@ def spec_ourlet(spec):
 def jambes(ctx, spec):
     o = Opt(spec, "culotte")
     t, c = o.type, o("couleur", "creme")
-    k = ctx.c(c)
+    k = kc = ctx.c(c)
     ps = o("chaussures", "bottes")
     pc = o("couleur_chaussures", "noir")
     fin = ctx.ton(c, .78)
-    types = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"]
+    types = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure", "short"]
     pieds = ["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"]
     if t not in types:
         raise Erreur(f"Jambes inconnues : {t!r}. Types : {', '.join(types)}")
@@ -115,6 +115,7 @@ def jambes(ctx, spec):
                 s += P("M11,700H71L70,726C50,734 30,734 12,726Z", ctx.c(o("revers_bottes", "cuir_clair")), D + .6)
             return s
         s = _bottes(ctx, pc, tige=False)
+        k = ctx.c(o("couleur_bas") or g2) if t == "short" else kc        # sous un short : chaussettes
         jambe = "M13,700H70C70,780 62,850 60,886C44,894 30,894 19,886C18,820 13,760 13,700Z"
         if ps == "bandes_molletieres":
             s += P(jambe, ctx.c(g2)) + L("M14,722L69,744M69,762L15,786M16,800L66,822M65,838L18,858M18,868L61,876M70,712L40,732", D)
@@ -156,6 +157,9 @@ def jambes(ctx, spec):
         s += P("M54,575H92V650H56Z", k, D) + P("M52,570H94V592H54Z", k, D)
         if o("genouilleres"):
             s += P("M14,690C30,680 62,680 78,690C84,712 78,744 70,752H22C12,742 8,712 14,690Z", ctx.c(o("genouilleres"))) + L("M24,706H70M26,732H68", D)
+    elif t == "short":                 # cuisses couvertes, genoux nus, chaussettes ou bandes au-dessous
+        s = P("M10,600H86L76,712H12Z", ctx.c(PEAUX.get(o("peau", getattr(ctx, "peau_nom", "claire")), PEAUX["claire"]))) + pied() + P("M12,704H72V728H12Z", ctx.c(o("revers_bas", o("couleur_bas") or g2)), D)
+        s += P("M0,340H76C82,380 90,410 92,440C96,510 98,570 98,628C70,642 34,642 6,632C4,600 0,570 0,540Z", k) + L("M50,520C54,560 54,600 52,634M8,620C34,630 70,630 97,616", F, fin)
     elif t == "kilt":
         s = P("M14,712H71L74,560H8Z", ctx.c(PEAUX.get(o("peau", "claire"), "claire"))) + pied() + P("M12,706H72V728H12Z", ctx.c(o("revers_bas", "rouge")), D)
     else:   # pantalon droit
@@ -702,6 +706,10 @@ def equip(ctx, spec):
         w = ctx.c(o("sangles", "toile"))
         r = R(-12, mir(P("M60,116L104,104L122,128L112,214L70,220Z", ctx.c(k)) + P("M98,102L116,96L128,112L118,124Z", ctx.c("gris_fonce"), D)) + P("M-74,128H74V300H-74Z", ctx.c(k)))
         r += R(22, mir(P("M44,164L58,168C66,220 40,262 16,276L10,264C34,250 50,214 44,164Z", w, D) + P("M10,270L20,264C36,290 54,320 66,348L52,350C38,320 22,292 10,270Z", w, D)) + O(0, 270, 17, ctx.c("acier"), D + .6) + O(0, 270, 8, ctx.c(o("bouton", "rouge")), D))
+    elif t == "gilet_sauvetage":         # brassière gonflable d'aviateur ou de marin, à boudins
+        k = o("couleur", "jaune")
+        s = "".join(P(f"M{x},{y}C{x+16},{y-7} {x+26},{y-7} {x+38-i*.6:.0f},{y}V{y+27}C{x+26},{y+34} {x+14},{y+34} {x},{y+27}Z", ctx.c(k)) for i, y in enumerate(range(204, 332, 30)) for x in (14,))
+        r = R(26, P("M-34,152C-14,176 14,176 34,152L52,164C48,196 30,204 14,206H-14C-30,204 -48,196 -52,164Z", ctx.c(k)) + mir(s) + L("M-9,214V330M9,214V330", F, ctx.ton(k, .55)) + L("M-12,250H12M-12,300H12", 6) + L("M-12,250H12M-12,300H12", 3, ctx.c("toile")))
     elif t == "bras_mecanique":
         k, x = o("couleur", "acier"), 1 if o("cote", "droite") == "gauche" else -1
         m, n = ctx.c(k), ctx.c("gris_fonce")
@@ -720,7 +728,7 @@ def equip(ctx, spec):
 
 EQUIP = ("ceinturon buffleteries bandouliere bretelles cartouchieres giberne_ventrale etui_pistolet gourde sac couverture echarpe "
          "ceinture_etoffe cuirasse gilet_pare_balles armure epaulieres cape pelisse "
-         "boite_masque jumelles plastron_tranchee carapace boitier_respirateur reservoirs radio_dorsale grenades tablier tabard harnais_saut bras_mecanique bouclier").split()
+         "boite_masque jumelles plastron_tranchee carapace boitier_respirateur reservoirs radio_dorsale grenades tablier tabard harnais_saut gilet_sauvetage bras_mecanique bouclier").split()
 INSIGNES = "epaulettes contre_epaulettes pattes_epaule brassard ecusson galons_manche medailles croix_cou aiguillettes hausse_col ruban_boutonniere chiffre_col plaques_identite".split()
 
 
@@ -892,6 +900,7 @@ def soldat(ctx, spec):
     ctx.peau = PEAUX.get(s("peau", "claire"), s("peau", "claire"))
     s.vu.update(role=None, unite=None, type=None)
     ctx.mains_nues = not spec.get("gants")
+    ctx.peau_nom = spec.get("peau") or "claire"
     ou = spec.get("role") or spec.get("unite") or "soldat"
     top = 4
     co = s("coiffe")

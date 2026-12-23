@@ -575,6 +575,38 @@ def casque_tankiste(ctx, o):
     return "", s + P("M-42,68C-20,54 20,54 42,68L41,60C20,46 -20,46 -41,60Z", ctx.ton(c, 1.15), D) + _insigne(ctx, o, 0, 54, 7), 0
 
 
+def bonnet_marin(ctx, o):
+    """Bonnet rond de marin : plateau d'étoffe, bandeau à ruban, deux rubans dans la nuque."""
+    c = o("couleur", "bleu_nuit")
+    b = o("bandeau", "noir")
+    a = ""
+    if o("rubans", True):
+        a = P("M24,58C40,84 46,112 44,146L54,142L58,150C62,112 56,82 42,56Z", ctx.c(b), D + .6) + P("M18,58C30,86 32,116 28,150L38,146L44,154C48,114 44,84 34,56Z", ctx.c(b), D + .6)
+    s = P("M-60,38C-62,22 -36,12 0,12C36,12 62,22 60,38C58,48 44,52 40,54H-40C-44,52 -58,48 -60,38Z", ctx.c(c)) + L("M-58,36C-40,46 40,46 58,36", F, ctx.ton(c, .62))
+    s += P("M-41,48C-22,42 22,42 41,48L42,66C22,58 -22,58 -42,66Z", ctx.c(b)) 
+    if o("inscription", True):
+        s += L("M-24,55C-10,52 10,52 24,55", 2.6, ctx.c(o("couleur_inscription", "or")))
+    if o("liseres"):
+        s += L("M-41,50C-22,44 22,44 41,50M-42,64C-22,56 22,56 42,64", 2, ctx.c(o("liseres")))
+    if o("pompon"):
+        s += O(0, 11, 9, ctx.c(o("pompon")))
+    return a, s + _insigne(ctx, o, 0, 30, 7), 0 if o("pompon") else 10
+
+
+def casque_vol(ctx, o):
+    """Serre-tête de cuir : aviateur ; modele « char » ajoute les bourrelets rigides des équipages de blindés."""
+    c, m = o("couleur", "cuir"), o("modele", "vol")
+    k, f = ctx.c(c), ctx.ton(c, .6)
+    s = P("M-46,112C-50,70 -48,14 0,12C48,14 50,70 46,112C44,126 36,132 32,126C38,104 36,84 32,70C16,60 -16,60 -32,70C-36,84 -38,104 -32,126C-36,132 -44,126 -46,112Z", k)
+    if m == "char":            # coque de fibre ajourée, oreillettes souples
+        s += P("M-49,62C-50,20 -28,4 0,4C28,4 50,20 49,62C26,52 -26,52 -49,62Z", k) + P("M-49,62C-26,52 26,52 49,62V72C26,62 -26,62 -49,72Z", ctx.ton(c, .8), D) + L("M0,4V54M-24,9C-28,24 -28,40 -27,55M24,9C28,24 28,40 27,55", D, f)
+        s += "".join(O(x, y, 2.6, ctx.c("noir"), 0) for x, y in ((-12, 24), (12, 24), (-13, 38), (13, 38), (-38, 34), (38, 34)))
+    else:
+        s += L("M0,13V62M-26,20C-34,36 -36,52 -35,66M26,20C34,36 36,52 35,66", F, f) + mir(O(42, 96, 11, k, D + .6, 14) + O(42, 96, 5, ctx.ton(c, .7), F, 7))
+    s += L("M-33,124C-20,148 20,148 33,124", 6) + L("M-33,124C-20,148 20,148 33,124", 3, ctx.ton(c, .8))
+    return "", s + _insigne(ctx, o, 0, 40, 8), 4 if m == "char" else 11
+
+
 def coiffe(ctx, o):
     """Coiffe + options communes à toutes : lunettes relevées sur le front."""
     a, b, top = COIFFES[o.type](ctx, o)
@@ -592,4 +624,4 @@ FERMEES = ("heaume", "casque_ferme", "casque_scaphandre", "vide_meurtriere", "vi
 COIFFES = {k: globals()[k] for k in (
     "shako bicorne tricorne bonnet_poil kepi casque_pointe casque_crete casque_plat casque_acier casque_rond casque_moderne casque_cimier "
     "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre vide_meurtriere vide_hublots vide_ogive vide_combat vide_grille vide_mortuaire "
-    "casque_para casque_bol casque_tankiste rogatywka kabalak").split()}
+    "casque_para casque_bol casque_tankiste rogatywka kabalak bonnet_marin casque_vol").split()}
