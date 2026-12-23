@@ -100,6 +100,27 @@ def _lunette(a, x, y, n=84):
 
 
 # ---------------------------------------------------------------- armes à feu
+def _crosse(talon, pointe, nez, creux, haut, bas, coin=None):
+    """Crosse en bois, lignes droites (références de Florian) : busc droit, décroché court pour le pouce, poignée qui remonte vers la culasse.
+    coin = angle net d'une demi-poignée ; sans lui, le dessous file droit jusqu'à la pointe. Renvoie (début, fin) du tracé."""
+    (nx, ny), (cx, cy), (hx, hy), (bx, by) = nez, creux, haut, bas
+    q = (cx - nx) * .42
+    debut = f"M1,{talon}L9,{talon-1}L{nx},{ny}C{nx+q:.1f},{ny-.3:.1f} {cx-q:.1f},{cy+q*(cy-hy)/(hx-cx):.1f} {cx},{cy}L{hx},{hy}"
+    if coin:
+        kx, ky = coin
+        u = (bx - kx) / 10
+        fin = f"L{bx},{by}C{bx-3.5*u:.1f},{by} {kx+3.5*u:.1f},{ky-4*u:.1f} {kx+u:.1f},{ky-u:.1f}Q{kx},{ky} {kx-1.5*u:.1f},{ky}L{kx-4*u:.1f},{ky-.4*u:.1f}"
+    else:
+        fin = f"L{bx},{by}"
+    return debut, fin + f"L{pointe[0]},{pointe[1]}L{pointe[0]-4},{pointe[1]-3}Z"
+
+
+def _plaque(a, talon, pointe, col):
+    """Plaque de couche et ses rainures."""
+    x, y = pointe
+    a.p(f"M1,{talon}L9,{talon-1}L{x+4},{y-1.5}L{x},{y}L{x-4},{y-3}Z", col, *(f"M{1+(x-4)*k:.1f},{talon+(y-talon)*k:.1f}h8.4" for k in (.22, .48, .74)))
+
+
 def fusil(ctx, o):
     """Fusil à verrou, début XXe."""
     b, m = o("bois", NOYER), o("metal", METAL)
@@ -109,9 +130,10 @@ def fusil(ctx, o):
         _baionnette(a, e - 6, m)
     a.p(f"M{e-70},-4H{e-22}V-3.4H{e}V3.4H{e-22}V4H{e-70}Z", m, f"M{e-22},-3V3M{e-4},-3V3")
     a.p(f"M232,-7H{e-66}V3H232Z", b, f"M{e-74},-7V2").bois(b, f"M246,-3H{e-90}")
-    a.p(f"M2,19L9,59L13,62L82,37C93,34 100,38 106,43C112,48 120,47 126,41C130,35 135,31 146,31H200L228,26L{e-66},17L{e-60},12V3H150C141,3 136,8 129,15C122,22 111,23 103,17C97,12 92,9 84,9.5L10,14L2,15Z", b)
-    a.bois(b, "M20,24C46,18 74,18 97,26", "M20,38C44,30 66,28 88,30", "M24,49C42,42 56,37 70,34", f"M230,19C270,17 300,15 {e-94},12")
-    a.p("M2,15L10,14L16,61L13,62L9,59L2,19Z", m, "M3,22H11M5,34H13M7,46H14")
+    c0, c1 = _crosse(26, (13, 73), (80, 16), (99, 21), (134, 5), (142, 31), (107, 43))
+    a.p(f"{c0}L144,3H{e-60}V12L{e-66},17L228,26L200,31{c1}", b)
+    a.bois(b, "M18,33L92,26", "M20,47L88,34", "M24,60L70,44", f"M230,19C270,17 300,15 {e-94},12")
+    _plaque(a, 26, (13, 73), m)
     a.l(f"M236,12L{e-150},9.5Q{e-142},9.6 {e-150},13L238,16.5Q230,15 236,12Z", 1.2)            # rainure de prise
     a.p("M136,3V-4L142,-9H206L212,-6H236V3Z", m, "M142,-9V3M206,-9V3M212,-6V3M160,-3H200").fentes((166,), -7.4, 34, 3.2)
     a.p("M124,-4L128,-8H138V1H128L124,-1Z", m, "M130,-8V1M134,-8V1")
@@ -120,7 +142,7 @@ def fusil(ctx, o):
     a.vis((150, 20 + 6), (206, 20), r=1.9)
     for x, y, h in ((256, -8, 34), (e - 76, -8, 28)):
         a.p(f"M{x},{y}H{x+11}V{y+h}H{x}Z", m, f"M{x+3},{y}V{y+h}M{x+8},{y}V{y+h}")
-    a.tige("M258,26V32H266V26", 1.8, m).tige("M54,46V52H63V43", 1.8, m)
+    a.tige("M258,26V32H266V26", 1.8, m).tige("M54,57V63H63V54", 1.8, m)
     a.p(f"M{e-18},-3.4L{e-15},-13H{e-10}L{e-7},-3.4Z", m, f"M{e-12.5},-12V-4")
     a.p("M226,-6L231,-12H252L258,-7V-6Z", m, "M231,-9H252M236,-12V-9M241,-12V-9M246,-12V-9").vis((230, -8), r=1.4)
     if o("lunette", False):
@@ -135,12 +157,13 @@ def mousquet(ctx, o):
     if lame:
         a.p("M536,9L560,14L676,5L680,7L562,20L534,16Z", "argent", "M566,16L660,8.6").p("M510,-6H538V8H510Z", m, "M514,-6V8M520,-2H532V2H520")
     a.p("M168,-5.6H530V3.4L168,6Z", m).tige("M250,16L506,10", 2.6, m)
-    a.p("M1,16L8,60L13,63L84,38C98,34 110,34 122,31L160,28L494,12L498,8V2L172,0C158,0 150,5 138,10C126,16 112,17 102,12C95,8 88,7 80,7.5L9,13L1,14Z", b)
-    a.bois(b, "M20,25C46,18 76,17 100,22", "M20,38C42,30 64,27 86,27", "M22,50C38,43 52,38 64,35", "M206,14C290,11 380,8 470,5", "M214,20C260,18 300,15 340,13")
-    a.p("M1,14L9,13L16,62L13,63L8,60L1,17Z", g, "M9,13L30,11.6L28,15L10,18")
+    c0, c1 = _crosse(25, (13, 73), (82, 17), (100, 21), (146, 4), (134, 30))
+    a.p(f"{c0}L172,0L498,2V8L494,12L160,28{c1}", b)
+    a.bois(b, "M18,33L94,26", "M20,46L92,33", "M24,59L72,42", "M206,14C290,11 380,8 470,5", "M214,20C260,18 300,15 340,13")
+    a.p("M1,25L9,24L17,71.5L13,73L9,70Z", g, "M9,24L30,22L28,25.5L10,28")
     for x, y1 in ((296, 19), (386, 14), (470, 10)):
         a.p(f"M{x},-6.6H{x+13}V{y1}H{x}Z", g, f"M{x+3},-6.6V{y1}M{x+10},-6.6V{y1}")
-    a.tige("M298,18V25H307V18", 1.8, g).tige("M96,38V44H105V36", 1.8, g)
+    a.tige("M298,18V25H307V18", 1.8, g).tige("M92,45V51H101V42", 1.8, g)
     a.p("M124,12L132,7L160,4L192,6L198,11L192,16L160,23L138,21L128,17Z", m, "M130,13L160,7.5L190,9M134,17L160,20L188,14").vis((138, 14), (184, 11), (166, 17), r=2)
     a.p("M149,15L148,3L151,-7L143,-16L146,-19L158,-17L160,-11L156,-5L156,5L159,15Z", m).p("M157,-17L168,-15L166,-10.6L158,-11.6Z", "gris").vis((153.5, 11), r=2.4)
     a.tige("M150,-18.5V-24", 2, m)
@@ -156,8 +179,10 @@ def fusil_levier(ctx, o):
     a.p("M212,-1H304V18H218L212,15Z", b, "M218,2V18").bois(b, "M226,6C250,4 276,5 298,6", "M226,12C252,10 276,11 298,12")
     a.p("M302,-2H312V19H302Z", g, "M307,-2V19").p("M388,-7H397V15H388Z", g, "M392.5,-7V15").vis((392.5, 5), r=1.7)
     a.p("M422,-5L425,-14H430L433,-5Z", m).p("M232,-5L238,-10H256L262,-5Z", m, "M242,-10V-6M247,-10V-6M252,-10V-6")
-    a.p("M1,8L60,3C84,2 104,-1 128,-6V15C104,17 84,22 66,30L14,57L9,55Z", b)
-    a.bois(b, "M18,15C48,8 78,9 116,3", "M20,27C44,18 70,16 100,10", "M22,41C36,33 50,27 64,23").p("M1,8L9,7.2L17,55.5L14,57L9,55Z", g, "M3,17H11M5,29H13M7,42H15")
+    c0, c1 = _crosse(16, (14, 64), (78, 7), (95, 10), (128, -5), (128, 16))
+    a.p(f"{c0}{c1}", b)
+    a.bois(b, "M18,23L88,15", "M20,37L100,17", "M24,50L72,33")
+    _plaque(a, 16, (14, 64), g)
     a.p("M126,17H178V25L171,31H146C132,32 124,36 113,41C100,47 84,45 80,36C78,28 85,25 94,24C108,23 118,21 126,17Z"
         "M149,20H174V24L169,28H149Z"
         "M86,34C87,29 96,28.6 105,27.6L130,24.6C135,25 135,27 130,28.6C119,31 111,36 103,39C93,42 86,40 86,34Z", m)
@@ -177,9 +202,10 @@ def fusil_barillet(ctx, o):
     a.p("M226,-5H424V5H226Z", m, "M232,-2H410M416,-5V5").p("M236,5H356V10H236Z", m, "M350,5V10")
     a.p("M230,6H322L330,11V17L322,21H230Z", b, "M236,6V21").bois(b, "M244,11C268,9 294,10 320,11", "M244,16C268,14 294,15 320,16")
     a.p("M340,-7H350V12H340Z", m, "M345,-7V12").p("M408,-5L411,-14H417L420,-5Z", m)
-    a.p("M1,8L60,1C74,0 84,3 92,10C100,17 112,17 121,8L136,-6V24C120,27 113,35 101,37C90,38 84,32 72,33C58,35 40,44 14,59L9,57Z", b)
-    a.bois(b, "M18,16C42,9 64,8 86,14", "M20,29C42,20 64,19 88,23", "M22,43C36,35 50,29 64,27", "M106,25C114,24 122,20 129,14")
-    a.p("M1,8L9,7L17,57.5L14,59L9,57Z", g, "M3,17H11M5,30H13M7,43H15")
+    c0, c1 = _crosse(17, (14, 65), (80, 8), (98, 12), (136, -5), (136, 23))
+    a.p(f"{c0}{c1}", b)
+    a.bois(b, "M18,24L92,17", "M20,38L94,24", "M24,51L72,34", "M104,20L130,9")
+    _plaque(a, 17, (14, 65), g)
     a.p("M134,-8L122,-14L118,-21L125,-23L131,-17L142,-15Z", m, "M119.5,-18L127,-20")
     a.pontet(142, 178, 30, g, 17)
     a.p("M130,-8L138,-15H232V24H208V31H144L130,24ZM152,-9H206V25H152Z", m, "M138,-15V-4L130,2M206,-12H232M212,-9V24")
@@ -203,9 +229,11 @@ def fusil_semi(ctx, o):
     else:
         a.p("M176,24L179,64L208,59L208,22Z", CLAIR, "M184,24L187,62M190,24L193,61M201,23L202,60")
     a.pontet(138, 174, 28, m, 17)
-    a.p("M2,16L10,13L80,7.5C90,7 97,11 103,16C111,22 121,20 128,13L140,2H332V18L226,27H152C136,28 129,33 123,39C116,45 106,43 98,38L15,63L9,60Z", b)
-    a.bois(b, "M20,23C46,16 72,15 98,22", "M22,37C44,29 66,27 90,29", "M24,50C42,42 56,37 72,34", "M222,20C260,17 294,14 322,11", "M226,11C258,9 292,8 322,7")
-    a.p("M2,16L10,13L18,62L15,63L9,60Z", m, "M4,25H12M6,37H14M8,49H16").tige("M56,49V56H66V46", 1.8, m)
+    c0, c1 = _crosse(24, (15, 72), (82, 14), (101, 19), (138, 3), (146, 28), (109, 41))
+    a.p(f"{c0}L142,2H332V18L226,27H152{c1}", b)
+    a.bois(b, "M18,31L94,24", "M20,45L90,32", "M24,58L72,42", "M222,20C260,17 294,14 322,11", "M226,11C258,9 292,8 322,7")
+    _plaque(a, 24, (15, 72), m)
+    a.tige("M56,56V63H66V53", 1.8, m)
     a.p("M134,3V-5L141,-11H230L236,-7V3Z", m, "M141,-11V3M230,-11V3M146,-7H180").p("M186,-8H222V0H186Z", POLY, w=1.2).p("M196,-6.6H221V-1.4H196Z", CLAIR, "M202,-6.6V-1.4", w=1)
     a.p("M190,0H262L270,3V7H250L244,4H190Z", m, "M196,2.4H258").p("M212,-4L224,-6V1H212Z", m, w=1.2)
     a.p("M140,-11V-19L145,-24H153L157,-17H166V-11Z", m, "M157,-17V-11").vis((149, -17), r=3).vis((150, 19), (216, 15), (142, -1), r=1.9)
@@ -280,9 +308,11 @@ def mitraillette(ctx, o):
     a.p("M308,-3.4H328V3.4H308Z", m).p("M228,-9H310V9H228Z", m, "M236,-9V9M304,-9V9")
     a.n("".join(f"M{x},{y-2.4}h7a2.4,2.4 0 0 1 0,4.8h-7a2.4,2.4 0 0 1 0,-4.8Z" for x in range(242, 300, 14) for y in (-3.6, 4)))
     a.p("M302,-9L306,-19H310L314,-9Z", m, "M308,-18V-9")
-    a.p("M1,6L8,48L13,51L58,30L70,27C78,28 82,35 88,39C95,42 100,36 102,30L109,26H156V6H104C100,14 94,19 86,17.5C77,16 73,7 61,4.5L10,4Z", b)
-    a.bois(b, "M18,15C40,11 58,12 74,17", "M18,28C36,21 56,20 76,20", "M22,40C34,34 46,29 58,26", "M112,18H150")
-    a.p("M1,6L10,4L17,49L13,51L8,48Z", m, "M4,14H11M5,24H13M7,36H14").tige("M44,38V45H53V34", 1.8, m)
+    c0, c1 = _crosse(18, (13, 62), (62, 11), (78, 15), (103, 6), (110, 26), (85, 36))
+    a.p(f"{c0}H156V26{c1}", b)
+    a.bois(b, "M18,25L72,19", "M20,38L72,27", "M23,51L58,37", "M112,18H150")
+    _plaque(a, 18, (13, 62), m)
+    a.tige("M44,49V56H53V45", 1.8, m)
     if o("chargeur", "droit") == "tambour":
         # vu de côté, un tambour montre sa tranche : son axe est parallèle au canon
         a.p("M155,36H160V45H155Z", m).p("M196,35H203V46H196Z", m, "M200,35V46")
@@ -406,12 +436,14 @@ def lance_flammes(ctx, o):
 def fusil_pompe(ctx, o):
     b, m, a = o("bois", NOYER), o("metal", METAL), Pieces(ctx)
     a.p("M150,4H344V15H150Z", m, "M336,4V15M340,4V15").p("M150,-9H380V2H150Z", m, "M376,-9V2M192,-6H372").p("M326,-11H336V17H326Z", m, "M331,-11V17")
-    a.p("M1,1L8,47L13,50L56,29L70,25C78,25 82,32 88,36C95,39 100,34 103,27L112,20H120V2H102C98,11 92,16 84,14.5C75,13 70,3 58,1L10,-1Z", b)
-    a.bois(b, "M18,9C40,6 58,8 72,13", "M18,22C38,15 58,16 80,16", "M22,37C34,30 46,25 58,22").p("M1,1L10,-1L18,48L13,50L8,47Z", POLY, "M4,9H12M5,20H13M7,32H15")
+    c0, c1 = _crosse(16, (13, 61), (62, 8), (79, 12.5), (104, 1), (112, 20), (85, 33))
+    a.p(f"{c0}H120V20{c1}", b)
+    a.bois(b, "M18,23L74,17", "M20,36L72,25", "M23,49L58,35")
+    _plaque(a, 16, (13, 61), POLY)
     a.p("M216,1L222,-2H302L308,2V17L302,22H222L216,18Z", b, "".join(f"M{x},3V17" for x in range(226, 302, 6)), "M222,-2V22M302,-2V22")
     a.pontet(112, 146, 18, m, 17).p("M98,3L108,-8L118,-12H188L194,-9V18H112L100,11Z", m, "M100,8L112,12H194M118,-12L112,-3V12M188,-12V18")
     a.p("M130,-8H174V2H130Z", POLY, w=1.3).p("M136,-5.4H172V0H136Z", "#a83a32", "M162,-5.4V0", w=1).n("M162,-5.4H172V0H162Z", "laiton", 1)
-    a.vis((118, 14.6), (152, 14.6), (184, 14.6), (182, -2), r=1.8).p("M366,-9L368,-14H373L375,-9Z", "laiton", w=1.2).tige("M36,39V46H46V35", 1.8, m)
+    a.vis((118, 14.6), (152, 14.6), (184, 14.6), (182, -2), r=1.8).p("M366,-9L368,-14H373L375,-9Z", "laiton", w=1.2).tige("M36,51V58H46V46", 1.8, m)
     return a.svg(), 380, "longue" if o("epaule", False) else "assaut"
 
 
@@ -825,8 +857,8 @@ ECHELLE = {"fusil": 1.15, "fusil_levier": 1.2, "fusil_barillet": 1.2, "fusil_sem
            "pelle": 1.08, "massue": 1.12, "glaive": 1.1, "rapiere": 1.24, "sabre_abordage": 1.15, "machette": 1.05, "couteau": .88, "poignard_tranchee": .92,
            "hache": 1.1, "masse": 1.12, "epee_chaine": 1.15, "lame_energie": 1.15}
 # prises de main (poignée : distance et retrait sous l'axe ; fût : idem), avant mise à l'échelle
-PRISES = {"fusil": (113, 28, 290, 8), "fusil_levier": (104, 10, 262, 8), "fusil_barillet": (105, 25, 282, 12), "fusil_semi": (112, 28, 290, 8), "fusil_compact": (144, 32, 240, 2),
-           "mousquet": (116, 23, 300, 6), "fusil_assaut": (112, 32, 262, 6), "fusil_laser": (106, 32, 238, 6), "fusil_energie": (116, 32, 334, 4),
+PRISES = {"fusil": (113, 26, 290, 8), "fusil_levier": (104, 15, 262, 8), "fusil_barillet": (108, 20, 282, 12), "fusil_semi": (112, 28, 290, 8), "fusil_compact": (144, 32, 240, 2),
+           "mousquet": (112, 26, 300, 6), "fusil_assaut": (112, 32, 262, 6), "fusil_laser": (106, 32, 238, 6), "fusil_energie": (116, 32, 334, 4),
           "fusil_pompe": (93, 24, 264, 10), "mitraillette": (94, 27, 214, 6), "mitrailleuse": (104, 28, 268, 4), "lance_grenades": (106, 32, 259, 26), "lance_flammes": (80, 30, 223, 26)}
 LAME = {"fusil": 120, "mousquet": 130, "fusil_laser": 96}      # part de la baïonnette dans la longueur
 
@@ -837,7 +869,7 @@ def corps_arme(o, n):
 
 
 # encombrement sous l'axe du canon, pour poser les légendes
-DESSOUS = {"fusil_semi": 66, "fusil_compact": 86, "fusil_assaut": 100, "mitraillette": 88, "mitrailleuse": 74, "fusil_energie": 66, "fusil_laser": 62, "lance_flammes": 62, "fusil_pompe": 50, "lance_grenades": 62, "pelle": 42, "massue": 36, "hache": 84, "masse": 50, "epee_chaine": 58, "lame_energie": 58, "glaive": 38, "rapiere": 50, "sabre_abordage": 48, "machette": 60, "couteau": 26, "poignard_tranchee": 52, "pistolet_laser": 73, "pistolet": 71, "sabre": 60, "epee": 64,
+DESSOUS = {"fusil": 74, "mousquet": 74, "fusil_levier": 66, "fusil_barillet": 67, "fusil_semi": 73, "fusil_compact": 86, "fusil_assaut": 100, "mitraillette": 88, "mitrailleuse": 74, "fusil_energie": 66, "fusil_laser": 62, "lance_flammes": 62, "fusil_pompe": 62, "lance_grenades": 62, "pelle": 42, "massue": 36, "hache": 84, "masse": 50, "epee_chaine": 58, "lame_energie": 58, "glaive": 38, "rapiere": 50, "sabre_abordage": 48, "machette": 60, "couteau": 26, "poignard_tranchee": 52, "pistolet_laser": 73, "pistolet": 71, "sabre": 60, "epee": 64,
            "lance": 54, "hallebarde": 42, "baton": 28, "etendard": 14}
 
 

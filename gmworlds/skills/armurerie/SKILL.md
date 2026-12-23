@@ -5,7 +5,7 @@ description: "Conçoit des armes fictives ou d'époque en dessin vectoriel préc
 
 # Armurerie
 
-**Version 0.1.0** (23 déc. 2026) : première version.
+**Version 0.1.1** (23 déc. 2026) : règle de forme des crosses en bois, d'après les références de Florian. 0.1.0 : première version.
 
 Une arme se décrit une seule fois, dans une **fiche JSON cotée en millimètres réels**. `scripts/armurerie.py` en tire la grande vue détaillée, la silhouette et la version simplifiée des soldats. Les petits détails portent un `+` et disparaissent d'eux-mêmes sur le soldat : il n'y a jamais deux dessins à tenir d'accord.
 

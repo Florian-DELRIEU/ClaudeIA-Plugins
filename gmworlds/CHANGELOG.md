@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.23.1 — 23/12/2026
+- `planche-uniformes` 1.8.1 : crosses en bois redessinées d'après des références de Florian (`fusil`, `mousquet`, `fusil_levier`, `fusil_barillet`, `fusil_semi`, `fusil_pompe`, `mitraillette`) : lignes droites, crosse qui descend, décroché court pour le pouce, demi-poignée anguleuse. Tracé commun `_crosse()`, pour que toutes les crosses suivent la même règle.
+- `armurerie` 0.1.1 : la règle est écrite dans le guide des fiches d'armes.
+
 ## 0.23.0 — 23/12/2026
 - `planche-uniformes` 1.8.0, étape 1 du catalogue modulable demandé par Florian : 181 pièces et 38 tenues ont un **ID** unique (`emplacement.famille.precision`) et une fiche d'identité (nom, description, pays, époque, genre, mots-clés).
 - **Recherche en langage courant** (`--chercher "armée allemande années 1940"`) : tenues prêtes d'abord, puis dix pièces au plus, approchants signalés. `--fiche`, `--apercu` (images avec l'ID dessous), `--index`, `--verifier`.

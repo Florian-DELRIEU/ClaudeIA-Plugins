@@ -61,6 +61,6 @@ Contrôle : `--verifier`, `--apercu <ID>`, puis une planche avec la pièce sur u
 
 ## Vraisemblance des armes (remarques de Florian)
 
-- **Poignée** : derrière la culasse, le bois s'amincit (40 à 50 mm réels, soit 20 à 24 unités une fois l'échelle appliquée) et le dessus se creuse pour le passage du pouce. La culasse s'arrête avant ce creux.
+- **Crosse en bois** : toujours passer par `_crosse(talon, pointe, nez, creux, haut, bas, coin)` et `_plaque(…)` (`armes.py`). Lignes droites, crosse qui descend, décroché court pour le pouce, poignée qui remonte droit vers la culasse ; `coin` ajoute l'angle net d'une demi-poignée. Pas de courbe en S. Épaisseur à la poignée : 40 à 50 mm réels, soit 20 à 24 unités une fois l'échelle appliquée.
 - **Tambour** : de côté, on voit sa tranche, jamais le disque.
 - Liste complète dans `../armurerie/references/fiche.md`.

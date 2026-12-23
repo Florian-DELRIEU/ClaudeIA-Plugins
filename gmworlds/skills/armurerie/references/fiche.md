@@ -55,10 +55,15 @@ Options : `"l"` lignes toujours visibles, `"+l"` lignes de détail, `"r": [n, dx
 
 ## Vraisemblance
 
-À passer sur chaque arme ; les deux premières lignes viennent de corrections de Florian.
+À passer sur chaque arme ; les trois premières lignes viennent de corrections de Florian.
 
 - **Sens des pièces vues de côté** : un tambour montre sa **tranche** (son axe suit le canon, comme les cartouches), un chargeur plat posé sur le dessus aussi. Seul un barillet de revolver se voit dans sa longueur, avec ses cannelures.
-- **Poignée de la crosse** : 40 à 50 mm d'épaisseur, mesurée en travers du bois. Le dessus se creuse derrière la culasse pour le **passage du pouce**, puis remonte vers l'appui-joue. La culasse s'arrête avant ce creux.
+- **Forme d'une crosse en bois : des lignes droites**, pas de courbes en S ni de poignée en goutte (forme refusée par Florian). De l'arrière vers l'avant :
+  - la crosse **descend** : la plaque de couche est nettement sous l'axe du canon (dessus à environ 50 mm, pointe à 170-185 mm) ;
+  - le dessus est droit et monte à peine, puis fait un **décroché court** (10 à 15 mm) : c'est la place du pouce ;
+  - de là, la poignée **remonte tout droit** vers l'arrière de la culasse ;
+  - le dessous est droit de la pointe à la poignée. Soit il file jusqu'au pontet (crosse droite : mousquet, levier, barillet), soit il forme un petit **angle net** puis remonte en creux vers le pontet (demi-poignée : fusils et pistolets-mitrailleurs).
+- **Poignée** : 40 à 50 mm d'épaisseur, mesurée en travers du bois, soit environ le tiers de la hauteur de la plaque de couche. La culasse s'arrête avant le décroché.
 - Du creux du pouce à la détente : 70 à 100 mm. De la plaque de couche à la détente : 320 à 390 mm.
 - Le pontet laisse passer un doigt ganté : 60 à 80 mm de long.
 - Une poignée pistolet fait 45 à 55 mm de profondeur et 90 à 110 mm de haut.
