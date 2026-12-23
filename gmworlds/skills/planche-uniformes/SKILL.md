@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.8.1** (23 déc. 2026) : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
+**Version 1.8.2** (23 déc. 2026) : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 

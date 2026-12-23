@@ -62,5 +62,6 @@ Contrôle : `--verifier`, `--apercu <ID>`, puis une planche avec la pièce sur u
 ## Vraisemblance des armes (remarques de Florian)
 
 - **Crosse en bois** : toujours passer par `_crosse(talon, pointe, nez, creux, haut, bas, coin)` et `_plaque(…)` (`armes.py`). Lignes droites, crosse qui descend, décroché court pour le pouce, poignée qui remonte droit vers la culasse ; `coin` ajoute l'angle net d'une demi-poignée. Pas de courbe en S. Épaisseur à la poignée : 40 à 50 mm réels, soit 20 à 24 unités une fois l'échelle appliquée.
+- **Pontet et détente** : `a.pontet(…)` ou, pour un pontet spécial, `a.sous(…)` et `a.detente(x, y, h)`. Ils se dessinent sous le bois et la culasse, et la détente a toujours son creux vers la bouche (à droite).
 - **Tambour** : de côté, on voit sa tranche, jamais le disque.
 - Liste complète dans `../armurerie/references/fiche.md`.

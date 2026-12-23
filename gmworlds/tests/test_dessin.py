@@ -140,6 +140,15 @@ class Drapeaux(unittest.TestCase):
                 q.write_text(json.dumps(faux), encoding="utf-8")
                 self.assertNotEqual(lancer(script, q, "-o", f"{t}/a.svg").returncode, 0)
 
+    def test_sens_des_detentes(self):
+        """Creux vers la bouche (à droite) : le milieu de la détente est plus à gauche que ses deux bouts."""
+        source = (UNIFORMES / "scripts" / "armes.py").read_text(encoding="utf-8")
+        self.assertNotRegex(source, r"def pontet[\s\S]{0,900}self\.l\(")
+        for f in [ARMURERIE / "exemples" / "pistolet_automatique.json", *sorted(CONCEPTS.glob("*/arme.json"))]:
+            ops = [o for o in json.loads(f.read_text(encoding="utf-8"))["pieces"] if isinstance(o, list)]
+            x = [float(p.split(",")[0]) for p in re.findall(r"[-\d.]+,[-\d.]+", ops[[o[0] for o in ops[:4]].index("t") + (2 if f.parent.name == "corbeau" else 1)][1])]
+            self.assertLess(min(x[1:-1]), min(x[0], x[-1]), f)
+
     def test_catalogue_des_id(self):
         script = UNIFORMES / "scripts" / "planche.py"
         r = lancer(script, "--verifier")

@@ -55,7 +55,7 @@ Options : `"l"` lignes toujours visibles, `"+l"` lignes de détail, `"r": [n, dx
 
 ## Vraisemblance
 
-À passer sur chaque arme ; les trois premières lignes viennent de corrections de Florian.
+À passer sur chaque arme ; les cinq premières lignes viennent de corrections de Florian.
 
 - **Sens des pièces vues de côté** : un tambour montre sa **tranche** (son axe suit le canon, comme les cartouches), un chargeur plat posé sur le dessus aussi. Seul un barillet de revolver se voit dans sa longueur, avec ses cannelures.
 - **Forme d'une crosse en bois : des lignes droites**, pas de courbes en S ni de poignée en goutte (forme refusée par Florian). De l'arrière vers l'avant :
@@ -64,6 +64,9 @@ Options : `"l"` lignes toujours visibles, `"+l"` lignes de détail, `"r": [n, dx
   - de là, la poignée **remonte tout droit** vers l'arrière de la culasse ;
   - le dessous est droit de la pointe à la poignée. Soit il file jusqu'au pontet (crosse droite : mousquet, levier, barillet), soit il forme un petit **angle net** puis remonte en creux vers le pontet (demi-poignée : fusils et pistolets-mitrailleurs).
 - **Poignée** : 40 à 50 mm d'épaisseur, mesurée en travers du bois, soit environ le tiers de la hauteur de la plaque de couche. La culasse s'arrête avant le décroché.
+- **Sens de la détente** : son creux regarde la bouche du canon et sa pointe revient vers l'avant, en forme de « ( » puisque l'arme pointe à droite. Le doigt se pose devant et tire vers la crosse. `["t", "M91,20C82,33 82,44 90,54", 5, "clair"]`.
+- **Ordre des pièces** : pontet, détente, levier et anneaux de bretelle se placent **en tête de `pieces`** (après la baïonnette), et leurs extrémités remontent d'une dizaine de millimètres sous l'arme. Le bois et la culasse les recouvrent ensuite : sinon, ils ont l'air collés par-dessus. Un levier de sous-garde longe le dessous de la poignée sans mordre sur le bois.
+- Aucune vis sous un levier d'armement, aucun anneau dans le pontet.
 - Du creux du pouce à la détente : 70 à 100 mm. De la plaque de couche à la détente : 320 à 390 mm.
 - Le pontet laisse passer un doigt ganté : 60 à 80 mm de long.
 - Une poignée pistolet fait 45 à 55 mm de profondeur et 90 à 110 mm de haut.

@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.23.2 — 23/12/2026
+- `planche-uniformes` 1.8.2 : queue de détente remise dans le bon sens sur les 16 armes à feu (creux vers la bouche). Pontets et détentes passent sous le bois et la culasse au lieu d'être posés dessus. Levier du `fusil_levier` redessiné le long de la poignée ; vis cachée du `fusil` déplacée ; platine du `mousquet` et bas de crosse du `fusil_pompe` ajustés.
+- `armurerie` 0.1.2 : ces deux règles sont écrites dans le guide des fiches ; pistolet d'exemple corrigé.
+
 ## 0.23.1 — 23/12/2026
 - `planche-uniformes` 1.8.1 : crosses en bois redessinées d'après des références de Florian (`fusil`, `mousquet`, `fusil_levier`, `fusil_barillet`, `fusil_semi`, `fusil_pompe`, `mitraillette`) : lignes droites, crosse qui descend, décroché court pour le pouce, demi-poignée anguleuse. Tracé commun `_crosse()`, pour que toutes les crosses suivent la même règle.
 - `armurerie` 0.1.1 : la règle est écrite dans le guide des fiches d'armes.

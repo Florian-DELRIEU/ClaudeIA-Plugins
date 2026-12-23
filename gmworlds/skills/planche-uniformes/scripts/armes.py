@@ -15,7 +15,20 @@ CERNE, TRAIT, FIL = 3.7, 1.5, 1.05
 class Pieces:
     """Assemble une arme : toutes les silhouettes d'abord (cerne), puis les pièces au trait fin."""
     def __init__(self, ctx):
-        self.ctx, self.fond, self.s = ctx, "", ""
+        self.ctx, self.fond, self.dessous, self.s = ctx, "", "", ""
+
+    def sous(self, d, col, w=TRAIT):
+        """Pièce fixée sous l'arme (pontet, levier) : le bois et la culasse passent toujours par-dessus."""
+        self.fond += L(d, CERNE)
+        self.dessous += P(d, self.ctx.c(col), w, x='fill-rule="evenodd"')
+        return self
+
+    def detente(self, x, y, h):
+        """Queue de détente : creux vers la bouche (à droite), pointe ramenée en avant. Le doigt la tire vers la crosse."""
+        d = f"M{x+1},{y-4}C{x-2.6},{y+h*.3:.1f} {x-3.4},{y+h*.62:.1f} {x+2.6},{y+h}"
+        self.fond += L(d, 2.6)
+        self.dessous += L(d, 2.4)
+        return self
 
     def p(self, d, col, *lignes, w=TRAIT):
         """Pièce : tracé, couleur, puis lignes de détail. Un second contour dans d perce la pièce."""
@@ -49,18 +62,15 @@ class Pieces:
     def pontet(self, x0, x1, y, col, prof=18, recul=5):
         """Pontet ouvert et détente."""
         prof += 1
-        e = 2.1
-        d = f"M{x0},{y}H{x1}V{y+prof-4}L{x1-4},{y+prof}H{x0+recul+3}L{x0},{y+prof-7}Z"
-        t = f"M{x0+e},{y+1}V{y+prof-8}L{x0+recul+4},{y+prof-e}H{x1-5}L{x1-e},{y+prof-5}V{y+1}Z"
-        m = (x0 + x1) / 2 + 1
-        self.p(d + t, col)
-        self.fond += L(f"M{m-2},{y}C{m+4},{y+4} {m+3},{y+8} {m-2},{y+prof-6}", 2.6)
-        return self.l(f"M{m-2},{y}C{m+4},{y+4} {m+3},{y+8} {m-2},{y+prof-6}", 2.4)
+        e, h = 2.1, y - 6                       # les montants remontent sous le bois ou la culasse
+        d = f"M{x0},{h}H{x1}V{y+prof-4}L{x1-4},{y+prof}H{x0+recul+3}L{x0},{y+prof-7}Z"
+        v = f"M{x0+e},{h}V{y+prof-8}L{x0+recul+4},{y+prof-e}H{x1-5}L{x1-e},{y+prof-5}V{h}Z"
+        return self.sous(d + v, col).detente((x0 + x1) / 2, y, prof - 6)
 
     def poignee(self, x, y, col, h=44, pente=20, l=20, stries=5):
         """Poignée pistolet inclinée, striée."""
         b, q = x - pente, y + h
-        d = f"M{x},{y}L{x-1},{y+8}L{b},{q-3}L{b+3},{q}L{b+l-3},{q+3}L{b+l+1},{q}L{x+l-3},{y+13}L{x+l+5},{y+5}V{y}Z"
+        d = f"M{x},{y}L{x-1},{y+8}L{b},{q-3}L{b+3},{q}L{b+l-3},{q+3}L{b+l+1},{q}L{x+l-1.6},{y+7}V{y}Z"
         r = [(.3 + .6 * i / max(1, stries - 1)) for i in range(stries)]
         return self.p(d, col, *(f"M{x-pente*k+3:.1f},{y+h*k:.1f}l{l-5},{(l-5)*.24:.1f}" for k in r))
 
@@ -77,7 +87,7 @@ class Pieces:
         return self.p(d, col, *nervures)
 
     def svg(self):
-        return self.fond + self.s
+        return self.fond + self.dessous + self.s
 
 
 def _baionnette(a, x, m="acier", n=128):
@@ -139,7 +149,7 @@ def fusil(ctx, o):
     a.p("M124,-4L128,-8H138V1H128L124,-1Z", m, "M130,-8V1M134,-8V1")
     a.tige("M157,-3L159,8L150,18", 4, m).vis((148, 20), r=5, col=m)
     a.p("M172,31H200V42L194,46H180L172,40Z", m, "M172,35H200").pontet(134, 170, 32, m, 15)
-    a.vis((150, 20 + 6), (206, 20), r=1.9)
+    a.vis((178, 24), (206, 20), r=1.9)
     for x, y, h in ((256, -8, 34), (e - 76, -8, 28)):
         a.p(f"M{x},{y}H{x+11}V{y+h}H{x}Z", m, f"M{x+3},{y}V{y+h}M{x+8},{y}V{y+h}")
     a.tige("M258,26V32H266V26", 1.8, m).tige("M54,57V63H63V54", 1.8, m)
@@ -164,11 +174,11 @@ def mousquet(ctx, o):
     for x, y1 in ((296, 19), (386, 14), (470, 10)):
         a.p(f"M{x},-6.6H{x+13}V{y1}H{x}Z", g, f"M{x+3},-6.6V{y1}M{x+10},-6.6V{y1}")
     a.tige("M298,18V25H307V18", 1.8, g).tige("M92,45V51H101V42", 1.8, g)
-    a.p("M124,12L132,7L160,4L192,6L198,11L192,16L160,23L138,21L128,17Z", m, "M130,13L160,7.5L190,9M134,17L160,20L188,14").vis((138, 14), (184, 11), (166, 17), r=2)
+    a.p("M126,14L135,9.5L160,5L192,6L198,11L192,16L160,23L139,21.5L130,18Z", m, "M133,14L160,8.5L190,9M136,17.6L160,20L188,14").vis((140, 15), (184, 11), (166, 17), r=2)
     a.p("M149,15L148,3L151,-7L143,-16L146,-19L158,-17L160,-11L156,-5L156,5L159,15Z", m).p("M157,-17L168,-15L166,-10.6L158,-11.6Z", "gris").vis((153.5, 11), r=2.4)
     a.tige("M150,-18.5V-24", 2, m)
     a.p("M170,3L176,-6L183,-19H187L185,-6L189,3Z", m, "M174,-2H187").p("M174,2H196V7H174Z", m)
-    a.pontet(112, 156, 31, g, 16, 6).p("M517,-5.6V-10H522V-5.6Z", m)
+    a.pontet(114, 156, 31, g, 18, 6).p("M517,-5.6V-10H522V-5.6Z", m)
     return a.svg(), 530 + (130 if lame else 0), "longue"
 
 
@@ -183,10 +193,10 @@ def fusil_levier(ctx, o):
     a.p(f"{c0}{c1}", b)
     a.bois(b, "M18,23L88,15", "M20,37L100,17", "M24,50L72,33")
     _plaque(a, 16, (14, 64), g)
-    a.p("M126,17H178V25L171,31H146C132,32 124,36 113,41C100,47 84,45 80,36C78,28 85,25 94,24C108,23 118,21 126,17Z"
-        "M149,20H174V24L169,28H149Z"
-        "M86,34C87,29 96,28.6 105,27.6L130,24.6C135,25 135,27 130,28.6C119,31 111,36 103,39C93,42 86,40 86,34Z", m)
-    a.l("M160,19C165,22 164,25 160,28", 2.4)
+    # levier : pontet sous la culasse, puis boucle pour les doigts, collée au-dessous de la poignée
+    a.sous("M181,10V25L173,32H147C139,32 133,34.5 127,38L97,52.5C88,56.5 79,55.5 75.5,48.5C73,43 75,38 80,34L118,14Z"
+           "M150,10H176V25L171,28H150Z"
+           "M86,40.5L120,26C127,23.5 131,28 125,33.4L95,47.4C87,50.6 80,46 86,40.5Z", m).detente(163, 18, 9)
     a.p("M126,-6L112,-13L109,-20L116,-21L122,-14L132,-12L134,-6Z", m, "M110,-17L117,-18")
     a.p("M124,-7L132,-13H208L214,-8V18H142L124,14Z", g, "M124,-1H214M132,-13V-1M206,-13V18")
     a.p("M150,-10H198V-4H150Z", CLAIR, "M156,-10V-4M190,-10V-4", w=1.2).p("M176,5H192L197,9L192,13H176L172,9Z", CLAIR, "M176,9H193", w=1.2)
@@ -436,8 +446,8 @@ def lance_flammes(ctx, o):
 def fusil_pompe(ctx, o):
     b, m, a = o("bois", NOYER), o("metal", METAL), Pieces(ctx)
     a.p("M150,4H344V15H150Z", m, "M336,4V15M340,4V15").p("M150,-9H380V2H150Z", m, "M376,-9V2M192,-6H372").p("M326,-11H336V17H326Z", m, "M331,-11V17")
-    c0, c1 = _crosse(16, (13, 61), (62, 8), (79, 12.5), (104, 1), (112, 20), (85, 33))
-    a.p(f"{c0}H120V20{c1}", b)
+    c0, c1 = _crosse(16, (13, 61), (62, 8), (79, 12.5), (104, 1), (112, 17.6), (85, 33))
+    a.p(f"{c0}H120V17.6{c1}", b)
     a.bois(b, "M18,23L74,17", "M20,36L72,25", "M23,49L58,35")
     _plaque(a, 16, (13, 61), POLY)
     a.p("M216,1L222,-2H302L308,2V17L302,22H222L216,18Z", b, "".join(f"M{x},3V17" for x in range(226, 302, 6)), "M222,-2V22M302,-2V22")
