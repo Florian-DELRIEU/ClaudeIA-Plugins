@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.2.0** (23 déc. 2026) : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.3.0** (23 déc. 2026) : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -20,7 +20,7 @@ Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-syst
 ## Déroulé
 
 1. **Réunir la matière** : nation, époque, couleurs, 4 à 6 rôles, lore. Ce que Florian n'a pas précisé, l'inventer de façon cohérente et le signaler en une ligne ; ne poser une question que si l'époque ou la nation est impossible à deviner. Si la nation vient de son lore, reprendre ses noms et ses faits tels quels.
-2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`.
+2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`, `regiments_gothiques`.
 3. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
 4. **Regarder le PNG** en entier, puis agrandir une zone en cas de doute. Vérifier : silhouettes distinctes, contraste entre veste, équipement et cuir, texte lisible, rien de coupé au bord, emblème non caché par l'arme.
 5. **Livrer le PNG**. Garder la fiche JSON : une retouche (“ passe les parements en vert ”) se fait dans la fiche, puis on régénère. Joindre le SVG ou le JSON si Florian veut retoucher lui-même.
@@ -57,15 +57,36 @@ Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
 - **Raccourci** : `"arme": "fusil"` équivaut à `{"type": "fusil"}`. Vaut pour toutes les pièces.
 - **Héritage** : `defauts`, puis `modeles`, puis le soldat. Deux dictionnaires du même type se complètent ; un type différent repart de zéro (redonner alors la couleur). Les listes (`equipement`, `insignes`, `visage`) sont remplacées, pas fusionnées. `null` retire une pièce.
 - **Champs d'un soldat** : `unite`, `role`, `coiffe`, `veste`, `jambes` (avec `chaussures`), `equipement`, `insignes`, `arme` (une ou une liste), `visage`, `cheveux` (couleur ou `chauve`), `peau`, `gants` (couleur), `crispins`.
-- **Visage** : moustache, moustache_large, barbe, barbe_longue, favoris, bouc, lunettes, lunettes_soleil, lunettes_protection, masque_gaz, foulard, cagoule, cicatrice, bandeau_oeil. Pas d'yeux ni d'expression : c'est la signature du style.
+- **Visage** : moustache, moustache_large, barbe, barbe_longue, favoris, bouc, lunettes, lunettes_soleil, lunettes_protection, masque_gaz, masque_acier, respirateur, foulard, cagoule, cicatrice, bandeau_oeil, oeil_bionique. Pas d'yeux ni d'expression : c'est la signature du style.
 - **Port de l'arme** (`porte`) : `main`, `poitrine`, `dos`, `fourreau`. Le défaut dépend de l'arme ; `main` met la lame au clair.
+- **Lunettes relevées** : `"lunettes": couleur` sur n'importe quelle coiffe (`hauteur_lunettes` pour les descendre ou les monter).
+- **Jambes** : `renforts` (empiècements de cuisse), `genouilleres`, `jambieres` (plaques de tibia) s'ajoutent à tout pantalon.
 - **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
-- **Couleurs** : `#rrggbb`, nom de palette, ou motif : `{"camo": ["#..", "#..", "#.."], "style": "pixel", "taille": 1}`, `{"rayures": [..], "largeur": 12}`, `{"tartan": [..]}`, `{"mailles": "acier"}`.
+- **Couleurs** : `#rrggbb`, nom de palette, ou motif : `{"camo": ["#..", "#..", "#.."], "style": "pixel", "taille": 1}` (`style` : taches par défaut, `pixel` ou `eclats`), `{"rayures": [..], "largeur": 12}`, `{"tartan": [..]}`, `{"mailles": "acier"}`.
 - **Drapeau**, deux possibilités :
   - reprendre une fiche du skill `drapeaux` : `"drapeau": "valmorene.json"`, ou `"valmorene.json#Pavillon de guerre"` pour une variante. Chemin relatif à la fiche de la planche. Les noms de sa palette deviennent utilisables pour les uniformes. À préférer dès que la nation a déjà son drapeau : tout reste identique d'une image à l'autre ;
   - le décrire sur place, avec les mêmes clés : `type` (uni, bandes, bandes_verticales, croix, croix_nordique, sautoir, ecartele, diagonale, rayons, gironne, damier), `couleurs`, `emblemes`, etc. Sans `ratio`, il remplit le cadre.
 - **Emblème** absent de la liste : tracé SVG, `{"type": "loup", "chemin": "M…Z"}`, dans un cercle de rayon 1 centré sur 0,0.
 - **Nombre de soldats** : 4 à 6 idéalement ; de 8 à 14, deux rangées (`par_rangee` pour forcer).
+
+## Régiments de science-fiction gothique (façon 40K)
+
+Un régiment = **un monde d'origine + une référence historique + un détail étrange**. Combinaisons de départ, à varier :
+
+| Milieu ou rôle | Pièces |
+|---|---|
+| Jungle, monde hostile | chapeau à `bord_releve`, bob ou bandana, bras_de_chemise ou debardeur, treillis à éclats, fusil_pompe |
+| Désert | chech, capote claire à `pans_releves`, bandes_molletieres, fusil_laser long |
+| Hiver | chapka ou papakha, veste_matelassee, bottes_souples, grenades à manche |
+| Ruche, atmosphère toxique | casque_joues, masque_gaz + boitier_respirateur, combinaison à `anneaux` |
+| Vide spatial | casque_scaphandre, combinaison à `anneaux`, carapace, jambieres |
+| Saut, infiltration | harnais_saut, capuche + respirateur, fusil_laser court |
+| Assaut lourd | plastron_tranchee, masque_acier, bouclier, massue |
+| Sapeur | reservoirs, tablier de cuir, lance_flammes |
+| Parade, vieille noblesse | mitre ou shako, tunique à `patte`, epaulettes, tabard |
+| Officier, prévôt | bicorne, casquette ou mitre, justaucorps ou tunique, cape, sabre, pistolet_laser |
+
+Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer un régiment **à lui** (nom, couleurs, emblème, silhouette différents), en partant de la même source historique. Ne pas reproduire l'uniforme, l'aigle ou les insignes d'un régiment ou d'une faction de Games Workshop, et le lui dire en une phrase. Pour ses propres unités, lire d'abord le lore personnel du skill `warhammer40k-lore`.
 
 ## Ce qui fait une bonne planche
 

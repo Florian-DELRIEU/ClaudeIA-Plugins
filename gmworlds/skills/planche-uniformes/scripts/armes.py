@@ -87,6 +87,69 @@ def fusil_energie(ctx, o):
     return s, 422, "assaut"
 
 
+def fusil_laser(ctx, o):
+    """Fusil laser robuste : cellule d'énergie, manchon à ailettes. canon = court | normal | long."""
+    b, c, l = ctx.c(o("bois", "bois")), ctx.c(o("metal", "gris_fonce")), ctx.c(o("lueur", "#e0573a"))
+    cl = ctx.ton(o("metal", "gris_fonce"), 1.3)
+    n = {"court": 34, "normal": 92, "long": 206}.get(o("canon", "normal"))
+    if n is None:
+        raise Erreur("fusil_laser : canon = court, normal ou long.")
+    s = P("M0,-8L3,40L16,42L40,22L92,18V-6L30,-10Z", b) + P("M0,-8L3,40L11,41L8,-9Z", c, D)
+    s += P(f"M268,-6H{282+n}V6H268Z", c, D) + P(f"M{278+n},-10h20v20h-20z", c, D) + L(f"M{298+n},-6V6", 3, l)
+    s += "".join(P(f"M{x},-12h7v24h-7z", c, D) for x in range(276, 276 + min(n, 90) - 20, 14))
+    s += P("M88,-15H206L212,-8V18H88Z", c) + P("M204,-11H272V15H204Z", b) + L("M214,-3H262M214,5H262", F)
+    s += P("M100,18L86,56L105,60L120,18Z", b, D) + L("M120,18C122,34 144,34 146,18M131,20L128,29", D)
+    s += P("M154,18H190L186,58H160Z", c, D) + P("M161,28H184V35H161Z", l, F) + L("M100,-6H140M100,1H140", F, cl) + P("M152,-8H196V8H152Z", ctx.c("noir"), F) + "".join(P(f"M{x},-5h4v10h-4z", l, 0) for x in (157, 166, 175, 184))
+    s += P("M96,-15V-24H104V-15ZM196,-15V-22H203V-15Z", c, D)
+    if o("lunette", o("canon", "normal") == "long"):
+        s += P("M112,-36H124L130,-33H176L182,-37H194V-21H182L176,-25H130L124,-22H112Z", ctx.c("noir"), D) + P("M136,-25h6v10h-6zM166,-25h6v10h-6z", c, D)
+    L_ = 298 + n
+    if o("baionnette", False):
+        s = _baionnette(ctx, L_ - 16, ctx.c("acier"), 112) + s
+        L_ += 96
+    return s, L_, "assaut"
+
+
+def lance_flammes(ctx, o):
+    c, k = ctx.c(o("couleur", "gris_fonce")), ctx.c(o("garniture", "laiton"))
+    s = P("M0,-8H70V8H0Z", c, D) + P("M60,-14H190V14H60Z", c) + P("M186,-7H330V7H186Z", c, D) + P("M318,-13H372L384,-20V20L372,13H318Z", c) + "".join(O(x, 0, 3, NOIR, 0) for x in (332, 346, 360))
+    s += P("M196,-20H300V-9H196Z", k, D) + P("M296,-18H330L340,-10L330,-8H296Z", k, D) + P("M74,14L62,50L80,54L94,14Z", ctx.c("cuir"), D) + P("M214,7H232V48H214Z", ctx.c("cuir"), D)
+    s += L("M94,14C96,32 118,32 120,14", D) + L("M8,8C6,40 -10,54 -34,60", 9) + L("M8,8C6,40 -10,54 -34,60", 5, ctx.c("#4a4a4d"))
+    if o("flamme", True):
+        s += P("M384,-8C404,-16 410,-4 432,-10C420,0 424,6 406,8C398,12 390,8 384,8Z", ctx.c("orange"), D) + P("M385,-3C396,-7 402,0 414,-2C404,3 396,6 385,4Z", ctx.c("#f3d35a"), 0)
+    return s, 400, "assaut"
+
+
+def fusil_pompe(ctx, o):
+    b, m = ctx.c(o("bois", "bois")), ctx.c(o("metal", "gris_fonce"))
+    s = P("M0,2L4,46L14,48C50,34 76,24 104,20L104,-2L70,-4Z", b) + P("M160,-9H380V0H160Z", m, D) + P("M160,2H344V13H160Z", m, D) + P("M94,-11H190V17H94Z", m) + P("M224,-1H304V19H224Z", b, D + .6)
+    return s + L("M234,2V16M244,2V16M254,2V16M264,2V16M274,2V16M284,2V16M294,2V16", F) + L("M116,17C118,34 142,34 144,17M129,18L126,28", D) + P("M126,-6H166V6H126Z", ctx.c("noir"), F) + P("M370,-9V-15H376V-9Z", m, D), 380, "longue" if o("epaule", False) else "assaut"
+
+
+def lance_grenades(ctx, o):
+    c = ctx.c(o("couleur", "gris_fonce"))
+    s = P("M0,-8L4,36L16,38L60,16H96V-8Z", ctx.c(o("bois", "bois"))) + P("M90,-14H146V16H90Z", c) + P("M214,-16H330V12H214Z", c) + P("M322,-20H342V16H322Z", c, D)
+    s += P("M142,-34H218V34H142Z", c) + L("M144,-20H216M144,-6H216M144,8H216M144,21H216", D) + P("M100,16L88,54L106,57L120,16Z", ctx.c("noir"), D) + P("M250,12H268V48H250Z", ctx.c("noir"), D) + L("M120,16C122,32 140,32 141,18", D)
+    return s + P("M232,-16V-26H242V-16Z", c, D), 342, "assaut"
+
+
+def pistolet_laser(ctx, o):
+    c, l = ctx.c(o("couleur", "gris_fonce")), ctx.c(o("lueur", "#e0573a"))
+    s = P("M12,8L0,58L28,62L44,10Z", ctx.c(o("crosse", "bois"))) + P("M4,-14H96L104,-6V10H4Z", c) + P("M100,-6H136V6H100Z", c, D) + "".join(P(f"M{x},-10h6v20h-6z", c, D) for x in (106, 117)) + P("M132,-8h11v16h-11z", c, D)
+    return s + P("M46,-7H86V0H46Z", l, F) + L("M44,10C46,30 68,30 70,10M56,11L53,21", D) + L("M12,-9V4M18,-9V4", F), 143, "poing"
+
+
+def pelle(ctx, o):
+    m = ctx.c(o("metal", "acier"))
+    return P("M0,-6H210V6H0Z", ctx.c(o("bois", "bois")), D) + P("M-8,-24H8V24H-8Z", ctx.c(o("bois", "bois")), D) + P("M196,-8H236V8H196Z", m, D) + P("M228,-40H290C318,-34 340,-14 346,0C340,14 318,34 290,40H228Z", m) + L("M240,0H316", D, ctx.ton(o("metal", "acier"), .6)), 346, "outil"
+
+
+def massue(ctx, o):
+    m = ctx.c(o("metal", "acier"))
+    s = P("M0,-7L200,-12V12L0,7Z", ctx.c(o("bois", "bois")), D) + L("M10,-7V7M20,-7V7M30,-8V8M40,-8V8", D, ctx.c("cuir")) + "".join(P(f"M{x},{q*14}L{x+7},{q*31}L{x+14},{q*14}Z", m, D) for x in (204, 226, 248) for q in (1, -1))
+    return s + P("M196,-16H270C282,-10 282,10 270,16H196Z", m) + P("M274,-6L296,0L274,6Z", m, D), 296, "outil"
+
+
 def pistolet(ctx, o):
     c, b = ctx.c(o("couleur", "gris_fonce")), ctx.c(o("crosse", "bois"))
     return P("M14,8L0,62L28,66L42,14Z", b) + P("M6,-10H128V10H6Z", c) + L("M42,12C44,32 66,32 68,12M56,12L53,22", D) + L("M14,-6V4M20,-6V4M26,-6V4", F) + P("M118,-10V-15H124V-10Z", c, D), 128, "poing"
@@ -141,7 +204,7 @@ def etendard(ctx, o):
 
 
 ARMES = {k: globals()[k] for k in ("fusil", "mousquet", "fusil_assaut", "mitraillette", "mitrailleuse", "fusil_energie",
-                                   "pistolet", "sabre", "epee", "lance", "hallebarde", "baton", "etendard")}
+                                   "fusil_laser", "lance_flammes", "fusil_pompe", "lance_grenades", "pistolet", "pistolet_laser", "sabre", "epee", "lance", "hallebarde", "baton", "etendard", "pelle", "massue")}
 
 
 def arme(ctx, spec, ou="arme"):
@@ -152,5 +215,5 @@ def arme(ctx, spec, ou="arme"):
 
 
 # encombrement sous l'axe du canon, pour poser les légendes
-DESSOUS = {"fusil_assaut": 94, "mitraillette": 88, "mitrailleuse": 72, "fusil_energie": 66, "pistolet": 68, "sabre": 40, "epee": 48,
+DESSOUS = {"fusil_assaut": 94, "mitraillette": 88, "mitrailleuse": 72, "fusil_energie": 66, "fusil_laser": 62, "lance_flammes": 62, "fusil_pompe": 50, "lance_grenades": 60, "pelle": 42, "massue": 34, "pistolet_laser": 64, "pistolet": 68, "sabre": 40, "epee": 48,
            "lance": 54, "hallebarde": 42, "baton": 28, "etendard": 14}

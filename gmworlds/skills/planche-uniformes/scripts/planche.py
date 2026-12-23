@@ -9,7 +9,7 @@ from dessin.drapeau import drapeau, emblem, charger, dimensions, EMBLEMES, DOUBL
 from dessin.rendu import *
 from armes import arme, ARMES, DESSOUS
 import corps
-from coiffes import COIFFES
+from coiffes import COIFFES, coiffe as dessine_coiffe
 
 W = 2048
 
@@ -62,7 +62,7 @@ def planche(f, dossier="."):
         out.append(texte(xt + lt / 2, y + ts * .85, ls[0], ts))
         y += ts * 1.25
     cadre = y + 8
-    bas = y0 + fh + 24
+    bas = y0 + fh + 24 if f.get("drapeau") else y0
     th = max(bas + 40 - cadre - 40, 220)
     if f.get("texte"):
         tx, ls = ajuste(f["texte"], lt - 56, th, 58, 27)
@@ -77,7 +77,8 @@ def planche(f, dossier="."):
     tr = f'fill="none" stroke="{enc}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"'
     if f.get("drapeau"):
         out.append(f'<path d="M{M+4},{bas}H{xt-10}" {tr}/>')
-    out.append(f'<path d="M{W-M-6},{cadre:.0f}H{xt-10}V{fin:.0f}H{W-M-6}" {tr}/>')
+    if f.get("texte") or f.get("drapeau"):
+        out.append(f'<path d="M{W-M-6},{cadre:.0f}H{xt-10}V{fin:.0f}H{W-M-6}" {tr}/>')
     haut = max(bas, 0)
     # --- armes et insignes détaillés
     pan = f.get("armes", [])
@@ -193,7 +194,7 @@ def liste(filtre=None):
         print(f"\n[{g}]")
         for nm in noms:
             if g in ("coiffe", "arme"):
-                o = Opt(nm); (COIFFES if g == "coiffe" else ARMES)[nm](ctx, o); vu = o.vu
+                o = Opt(nm); (dessine_coiffe if g == "coiffe" else ARMES[nm])(ctx, o); vu = o.vu
             else:
                 {"veste": corps.veste, "jambes": corps.jambes, "equipement": corps.equip, "insignes": corps.insigne}[g](ctx, {"type": nm}); vu = vus[nm]
             ligne(nm, vu)

@@ -28,6 +28,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.15.0 | Valeurs calculées écrites dans les fiches (format 1.3) : `niveau` de chaque groupe de la scène, `poids` et `niveau` de chaque parti, écrits par `gmw_section.py` (et remis à jour après une correction) ; vérificateur V26 ; Azgaars n'a plus rien à recalculer (lot 1 à venir) |
 | 0.16.0 | Skill autonome `planche-uniformes` : planches d'uniformes militaires (PNG, SVG), avec lecture facultative de `moteur/etats/` |
 | 0.17.0 | Skill autonome `drapeaux`, séparé de `planche-uniformes` ; dessin commun aux deux dans `commun/dessin/` |
+| 0.18.0 | `planche-uniformes` : lot « science-fiction gothique » (armures, masques, armes laser, tenues par milieu) |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

@@ -81,7 +81,10 @@ class Ctx:
             for k, col in enumerate(cols[1:] * 2):
                 for _ in range(5):
                     cx, cy, R = r.uniform(0, W), r.uniform(0, W), r.uniform(15, 27) * (1 if k < len(cols) - 1 else .6)
-                    if m.get("style") == "pixel":
+                    if m.get("style") == "eclats":
+                        n, a0 = r.choice((3, 4, 4, 5)), r.uniform(0, 6.28)
+                        d = "M" + "L".join(f"{cx+math.cos(a0+q*6.283/n)*R*r.uniform(.7,1.7):.1f},{cy+math.sin(a0+q*6.283/n)*R*r.uniform(.6,1.2):.1f}" for q in range(n)) + "Z"
+                    elif m.get("style") == "pixel":
                         d = "".join(f"M{round((cx+r.gauss(0,R*.7))/7)*7},{round((cy+r.gauss(0,R*.45))/7)*7}h14v7h-14z" for _ in range(14))
                     else:
                         pts = [(cx + math.cos(a / 9 * 6.283) * R * r.uniform(.55, 1.5), cy + math.sin(a / 9 * 6.283) * R * r.uniform(.4, .95)) for a in range(9)]

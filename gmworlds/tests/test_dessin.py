@@ -58,6 +58,13 @@ class Drapeaux(unittest.TestCase):
                 r = lancer(UNIFORMES / "scripts" / "planche.py", f, "-o", f"{t}/u.svg")
                 self.assertEqual((r.returncode, r.stderr), (0, ""), f.name)
 
+    def test_catalogue_des_pieces(self):
+        with tempfile.TemporaryDirectory() as t:
+            for script in (UNIFORMES / "scripts" / "planche.py", DRAPEAUX / "scripts" / "drapeaux.py"):
+                for args in (["--liste"], ["--catalogue", f"{t}/c.svg"]):
+                    r = lancer(script, *args)
+                    self.assertEqual((r.returncode, r.stderr), (0, ""), f"{script.name} {args[0]}")
+
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:
             fiche = Path(t) / "f.json"

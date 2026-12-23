@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.18.0 — 23/12/2026
+- `planche-uniformes` 1.3.0, lot « science-fiction gothique » : 5 coiffes (casque_joues, casque_scaphandre, bandana, chech, mitre), lunettes relevées sur toute coiffe, 3 éléments de visage (masque_acier, respirateur, oeil_bionique), 2 vestes (veste_matelassee, debardeur), 11 équipements (plastron_tranchee, carapace, boitier_respirateur, reservoirs, radio_dorsale, grenades, tablier, tabard, harnais_saut, bras_mecanique, bouclier), plaques d'identité, 7 armes (fusil_laser, lance_flammes, fusil_pompe, lance_grenades, pistolet_laser, pelle, massue).
+- Options : camouflage `eclats`, capote à `pans_releves`, `patte` de boutonnage, `anneaux` de combinaison, `renforts` et `jambieres`, genouillères sur tout pantalon, cartouchières `longue`. Une arme courte tenue en main se porte canon vers le bas.
+- Guide des régiments par milieu, exemple `regiments_gothiques.json`. `drapeaux` 1.0.1 : 4 emblèmes de plus.
+- Test : toutes les pièces du catalogue se dessinent.
+
 ## 0.17.0 — 23/12/2026
 - Nouveau skill **`drapeaux`** (1.0.0), séparé de `planche-uniformes` à la demande de Florian : drapeau seul en PNG et SVG (fond transparent, aux bonnes proportions), variantes (civil, guerre, étendard…), planche légendée d'une nation ou d'un monde entier.
 - Source unique **`commun/dessin/`** (primitives, drapeaux et emblèmes, rendu), recopiée par `construire.py` dans les deux skills. `scripts/base.py` et `scripts/drapeau.py` de `planche-uniformes` y sont déplacés.

@@ -5,7 +5,7 @@ description: "Dessine des drapeaux fictifs en PNG et SVG : drapeau national seul
 
 # Drapeaux
 
-**Version 1.0.0** (23 déc. 2026)
+**Version 1.0.1** (23 déc. 2026) : emblèmes ailes, oeil, sablier, cloche.
 
 Un drapeau se décrit dans une **fiche JSON** par nation ; `scripts/drapeaux.py` le dessine. La fiche est la référence de la nation : la garder et la réutiliser, pour que le drapeau reste identique partout.
 

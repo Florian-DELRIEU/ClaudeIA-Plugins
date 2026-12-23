@@ -307,7 +307,68 @@ def capuche(ctx, o):
     return b, s, 0
 
 
-FERMEES = ("heaume", "casque_ferme")          # cachent entièrement le visage
+def casque_joues(ctx, o):
+    """Casque lourd ouvert : nasal court, protège-joues, oreillette et lampe."""
+    c, g = o("couleur", "olive"), ctx.c(o("garniture", "gris_fonce"))
+    s = P("M-46,84C-52,40 -40,2 0,2C40,2 52,40 46,84L40,118L27,126L30,84C22,70 -22,70 -30,84L-27,126L-40,118Z", ctx.c(c))
+    s += P("M-47,56C-24,44 24,44 47,56L46,68C24,58 10,60 6,64L0,80L-6,64C-10,60 -24,58 -46,68Z", g, D) + L("M-9,4C-11,18 -11,32 -9,46M9,4C11,18 11,32 9,46", F, ctx.ton(c, .55))
+    s += mir(P("M41,70H54V98H43Z", g, D)) + "".join(O(q * 36, 108, 1.8, NOIR, 0) for q in (1, -1))
+    if o("lampe", True):
+        s += P("M44,34H60V48H44Z", g, D) + P("M56,32H63V50H56Z", ctx.c("#e8d48a"), D)
+    return "", s + _insigne(ctx, o, 0, 30, 10), 0
+
+
+def casque_scaphandre(ctx, o):
+    """Casque pressurisé à grande visière."""
+    c, g = o("couleur", "gris"), ctx.c(o("garniture", "gris_fonce"))
+    s = P("M-56,150V74C-56,20 -34,-6 0,-6C34,-6 56,20 56,74V150C36,166 -36,166 -56,150Z", ctx.c(c))
+    s += P("M-41,64C-38,34 38,34 41,64L38,112C24,128 -24,128 -38,112Z", g, D + .6) + P("M-34,66C-30,44 30,44 34,66L31,106C20,118 -20,118 -31,106Z", ctx.c(o("visiere", "#7fb3bd")), D)
+    s += L("M-24,66C-16,58 -4,56 6,57M-26,78L-24,92", D + .6, "#fff") + mir(P("M52,72H64V116H52Z", g, D)) + L("M-54,142C-34,156 34,156 54,142", D)
+    if o("lampe", True):
+        s += P("M-13,2H13V18H-13Z", g, D) + P("M-9,5H9V14H-9Z", ctx.c("#e8d48a"), F)
+    return "", s + _insigne(ctx, o, 0, 30, 7), -8
+
+
+def bandana(ctx, o):
+    c = o("couleur", "rouge")
+    s = P("M36,50L62,58L56,68L70,82L52,84L36,62Z", ctx.c(c), D) if o("noeud", True) else ""
+    s += P("M-39,66C-46,20 -24,5 2,6C26,5 46,20 39,66C20,54 -20,54 -39,66Z", ctx.c(c)) + L("M-38,56C-18,44 18,44 38,56M-22,16C-10,26 14,28 28,18", F, ctx.ton(c, .55))
+    return "", s + _insigne(ctx, o, 0, 36, 9), 4
+
+
+def chech(ctx, o):
+    """Étoffe enroulée autour de la tête et du cou ; voile = bas du visage couvert."""
+    c = o("couleur", "sable")
+    b = P("M-42,60C-62,110 -58,150 -46,176H46C58,150 62,110 42,60Z", ctx.c(c))
+    s = P("M-47,66C-58,26 -32,0 2,0C36,0 58,26 47,66C24,50 -24,50 -47,66Z", ctx.c(c)) + L("M-50,48C-24,32 14,26 34,8M-46,60C-16,38 24,38 48,30M-36,16C-10,24 26,40 48,56", D)
+    if o("voile", True):
+        s += P("M-46,82C-22,100 22,100 46,82C52,120 46,152 34,172C14,184 -14,184 -34,172C-46,152 -52,120 -46,82Z", ctx.c(c)) + L("M-42,104C-16,118 18,120 44,102M-40,126C-14,142 14,142 42,122M-32,150C-10,162 12,162 34,148", D)
+    else:
+        s += P("M-48,120C-30,150 30,150 48,120C54,150 48,168 36,178C14,190 -14,190 -36,178C-48,168 -54,150 -48,120Z", ctx.c(c)) + L("M-44,146C-16,166 18,166 44,144", D)
+    return b, s + _insigne(ctx, o, 0, 26, 9), -2
+
+
+def mitre(ctx, o):
+    """Haute coiffe de grenadier à plaque frontale."""
+    c, g = o("couleur", "bordeaux"), ctx.c(o("plaque", "laiton"))
+    s = O(0, -56, 8, ctx.c(o("pompon", "or"))) + P("M-42,68C-44,20 -26,-30 0,-54C26,-30 44,20 42,68C20,58 -20,58 -42,68Z", ctx.c(c))
+    s += P("M-36,66C-36,24 -20,-14 0,-34C20,-14 36,24 36,66C16,56 -16,56 -36,66Z", g, D + .6) + L("M-29,58C-28,26 -16,-4 0,-20C16,-4 28,26 29,58", F, ctx.ton(o("plaque", "laiton"), .55))
+    s += emblem(ctx, o("embleme", {"type": "flamme", "couleur": ctx.ton(o("plaque", "laiton"), .4)}), 0, 24, 15)
+    s += P("M-43,70C-20,58 20,58 43,70L42,56C20,46 -20,46 -42,56Z", ctx.c(o("bandeau", c)), D)
+    return "", s + _insigne(ctx, o, 0, 24, 9), -64
+
+
+def coiffe(ctx, o):
+    """Coiffe + options communes à toutes : lunettes relevées sur le front."""
+    a, b, top = COIFFES[o.type](ctx, o)
+    lu, y = o("lunettes"), o("hauteur_lunettes", 44)
+    if lu:
+        b += P(f"M-46,{y+4}C-20,{y-6} 20,{y-6} 46,{y+4}V{y+12}C20,{y+2} -20,{y+2} -46,{y+12}Z", ctx.c("cuir"), D)
+        b += mir(P(f"M2,{y-6}C10,{y-12} 26,{y-10} 30,{y-3}C32,{y+7} 24,{y+13} 14,{y+12}C6,{y+11} 2,{y+4} 2,{y-6}Z", ctx.c(lu), D + .4) + P(f"M7,{y-3}C12,{y-7} 22,{y-6} 25,{y-1}C26,{y+5} 21,{y+8} 14,{y+7}C9,{y+6} 7,{y+2} 7,{y-3}Z", ctx.c("#8fa9ae"), F))
+    return a, b, top
+
+
+FERMEES = ("heaume", "casque_ferme", "casque_scaphandre")          # cachent entièrement le visage
 COIFFES = {k: globals()[k] for k in (
     "shako bicorne tricorne bonnet_poil kepi casque_pointe casque_crete casque_plat casque_acier casque_rond casque_moderne casque_cimier "
-    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche").split()}
+    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre").split()}
