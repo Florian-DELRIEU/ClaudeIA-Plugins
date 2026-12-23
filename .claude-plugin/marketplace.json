@@ -42,7 +42,7 @@
       "name": "lore-perso",
       "source": "./lore-perso",
       "description": "Registre de lore personnel de Florian, tous jeux et univers confondus (hors Warhammer 40K) : fiches d'entités et chronologies par univers, et concepts pas encore rattachés à un univers (armes dessinées, idées).",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
