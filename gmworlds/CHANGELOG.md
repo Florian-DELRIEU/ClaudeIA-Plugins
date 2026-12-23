@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.25.0 — 23/12/2026
+- `planche-uniformes` 1.10.0, étape 3 du catalogue, armée d'essai : **27 nouvelles tenues allemandes 1939-1945** (30 en tout, 65 tenues au catalogue). Armée de terre (1940, 1943, 1945, hiver, désert, montagne, chars, canon d'assaut, appui, génie, radio, santé, prévôté, officier, général), Luftwaffe, marine, milice. Aucun insigne nazi.
+- Recherche : au-delà des six premières, les autres tenues sont listées par leur ID.
+- Réglages `passepoil_col` (liseré du col seul) et `bord` (brassard).
+- Formes encore manquantes notées dans `references/catalogue.md` pour l'étape 4.
+
 ## 0.24.0 — 23/12/2026
 - `planche-uniformes` 1.9.0, étape 2 du catalogue modulable : les vestes se découpent en **éléments interchangeables**. Six nouveaux cols, 10 manches, 10 poignets, 11 fermetures, 10 poches, 11 bas de veste et 4 bas de pantalon, soit 62 nouveaux ID (243 pièces en tout).
 - Dix vestes changent de tout, cinq autres de manches et de poignets. Bras pliés compris : manches retroussées, coudières et parements suivent l'arme.

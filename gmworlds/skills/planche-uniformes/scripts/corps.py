@@ -308,6 +308,8 @@ def veste(ctx, spec):
         s += mir(P(f"M26,146C36,154 42,166 46,184L34,192L42,202L0,{y+4}L22,176Z", rv, D + .6) + P("M24,146C34,154 42,166 46,184L34,192L20,176Z", ctx.c(col), D))
         if pas:
             s += mir(L(f"M46,184L34,192L42,202L2,{y+2}", 2.6, ctx.c(pas)))
+        elif o("passepoil_col"):        # liseré du col seul
+            s += mir(L("M26,146C36,154 42,166 46,184L34,192", 2.6, ctx.c(o("passepoil_col"))))
         if o("pattes_col"):
             s += mir(P("M27,158L37,170L34,181L24,168Z", ctx.c(o("pattes_col")), F))
         return s
@@ -501,6 +503,8 @@ def veste(ctx, spec):
             s += mir(P("M27,160L36,172L24,184L14,172Z", ctx.c(o("pattes_col")), D))
         if pas:
             s += mir(L("M42,176L22,194L1,173", 2.4, ctx.c(pas)))
+        elif o("passepoil_col"):
+            s += mir(L("M42,176L22,194L1,173", 2.4, ctx.c(o("passepoil_col"))))
     elif colt is not None:
         s += el.col(ctx, colt, o, c, col, pas)
     if B:
@@ -743,6 +747,8 @@ def insigne(ctx, spec):
         cote = o("cote", "droite" if t == "brassard" else "gauche")
         if t == "brassard":
             s = P("M82,270L125,266L130,318L87,322Z", c("blanc"), D + .6)
+            if o("bord"):
+                s += L("M85,276L124,272M88,316L128,312", 5, ctx.c(o("bord")))
             cy, cx, r = 294, 107, 15
         else:
             s, cy, cx, r = "", 262, 106, 13

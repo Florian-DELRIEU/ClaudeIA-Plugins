@@ -272,13 +272,16 @@ def ligne(c):
 
 
 def rapport(q):
-    r, t, p, h = chercher(q)
+    r, t, p, h = chercher(q, max_tenues=99)
+    t, autres = t[:6], t[6:]
     compris = [*sorted(r["places"]), *r["pays"], *(["-".join(map(str, dict.fromkeys(r["periode"])))] if r["periode"] else []), *sorted(r["genres"]), *(m for m, e in r["mots"] if e or m not in ("uniforme",))]
     out = ["Compris : " + (" · ".join(compris) or "rien")]
     if r["sans"]:
         out.append("🟡 Rien d'exact. Approchants sans tenir compte de : " + ", ".join(r["sans"]))
     if t:
         out += ["Tenues prêtes"] + [ligne(c) for c in t]
+    if autres:                                          # le reste en une ligne, pour ne rien cacher sans tout décrire
+        out.append(f"  … et {len(autres)} autres : " + ", ".join(c["id"] for c in autres))
     if p:
         out += ["Pièces"] + [ligne(c) for c in p]
     if h and len(t) + len(p) < 2:

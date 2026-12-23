@@ -35,6 +35,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.22.0 | Skill `armurerie` : armes dessinées en détail, simplifiées pour les soldats, conservées dans `lore-perso` |
 | 0.23.0 | `planche-uniformes` : catalogue avec ID, recherche par pays et époque, tenues prêtes |
 | 0.24.0 | `planche-uniformes` : vestes en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) |
+| 0.25.0 | `planche-uniformes` : 30 tenues allemandes 1939-1945 |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

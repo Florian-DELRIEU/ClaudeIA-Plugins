@@ -49,5 +49,16 @@ Mêmes champs, plus `role` et `soldat` : un soldat de fiche écrit avec des ID. 
 
 1. ID, fiches, recherche : **fait** (1.8.0).
 2. Vestes découpées en éléments interchangeables, bas de pantalon : **fait** (1.9.0). Les anciennes planches sont restées identiques.
-3. Davantage de tenues prêtes par armée et par époque ; armée d'essai : Allemagne 1939-1945.
-4. Nouvelles pièces, par petits lots sur un thème.
+3. Davantage de tenues prêtes par armée et par époque. Armée d'essai, Allemagne 1939-1945 : **fait** (1.10.0). Les autres armées suivent le même modèle, une à la fois, après l'accord de Florian :
+   - une vingtaine de tenues : fantassin par année, hiver, désert ou jungle, appui, tireur, génie, transmissions, santé, officier, général, chars, montagne, aviation, marine, milice ;
+   - vérifier coupes, couleurs et dates sur au moins deux sources avant d'écrire ;
+   - composer avec les pièces existantes ; noter ici les formes manquantes au lieu de les dessiner au passage.
+4. Nouvelles pièces, par petits lots sur un thème. Manques relevés avec l'armée allemande, et pièce utilisée en attendant :
+
+   | Forme manquante | Remplacée par | Tenues concernées |
+   |---|---|---|
+   | Veste croisée asymétrique des chars, à grands revers | blouson à boutonnage caché | `tankiste-1940`, `tankiste-1943`, `canon-assaut-1943` |
+   | Bonnet rond de marin à rubans | calot | `marin-1940` |
+   | Casque de vol en cuir, gilet de sauvetage | calot, harnais seul | `pilote-1940`, `equipage-bombardier-1940` |
+   | Capuche rabattue, anorak | col de fourrure, vareuse | `fantassin-hiver-1943`, `montagne-1942` |
+   | Lance-roquettes jetable, pistolet-mitrailleur et mitrailleuse d'époque | fusil, armes génériques | `volkssturm-1945` et armes automatiques |
