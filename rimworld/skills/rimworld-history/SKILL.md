@@ -1,15 +1,15 @@
 ---
 name: "rimworld-history"
-description: Extrait et conserve l'histoire d'une colonie RimWorld depuis ses sauvegardes .rws (journaux du jeu, Colony History, RimLore, RimStory) dans un dossier choisi par Florian, en XML cumulatif + Markdown lisible. Déclencher dès que Florian tape /rimworld-history, demande d'extraire, sauvegarder, archiver, mettre à jour ou relire l'histoire, la chronique ou le lore d'une colonie RimWorld, ou pose une question sur ce qui s'est passé dans sa partie (qui est mort, quand, avec qui, quels raids) ou ce qui a été construit, détruit ou volé entre deux sauvegardes.
+description: Extrait et conserve l'histoire d'une colonie RimWorld depuis ses sauvegardes .rws (journaux du jeu, Colony History, RimLore, RimStory) dans un dossier choisi par Florian, en XML cumulatif + Markdown lisible. Déclencher dès que Florian tape /rimworld-history, demande d'extraire, sauvegarder, archiver, mettre à jour ou relire l'histoire, la chronique ou le lore d'une colonie RimWorld, ou pose une question sur ce qui s'est passé dans sa partie (qui est mort, quand, avec qui, quels raids) ou ce qui a été construit, détruit ou volé entre deux sauvegardes, ou pour montrer l'évolution de la colonie avec les images du mod Progress Renderer.
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # /rimworld-history — chronique d'une colonie RimWorld
 
-Version 0.1.5 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
+Version 0.1.6 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
 
-Journal : 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
+Journal : 0.1.6 — images du mod Progress Renderer (`scripts/images_rendu.py`). 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
 
 Le skill lit une sauvegarde `.rws` (un gros fichier XML) avec `scripts/rimworld_history.py` et écrit, dans un dossier de sortie, ces fichiers :
 
@@ -32,6 +32,7 @@ Le jeu jette ses propres journaux : le journal social garde 150 entrées au maxi
 
 - Sauvegardes : `C:\Users\Florian\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves`
 - RimLore : `...\RimWorld by Ludeon Studios\Rimlore\<colonie>_<id>\chronicle-data.js` (un dossier par colonie)
+- Images Progress Renderer : `C:\Users\Florian\Pictures\Rimworld Renderer` (toutes parties mélangées)
 - Chroniques : `D:\OneDrive\Logiciels et Jeux\Rimworld`, avec **un sous-dossier par partie** (voir « Dossier de sortie » ci-dessous).
 
 ## Interactions sociales : enregistrer d'abord
@@ -61,7 +62,7 @@ Le jeu ne garde que 150 interactions **par sauvegarde**. Chaque sauvegarde lue a
    - Plusieurs sauvegardes : le script les trie lui-même par date de jeu.
    - `--rimlore` est optionnel. Sans lui, les événements RimLore sont lus dans la sauvegarde, mais pas ses lignes de combat ni ses fiches de colons.
    - Le script refuse une sauvegarde d'une autre partie que celle du dossier. `--force` ne sert que si Florian confirme qu'il veut mélanger.
-   - Dépendance : Python 3 ; `lxml` est utilisé s'il est installé (plus rapide), sinon la bibliothèque standard.
+   - Dépendances : Python 3 (et Pillow pour les images) ; `lxml` est utilisé s'il est installé (plus rapide), sinon la bibliothèque standard.
 6. **Vérifier le rapport** (affiché et écrit dans `rapport-extraction.txt`) :
    - Chaque ligne doit être `[OK]` : tout ce que la source contient a été extrait. Un `[ÉCART]` doit être expliqué à Florian.
    - Signaler les mods d'historique détectés mais non lus par le script.
@@ -95,6 +96,26 @@ python3 -I .../comparer_cartes.py --out ~/rwh-sortie --zone 158,204,12
 - **Absent de la carte ne veut pas dire détruit.** Un bâtiment `Démonté et rangé` existe encore. Ne dire « détruit » que pour un élément `Disparu`, et seulement comme une déduction : le joueur a pu le démonter pour récupérer les matériaux.
 - Une « cause probable » est un rapprochement de lieu et de date. Tout ce qui s'est passé entre les deux sauvegardes se mélange : le dire, et préciser l'écart entre elles.
 - Sans sauvegarde avant et après, dire que la comparaison est impossible au lieu de supposer les dégâts.
+
+## Images de la carte (mod Progress Renderer)
+
+Le mod enregistre régulièrement une image de toute la carte (ici, tous les 4 jours à 8 h). Les utiliser pour montrer l'évolution de la colonie, illustrer un récit ou vérifier l'aspect d'un lieu à une date.
+
+1. Demander le dossier des images en **lecture seule** (`read_only: true`).
+2. Ne prendre que les images de la **seed** de la partie. La seed est dans la sauvegarde (`world/info/seedString`) et dans le nom du fichier : `rimworld-<seed>-<année>-<quadrum 1-4>-<jour>-<heure>-<tuile>,<couche>[-altN].jpg`. Lister le dossier, puis copier avec `device_stage_files` les seuls fichiers de cette seed.
+3. Lancer :
+   ```bash
+   python3 -I .../scripts/images_rendu.py DOSSIER --sauvegarde "S.rws" --out ~/rwh-images [--zone X,Z,R] [--depuis 5500-2-01] [--jusqua 5500-2-15]
+   ```
+   `--lister` affiche seulement les images retenues. La frise est recadrée sur la colonie et éclaircie (les prises sont sombres).
+4. **Regarder la frise** (`Read`) avant d'en parler, puis l'envoyer avec `SendUserFile`. L'écrire dans le dossier de la partie seulement si Florian le demande.
+
+- `-alt1`, `-alt2` : même date rendue de nouveau après un rechargement ; la plus haute est gardée.
+- Deux parties peuvent avoir la même seed : la tuile et les dates doivent concorder avec la sauvegarde. Une date postérieure à la dernière sauvegarde, ou une tuile inconnue, est à signaler.
+- Une tuile absente de la sauvegarde (autre carte, orbite) est listée mais n'entre pas dans la frise.
+- La date du nom est l'heure locale de la carte ; elle peut différer d'un jour de celle de la chronique.
+- Une image montre un instant, pas un événement : ce qui apparaît entre deux images n'a pas de date ni de cause prouvées. Les traits blancs ou les grilles sont des chantiers ou des plans, pas des bâtiments finis.
+- Les règles « pas de spoiler » valent aussi pour ce qu'on voit sur une image.
 
 ## Raconter l'histoire (journée, personnage, voyage)
 
