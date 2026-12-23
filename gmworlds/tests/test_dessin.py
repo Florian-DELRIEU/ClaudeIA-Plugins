@@ -154,7 +154,7 @@ class Drapeaux(unittest.TestCase):
         r = lancer(script, "--verifier")
         self.assertEqual((r.returncode, r.stderr), (0, ""), r.stdout)
         cherche = {"armée allemande années 1940": "tenue.allemagne.fantassin-1940", "casque français 14-18": "casque.acier.francais-1915", "Wehrmacht": "tenue.allemagne.fantassin-1940",
-                   "col ouvert": "col.ouvert.revers", "bottes de parachutiste": "chaussure.botte.lacee", "chevalier XIIIe siècle": "tenue.medieval.chevalier-1350",
+                   "col ouvert": "col.ouvert.revers", "pantalon à revers": "bas.pantalon.a-revers", "manches retroussées": "manche.retroussee.coude", "manteau fourrure": "col.fourrure.large", "bottes de parachutiste": "chaussure.botte.lacee", "chevalier XIIIe siècle": "tenue.medieval.chevalier-1350",
                    "képi": "coiffe.visiere.kepi", "chapeau de cow-boy": "coiffe.feutre.chapeau-large-bord", "para britannique 1944": "tenue.royaume-uni.parachutiste-1944",
                    "uniforme américain vietnam": "casque.acier.americain-1941"}
         for q, attendu in cherche.items():
@@ -188,6 +188,37 @@ class Drapeaux(unittest.TestCase):
             for faux in ({"veste": {"id": "veste.tunique.dolman", "col": "col.ouvert.revers"}}, {"jambes": {"id": "pantalon.droit.simple", "chaussures": "chaussure.guetre.haute"}},
                          {"veste": "casque.fer.heaume"}, {"coiffe": "casque.acier.inconnu"}, {"tenue": "casque.fer.heaume"}):
                 self.assertNotEqual(dessine([faux])[0].returncode, 0, faux)
+
+    def test_elements_de_veste(self):
+        """Chaque élément se dessine sur chaque pièce de sa liste « avec », bras pendants et pliés."""
+        script = UNIFORMES / "scripts" / "planche.py"
+        pieces = json.loads((UNIFORMES / "catalogue" / "pieces.json").read_text(encoding="utf-8"))["pieces"]
+        ids = {p["piece"]: p["id"] for p in pieces if not p.get("reglages")}
+        soldats = []
+        for p in pieces:
+            if p["piece"].startswith("option:"):
+                place, cle = p["piece"][7:].split("=")[0].split(".")
+                for t in p["avec"]:
+                    s = {place: {"id": ids[f"{place}:{t}"], cle: p["id"]}}
+                    if p["piece"].endswith(("fermeture=plastron", "fermeture=cote", "fermeture=patte_courte")):
+                        s[place]["col"] = "col.droit.ferme"          # col fermé obligatoire
+                    if p["id"].startswith("poche.") and t in ("blouson", "bras_de_chemise"):
+                        s[place]["bas"] = "bas.veste.hanches"
+                    soldats += [s] + ([{**s, "arme": {"type": "fusil", "porte": "patrouille"}}] if cle in ("manches", "poignets") else [])
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "f.json"
+
+            def dessine(l):
+                f.write_text(json.dumps({"soldats": l}), encoding="utf-8")
+                return lancer(script, f, "-o", f"{t}/u.svg")
+
+            r = dessine(soldats)
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            for v in ({"manches": "manche.courte.simple", "poignets": "poignet.parement.droit"}, {"bas": "bas.veste.taille", "poches": "poche.plaquee.quatre"},
+                      {"col": "col.ouvert.revers", "fermeture": "fermeture.ornee.plastron"}, {"id": "veste.tunique.dolman", "bas": "bas.veste.genou"}, {"poches": "col.droit.ferme"}):
+                r = dessine([{"veste": v}])
+                self.assertNotEqual(r.returncode, 0, v)
+                self.assertNotIn("Traceback", r.stderr, v)
 
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:

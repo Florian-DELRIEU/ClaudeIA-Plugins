@@ -6,6 +6,11 @@
   "visage": {"nom": "Visage", "cle": "visage", "contenu": "Barbe, lunettes, masques"},
   "veste": {"nom": "Vestes", "cle": "veste", "contenu": "Haut du corps"},
   "col": {"nom": "Cols", "cle": "veste.col", "contenu": "Col d'une veste qui en change"},
+  "manche": {"nom": "Manches", "cle": "veste.manches", "contenu": "Forme des manches"},
+  "poignet": {"nom": "Poignets", "cle": "veste.poignets", "contenu": "Poignets et parements"},
+  "fermeture": {"nom": "Fermetures", "cle": "veste.fermeture", "contenu": "Boutonnage, zip, brandebourgs, plastron"},
+  "poche": {"nom": "Poches", "cle": "veste.poches", "contenu": "Poches de poitrine et de hanche"},
+  "bas": {"nom": "Bas de veste et de pantalon", "cle": "veste.bas ou jambes.ourlet", "contenu": "Longueur et coupe du bas de veste ; bas de pantalon"},
   "pantalon": {"nom": "Pantalons", "cle": "jambes", "contenu": "Bas du corps"},
   "chaussure": {"nom": "Chaussures", "cle": "jambes.chaussures", "contenu": "Chaussures avec bandes ou guêtres"},
   "equipement": {"nom": "Équipement", "cle": "equipement", "contenu": "Tout ce qui se porte sur la tenue"},
@@ -13,11 +18,5 @@
   "arme": {"nom": "Armes", "cle": "arme", "contenu": "Armes du catalogue (sur mesure : skill armurerie)"},
   "tenue": {"nom": "Tenues", "cle": "tenue", "contenu": "Recettes complètes pour un soldat"}
  },
- "reserves": {
-  "manche": "Forme des manches",
-  "poignet": "Poignets et parements",
-  "fermeture": "Boutonnage, zip, brandebourgs",
-  "poche": "Poches",
-  "bas": "Longueur et bas de veste"
- }
+ "reserves": {}
 }

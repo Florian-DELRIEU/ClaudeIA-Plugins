@@ -48,7 +48,8 @@ Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis
 |---|---|---|
 | Coiffe | `coiffes.py` | fonction `(ctx, o)` → `(svg derrière la tête, svg devant, y du sommet)`, nom ajouté à `COIFFES` |
 | Arme | `armes.py` | fonction `(ctx, o)` → `(svg, longueur, catégorie)`, horizontale, crosse à x=0, bouche vers +x ; nom dans `ARMES`, dépassement sous l'axe dans `DESSOUS`. Catégories : longue, assaut, poing, blanche, hast |
-| Veste | `corps.py`, `veste()` | nouvelle branche + nom dans `VESTES` |
+| Veste | `corps.py`, `veste()` | nouvelle branche + nom dans `VESTES`. Passer par `ferme(…)`, `poch(…)` et `torse(…)` pour que les éléments puissent la modifier, et l'ajouter à `COMPOSABLES` (`elements.py`) |
+| Élément de veste (col, manche, poignet, fermeture, poche, bas) ou bas de pantalon | `elements.py` | nom ajouté à la liste (`COLS`, `MANCHES`…) et branche dans la fonction du même nom. Manche ou poignet : prévoir aussi le bras plié (`avant_bras`, `haut_bras`). Bas : renvoyer `d`, `y` (ourlet), `yc` (bas du devant) |
 | Équipement | `corps.py`, `equip()` | liste de `(z, svg)` + nom dans `EQUIP`. z<0 derrière le corps, 0-9 entre manches et buste, 10+ devant (cuirasse 12, bretelles 22, ceinturon 30, cartouchières 32) |
 | Insigne | `corps.py`, `insigne()` | idem + nom dans `INSIGNES` |
 | Emblème | `gmworlds/commun/dessin/drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour ; profite aussi au skill `drapeaux` |
@@ -56,6 +57,8 @@ Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis
 `scripts/dessin/` est une **copie** : ne jamais l'éditer ici. Modifier `gmworlds/commun/dessin/` dans le dépôt, puis lancer `python construire.py`.
 
 **Puis sa fiche d'identité** dans `catalogue/pieces.json` : voir `catalogue.md`. Sans elle, la pièce est introuvable et `--verifier` échoue.
+
+**Une veste sans élément demandé garde son dessin** : après toute retouche de `veste()`, comparer les planches d'`exemples/` avant et après.
 
 Contrôle : `--verifier`, `--apercu <ID>`, puis une planche avec la pièce sur un drap clair et un drap sombre.
 

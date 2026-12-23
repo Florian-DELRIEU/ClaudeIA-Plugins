@@ -1,0 +1,20 @@
+{
+  "titre": "UNE VESTE, HUIT TENUES",
+  "texte": "La même vareuse bleue. Seuls le col, les manches, les poignets, la fermeture, les poches et le bas changent, chacun par son ID.",
+  "palette": {"drap": "#5d6f86", "fonce": "#33415a", "vif": "#9c3b34"},
+  "drapeau": {"type": "bandes", "couleurs": ["drap", "blanc", "vif"]},
+  "defauts": {
+    "veste": {"id": "veste.vareuse.quatre-poches", "couleur": "drap", "couleur_col": "fonce", "parements": "fonce"},
+    "jambes": {"id": "pantalon.droit.simple", "couleur": "fonce", "chaussures": "chaussure.brodequin.simple"}
+  },
+  "soldats": [
+    {"unite": "Tenue de base", "role": "Vareuse", "coiffe": {"id": "coiffe.drap.calot", "couleur": "fonce"}, "equipement": ["equipement.cuir.ceinturon"]},
+    {"unite": "Hiver", "role": "Fourrure, bas au genou", "coiffe": {"id": "coiffe.fourrure.chapka", "couleur": "fonce"}, "veste": {"col": "col.fourrure.large", "poignets": "poignet.fourrure.large", "bas": "bas.veste.genou", "fermeture": "fermeture.boutons.croisee", "poches": "poche.fendue.biais"}},
+    {"unite": "Été", "role": "Manches retroussées", "coiffe": {"id": "casque.acier.britannique-1915", "couleur": "drap"}, "veste": {"col": "col.rabattu.simple", "manches": "manche.retroussee.coude", "bas": "bas.veste.chemise", "poches": "poche.plaquee.poitrine"}, "arme": {"id": "arme.fusil.verrou", "porte": "patrouille"}},
+    {"unite": "Aviation", "role": "Zip et bas élastiqué", "coiffe": {"id": "coiffe.drap.calot", "couleur": "fonce"}, "veste": {"col": "col.fourrure.large", "poignets": "poignet.manchette.tricot", "fermeture": "fermeture.zip.biais", "poches": "poche.fendue.zip", "bas": "bas.veste.elastique"}},
+    {"unite": "Cavalerie", "role": "Brandebourgs", "coiffe": {"id": "coiffe.visiere.kepi", "couleur": "fonce"}, "veste": {"col": "col.droit.haut", "poignets": "poignet.parement.pointe", "fermeture": "fermeture.ornee.brandebourgs", "poches": "poche.aucune.lisse", "bas": "bas.veste.taille"}, "jambes": {"ourlet": "bas.pantalon.sous-pied"}},
+    {"unite": "Cosaques", "role": "Jupe et cartouches", "coiffe": "coiffe.fourrure.papakha-cosaque", "veste": {"col": "col.droit.ferme", "manches": "manche.ample.froncee", "poignets": "poignet.simple.ourlet", "fermeture": "fermeture.agrafe.metal", "poches": "poche.cartouches.poitrine", "bas": "bas.veste.jupe"}},
+    {"unite": "Marine", "role": "Col marin", "coiffe": {"id": "coiffe.drap.calot", "couleur": "fonce"}, "veste": {"col": "col.marin.grand", "poignets": "poignet.manchette.boutonnee", "fermeture": "fermeture.boutons.cachee", "poches": "poche.aucune.lisse", "bas": "bas.veste.taille"}, "jambes": {"ourlet": "bas.pantalon.a-revers"}},
+    {"unite": "Garde", "role": "Plastron et crevés", "coiffe": "coiffe.rigide.shako", "veste": {"col": "col.droit.haut", "manches": "manche.bouffante.a-creves", "couleur_creves": "vif", "poignets": "poignet.parement.mousquetaire", "fermeture": "fermeture.ornee.plastron", "plastron": "vif", "poches": "poche.aucune.lisse", "bas": "bas.veste.basques"}}
+  ]
+}

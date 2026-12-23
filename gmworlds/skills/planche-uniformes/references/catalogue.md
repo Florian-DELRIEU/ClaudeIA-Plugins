@@ -6,7 +6,7 @@ Le but : retrouver une pièce sans lire toute la bibliothèque, et ne jamais con
 
 | Fichier | Contenu |
 |---|---|
-| `emplacements.json` | liste **fermée** des emplacements (casque, coiffe, visage, veste, col, pantalon, chaussure, equipement, insigne, arme, tenue). `reserves` : ceux du prochain lot. N'en ajouter aucun sans l'accord de Florian |
+| `emplacements.json` | liste **fermée** des emplacements (casque, coiffe, visage, veste, col, manche, poignet, fermeture, poche, bas, pantalon, chaussure, equipement, insigne, arme, tenue). N'en ajouter aucun sans l'accord de Florian |
 | `pieces.json` | une fiche d'identité par pièce, une par ligne |
 | `tenues.json` | les recettes complètes |
 | `synonymes.json` | ce que la recherche comprend : pays, périodes, genres, raccourcis (« wehrmacht » = Allemagne 1935-1945), mots vides |
@@ -32,7 +32,7 @@ Le but : retrouver une pièce sans lire toute la bibliothèque, et ne jamais con
 - `pays` : liste vide si la pièce n'appartient à personne. `periode` : dates d'usage courant, `null` si sans époque. Une date incertaine se vérifie par une recherche.
 - `genre` : `historique`, `tous` (sert partout), `science-fiction` ou `gothique`.
 - `mots` : surnoms, noms étrangers, usages, unités. Penser à ce que Florian taperait.
-- `avec` : pour un col ou une chaussure, noms internes des pièces qui l'acceptent.
+- `avec` : pour un élément (col, manche, poche, chaussure…), noms internes des pièces qui l'acceptent. `--verifier` contrôle ces noms.
 
 ## Tenue
 
@@ -48,6 +48,6 @@ Mêmes champs, plus `role` et `soldat` : un soldat de fiche écrit avec des ID. 
 ## Suite prévue (accord de Florian du 23/12/2026)
 
 1. ID, fiches, recherche : **fait** (1.8.0).
-2. Découper les 17 vestes en éléments interchangeables : col, manches, poignets, fermeture, poches, longueur et bas ; puis bas de pantalon et guêtres. Les anciennes planches doivent rester identiques au pixel près.
+2. Vestes découpées en éléments interchangeables, bas de pantalon : **fait** (1.9.0). Les anciennes planches sont restées identiques.
 3. Davantage de tenues prêtes par armée et par époque ; armée d'essai : Allemagne 1939-1945.
 4. Nouvelles pièces, par petits lots sur un thème.

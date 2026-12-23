@@ -16,6 +16,7 @@ from dessin.rendu import *
 from armes import arme, depuis_fiche, ARMES, DESSOUS, DESSUS, ECHELLE
 import catalogue as cata
 import corps
+import elements
 from coiffes import COIFFES, coiffe as dessine_coiffe
 
 W = 2048
@@ -221,10 +222,14 @@ JAMBES = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "arm
 PIEDS = ["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"]
 
 
+ELEMENTS = {"col": elements.COLS, "manches": elements.MANCHES, "poignets": elements.POIGNETS, "fermeture": elements.FERMETURES, "poches": elements.POCHES, "bas": elements.BAS}
+CADRES = {"col": (20, 250, 1), "manches": (140, 350, .77), "poignets": (330, 160, 1.5), "fermeture": (136, 380, .74), "poches": (136, 380, .74), "bas": (136, 720, .4)}     # haut, hauteur et échelle de la vignette
+
+
 def connus():
     """Ce que le code sait dessiner, pour vérifier que chaque pièce a sa fiche."""
     return {"coiffe": COIFFES, "veste": corps.VESTES, "jambes": JAMBES, "equipement": corps.EQUIP, "insigne": corps.INSIGNES, "arme": ARMES, "visage": corps.VISAGES,
-            "option": [f"veste.col={c}" for c in ("droit", "rabattu", "ouvert")] + [f"jambes.chaussures={c}" for c in PIEDS]}
+            "option": [f"veste.{k}={v}" for k, l in ELEMENTS.items() for v in l] + [f"jambes.chaussures={c}" for c in PIEDS] + [f"jambes.ourlet={c}" for c in elements.OURLETS]}
 
 
 def vignette(ctx, c):
@@ -249,11 +254,19 @@ def vignette(ctx, c):
         return G(v, f"translate({250-l*z/2:.0f} 62) scale({z:.3f})"), 500, 165
     if place == "option":
         cle, _, v = t.partition("=")
-        if cle == "veste.col":
-            i = ctx.uid()
-            ctx.defs.append(f'<clipPath id="{i}"><rect x="-120" y="20" width="240" height="250"/></clipPath>')
-            return G(G(corps.soldat(ctx, {"veste": {"type": "vareuse", "couleur": "kaki", "col": v}, "arme": None})[0], "", f'clip-path="url(#{i})"'), "translate(125 -10)"), 250, 290
+        q = cle.split(".")[1]
         i = ctx.uid()
+        if q in CADRES:
+            y, h, z = CADRES[q]
+            l = 246 / z
+            x0 = 118 - l / 2 if q == "poignets" else -l / 2
+            ctx.defs.append(f'<clipPath id="{i}"><rect x="{x0:.0f}" y="{y}" width="{l:.0f}" height="{h}"/></clipPath>')
+            porte = {"col": {"type": "vareuse"}, "poignets": {"type": "vareuse", "parements": "vert_fonce", "poches": "sans"}, "fermeture": {"type": "tunique", "plastron": "bordeaux"} if v == "plastron" else {"type": "tunique"}, "manches": {"type": "tunique"}, "bas": {"type": "tunique"}}.get(q, {"type": "vareuse"})
+            sp = {"veste": {**porte, "couleur": "kaki", q: v}, "jambes": {"type": "pantalon", "couleur": "gris"}}
+            return G(G(corps.soldat(ctx, sp)[0], "", f'clip-path="url(#{i})"'), f"translate({125-(x0+l/2)*z:.0f} {(290-h*z)/2-y*z:.0f}) scale({z})"), 250, 290
+        if q == "ourlet":
+            ctx.defs.append(f'<clipPath id="{i}"><rect x="-140" y="690" width="280" height="290"/></clipPath>')
+            return G(G(corps.jambes(ctx, {"type": "pantalon", "couleur": "gris", "chaussures": "brodequins", "ourlet": v}), "", f'clip-path="url(#{i})"'), "translate(125 -585) scale(.89)"), 250, 290
         ctx.defs.append(f'<clipPath id="{i}"><rect x="-140" y="450" width="280" height="540"/></clipPath>')
         return G(G(corps.jambes(ctx, {"type": "culotte", "couleur": "gris", "chaussures": v, "couleur_chaussures": "cuir"}), "", f'clip-path="url(#{i})"'), "translate(125 -362) scale(.85)"), 250, 480
     if place == "veste":
@@ -309,11 +322,26 @@ def une_fiche(i):
     place, _, t = c["piece"].partition(":")
     if place == "option":
         ok = [q["id"] for q in cata.pieces() if q["piece"].partition(":")[2] in c.get("avec", ()) and q["piece"].startswith(t.split(".")[0] + ":")]
-        return out[0] + f"\n  S'écrit : \"{t.split('=')[0].split('.')[1]}\": \"{i}\"\n  Va avec : {', '.join(ok)}"
+        return out[0] + f"\n  S'écrit : \"{t.split('=')[0].split('.')[1]}\": \"{i}\"\n  Va avec : {', '.join(ok)}" + (f"\n  Réglages propres : {', '.join(propres(t, c['avec'][0]))}" if propres(t, c["avec"][0]) else "")
     if place == "visage":
         return out[0] + "\n  Réglages : couleur"
     o = options({"insigne": "insignes"}.get(place, place), t)
     return out[0] + "\n  Réglages : " + (", ".join(f"{k}={json.dumps(v, ensure_ascii=False, default=str)}" if v is not None else k for k, v in {**o, **(c.get("reglages") or {})}.items() if k != "type") or "—")
+
+
+def propres(t, porteur):
+    """Réglages qu'un élément ajoute à la pièce qui le porte (couleur de fourrure, longueur…)."""
+    place, _, r = t.partition(".")
+    cle, _, v = r.partition("=")
+    if cle == "chaussures":
+        return []
+    vus, orig, base = {}, Opt.verifie, options(place, porteur)
+    Opt.verifie = lambda self, c, ou: vus.update(self.vu)
+    try:
+        {"veste": corps.veste, "jambes": corps.jambes}[place](Ctx(), {"type": porteur, cle: v})
+    finally:
+        Opt.verifie = orig
+    return [k for k in vus if k not in base and k != "type"]
 
 
 def options(groupe, t):

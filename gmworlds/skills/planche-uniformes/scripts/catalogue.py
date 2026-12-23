@@ -11,7 +11,7 @@ from dessin.base import Erreur
 
 DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalogue")
 PLACES = {"coiffe": "coiffe", "veste": "veste", "jambes": "jambes", "arme": "arme", "visage": "visage", "equipement": "equipement", "insignes": "insigne"}   # clé d'un soldat -> pièce interne
-OPTIONS = {"veste": ("col",), "jambes": ("chaussures",)}                      # réglages qui acceptent un ID
+OPTIONS = {"veste": ("col", "manches", "poignets", "fermeture", "poches", "bas"), "jambes": ("chaussures", "ourlet")}      # réglages qui acceptent un ID
 FORME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*){2}")
 
 
@@ -48,7 +48,7 @@ def est_id(v):
 
 # ---------------------------------------------------------------- ID -> pièce dessinée
 def _option(place, cle, v):
-    """Valeur d'un réglage donnée par ID (col, chaussures)."""
+    """Valeur d'un réglage donnée par ID (col, manches, chaussures…)."""
     c = fiche(v)
     m = f"option:{place}.{cle}="
     if not c.get("piece", "").startswith(m):
@@ -98,7 +98,7 @@ def bloc(s, fusionne):
 
 
 def assemblage(s, ou):
-    """Refuse un col ou une chaussure choisis par ID quand la pièce porteuse ne les montre pas."""
+    """Refuse un élément choisi par ID (col, poignet, chaussure…) quand la pièce porteuse ne l'accepte pas."""
     for place, cles in OPTIONS.items():
         v = s.get(place)
         for cle in cles if isinstance(v, dict) else ():
@@ -242,7 +242,15 @@ def chercher(q, maxi=10, max_tenues=6):
 
 
 def _trier(r, maxi, max_tenues):
-    notes = [(c, x) for c in [*tenues(), *pieces()] if (not r["places"] or c["id"].split(".")[0] in r["places"]) and (x := _note(c, r))]
+    def place(c):
+        """0 à sa place, -3 si l'élément répond quand on nomme ce qui le porte (« pantalon à revers »), None sinon."""
+        if not r["places"] or c["id"].split(".")[0] in r["places"]:
+            return 0
+        porteur = {"option:veste": "veste", "option:jambes.ourlet": "pantalon"}
+        porte = any(c.get("piece", "").startswith(k) and v in r["places"] for k, v in porteur.items()) and any(m in _mots(" ".join([c["id"], c["nom"], *c["mots"]])) for m, exige in r["mots"] if exige)
+        return -3 if porte else None
+
+    notes = [(c, (x[0] + q, x[1])) for c in [*tenues(), *pieces()] if (q := place(c)) is not None and (x := _note(c, r))]
     if not r["mots"]:                                   # demande générale : le fantassin d'abord
         notes = [(c, (n + (c.get("role") == "Fantassin"), d)) for c, (n, d) in notes]
     notes.sort(key=lambda cx: (-round(cx[1][0], 1), cx[0]["id"]))
@@ -343,5 +351,6 @@ def verifier(connus):
         if t not in connus.get(interne, ()):
             m.append(f"{i} : pièce interne inconnue {c.get('piece')!r}")
         couverts.add((interne, t))
+        m += [f"{i} : « avec » cite une pièce inconnue : {x}" for x in c.get("avec", ()) if x not in connus.get(t.split(".")[0], ())]
     m += [f"{k}:{t} : pièce dessinée sans fiche d'identité" for k, l in connus.items() for t in l if (k, t) not in couverts]
     return m

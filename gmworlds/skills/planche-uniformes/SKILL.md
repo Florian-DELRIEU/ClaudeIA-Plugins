@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.8.2** (23 déc. 2026) : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
+**Version 1.9.0** (23 déc. 2026) : vestes découpées en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) et bas de pantalon, 62 nouveaux ID. 1.8.2 : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -54,14 +54,28 @@ Un **ID** est unique et ne change jamais : `emplacement.famille.precision`, par 
 ```json
 {"tenue": "tenue.allemagne.fantassin-1940",
  "coiffe": {"id": "coiffe.drap.calot", "couleur": "feldgrau"},
- "veste": {"col": "col.ouvert.revers"},
+ "veste": {"col": "col.ouvert.revers", "manches": "manche.retroussee.coude"},
  "jambes": {"chaussures": "chaussure.guetre.courte"},
  "arme": "arme.automatique.mitraillette"}
 ```
 
 - `tenue` se met sur un soldat, un modèle ou dans `defauts` ; tout ce qui est écrit à côté la modifie. Elle apporte aussi `role`, pas `unite`.
 - Un ID remplace le nom interne partout (`"coiffe": "casque.fer.morion"`, listes d'équipement, insignes, visage, armes). Les anciens noms (`casque_crete`, `vareuse`…) marchent toujours.
-- **Interchangeables aujourd'hui** : le col (`col`) sur dix vestes, les chaussures (`chaussures`) sous cinq pantalons. Un assemblage impossible est refusé avec la liste de ce qui convient : ne pas contourner avec l'ancien nom. Manches, poignets, fermetures, poches et bas de veste viendront ensuite.
+- **Éléments interchangeables** : garder la tenue et ne changer qu'une partie. Chaque élément a son ID ; `--apercu manche` (ou `col`, `poignet`…) les montre tous.
+
+  | Clé dans `veste` | ID | Exemples |
+  |---|---|---|
+  | `col` | `col.…` | droit, montant haut, rabattu, ouvert, fourrure, roulé, marin |
+  | `manches` | `manche.…` | amples, raglan, à crevés, retroussées, courtes, à coudières |
+  | `poignets` | `poignet.…` | parement droit, en pointe, à patte, mousquetaire, tricot, fourrure |
+  | `fermeture` | `fermeture.…` | une rangée, croisée, cachée, zip, brandebourgs, plastron, laçage |
+  | `poches` | `poche.…` | sans, plaquées, à rabat, fendues, zippées, treillis, cartouches |
+  | `bas` | `bas.veste.…` | taille, élastiqué, hanches, genou, mollet, jupe, fendu, basques |
+
+  Dans `jambes` : `chaussures` (`chaussure.…`) et, sur le pantalon droit, `ourlet` (`bas.pantalon.…`).
+- **Vestes concernées** : tunique, vareuse, capote, manteau de cuir, blouson, treillis, blouse de saut, chemise, gymnasterka et veste matelassée changent de tout ; habit, justaucorps, dolman, gambison et combinaison changent seulement de manches et de poignets ; surcot et débardeur, de rien. Un élément absent laisse le dessin d'origine.
+- Un assemblage impossible est refusé avec la liste de ce qui convient (poignet sur un bras nu, poches de hanche sur une veste courte, plastron sous un col ouvert) : ne pas contourner avec l'ancien nom.
+- Exemple complet : `exemples/declinaisons.json`, une vareuse déclinée en huit tenues.
 - Ajouter une pièce ou une tenue : `references/catalogue.md`.
 
 ## Structure de la fiche

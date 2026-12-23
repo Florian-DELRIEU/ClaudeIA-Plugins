@@ -1,5 +1,12 @@
 # Changelog — gmworlds
 
+## 0.24.0 — 23/12/2026
+- `planche-uniformes` 1.9.0, étape 2 du catalogue modulable : les vestes se découpent en **éléments interchangeables**. Six nouveaux cols, 10 manches, 10 poignets, 11 fermetures, 10 poches, 11 bas de veste et 4 bas de pantalon, soit 62 nouveaux ID (243 pièces en tout).
+- Dix vestes changent de tout, cinq autres de manches et de poignets. Bras pliés compris : manches retroussées, coudières et parements suivent l'arme.
+- Assemblages impossibles refusés avec une explication ; recherche étendue (« pantalon à revers », « manteau fourrure ») ; `--fiche` indique les réglages propres à chaque élément.
+- Brodequins acceptés avec le pantalon droit et le treillis.
+- Nouvel exemple `declinaisons.json`. Les planches existantes sont inchangées.
+
 ## 0.23.2 — 23/12/2026
 - `planche-uniformes` 1.8.2 : queue de détente remise dans le bon sens sur les 16 armes à feu (creux vers la bouche). Pontets et détentes passent sous le bois et la culasse au lieu d'être posés dessus. Levier du `fusil_levier` redessiné le long de la poignée ; vis cachée du `fusil` déplacée ; platine du `mousquet` et bas de crosse du `fusil_pompe` ajustés.
 - `armurerie` 0.1.2 : ces deux règles sont écrites dans le guide des fiches ; pistolet d'exemple corrigé.
