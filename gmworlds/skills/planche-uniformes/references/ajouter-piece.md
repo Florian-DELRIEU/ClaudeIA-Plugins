@@ -55,7 +55,9 @@ Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis
 
 `scripts/dessin/` est une **copie** : ne jamais l'éditer ici. Modifier `gmworlds/commun/dessin/` dans le dépôt, puis lancer `python construire.py`.
 
-Contrôle : `--catalogue`, puis une planche avec la pièce sur un drap clair et un drap sombre.
+**Puis sa fiche d'identité** dans `catalogue/pieces.json` : voir `catalogue.md`. Sans elle, la pièce est introuvable et `--verifier` échoue.
+
+Contrôle : `--verifier`, `--apercu <ID>`, puis une planche avec la pièce sur un drap clair et un drap sombre.
 
 ## Vraisemblance des armes (remarques de Florian)
 

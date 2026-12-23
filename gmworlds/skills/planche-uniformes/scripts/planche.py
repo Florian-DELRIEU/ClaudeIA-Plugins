@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Planche d'uniformes : fiche JSON -> SVG + PNG.
   planche.py fiche.json [-o sortie.png]      produit la planche
-  planche.py --liste [type]                  liste les pièces et leurs options
-  planche.py --catalogue sortie.png          planche-contact des pièces"""
+  planche.py --chercher "demande"            tenues et pièces qui correspondent (pays, époque, mots)
+  planche.py --fiche ID                      fiche d'identité d'une pièce ou d'une tenue, avec ses réglages
+  planche.py --apercu "demande" -o a.png     images des résultats, avec l'ID sous chacun (ou des ID, ou un emplacement)
+  planche.py --index [emplacement]           tous les ID, en liste courte
+  planche.py --liste [type]                  noms internes et réglages (pour coder une pièce)
+  planche.py --catalogue sortie.png          aperçu de tout le catalogue
+  planche.py --verifier                      contrôle du catalogue (doublons, fiches incomplètes)"""
 import json, os, sys
 from dessin.base import *
 from dessin.drapeau import drapeau, emblem, charger, dimensions, EMBLEMES, DOUBLES, FONDS
 from dessin.fiche_arme import lire
 from dessin.rendu import *
 from armes import arme, depuis_fiche, ARMES, DESSOUS, DESSUS, ECHELLE
+import catalogue as cata
 import corps
 from coiffes import COIFFES, coiffe as dessine_coiffe
 
@@ -36,7 +42,12 @@ def armes_fiches(f, dossier):
     if f.get("armes"):
         nom = lambda a: {"nom": lire(a["fiche"], dossier, a.get("habillage"))["nom"], **a} if isinstance(a, dict) and "fiche" in a else a
         f["armes"] = conv([nom(a) for a in (f["armes"] if isinstance(f["armes"], list) else [f["armes"]])])
-    bloc = lambda s: {**s, "arme": conv(s["arme"])} if isinstance(s, dict) and s.get("arme") else s
+    if f.get("armes"):
+        f["armes"] = [cata._piece("arme", a) for a in f["armes"]]
+
+    def bloc(s):
+        s = cata.bloc(s, fusionne)
+        return {**s, "arme": conv(s["arme"])} if isinstance(s, dict) and s.get("arme") else s
     f["defauts"] = bloc(f.get("defauts") or {})
     f["modeles"] = {k: bloc(v) for k, v in (f.get("modeles") or {}).items()}
     f["soldats"] = [bloc(s) for s in f.get("soldats") or []]
@@ -149,6 +160,8 @@ def planche(f, dossier="."):
     for s in f.get("soldats", []):
         if s.get("modele") and s["modele"] not in f.get("modeles", {}):
             raise Erreur(f"Modèle inconnu : {s['modele']!r}. Définis : {list(f.get('modeles', {}))}")
+    for i, s in enumerate(sol):
+        cata.assemblage(s, s.get("role") or f"soldat {i + 1}")
     n = len(sol)
     par = f.get("par_rangee") or (n if n <= 7 else -(-n // 2) if n <= 14 else 7)
     peaux = ["claire", "halee", "tres_claire", "mate", "claire", "tres_claire", "halee"]
@@ -192,68 +205,131 @@ def planche(f, dossier="."):
 
 
 def liste(filtre=None):
-    """Options réelles de chaque pièce, relevées en la dessinant."""
-    ctx = Ctx()
-    def ligne(nom, vu):
-        print(f"  {nom}: " + (", ".join(f"{k}={json.dumps(v, ensure_ascii=False, default=str)}" if v is not None else k for k, v in vu.items() if k != "type") or "—"))
-    vus = {}
-    orig = Opt.verifie
-    def espion(self, c, ou):
-        vus[self.type] = self.vu
-    Opt.verifie = espion
-    grp = {"coiffe": COIFFES, "veste": corps.VESTES, "jambes": ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"],
-           "equipement": corps.EQUIP, "insignes": corps.INSIGNES, "arme": ARMES}
+    """Noms internes et réglages réels de chaque pièce."""
+    grp = {"coiffe": COIFFES, "veste": corps.VESTES, "jambes": JAMBES, "equipement": corps.EQUIP, "insignes": corps.INSIGNES, "arme": ARMES}
     for g, noms in grp.items():
         if filtre and filtre != g:
             continue
         print(f"\n[{g}]")
         for nm in noms:
-            if g in ("coiffe", "arme"):
-                o = Opt(nm); (dessine_coiffe if g == "coiffe" else ARMES[nm])(ctx, o); vu = o.vu
-            else:
-                {"veste": corps.veste, "jambes": corps.jambes, "equipement": corps.equip, "insignes": corps.insigne}[g](ctx, {"type": nm}); vu = vus[nm]
-            ligne(nm, vu)
-    Opt.verifie = orig
+            print(f"  {nm}: " + (", ".join(f"{k}={json.dumps(v, ensure_ascii=False, default=str)}" if v is not None else k for k, v in options(g, nm).items() if k != "type") or "—"))
     if not filtre:
         print("\n[emblemes]\n  " + ", ".join([*EMBLEMES, *DOUBLES]) + "\n[drapeau.type]\n  " + ", ".join(FONDS) + "\n[couleurs]\n  " + ", ".join(NOMS) + "\n[peau]\n  " + ", ".join(PEAUX))
 
 
-def catalogue(dest):
-    ctx, s, y = Ctx(), "", 0
-    def titre(t):
-        nonlocal s, y
-        s += texte(30, y + 54, t, 44, "start"); y += 80
-    def grille(items, cw, ch, dessin):
-        nonlocal s, y
-        k = int((W - 40) // cw)
-        for i, nm in enumerate(items):
-            x, yy = 20 + cw * (i % k), y + ch * (i // k)
-            s += dessin(nm, x, yy) + texte(x + cw / 2, yy + ch - 14, nm, 23)
-        y += ch * -(-len(items) // k) + 10
-    demo = {"cocarde": ["bleu", "blanc", "rouge"], "plumet": "blanc"}
-    def coiffe(nm, x, yy):
-        a, b, _ = COIFFES[nm](ctx, Opt({"type": nm, "crin": "noir", **demo}))
-        return G(a + corps.tete(ctx, Opt({"type": None}), False) + b, f"translate({x+126} {yy+92}) scale(1.02)")
-    titre("Coiffes"); grille(COIFFES, 251, 310, coiffe)
-    base = {"coiffe": None, "gants": "blanc"}
-    def corp(sp):
-        return lambda nm, x, yy: G(corps.soldat(ctx, {**base, **sp(nm)})[0], f"translate({x+111} {yy+8}) scale(.6)")
-    titre("Vestes"); grille(corps.VESTES, 222, 645, corp(lambda n: {"veste": {"type": n, "couleur": "vert_fonce", "revers": "bordeaux"} if n in ("habit", "justaucorps") else {"type": n, "couleur": "kaki"}, "jambes": {"type": "culotte"}}))
-    titre("Jambes"); J = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"]
-    grille(J, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {"type": n, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if n == "kilt" else "gris", "chaussures": "sabatons" if n == "armure" else "bottes"}}))
-    titre("Chaussures"); grille(["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"], 251, 500,
-        lambda n, x, yy: G('<g clip-path="url(#pied)">' + corps.jambes(ctx, {"type": "culotte", "couleur": "gris", "chaussures": n, "couleur_chaussures": "cuir"}) + "</g>", f"translate({x+125} {yy-450*.85+20}) scale(.85)"))
-    ctx.defs.append('<clipPath id="pied"><rect x="-140" y="450" width="280" height="540"/></clipPath>')
-    titre("Équipement"); grille(corps.EQUIP, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu_horizon"}, "jambes": {"couleur": "bleu_horizon"}, "equipement": [{"type": n, **({"rouleau": "gris"} if n == "sac" else {})}]}))
-    titre("Insignes"); grille(corps.INSIGNES, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "gris"}, "jambes": {"couleur": "gris"}, "insignes": [n]}))
-    def arme_seule(n, x, yy):
-        v, l = ARMES[n](ctx, Opt(n))[:2]
+JAMBES = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"]
+PIEDS = ["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"]
+
+
+def connus():
+    """Ce que le code sait dessiner, pour vérifier que chaque pièce a sa fiche."""
+    return {"coiffe": COIFFES, "veste": corps.VESTES, "jambes": JAMBES, "equipement": corps.EQUIP, "insigne": corps.INSIGNES, "arme": ARMES, "visage": corps.VISAGES,
+            "option": [f"veste.col={c}" for c in ("droit", "rabattu", "ouvert")] + [f"jambes.chaussures={c}" for c in PIEDS]}
+
+
+def vignette(ctx, c):
+    """Dessin d'une fiche dans une case : (svg, largeur, hauteur)."""
+    corp = lambda sp: G(corps.soldat(ctx, {"coiffe": None, "gants": "blanc", **sp})[0], "translate(125 8) scale(.6)")
+    if "soldat" in c:
+        s = cata.bloc({"tenue": c["id"]}, fusionne)
+        svg, top = corps.soldat(ctx, {k: v for k, v in s.items() if k != "role"})
+        return G(svg, f"translate(125 {78 + max(0, -top - 100) * .3:.0f}) scale(.6)"), 250, 670
+    place, _, t = c["piece"].partition(":")
+    r = {"type": t, **(c.get("reglages") or {})}
+    if place in ("coiffe", "visage"):
+        a = b = ""
+        if place == "coiffe":
+            a, b, _ = COIFFES[t](ctx, Opt({"crin": "noir", **({"plumet": "blanc"} if t in ("shako", "bonnet_poil", "bicorne") else {}), **r}))
+        i = ctx.uid()
+        ctx.defs.append(f'<clipPath id="{i}"><rect x="-122" y="-110" width="244" height="296"/></clipPath>')
+        return G(G(a + corps.tete(ctx, Opt({"type": None, "visage": [r] if place == "visage" else []}), place == "visage") + b, "", f'clip-path="url(#{i})"'), "translate(125 92) scale(1.02)"), 250, 290
+    if place == "arme":
+        v, l = ARMES[t](ctx, Opt(r))[:2]
         z = min(.82, 470 / l)
-        return G(v, f"translate({x+250-l*z/2:.0f} {yy+62}) scale({z:.3f})")
-    titre("Armes"); grille(ARMES, 500, 205, arme_seule)
-    titre("Emblèmes"); grille([*EMBLEMES, *DOUBLES], 200, 190, lambda n, x, yy: emblem(ctx, {"type": n, "couleur": "bordeaux"}, x + 100, yy + 76, 62))
+        return G(v, f"translate({250-l*z/2:.0f} 62) scale({z:.3f})"), 500, 165
+    if place == "option":
+        cle, _, v = t.partition("=")
+        if cle == "veste.col":
+            i = ctx.uid()
+            ctx.defs.append(f'<clipPath id="{i}"><rect x="-120" y="20" width="240" height="250"/></clipPath>')
+            return G(G(corps.soldat(ctx, {"veste": {"type": "vareuse", "couleur": "kaki", "col": v}, "arme": None})[0], "", f'clip-path="url(#{i})"'), "translate(125 -10)"), 250, 290
+        i = ctx.uid()
+        ctx.defs.append(f'<clipPath id="{i}"><rect x="-140" y="450" width="280" height="540"/></clipPath>')
+        return G(G(corps.jambes(ctx, {"type": "culotte", "couleur": "gris", "chaussures": v, "couleur_chaussures": "cuir"}), "", f'clip-path="url(#{i})"'), "translate(125 -362) scale(.85)"), 250, 480
+    if place == "veste":
+        return corp({"veste": {**r, "couleur": "vert_fonce", "revers": "bordeaux"} if t in ("habit", "justaucorps") else {**r, "couleur": "kaki"}, "jambes": {"type": "culotte"}}), 250, 610
+    if place == "jambes":
+        return corp({"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {**r, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if t == "kilt" else "gris", "chaussures": "sabatons" if t == "armure" else "bottes"}}), 250, 610
+    if place == "insigne":
+        return corp({"veste": {"type": "tunique", "couleur": "gris"}, "jambes": {"couleur": "gris"}, "insignes": [r]}), 250, 610
+    return corp({"veste": {"type": "tunique", "couleur": "bleu_horizon"}, "jambes": {"couleur": "bleu_horizon"}, "equipement": [{**r, **({"rouleau": "gris"} if t == "sac" else {})}]}), 250, 610
+
+
+def catalogue(dest, fiches=None):
+    """Planche d'aperçu : une case par fiche, nom courant puis ID dessous."""
+    ctx, s, y = Ctx(), "", 0
+    places = json.load(open(os.path.join(cata.DOSSIER, "emplacements.json"), encoding="utf-8"))["emplacements"]
+    tout = fiches is None
+    compte = [sum(500 if c["id"].startswith("arme.") else 250 for c in fiches or () if c["id"].split(".")[0] == e) for e in places]
+    large = W if tout else min(W, max(1000, *compte))
+    fiches = [*cata.pieces(), *cata.tenues()] if tout else fiches
+    for e, d in places.items():
+        l = [vignette(ctx, c) + (c,) for c in fiches if c["id"].split(".")[0] == e]
+        if not l:
+            continue
+        s += texte(30, y + 54, d["nom"], 44, "start")
+        y += 84
+        cw, ch = l[0][1], l[0][2]
+        k = large // cw
+        for n, (svg, _, _, c) in enumerate(l):
+            x, yy = (large - k * cw) / 2 + cw * (n % k), y + (ch + 84) * (n // k)
+            t, ls = ajuste(c["nom"], cw - 16, 50, 23, 16)
+            a, b, q = c["id"].split(".")
+            s += G(svg, f"translate({x:.0f} {yy:.0f})") + "".join(texte(x + cw / 2, yy + ch + 20 + j * t * 1.1, m, t) for j, m in enumerate(ls[:2]))
+            un = c["id"] if cw > 300 else None
+            for j, m in enumerate([un] if un else [f"{a}.{b}.", q]):
+                s += texte(x + cw / 2, yy + ch + (66 if un else 62 + j * 18), m, min(17, int(17 * (cw - 10) / max(1, larg(m, 17)))), c="#8a4b14")
+        y += (ch + 84) * -(-len(l) // k) + 24
+    if tout:
+        s += texte(30, y + 54, "Emblèmes", 44, "start")
+        y += 80
+        for n, nm in enumerate([*EMBLEMES, *DOUBLES]):
+            s += emblem(ctx, {"type": nm, "couleur": "bordeaux"}, 120 + 200 * (n % 10), y + 76 + 190 * (n // 10), 62) + texte(120 + 200 * (n % 10), y + 176 + 190 * (n // 10), nm, 23)
+        y += 190 * -(-(len(EMBLEMES) + len(DOUBLES)) // 10) + 10
     ctx.warn.clear()
-    return png(svgdoc(ctx, s, W, y + 20), dest)
+    return png(svgdoc(ctx, s, large, round(y + 20)), dest)
+
+
+def une_fiche(i):
+    """Fiche d'identité lisible, avec les réglages réellement acceptés."""
+    c = cata.fiche(i)
+    out = [f"{c['id']}\n  Nom : {c['nom']}\n  Description : {c['description']}\n  Pays : {', '.join(c['pays']) or 'tous'}\n  Époque : {cata.quand(c)}\n  Mots-clés : {', '.join(c['mots']) or '—'}"]
+    if "soldat" in c:
+        return out[0] + "\n  Recette : " + json.dumps(c["soldat"], ensure_ascii=False)
+    place, _, t = c["piece"].partition(":")
+    if place == "option":
+        ok = [q["id"] for q in cata.pieces() if q["piece"].partition(":")[2] in c.get("avec", ()) and q["piece"].startswith(t.split(".")[0] + ":")]
+        return out[0] + f"\n  S'écrit : \"{t.split('=')[0].split('.')[1]}\": \"{i}\"\n  Va avec : {', '.join(ok)}"
+    if place == "visage":
+        return out[0] + "\n  Réglages : couleur"
+    o = options({"insigne": "insignes"}.get(place, place), t)
+    return out[0] + "\n  Réglages : " + (", ".join(f"{k}={json.dumps(v, ensure_ascii=False, default=str)}" if v is not None else k for k, v in {**o, **(c.get("reglages") or {})}.items() if k != "type") or "—")
+
+
+def options(groupe, t):
+    """Réglages lus par une pièce, relevés en la dessinant."""
+    ctx = Ctx()
+    if groupe in ("coiffe", "arme"):
+        o = Opt(t)
+        (dessine_coiffe if groupe == "coiffe" else ARMES[t])(ctx, o)
+        return o.vu
+    vus, orig = {}, Opt.verifie
+    Opt.verifie = lambda self, c, ou: vus.setdefault(self.type, self.vu)
+    try:
+        {"veste": corps.veste, "jambes": corps.jambes, "equipement": corps.equip, "insignes": corps.insigne}[groupe](ctx, {"type": t})
+    finally:
+        Opt.verifie = orig
+    return vus[t]
 
 
 def main(a):
@@ -262,6 +338,31 @@ def main(a):
     try:
         if a[0] == "--liste":
             return liste(a[1] if len(a) > 1 else None)
+        if a[0] in ("--chercher", "--fiche", "--apercu") and len(a) < 2:
+            sys.exit(f"✗ {a[0]} attend une demande ou un ID.")
+        if a[0] == "--chercher":
+            return print(cata.rapport(" ".join(a[1:])))
+        if a[0] == "--fiche":
+            return print("\n".join(une_fiche(i) for i in a[1:]))
+        if a[0] == "--index":
+            return print(cata.index(a[1] if len(a) > 1 else None))
+        if a[0] == "--verifier":
+            m = cata.verifier(connus())
+            print("\n".join(m) if m else f"Catalogue correct : {len(cata.pieces())} pièces, {len(cata.tenues())} tenues.")
+            return sys.exit(1) if m else None
+        if a[0] == "--apercu":
+            dest = a[a.index("-o") + 1] if "-o" in a else "apercu.png"
+            q = [x for x in a[1:a.index("-o") if "-o" in a else None]]
+            if len(q) == 1 and q[0] in cata._json("emplacements")["emplacements"]:
+                l = [c for c in [*cata.pieces(), *cata.tenues()] if c["id"].startswith(q[0] + ".")]
+            elif all(cata.est_id(x) for x in q):
+                l = [cata.fiche(x) for x in q]
+            else:
+                _, t, p, h = cata.chercher(" ".join(q))
+                l = t + p or h
+            if not l:
+                sys.exit("✗ Rien ne correspond.")
+            return print(catalogue(dest, l))
         if a[0] == "--catalogue":
             return print(catalogue(a[1] if len(a) > 1 else "catalogue.png"))
         f = json.load(open(a[0], encoding="utf-8-sig"))

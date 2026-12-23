@@ -1,0 +1,23 @@
+{
+ "note": "Liste fermée : n'ajouter un emplacement qu'avec l'accord de Florian.",
+ "emplacements": {
+  "casque": {"nom": "Casques", "cle": "coiffe", "contenu": "Coiffes rigides de protection"},
+  "coiffe": {"nom": "Coiffes", "cle": "coiffe", "contenu": "Chapeaux, casquettes, bonnets, étoffes"},
+  "visage": {"nom": "Visage", "cle": "visage", "contenu": "Barbe, lunettes, masques"},
+  "veste": {"nom": "Vestes", "cle": "veste", "contenu": "Haut du corps"},
+  "col": {"nom": "Cols", "cle": "veste.col", "contenu": "Col d'une veste qui en change"},
+  "pantalon": {"nom": "Pantalons", "cle": "jambes", "contenu": "Bas du corps"},
+  "chaussure": {"nom": "Chaussures", "cle": "jambes.chaussures", "contenu": "Chaussures avec bandes ou guêtres"},
+  "equipement": {"nom": "Équipement", "cle": "equipement", "contenu": "Tout ce qui se porte sur la tenue"},
+  "insigne": {"nom": "Insignes", "cle": "insignes", "contenu": "Grades, décorations, unités"},
+  "arme": {"nom": "Armes", "cle": "arme", "contenu": "Armes du catalogue (sur mesure : skill armurerie)"},
+  "tenue": {"nom": "Tenues", "cle": "tenue", "contenu": "Recettes complètes pour un soldat"}
+ },
+ "reserves": {
+  "manche": "Forme des manches",
+  "poignet": "Poignets et parements",
+  "fermeture": "Boutonnage, zip, brandebourgs",
+  "poche": "Poches",
+  "bas": "Longueur et bas de veste"
+ }
+}

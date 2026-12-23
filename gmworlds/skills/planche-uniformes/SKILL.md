@@ -5,14 +5,16 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.7.1** (23 déc. 2026) : inventaire obligatoire des pièces manquantes avant de dessiner. 1.7.0 : une arme conçue avec le skill `armurerie` se porte par sa fiche (`"arme": {"fiche": …}`) ; crosses affinées à la poignée, avec un creux pour le pouce ; tambour de mitraillette vu par la tranche. 1.6.0 : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.8.0** (23 déc. 2026) : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
 ```bash
 python3 scripts/planche.py fiche.json -o "Nation 1809.png"   # planche (PNG + SVG à côté)
-python3 scripts/planche.py --liste [coiffe|veste|jambes|equipement|insignes|arme]   # pièces, options, valeurs par défaut
-python3 scripts/planche.py --catalogue catalogue.png         # aperçu dessiné de toutes les pièces
+python3 scripts/planche.py --chercher "armée allemande années 1940"   # tenues prêtes, puis dix pièces au plus
+python3 scripts/planche.py --fiche casque.acier.allemand-1935           # identité et réglages d'une pièce ou d'une tenue
+python3 scripts/planche.py --apercu "casque 1916" -o apercu.png         # images avec l'ID sous chacune
+python3 scripts/planche.py --index [casque|coiffe|veste|tenue…]         # tous les ID, en liste courte
 ```
 
 Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-system-packages`), sinon Chrome. Pillow sert à mesurer le texte.
@@ -20,13 +22,13 @@ Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-syst
 ## Déroulé
 
 1. **Réunir la matière** : nation, époque, couleurs, 4 à 6 rôles, lore. Ce que Florian n'a pas précisé, l'inventer de façon cohérente et le signaler en une ligne ; ne poser une question que si l'époque ou la nation est impossible à deviner. Si la nation vient de son lore, reprendre ses noms et ses faits tels quels.
-2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`, `regiments_gothiques`, `uniformes_1914_1918`, `uniformes_1939_1945_a` et `_b` (24 tenues historiques à reprendre ou à mélanger), `chefs_et_legendes` (armes ornées).
-3. **Inventaire des pièces, avant toute fiche.** Comparer chaque élément demandé (coiffe, veste, jambes, équipement, insigne, arme) à `--liste` et donner le résultat à Florian :
-   - ✅ **existe** : la pièce du catalogue ;
-   - 🟡 **approchant** : la pièce la plus proche, et ce qui diffère (« `casque_plat`, mais sans le bord relevé ») ;
+2. **Chercher dans le catalogue** avec `--chercher`, une fois par armée ou par rôle, puis une fois par élément particulier. La recherche comprend le pays, l'époque (« 1916 », « années 40 », « Seconde Guerre mondiale », « XVe siècle »), le genre (science-fiction, gothique), l'emplacement et les mots-clés. Partir d'une **tenue** quand il en existe une, puis changer ce qui doit l'être. Ne pas lire les fichiers de `catalogue/` ni `--liste` en entier : la recherche suffit et coûte dix fois moins.
+3. **Inventaire des pièces, avant toute fiche.** Pour chaque élément demandé, donner le résultat à Florian avec son ID :
+   - ✅ **existe** : la pièce ou la tenue trouvée ;
+   - 🟡 **approchant** : la pièce la plus proche, et ce qui diffère (« `casque.acier.britannique-1915`, mais sans le bord relevé ») ;
    - ❌ **manque** : rien de proche.
 
-   Tout est ✅ : le dire en une ligne et continuer sans attendre. Sinon, s'arrêter et demander, pour chaque 🟡 et ❌ : prendre l'approchant, créer la pièce ou s'en passer. **Ne jamais remplacer une pièce en silence** : une substitution non signalée trompe Florian sur ce qu'il regarde. Lire les options avant de conclure (`modele`, `couvre_nuque`, `patte`…) : une pièce absente par son nom existe souvent par une option. Une arme absente se dessine avec `armurerie`.
+   Tout est ✅ : le dire en une ligne et continuer sans attendre. Sinon, s'arrêter et demander, pour chaque 🟡 et ❌ : prendre l'approchant, créer la pièce ou s'en passer. Joindre un `--apercu` quand Florian doit choisir à l'œil. **Ne jamais remplacer une pièce en silence** : une substitution non signalée trompe Florian sur ce qu'il regarde. Lire les réglages (`--fiche`) avant de conclure : une pièce absente par son nom existe souvent par un réglage. Une arme absente se dessine avec `armurerie`.
 
    Pour créer une forme nouvelle (casque, manteau, armure), conseiller Opus si le modèle en cours est plus léger ; une petite variante d'une pièce existante passe avec Sonnet. Si personne ne peut répondre (tâche planifiée), prendre l'approchant et l'écrire en tête du résultat.
 4. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
@@ -42,6 +44,25 @@ Si la nation est un État d'un monde qui a un dossier `moteur/`, lire sa fiche `
 - Le drapeau et les couleurs ne sont pas dans la fiche : reprendre la fiche du skill `drapeaux` si elle existe, sinon ceux que donne Florian, sinon les proposer comme invention.
 
 Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
+
+## Catalogue : pièces, tenues, ID
+
+Trois niveaux : la **pièce** (une forme), la **tenue** (une recette de pièces et de couleurs), la **planche** (des soldats en tenue). **Règle de tri de Florian** : la couleur change → un réglage ; la forme change → une autre pièce ; l'assemblage change → une autre tenue.
+
+Un **ID** est unique et ne change jamais : `emplacement.famille.precision`, par exemple `casque.acier.allemand-1935`, `col.ouvert.revers`, `tenue.urss.tankiste-1943`. Le pays, l'époque et les mots-clés sont dans la fiche d'identité, pas forcément dans l'ID. S'en servir avec Florian : il peut dire « mets-lui `col.ouvert.revers` ».
+
+```json
+{"tenue": "tenue.allemagne.fantassin-1940",
+ "coiffe": {"id": "coiffe.drap.calot", "couleur": "feldgrau"},
+ "veste": {"col": "col.ouvert.revers"},
+ "jambes": {"chaussures": "chaussure.guetre.courte"},
+ "arme": "arme.automatique.mitraillette"}
+```
+
+- `tenue` se met sur un soldat, un modèle ou dans `defauts` ; tout ce qui est écrit à côté la modifie. Elle apporte aussi `role`, pas `unite`.
+- Un ID remplace le nom interne partout (`"coiffe": "casque.fer.morion"`, listes d'équipement, insignes, visage, armes). Les anciens noms (`casque_crete`, `vareuse`…) marchent toujours.
+- **Interchangeables aujourd'hui** : le col (`col`) sur dix vestes, les chaussures (`chaussures`) sous cinq pantalons. Un assemblage impossible est refusé avec la liste de ce qui convient : ne pas contourner avec l'ancien nom. Manches, poignets, fermetures, poches et bas de veste viendront ensuite.
+- Ajouter une pièce ou une tenue : `references/catalogue.md`.
 
 ## Structure de la fiche
 
@@ -133,20 +154,9 @@ Tous acceptent `couleur`, `garniture`, `visiere` et `insigne`. `casque_scaphandr
 
 Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer un régiment **à lui** (nom, couleurs, emblème, silhouette différents), en partant de la même source historique. Ne pas reproduire l'uniforme, l'aigle ou les insignes d'un régiment ou d'une faction de Games Workshop, et le lui dire en une phrase. Pour ses propres unités, lire d'abord le lore personnel du skill `warhammer40k-lore`.
 
-## Les deux guerres mondiales
+## Tenues historiques
 
-Les 24 tenues des exemples servent de base à une armée historique ou à une nation fictive (reprendre une coupe, changer drap, insignes et coiffe). Repères :
-
-| Pays | Pièces qui le font reconnaître |
-|---|---|
-| Allemagne | `casque_acier` (`"modele": "1916"` avec ergots, `"1935"` par défaut), vareuse feldgrau, étui `boite_masque` ; parachutiste : `casque_para` + `blouse_saut` à éclats |
-| France | `casque_crete`, capote à `pans_releves` ; bleu horizon à partir de 1915, kaki en 1940 |
-| Royaume-Uni | `casque_plat`, équipement de toile ; parachutiste : béret bordeaux + `blouse_saut` à taches |
-| États-Unis | `casque_plat` en 1918, `casque_rond` en 1944, guêtres de toile, blouson |
-| Russie, URSS | `papakha` en 1916, `casque_bol` ou `chapka` en 39-45, `gymnasterka`, bottes, `couverture` roulée ; pattes d'épaule à partir de 1943 |
-| Italie | gris-vert, col ouvert ; bersaglier : `casque_bol` `"modele": "italien"` avec `plumes` ; Ardito : fez noir et poignard |
-| Japon | casquette souple à étoile et `couvre_nuque`, ou `casque_bol` `"modele": "japonais"` |
-| Autres | Pologne `rogatywka`, Empire ottoman `kabalak`, équipage de char `casque_tankiste`, neige `blouse_saut` blanche + capuche |
+24 tenues des deux guerres mondiales, 5 napoléoniennes, 4 médiévales ou de la Renaissance, plus 5 de science-fiction gothique : `--index tenue`. Elles servent telles quelles, ou de base à une nation fictive (garder la coupe, changer drap, insignes et coiffe). Repères absents des fiches : France, bleu horizon à partir de 1915, kaki en 1940 ; URSS, pattes d'épaule à partir de 1943 ; bersaglier, `plumes` sur le casque italien.
 
 Pour une tenue réelle, vérifier l'année et les détails par une recherche avant de l'affirmer. Aucun insigne nazi (croix gammée, runes SS) : laisser l'emplacement vide ou mettre un emblème neutre. Les armes sont des modèles génériques, pas des copies de modèles réels.
 
@@ -165,4 +175,4 @@ Personnages debout, de face, jambes droites ; seuls les bras changent, selon le 
 
 ## Ajouter une pièce
 
-Quand aucune pièce ne convient, lire `references/ajouter-piece.md`, puis coder la pièce dans une copie du skill. Si elle est réussie et réutilisable, proposer à Florian une mise à jour du skill (version à incrémenter).
+Quand aucune pièce ne convient et que Florian veut la créer : lire `references/ajouter-piece.md` (dessin) puis `references/catalogue.md` (ID et fiche d'identité), et travailler dans le dépôt du plugin. Une pièce sans fiche est refusée par les tests : elle serait introuvable. Préférer une pièce réglable à trois pièces voisines. Après l'accord de Florian sur l'image, enregistrer dans le plugin (version à incrémenter) : elle resservira telle quelle, même à un modèle plus léger.

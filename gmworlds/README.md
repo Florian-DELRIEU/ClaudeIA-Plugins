@@ -33,6 +33,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.20.0 | `planche-uniformes` : six casques étanches gothiques |
 | 0.21.0 | `planche-uniformes` : armes redessinées, armes blanches classiques et ornées, postures, uniformes des deux guerres mondiales |
 | 0.22.0 | Skill `armurerie` : armes dessinées en détail, simplifiées pour les soldats, conservées dans `lore-perso` |
+| 0.23.0 | `planche-uniformes` : catalogue avec ID, recherche par pays et époque, tenues prêtes |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

@@ -12,6 +12,9 @@ def xo(y):   # bord extérieur de la manche
 
 
 # ---------------------------------------------------------------- tête
+VISAGES = "moustache moustache_large barbe barbe_longue favoris bouc lunettes lunettes_protection masque_gaz foulard cagoule cicatrice bandeau_oeil lunettes_soleil masque_acier respirateur oeil_bionique".split()
+
+
 def tete(ctx, s, nue):
     peau = ctx.c(PEAUX.get(s("peau", "claire"), s("peau", "claire")))
     ch = s("cheveux", "#3f342b")
@@ -25,7 +28,7 @@ def tete(ctx, s, nue):
             g += P("M-38,72C-44,20 -22,4 2,6C26,4 44,20 38,72L31,66C30,48 22,40 8,42C-8,46 -22,40 -28,48L-31,66Z", h)
     v = s("visage", []) or []
     v = [v] if isinstance(v, (str, dict)) else v
-    connus = "moustache moustache_large barbe barbe_longue favoris bouc lunettes lunettes_protection masque_gaz foulard cagoule cicatrice bandeau_oeil lunettes_soleil masque_acier respirateur oeil_bionique".split()
+    connus = VISAGES
     for f in v:
         o = Opt(f)
         c = ctx.c(o("couleur", ch)) if o.type not in ("foulard", "cagoule", "masque_gaz", "lunettes_protection", "lunettes_soleil", "bandeau_oeil", "masque_acier", "respirateur", "oeil_bionique") else None

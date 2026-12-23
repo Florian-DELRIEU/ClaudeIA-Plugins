@@ -140,6 +140,46 @@ class Drapeaux(unittest.TestCase):
                 q.write_text(json.dumps(faux), encoding="utf-8")
                 self.assertNotEqual(lancer(script, q, "-o", f"{t}/a.svg").returncode, 0)
 
+    def test_catalogue_des_id(self):
+        script = UNIFORMES / "scripts" / "planche.py"
+        r = lancer(script, "--verifier")
+        self.assertEqual((r.returncode, r.stderr), (0, ""), r.stdout)
+        cherche = {"armée allemande années 1940": "tenue.allemagne.fantassin-1940", "casque français 14-18": "casque.acier.francais-1915", "Wehrmacht": "tenue.allemagne.fantassin-1940",
+                   "col ouvert": "col.ouvert.revers", "bottes de parachutiste": "chaussure.botte.lacee", "chevalier XIIIe siècle": "tenue.medieval.chevalier-1350",
+                   "képi": "coiffe.visiere.kepi", "chapeau de cow-boy": "coiffe.feutre.chapeau-large-bord", "para britannique 1944": "tenue.royaume-uni.parachutiste-1944",
+                   "uniforme américain vietnam": "casque.acier.americain-1941"}
+        for q, attendu in cherche.items():
+            l = [x.split(" — ")[0].strip() for x in lancer(script, "--chercher", q).stdout.splitlines() if " — " in x]
+            self.assertEqual(l[0], attendu, q)
+            self.assertLessEqual(len(l), 16, q)
+        self.assertIn("❌", lancer(script, "--chercher", "kimono").stdout)
+        self.assertIn("🟡", lancer(script, "--chercher", "fantassin allemand hiver").stdout)
+
+    def test_id_dans_une_planche(self):
+        script = UNIFORMES / "scripts" / "planche.py"
+        tenues = json.loads((UNIFORMES / "catalogue" / "tenues.json").read_text(encoding="utf-8"))["tenues"]
+        pieces = json.loads((UNIFORMES / "catalogue" / "pieces.json").read_text(encoding="utf-8"))["pieces"]
+        place = {"coiffe": "coiffe", "veste": "veste", "jambes": "jambes", "arme": "arme"}
+        liste = {"equipement": "equipement", "insigne": "insignes", "visage": "visage"}
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "f.json"
+
+            def dessine(soldats):
+                f.write_text(json.dumps({"soldats": soldats}), encoding="utf-8")
+                r = lancer(script, f, "-o", f"{t}/u.svg")
+                return r, (Path(t) / "u.svg").read_text(encoding="utf-8") if r.returncode == 0 else ""
+
+            r, _ = dessine([{"tenue": x["id"]} for x in tenues])
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            r, _ = dessine([{place[k]: p["id"]} if k in place else {liste[k]: [p["id"]]} for p in pieces for k in [p["piece"].split(":")[0]] if k != "option"])
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            _, a = dessine([{"coiffe": "casque_crete", "veste": {"type": "vareuse", "col": "rabattu"}}])      # anciens noms et ID : même dessin
+            _, b = dessine([{"coiffe": "casque.acier.francais-1915", "veste": {"id": "veste.vareuse.quatre-poches", "col": "col.rabattu.simple"}}])
+            self.assertEqual(a, b)
+            for faux in ({"veste": {"id": "veste.tunique.dolman", "col": "col.ouvert.revers"}}, {"jambes": {"id": "pantalon.droit.simple", "chaussures": "chaussure.guetre.haute"}},
+                         {"veste": "casque.fer.heaume"}, {"coiffe": "casque.acier.inconnu"}, {"tenue": "casque.fer.heaume"}):
+                self.assertNotEqual(dessine([faux])[0].returncode, 0, faux)
+
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:
             fiche = Path(t) / "f.json"

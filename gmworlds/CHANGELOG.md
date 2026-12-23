@@ -1,5 +1,12 @@
 # Changelog — gmworlds
 
+## 0.23.0 — 23/12/2026
+- `planche-uniformes` 1.8.0, étape 1 du catalogue modulable demandé par Florian : 181 pièces et 38 tenues ont un **ID** unique (`emplacement.famille.precision`) et une fiche d'identité (nom, description, pays, époque, genre, mots-clés).
+- **Recherche en langage courant** (`--chercher "armée allemande années 1940"`) : tenues prêtes d'abord, puis dix pièces au plus, approchants signalés. `--fiche`, `--apercu` (images avec l'ID dessous), `--index`, `--verifier`.
+- **Tenues** : `"tenue": "tenue.allemagne.fantassin-1940"` habille un soldat, le reste de la fiche la modifie. Les ID marchent partout ; les anciens noms aussi, et les planches existantes sont inchangées.
+- Cols et chaussures choisis par ID : assemblage impossible refusé, avec la liste de ce qui convient.
+- Guide `references/catalogue.md` : choix des ID, règle de tri, contrôle, étapes suivantes.
+
 ## 0.22.1 — 23/12/2026
 - `planche-uniformes` 1.7.1 : avant de dessiner, inventaire obligatoire des pièces demandées (existe, approchant, manque). Plus de remplacement silencieux : Florian choisit entre l'approchant, une nouvelle pièce ou rien.
 
