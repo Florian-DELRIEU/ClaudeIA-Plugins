@@ -1,5 +1,13 @@
 # Changelog — gmworlds
 
+## 0.21.0 — 23/12/2026
+- `planche-uniformes` 1.6.0. **Armes à feu** redessinées dans un style « planche d'arsenal » (trait fin, aplats mats, pièces mécaniques lisibles), d'après des références choisies par Florian ; quatre modèles de plus : `fusil_levier`, `fusil_barillet`, `fusil_semi`, `fusil_compact`.
+- **Armes blanches** biseautées ; dix de plus : `glaive`, `rapiere`, `sabre_abordage`, `machette`, `couteau`, `poignard_tranchee`, `hache`, `masse`, `epee_chaine`, `lame_energie`. Option `orne` pour les chefs et les légendes : même silhouette, finitions plus riches. Fourreaux taillés sur la lame ; courbure du sabre corrigée.
+- **Postures** des armes blanches : `pommeau`, `sol`, `canne`, `garde`, `dos`, choisies selon l'arme ; l'ancienne pose à bras tendu disparaît.
+- **Deux guerres mondiales** : coiffes `casque_para`, `casque_bol` (trois modèles, plumes), `casque_tankiste`, `rogatywka`, `kabalak`, couvre-nuque sur toute coiffe ; vestes `gymnasterka`, `blouse_saut` ; équipements `boite_masque`, `jumelles`.
+- **Casques** refaits pour la ressemblance : allemand (modèles 1916 et 1935), Adrian, Brodie, M1 ; `papakha` et `chapka` en laine bouclée.
+- Quatre exemples (24 tenues de 1914-1918 et 1939-1945, chefs et légendes), tests des postures, des casques et de la silhouette des armes ornées.
+
 ## 0.20.0 — 23/12/2026
 - `planche-uniformes` 1.5.0 : six casques étanches gothiques aux silhouettes distinctes (`vide_combat`, `vide_meurtriere`, `vide_hublots`, `vide_ogive`, `vide_grille`, `vide_mortuaire`) et guide pour les attribuer selon le régiment.
 

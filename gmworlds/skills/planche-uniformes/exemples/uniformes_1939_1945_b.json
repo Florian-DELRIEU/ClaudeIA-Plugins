@@ -1,0 +1,324 @@
+{
+ "titre": "1939-1945 (2/2)",
+ "soldats": [
+  {
+   "role": "17. GI",
+   "unite": "États-Unis, 1944",
+   "coiffe": {
+    "type": "casque_rond",
+    "couleur": "#5a5d40",
+    "filet": "#3f422c"
+   },
+   "veste": {
+    "type": "blouson",
+    "couleur": "#94895f",
+    "zip": true,
+    "ceinture": "#94895f"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#6b6147",
+    "chaussures": "guetres",
+    "couleur_guetres": "#a39a74",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "#a79a72"
+    },
+    {
+     "type": "cartouchieres",
+     "couleur": "#a79a72",
+     "nombre": 3
+    },
+    "grenades"
+   ],
+   "arme": {
+    "type": "fusil_semi",
+    "chargeur": "interne"
+   }
+  },
+  {
+   "role": "18. Parachutiste",
+   "unite": "États-Unis, 1944",
+   "coiffe": {
+    "type": "casque_rond",
+    "couleur": "#5a5d40",
+    "filet": "#3f422c"
+   },
+   "veste": {
+    "type": "treillis",
+    "couleur": "#968c62"
+   },
+   "jambes": {
+    "type": "treillis",
+    "couleur": "#968c62",
+    "chaussures": "rangers",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "#a79a72"
+    },
+    "etui_pistolet"
+   ],
+   "insignes": [
+    {
+     "type": "ecusson",
+     "couleur": "#26406e",
+     "embleme": {
+      "type": "etoile",
+      "couleur": "blanc"
+     }
+    }
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "porte": "port_haut"
+   }
+  },
+  {
+   "role": "19. Fantassin",
+   "unite": "Royaume-Uni, 1944",
+   "coiffe": {
+    "type": "casque_plat",
+    "couleur": "#5d6040",
+    "filet": "#3f4430"
+   },
+   "veste": {
+    "type": "blouson",
+    "couleur": "#75673f",
+    "ceinture": "#75673f",
+    "boutons": "#574a2c"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#75673f",
+    "chaussures": "guetres_courtes",
+    "couleur_guetres": "#a09468"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "#a79a72"
+    },
+    {
+     "type": "cartouchieres",
+     "couleur": "#a79a72"
+    }
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "patrouille"
+   }
+  },
+  {
+   "role": "20. Parachutiste",
+   "unite": "Royaume-Uni, 1944",
+   "coiffe": {
+    "type": "beret",
+    "couleur": "#7c2f3c",
+    "insigne": {
+     "type": "ailes",
+     "couleur": "argent"
+    }
+   },
+   "visage": [
+    "moustache"
+   ],
+   "veste": {
+    "type": "blouse_saut",
+    "couleur": {
+     "camo": [
+      "#b0a06c",
+      "#6b7146",
+      "#7a5338"
+     ],
+     "style": "taches",
+     "taille": 0.9
+    },
+    "longueur": 540
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#75673f",
+    "chaussures": "guetres_courtes",
+    "couleur_guetres": "#a09468"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    "etui_pistolet"
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "bois": "#4a4f54"
+   }
+  },
+  {
+   "role": "21. Bersaglier",
+   "unite": "Italie, 1941",
+   "coiffe": {
+    "type": "casque_bol",
+    "modele": "italien",
+    "couleur": "#6f765f",
+    "plumes": "#26352f"
+   },
+   "peau": "halee",
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#7f8671",
+    "col": "ouvert",
+    "chemise": "#8d947f",
+    "cravate": "#6f7663",
+    "pattes_col": "bordeaux",
+    "boutons": "#5c6150"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7f8671",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#737a66",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "cartouchieres",
+    "bretelles"
+   ],
+   "arme": {
+    "type": "fusil",
+    "carabine": true,
+    "porte": "bretelle"
+   }
+  },
+  {
+   "role": "22. Fantassin",
+   "unite": "Japon, 1942",
+   "coiffe": {
+    "type": "casquette_souple",
+    "couleur": "#94895a",
+    "couvre_nuque": "#a89d70",
+    "insigne": {
+     "type": "etoile",
+     "couleur": "jaune"
+    }
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#94895a",
+    "col": "rabattu",
+    "chemise": "creme",
+    "boutons": "#6d6440",
+    "pattes_col": "rouge"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#94895a",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#a0966a",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "cartouchieres",
+    "gourde"
+   ],
+   "arme": "fusil"
+  },
+  {
+   "role": "23. Skieur",
+   "unite": "Finlande, 1940",
+   "coiffe": {
+    "type": "capuche",
+    "couleur": "#eceae4"
+   },
+   "veste": {
+    "type": "blouse_saut",
+    "couleur": "#eceae4",
+    "longueur": 600
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#e4e2db",
+    "chaussures": "bottes",
+    "couleur_chaussures": "cuir"
+   },
+   "gants": "#d9d6cc",
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "bandouliere",
+     "sacoche": "cuir"
+    }
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "chargeur": "tambour",
+    "porte": "port_haut"
+   }
+  },
+  {
+   "role": "24. Fantassin",
+   "unite": "Chine, 1938",
+   "coiffe": {
+    "type": "casque_acier",
+    "couleur": "#6d7078"
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#77806f",
+    "col": "rabattu",
+    "boutons": "#565d4f",
+    "pattes_col": "rouge"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#77806f",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#868d7a",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "grenades",
+     "style": "manche"
+    },
+    {
+     "type": "bandouliere",
+     "cartouches": true,
+     "couleur": "#a79a72"
+    }
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "patrouille"
+   }
+  }
+ ],
+ "par_rangee": 4,
+ "defauts": {
+  "peau": "claire"
+ }
+}

@@ -105,42 +105,74 @@ def casque_pointe(ctx, o):
     return "", s + _insigne(ctx, o, 0, 36, 9), -46
 
 
+def _coque(ctx, o, contour, evase, plis, c):
+    """Casque d'acier : coque (camouflage ou filet possibles), bord évasé plus clair, liseré du bord roulé."""
+    s = _toile(ctx, contour, c, o("filet"))
+    if not isinstance(c, dict) and not o("filet"):
+        s += P(evase, ctx.ton(c, 1.13), 0)
+    return s + L(plis, D, ctx.ton(c, .5) if not isinstance(c, dict) else NOIR) + P(contour)
+
+
+def _jugulaire(ctx, c, y=70, large=4):
+    return L(f"M-37,{y}C-37,108 -22,138 0,142C22,138 37,108 37,{y}", large + 3) + L(f"M-37,{y}C-37,108 -22,138 0,142C22,138 37,108 37,{y}", large, ctx.c(c))
+
+
 def casque_crete(ctx, o):
-    """Casque à cimier (type Adrian)."""
+    """Casque à cimier (type Adrian) : bombe ronde, visière rapportée, cimier étroit sur le dessus."""
     c = o("couleur", "bleu_horizon")
-    s = _dessous(ctx) + _cloche(ctx, c, 8, 54) + P("M-9,40C-10,14 -7,-1 0,-2C7,-1 10,14 9,40C6,30 -6,30 -9,40Z", ctx.c(c), D) + L("M-46,58C-20,46 20,46 46,58", D)
-    return "", s + _insigne(ctx, o, 0, 43, 9), -2
+    s = (_jugulaire(ctx, "cuir", 70, 2.4) if o("jugulaire", True) else "") + P("M-44,70C-30,62 30,62 44,70L36,80C20,72 -20,72 -36,80Z", "#1c1c1e", 0)
+    s += P("M-43,60C-46,24 -26,9 0,9C26,9 46,24 43,60Z", ctx.c(c))
+    s += P("M-59,77C-51,71 -46,64 -43,55C-22,47 22,47 43,55C46,64 51,71 59,77C49,78 41,75 34,71C18,64 -18,64 -34,71C-41,75 -49,78 -59,77Z", ctx.ton(c, 1.1) if not isinstance(c, dict) else ctx.c(c), D + 1)
+    s += L("M-55,75C-46,74 -40,70 -34,67C-18,60 18,60 34,67C40,70 46,74 55,75", F, ctx.ton(c, .55))
+    s += P("M-14,28C-13,14 -10,8 -7,7H7C10,8 13,14 14,28C8,24 -8,24 -14,28Z", ctx.ton(c, .92), D) + P("M-6,25C-7,14 -7,7 -6,3C-5,-1 5,-1 6,3C7,7 7,14 6,25C4,28 -4,28 -6,25Z", ctx.ton(c, 1.1), D + .4) + mir(O(26, 25, 1.8, ctx.ton(c, .6), F))
+    return "", s + _insigne(ctx, o, 0, 42, 11), 0
 
 
 def casque_plat(ctx, o):
+    """Casque plat à large bord (type Brodie) : bombe basse, bord presque horizontal."""
     c = o("couleur", "kaki")
-    s = P("M-68,70C-40,82 40,82 68,70C40,62 -40,62 -68,70Z", ctx.c("#1c1c1e"), D) + P("M-68,70C-52,58 -44,50 -40,40C-32,16 32,16 40,40C44,50 52,58 68,70C40,60 -40,60 -68,70Z", ctx.c(c))
-    if o("filet"):
-        s += L("M-50,58L-10,23M-30,60L16,23M-8,60L34,30M14,60L44,46M50,58L10,23M30,60L-16,23M8,60L-34,30M-14,60L-44,46", F, ctx.c(o("filet")))
-    return "", s + L("M-36,68C-40,110 -22,138 0,142C22,138 40,110 36,68", D, ctx.c("cuir")) + _insigne(ctx, o, 0, 40, 9), 20
+    s = _jugulaire(ctx, "cuir", 68, 3) + P("M-46,70C-30,64 30,64 46,70L36,84C20,75 -20,75 -36,84Z", "#1c1c1e", 0)
+    contour = "M-69,70C-59,67 -51,62 -48,53C-45,29 -26,18 0,18C26,18 45,29 48,53C51,62 59,67 69,70C50,77 26,73 0,73C-26,73 -50,77 -69,70Z"
+    evase = "M-69,70C-59,67 -51,62 -48,54C-28,60 28,60 48,54C51,62 59,67 69,70C50,77 26,73 0,73C-26,73 -50,77 -69,70Z"
+    s += _coque(ctx, o, contour, evase, "M-48,55C-28,61 28,61 48,55", c) + L("M-62,70C-48,73 -26,70 0,70C26,70 48,73 62,70", F, ctx.ton(c, .5) if not isinstance(c, dict) else NOIR)
+    return "", s + _insigne(ctx, o, 0, 37, 9), 18
 
 
 def casque_acier(ctx, o):
-    """Casque enveloppant à couvre-nuque."""
-    c = o("couleur", "feldgrau")
-    s = P("M-54,88C-52,72 -46,64 -45,46C-44,16 -24,4 0,4C24,4 44,16 45,46C46,64 52,72 54,88C46,90 40,86 37,74C24,66 -24,66 -37,74C-40,86 -46,90 -54,88Z", ctx.c(c))
-    s += L("M-45,56C-24,50 24,50 45,56", F, ctx.ton(c, .5)) + O(-39, 44, 2.6, ctx.ton(c, .6), F) + O(39, 44, 2.6, ctx.ton(c, .6), F)
+    """Casque enveloppant à visière et couvre-nuque évasés. modele = 1916 (haut, ergots latéraux) ou 1935 (plus court, bord roulé)."""
+    c, vieux = o("couleur", "feldgrau"), str(o("modele", "1935")) == "1916"
+    b, w, t = (5, 3, -2) if vieux else (0, 0, 3)
+    s = L("M-37,84C-36,112 -22,138 0,142C22,138 36,112 37,84", 6.4) + L("M-37,84C-36,112 -22,138 0,142C22,138 36,112 37,84", 3.4, ctx.c("cuir" if vieux else "noir"))
+    s += P(f"M-38,70C-20,62 20,62 38,70L38,100L33,{84+b}C22,{75+b} -22,{75+b} -33,{84+b}L-38,100Z", "#1c1c1e", 0)          # ombre sous la visière
+    contour = (f"M{-58-w},{102+b}C{-57-w},{90+b} -51,80 -49,66C-48,58 -48,50 -47,42C-44,{t+11} -25,{t} 0,{t}C25,{t} 44,{t+11} 47,42C48,50 48,58 49,66C51,80 {57+w},{90+b} {58+w},{102+b}"
+               f"C{52+w},{106+b} {45+w},{104+b} 39,{99+b}C39,{90+b} 38,{81+b} 32,{75+b}C20,{68+b} -20,{68+b} -32,{75+b}C-38,{81+b} -39,{90+b} -39,{99+b}C{-45-w},{104+b} {-52-w},{106+b} {-58-w},{102+b}Z")
+    evase = (f"M-49,66C-44,62 -38,60 -32,59C-12,55 12,55 32,59C38,60 44,62 49,66C51,80 {57+w},{90+b} {58+w},{102+b}C{52+w},{106+b} {45+w},{104+b} 39,{99+b}C39,{90+b} 38,{81+b} 32,{75+b}"
+             f"C20,{68+b} -20,{68+b} -32,{75+b}C-38,{81+b} -39,{90+b} -39,{99+b}C{-45-w},{104+b} {-52-w},{106+b} {-58-w},{102+b}C{-57-w},{90+b} -51,80 -49,66Z")
+    if vieux:
+        s += mir(P("M44,31L54,33C57,35 57,41 54,43L45,43Z", ctx.c(c) if not isinstance(c, dict) else ctx.c(c["camo"][0]), D + 1) + O(54.5, 38, 2, NOIR, 0, 4))
+    s += _coque(ctx, o, contour, evase, "M-49,66C-44,62 -38,60 -32,59C-12,55 12,55 32,59C38,60 44,62 49,66", c)
+    f = ctx.ton(c, .5) if not isinstance(c, dict) else NOIR
+    s += L(f"M{-54-w},{100+b}C-48,{101+b} -44,{99+b} -42.5,{96+b}C-42,{86+b} -40,{77+b} -33,{71+b}C-20,{64.5+b} 20,{64.5+b} 33,{71+b}C40,{77+b} 42,{86+b} 42.5,{96+b}C44,{99+b} 48,{101+b} {54+w},{100+b}", F, f)
+    if not vieux:
+        s += mir(O(38, 36, 3.6, ctx.c(c) if not isinstance(c, dict) else ctx.c(c["camo"][0]), F + .4) + O(38, 36, 1.4, NOIR, 0) + O(33, 51, 1.8, f, 0))
+    else:
+        s += mir(O(47, 88, 2, f, 0))
     if o("bande"):
-        s += L("M-45,50C-24,42 24,42 45,50", 8, ctx.c(o("bande")))
-    return "", s + _insigne(ctx, o, 0, 32, 9), 4
+        s += L("M-46,52C-24,45 24,45 46,52", 8, ctx.c(o("bande")))
+    return "", s + _insigne(ctx, o, 0, 32, 9), t
 
 
 def casque_rond(ctx, o):
-    """Pot de fer rond (milieu XXe) ; filet, jugulaire, bande."""
+    """Pot de fer (type M1) : dôme rond, petite visière au centre, bord relevé sur les côtés ; filet, bande, jugulaire de toile."""
     c = o("couleur", "olive")
-    s = P("M-49,72C-50,28 -30,5 0,5C30,5 50,28 49,72C24,60 -24,60 -49,72Z", ctx.c(c))
-    if o("filet"):
-        s += L("M-46,54L-4,7M-34,64L18,9M-14,63L36,22M8,62L46,40M46,54L4,7M34,64L-18,9M14,63L-36,22M-8,62L-46,40", F, ctx.c(o("filet")))
+    s = (_jugulaire(ctx, o("couleur_jugulaire", "toile"), 70, 4) + P("M-41,92H-31V104H-41Z", ctx.c("laiton"), D) if o("jugulaire", True) else "") + P("M-42,68C-24,60 24,60 42,68L36,82C20,74 -20,74 -36,82Z", "#1c1c1e", 0)
+    contour = "M-54,76C-50,70 -48,62 -48,51C-47,19 -28,3 0,3C28,3 47,19 48,51C48,62 50,70 54,76C44,75 36,70 28,69C18,69 12,75 0,75C-12,75 -18,69 -28,69C-36,70 -44,75 -54,76Z"
+    evase = "M-54,76C-50,70 -49,66 -48,61C-32,56 -16,60 0,61C16,60 32,56 48,61C49,66 50,70 54,76C44,75 36,70 28,69C18,69 12,75 0,75C-12,75 -18,69 -28,69C-36,70 -44,75 -54,76Z"
+    s += _coque(ctx, o, contour, evase, "M-48,61C-32,56 -16,60 0,61C16,60 32,56 48,61", c)
+    s += L("M-50,73C-42,72 -36,67 -28,66C-17,66 -11,72 0,72C11,72 17,66 28,66C36,67 42,72 50,73", F, ctx.ton(c, .5) if not isinstance(c, dict) else NOIR)
     if o("bande"):
-        s += L("M-48,58C-24,47 24,47 48,58", 7, ctx.c(o("bande")))
-    if o("jugulaire", True):
-        s += L("M-40,68C-40,112 -24,138 0,143C24,138 40,112 40,68", D + 1, ctx.c("cuir"))
-    return "", s + _insigne(ctx, o, 0, 34, 9), 5
+        s += L("M-48,55C-24,49 24,49 48,55", 7, ctx.c(o("bande")))
+    return "", s + _insigne(ctx, o, 0, 34, 9), 3
 
 
 def casque_moderne(ctx, o):
@@ -210,17 +242,49 @@ def beret(ctx, o):
     return "", s + _insigne(ctx, o, -20, 36, 9), 0 if o("pompon") else 9
 
 
+def _laine(ctx, pts, c, graine=7):
+    """Pièce de laine bouclée ou de peluche : contour festonné, boucles irrégulières."""
+    t = f"M{pts[0][0]},{pts[0][1]}" + "".join(f"A7.4,7.4 0 0 1 {x},{v}" for x, v in pts[1:] + pts[:1]) + "Z"
+    i = ctx.uid()
+    ctx.defs.append(f'<clipPath id="{i}"><path d="{t}"/></clipPath>')
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    r, fonce, clair = random.Random(graine), "", ""
+    for k, v in enumerate(range(int(min(ys)) - 2, int(max(ys)) + 6, 8)):
+        for x in range(int(min(xs)) - 8, int(max(xs)) + 8, 12):
+            q, a, b, z = r.uniform(2.6, 4.2), x + (k % 2) * 6 + r.uniform(-2.2, 2.2), v + r.uniform(-1.8, 1.8), r.choice((1, -1))
+            fonce += f"M{a:.1f},{b:.1f}a{q:.1f},{q*.85:.1f} 0 1 {int(z>0)} {z*q*1.5:.1f},{q*.7:.1f}"
+            clair += f"M{a+z*1.4:.1f},{b-q*.3:.1f}l{z*2.4:.1f},-1.2" if r.random() < .55 else ""
+    return P(t, ctx.c(c)) + G(L(fonce, 1.6, ctx.ton(c, .66)) + L(clair, 1.5, ctx.ton(c, 1.4)), "", f'clip-path="url(#{i})"') + P(t)
+
+
 def chapka(ctx, o):
+    """Bonnet à oreillettes relevées : calotte de drap, rabat frontal et côtés en peluche. rabattue = oreillettes baissées."""
     c, f = o("couleur", "olive"), o("fourrure", "gris_fonce")
-    s = P("M-40,40C-38,8 38,8 40,40Z", ctx.c(c)) + poil(-43, 64, 11, 26, f, ctx, 1, 14) + poil(43, 64, 11, 26, f, ctx, 2, 14) + poil(0, 44, 38, 19, f, ctx, 3, 22, .1)
-    return "", s + _insigne(ctx, o, 0, 44, 9), 14
+    s = P("M-40,48C-42,14 -26,1 0,1C26,1 42,14 40,48Z", ctx.c(c)) + L("M0,1V24M-22,6C-27,14 -30,24 -31,34M22,6C27,14 30,24 31,34", F, ctx.ton(c, .55))
+    if o("rabattue", False):
+        g = _laine(ctx, [(-50, 118), (-53, 106), (-53, 94), (-52, 82), (-50, 70), (-48, 58), (-46, 46), (-38, 40), (-32, 50), (-33, 62), (-35, 74), (-35, 86), (-34, 98), (-34, 110), (-40, 120)], f, 3)
+    else:
+        g = _laine(ctx, [(-43, 70), (-49, 61), (-51, 50), (-51, 39), (-49, 28), (-43, 20), (-35, 24), (-31, 34), (-31, 46), (-33, 58), (-35, 68)], f, 3)
+    s += g + G(g, "scale(-1 1)")
+    if not o("rabattue", False):
+        s += L("M-40,20C-22,-2 22,-2 40,20", 5) + L("M-40,20C-22,-2 22,-2 40,20", 2.4, ctx.ton(c, 1.15))
+    s += _laine(ctx, [(-34, 66), (-37, 56), (-37, 45), (-35, 34), (-28, 27), (-17, 25), (-6, 24), (6, 24), (17, 25), (28, 27), (35, 34), (37, 45), (37, 56), (34, 66), (23, 68), (12, 67), (0, 66), (-12, 67), (-23, 68)], f, 5)
+    return "", s + _insigne(ctx, o, 0, 46, 9), 1
 
 
 def papakha(ctx, o):
-    s = poil(0, 32, 45, 37, o("couleur", "noir"), ctx, 9, 30, .07)
-    if o("fond"):
-        s = P("M-34,6C-20,-10 20,-10 34,6L30,20H-30Z", ctx.c(o("fond"))) + s
-    return "", s + _insigne(ctx, o, 0, 40, 9), -8
+    """Bonnet cylindrique d'astrakan, enfoncé jusqu'au front ; fond = calotte de drap ; haute = version cosaque."""
+    c, h = o("couleur", "noir"), 26 if o("haute", False) else 0
+    y = 4 - h
+    # contour festonné : la laine bouclée déborde un peu du cylindre
+    g, d = [(-45, 66), (-47, 54), (-47, 42), (-46, 30), (-44, 18)], [(44, 18), (46, 30), (47, 42), (47, 54), (45, 66)]
+    if h:
+        g, d = g + [(-42, 6), (-40, -6)], [(40, -6), (42, 6)] + d
+    haut = [(-38, y + 4), (-26, y), (-13, y - 2), (0, y - 3), (13, y - 2), (26, y), (38, y + 4)]
+    bas = [(33, 65.5), (20, 64), (7, 63), (-7, 63), (-20, 64), (-33, 65.5)]
+    s = P(f"M-37,{y+8}C-34,{y-12} -16,{y-17} 0,{y-17}C16,{y-17} 34,{y-12} 37,{y+8}Z", ctx.c(o("fond", ctx.ton(c, .8)))) + L(f"M0,{y-17}V{y}M-22,{y-13}L-17,{y}M22,{y-13}L17,{y}", F, ctx.ton(o("fond", c), .55))
+    s += _laine(ctx, g + haut + d + bas, c)
+    return "", s + _insigne(ctx, o, 0, 36, 8.5), y - 17
 
 
 def fez(ctx, o):
@@ -432,9 +496,91 @@ def vide_mortuaire(ctx, o):
     return b, s + _insigne(ctx, o, 0, 44, 9), -6
 
 
+def _plumes_coq(ctx, c, x=-44, y=40):
+    """Panache de plumes de coq retombant sur le côté (bersaglier)."""
+    f = lambda d, t: P(d, ctx.ton(c, t), D)
+    s = f(f"M{x+6},{y-14}C{x-22},{y-46} {x-52},{y-26} {x-50},{y+16}C{x-48},{y+40} {x-34},{y+56} {x-20},{y+58}C{x-26},{y+34} {x-14},{y+18} {x+8},{y+10}Z", 1)
+    s += f(f"M{x+4},{y-8}C{x-14},{y-30} {x-38},{y-16} {x-38},{y+12}C{x-38},{y+26} {x-32},{y+36} {x-24},{y+42}C{x-26},{y+18} {x-10},{y+8} {x+6},{y+6}Z", 1.35)
+    return s + L(f"M{x-2},{y-10}C{x-24},{y-20} {x-42},{y-4} {x-42},{y+24}M{x},{y-2}C{x-18},{y-6} {x-30},{y+8} {x-29},{y+34}", F, ctx.ton(c, 2)) + O(x + 4, y, 7, ctx.c("laiton"), D)
+
+
+def _toile(ctx, d, c, filet):
+    """Calotte de casque : aplat ou camouflage, filet facultatif découpé à la forme."""
+    s = P(d, ctx.c(c))
+    if filet:
+        i = ctx.uid()
+        ctx.defs.append(f'<clipPath id="{i}"><path d="{d}"/></clipPath>')
+        s += G(L("".join(f"M{x},0L{x+80},80M{x+80},0L{x},80" for x in range(-120, 50, 15)), F, ctx.c(filet)), "", f'clip-path="url(#{i})"') + P(d)
+    return s
+
+
+def casque_para(ctx, o):
+    """Casque de parachutiste : coque lisse presque sans bord, jugulaire en Y."""
+    c = o("couleur", "feldgrau")
+    y = "M-44,74L-36,104L-13,139M44,74L36,104L13,139M-33,66L-36,104M33,66L36,104"
+    s = L(y, 7) + L(y, 3.8, ctx.c("cuir")) + P("M-16,134C-8,131 8,131 16,134L13,146C6,150 -6,150 -13,146Z", ctx.c("cuir"), D) + mir(O(36, 104, 3, ctx.c("acier"), F)) + P("M-42,68C-24,60 24,60 42,68L36,80C20,72 -20,72 -36,80Z", "#1c1c1e", 0)
+    contour = "M-50,82C-49,74 -49,64 -49,50C-48,19 -28,3 0,3C28,3 48,19 49,50C49,64 49,74 50,82C44,82 39,78 34,73C20,67 -20,67 -34,73C-39,78 -44,82 -50,82Z"
+    evase = "M-50,82C-49,76 -49,70 -49,64C-28,57 28,57 49,64C49,70 49,76 50,82C44,82 39,78 34,73C20,67 -20,67 -34,73C-39,78 -44,82 -50,82Z"
+    s += _coque(ctx, o, contour, evase, "M-49,64C-28,57 28,57 49,64", c)
+    f = ctx.ton(c, .5) if not isinstance(c, dict) else NOIR
+    return "", s + mir(O(40, 38, 3.4, f, F) + O(24, 51, 2.2, f, 0)) + _insigne(ctx, o, 0, 32, 9), 3
+
+
+def casque_bol(ctx, o):
+    """Casque bol des années 30-40. modele = sovietique (visière, rivets bas), italien (côtés descendants, évents), japonais (bord étroit régulier). plumes = panache."""
+    c, m = o("couleur", "olive"), o("modele", "sovietique")
+    formes = {
+        "sovietique": ("M-59,81C-53,74 -49,65 -48,50C-47,19 -28,4 0,4C28,4 47,19 48,50C49,65 53,74 59,81C49,81 41,75 32,72C20,71 12,77 0,77C-12,77 -20,71 -32,72C-41,75 -49,81 -59,81Z", "M-48,61C-28,54 28,54 48,61", "M-55,79C-47,77 -40,72 -32,69C-20,68 -12,74 0,74C12,74 20,68 32,69C40,72 47,77 55,79"),
+        "italien": ("M-56,92C-52,82 -49,68 -47,50C-45,15 -26,0 0,0C26,0 45,15 47,50C49,68 52,82 56,92C49,93 43,89 38,82C28,70 -28,70 -38,82C-43,89 -49,93 -56,92Z", "M-48,66C-28,57 28,57 48,66", "M-52,90C-46,89 -43,85 -39,79C-28,67 28,67 39,79C43,85 46,89 52,90"),
+        "japonais": ("M-57,79C-51,73 -48,64 -47,50C-46,18 -27,3 0,3C27,3 46,18 47,50C48,64 51,73 57,79C38,71 -38,71 -57,79Z", "M-47,62C-26,55 26,55 47,62", "M-52,75C-34,68 34,68 52,75")}
+    if m not in formes:
+        raise Erreur(f"casque_bol : modele = {', '.join(formes)}.")
+    contour, pli, liser = formes[m]
+    s = (_jugulaire(ctx, "cuir" if m == "italien" else "toile", 72, 3.4) if o("jugulaire", True) else "") + P("M-42,70C-24,62 24,62 42,70L36,86C20,77 -20,77 -36,86Z", "#1c1c1e", 0)
+    x, y = re.match(r"M(-?[\d.]+),([\d.]+)", pli).groups()
+    bas = contour[contour.index(" 59,81C" if m == "sovietique" else " 56,92C" if m == "italien" else " 57,79C") + 1:]
+    s += _coque(ctx, o, contour, pli + "L" + bas[:-1] + "Z", pli, c)
+    f = ctx.ton(c, .5) if not isinstance(c, dict) else NOIR
+    s += L(liser, F, f)
+    s += mir(O(15, 50, 2.1, f, 0) + O(39, 54, 2.1, f, 0)) if m == "sovietique" else mir(O(40, 38, 3.2, f, F)) if m == "italien" else ""
+    if o("plumes"):
+        s += _plumes_coq(ctx, o("plumes"))
+    return "", s + _insigne(ctx, o, 0, 34, 9), 4 if m == "sovietique" else 0 if m == "italien" else 3
+
+
+def rogatywka(ctx, o):
+    """Casquette à fond carré, coins saillants."""
+    c = o("couleur", "olive")
+    s = P("M-41,66L-41,44L-60,22L0,2L60,22L41,44L41,66C20,60 -20,60 -41,66Z", ctx.c(c)) + P("M-60,22L0,2L60,22L0,38Z", ctx.ton(c, 1.12), D) + L("M0,38V44", D)
+    s += P("M-41,68L-41,46C-18,38 18,38 41,46L41,68C20,60 -20,60 -41,68Z", ctx.c(o("bandeau", c)), D)
+    if o("passepoil"):
+        s += L("M-60,22L0,2L60,22L0,38Z", 2.8, ctx.c(o("passepoil")))
+    return "", s + _visiere(ctx, o("visiere", "cuir"), 66, 42, 13) + L("M-39,64C-18,57 18,57 39,64", 3, ctx.c("cuir")) + _insigne(ctx, o, 0, 49, 7), 2
+
+
+def kabalak(ctx, o):
+    """Coiffe de toile enroulée sur armature (armée ottomane)."""
+    c = o("couleur", "kaki")
+    s = P("M-56,72C-50,58 -44,50 -42,38C-36,14 -16,-4 0,-6C16,-4 36,14 42,38C44,50 50,58 56,72C34,62 -34,62 -56,72Z", ctx.c(c))
+    s += P("M-46,58C-46,44 -36,30 -20,24L38,34C46,44 48,52 46,60C20,48 -20,48 -46,58Z", ctx.ton(c, 1.1), D) + L("M-44,50C-20,40 10,38 40,46M-38,38C-18,28 -2,18 6,-4M28,12C16,20 4,30 -10,36M-20,8C-8,14 10,22 30,30", F, ctx.ton(c, .55))
+    return "", s + _insigne(ctx, o, 0, 42, 8), -6
+
+
+def casque_tankiste(ctx, o):
+    """Bonnet d'équipage de char, boudins rembourrés et écouteurs."""
+    c = o("couleur", "noir")
+    s = P("M-44,60C-52,74 -52,112 -40,128C-32,132 -28,124 -30,112L-32,70Z", ctx.c(c)) + P("M44,60C52,74 52,112 40,128C32,132 28,124 30,112L32,70Z", ctx.c(c)) + mir(O(43, 92, 11, ctx.ton(c, 1.25), D, 16)) + L("M-34,126C-22,142 22,142 34,126", 6) + L("M-34,126C-22,142 22,142 34,126", 3, ctx.ton(c, 1.4))
+    s += P("M-45,68C-48,26 -30,6 0,6C30,6 48,26 45,68C24,56 -24,56 -45,68Z", ctx.c(c))
+    s += "".join(P(f"M{x-6},{y1}C{x*.8-7:.0f},{y0+10} {x*.6-6:.0f},{y0} {x*.55:.0f},{y0-3}C{x*.6+7:.0f},{y0} {x*.8+7:.0f},{y0+10} {x+6},{y1}Z", ctx.ton(c, 1.3), D) for x, y0, y1 in ((-30, 10, 56), (0, 3, 52), (30, 10, 56)))
+    return "", s + P("M-42,68C-20,54 20,54 42,68L41,60C20,46 -20,46 -41,60Z", ctx.ton(c, 1.15), D) + _insigne(ctx, o, 0, 54, 7), 0
+
+
 def coiffe(ctx, o):
     """Coiffe + options communes à toutes : lunettes relevées sur le front."""
     a, b, top = COIFFES[o.type](ctx, o)
+    if o.type != "kepi" and o("couvre_nuque"):
+        n = o("couvre_nuque")
+        a += P("M-44,52C-58,90 -60,130 -54,166C-40,172 -26,168 -20,160H20C26,168 40,172 54,166C60,130 58,90 44,52Z", ctx.c(n), D + .6) + L("M-46,80C-50,110 -50,140 -46,164M46,80C50,110 50,140 46,164", F, ctx.ton(n, .6))
     lu, y = o("lunettes"), o("hauteur_lunettes", 44)
     if lu:
         b += P(f"M-46,{y+4}C-20,{y-6} 20,{y-6} 46,{y+4}V{y+12}C20,{y+2} -20,{y+2} -46,{y+12}Z", ctx.c("cuir"), D)
@@ -445,4 +591,5 @@ def coiffe(ctx, o):
 FERMEES = ("heaume", "casque_ferme", "casque_scaphandre", "vide_meurtriere", "vide_hublots", "vide_ogive", "vide_combat", "vide_grille", "vide_mortuaire")          # cachent entièrement le visage
 COIFFES = {k: globals()[k] for k in (
     "shako bicorne tricorne bonnet_poil kepi casque_pointe casque_crete casque_plat casque_acier casque_rond casque_moderne casque_cimier "
-    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre vide_meurtriere vide_hublots vide_ogive vide_combat vide_grille vide_mortuaire").split()}
+    "casquette casquette_souple calot beret chapka papakha fez turban chapeau casque_colonial bob morion chapel_fer heaume casque_ferme capuche casque_joues casque_scaphandre bandana chech mitre vide_meurtriere vide_hublots vide_ogive vide_combat vide_grille vide_mortuaire "
+    "casque_para casque_bol casque_tankiste rogatywka kabalak").split()}

@@ -66,7 +66,7 @@ class Drapeaux(unittest.TestCase):
                     self.assertEqual((r.returncode, r.stderr), (0, ""), f"{script.name} {args[0]}")
 
     def test_ports_d_arme(self):
-        longues = ("fusil", "mousquet", "fusil_assaut", "fusil_laser", "fusil_energie", "fusil_pompe", "mitraillette", "mitrailleuse", "lance_grenades", "lance_flammes")
+        longues = ("fusil", "mousquet", "fusil_levier", "fusil_barillet", "fusil_semi", "fusil_compact", "fusil_assaut", "fusil_laser", "fusil_energie", "fusil_pompe", "mitraillette", "mitrailleuse", "lance_grenades", "lance_flammes")
         ports = ("pied", "bretelle", "dos", "patrouille", "port_haut", "poitrine", "main")
         charge = [{"type": "bras_mecanique"}, "armure", "sac"]
         with tempfile.TemporaryDirectory() as t:
@@ -78,6 +78,38 @@ class Drapeaux(unittest.TestCase):
             fiche.write_text(json.dumps({"soldats": [{"arme": {"type": "sabre", "porte": "bretelle"}}]}), encoding="utf-8")
             r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
             self.assertNotEqual(r.returncode, 0)
+
+    def test_armes_blanches(self):
+        lames = ("sabre", "epee", "glaive", "rapiere", "sabre_abordage", "machette", "couteau", "poignard_tranchee", "hache", "masse", "epee_chaine", "lame_energie")
+        soldats = [{"arme": {"type": a, "porte": p, "orne": k}} for a in lames for p in ("main", "fourreau", "dos", "sol", "canne", "garde") for k in (False, True)]
+        soldats += [{"arme": {"type": a, "porte": p}, "equipement": e} for a in ("epee", "sabre", "couteau") for p in ("pommeau", "main") for e in ([], ["bouclier"], [{"type": "bras_mecanique"}, "armure"])]
+        soldats.append({"arme": ["sabre", "pistolet"]})
+        soldats += [{"arme": {"type": a, "porte": p}} for a in ("pelle", "massue") for p in ("main", "fourreau")] + [{"arme": {"type": a, "orne": True}} for a in ("lance", "hallebarde")]
+        soldats.append({"arme": {"type": "sabre", "droit": True}})
+        with tempfile.TemporaryDirectory() as t:
+            fiche = Path(t) / "f.json"
+            fiche.write_text(json.dumps({"soldats": soldats}), encoding="utf-8")
+            r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            self.assertNotIn("rotate(0.0)", (Path(t) / "u.svg").read_text(encoding="utf-8"))
+
+    def test_orne_garde_la_silhouette(self):
+        code = ("import sys;sys.path.insert(0,sys.argv[1]);from dessin.base import *;import armes;"
+                "r=[];\nfor n in ('sabre','epee','glaive','rapiere','sabre_abordage','machette','couteau','poignard_tranchee','hache','masse','epee_chaine','lame_energie','lance','hallebarde'):"
+                "\n  v=[]\n  for k in (False,True):\n    c=Ctx();_,l,_,_=armes.arme(c,{'type':n,'orne':k});v.append((l,c.lame))\n  assert v[0]==v[1],n")
+        r = subprocess.run([sys.executable, "-c", code, str(UNIFORMES / "scripts")], capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_casques_modeles(self):
+        camo = {"camo": ["olive", "kaki", "feldgrau"], "style": "taches"}
+        c = [{"type": "casque_acier", "modele": m, "couleur": k} for m in ("1916", "1935") for k in ("feldgrau", camo)] + [{"type": "casque_bol", "modele": m, "plumes": "noir"} for m in ("sovietique", "italien", "japonais")]
+        c += [{"type": t, "couleur": k, **f} for t in ("casque_rond", "casque_plat", "casque_para", "casque_crete") for k in ("olive", camo) for f in ({}, {} if t == "casque_crete" else {"filet": "noir"})]
+        c += [{"type": "chapka", "rabattue": True}, {"type": "papakha", "haute": True, "fond": "rouge"}, {"type": "casquette_souple", "couvre_nuque": "sable"}]
+        with tempfile.TemporaryDirectory() as t:
+            fiche = Path(t) / "f.json"
+            fiche.write_text(json.dumps({"soldats": [{"coiffe": x} for x in c]}), encoding="utf-8")
+            r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
 
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:

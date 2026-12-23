@@ -1,0 +1,312 @@
+{
+ "titre": "1939-1945 (1/2)",
+ "soldats": [
+  {
+   "role": "9. Fantassin",
+   "unite": "Allemagne, 1940",
+   "coiffe": {
+    "type": "casque_acier",
+    "couleur": "#4d5650"
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#5f6a5c",
+    "col": "rabattu",
+    "couleur_col": "#36463d",
+    "pattes_col": "#9aa19a",
+    "boutons": "argent"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#6a6e70",
+    "chaussures": "bottes"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "noir"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "noir"
+    },
+    {
+     "type": "cartouchieres",
+     "couleur": "noir",
+     "nombre": 3
+    },
+    {
+     "type": "boite_masque",
+     "couleur": "#545d52"
+    }
+   ],
+   "insignes": [
+    {
+     "type": "pattes_epaule",
+     "couleur": "#36463d",
+     "bord": "blanc"
+    }
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "bretelle"
+   }
+  },
+  {
+   "role": "10. Parachutiste",
+   "unite": "Allemagne, 1944",
+   "coiffe": {
+    "type": "casque_para",
+    "couleur": "#5c6368"
+   },
+   "veste": {
+    "type": "blouse_saut",
+    "couleur": {
+     "camo": [
+      "#a59a76",
+      "#5a6446",
+      "#6e5238"
+     ],
+     "style": "eclats",
+     "taille": 0.7
+    }
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#69705e",
+    "chaussures": "rangers",
+    "genouilleres": "#4b4f46"
+   },
+   "gants": "cuir",
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "noir"
+    },
+    {
+     "type": "cartouchieres",
+     "style": "longue",
+     "couleur": "#7d7a5e"
+    }
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "bois": "#33363a"
+   }
+  },
+  {
+   "role": "11. Afrika Korps",
+   "unite": "Allemagne, 1942",
+   "coiffe": {
+    "type": "casquette_souple",
+    "couleur": "#a3966a",
+    "lunettes": "noir"
+   },
+   "peau": "halee",
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#9b9063",
+    "col": "ouvert",
+    "chemise": "#b3a780",
+    "cravate": null,
+    "boutons": "#6b6142"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#a89c70",
+    "chaussures": "brodequins",
+    "couleur_chaussures": "cuir_clair",
+    "couleur_bas": "#8a7f58"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "#a79a72"
+    },
+    "jumelles"
+   ],
+   "arme": {
+    "type": "mitrailleuse",
+    "couleur": "#4d5052"
+   }
+  },
+  {
+   "role": "12. Fantassin",
+   "unite": "URSS, 1943",
+   "coiffe": {
+    "type": "casque_bol",
+    "couleur": "#56603f"
+   },
+   "veste": {
+    "type": "gymnasterka",
+    "couleur": "#8a8054",
+    "boutons": "#6b6440"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7f774e",
+    "chaussures": "bottes"
+   },
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "couverture",
+     "couleur": "#847a68"
+    }
+   ],
+   "insignes": [
+    {
+     "type": "pattes_epaule",
+     "couleur": "#8a8054",
+     "bord": "bordeaux"
+    }
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "chargeur": "tambour"
+   }
+  },
+  {
+   "role": "13. Fantassin, hiver",
+   "unite": "URSS, 1942",
+   "coiffe": {
+    "type": "chapka",
+    "couleur": "#7d7657",
+    "fourrure": "#8d8478",
+    "insigne": {
+     "type": "etoile",
+     "couleur": "rouge"
+    }
+   },
+   "veste": {
+    "type": "veste_matelassee",
+    "couleur": "#7d7650",
+    "boutons": "#4d4a33",
+    "col": "droit"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#726c4a",
+    "chaussures": "bottes",
+    "couleur_chaussures": "#77706a"
+   },
+   "gants": "cuir",
+   "equipement": [
+    "ceinturon",
+    "cartouchieres"
+   ],
+   "arme": {
+    "type": "fusil_semi",
+    "porte": "patrouille"
+   }
+  },
+  {
+   "role": "14. Équipage de char",
+   "unite": "URSS, 1943",
+   "coiffe": {
+    "type": "casque_tankiste",
+    "couleur": "#2b2b2f",
+    "lunettes": "cuir"
+   },
+   "veste": {
+    "type": "combinaison",
+    "couleur": "#3d4654"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#3d4654",
+    "chaussures": "bottes"
+   },
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "bandouliere",
+     "couleur": "cuir"
+    },
+    "etui_pistolet"
+   ],
+   "arme": null
+  },
+  {
+   "role": "15. Fantassin",
+   "unite": "France, 1940",
+   "coiffe": {
+    "type": "casque_crete",
+    "couleur": "#66623f"
+   },
+   "veste": {
+    "type": "capote",
+    "couleur": "#77694a",
+    "pans_releves": true,
+    "col": "rabattu",
+    "boutons": "laiton",
+    "longueur": 720,
+    "pattes_col": "#77694a"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#77694a",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#6d6145",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "bretelles",
+    "cartouchieres",
+    {
+     "type": "bandouliere",
+     "sacoche": "#a79a72",
+     "couleur": "#a79a72"
+    }
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "port_haut"
+   }
+  },
+  {
+   "role": "16. Fantassin",
+   "unite": "Pologne, 1939",
+   "coiffe": {
+    "type": "rogatywka",
+    "couleur": "#6d6d4c",
+    "insigne": {
+     "type": "aigle",
+     "couleur": "argent"
+    }
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#6d6d4c",
+    "col": "rabattu",
+    "boutons": "argent",
+    "pattes_col": "#2d4a78"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#6d6d4c",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#64643f",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "sac",
+     "rouleau": "#7a745c"
+    },
+    "ceinturon",
+    "cartouchieres"
+   ],
+   "arme": "fusil"
+  }
+ ],
+ "par_rangee": 4,
+ "defauts": {
+  "peau": "claire"
+ }
+}

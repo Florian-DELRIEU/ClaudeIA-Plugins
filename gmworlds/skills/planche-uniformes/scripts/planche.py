@@ -223,16 +223,20 @@ def catalogue(dest):
     titre("Coiffes"); grille(COIFFES, 251, 310, coiffe)
     base = {"coiffe": None, "gants": "blanc"}
     def corp(sp):
-        return lambda nm, x, yy: G(corps.soldat(ctx, {**base, **sp(nm)})[0], f"translate({x+143} {yy+10}) scale(.8)")
-    titre("Vestes"); grille(corps.VESTES, 286, 850, corp(lambda n: {"veste": {"type": n, "couleur": "vert_fonce", "revers": "bordeaux"} if n in ("habit", "justaucorps") else {"type": n, "couleur": "kaki"}, "jambes": {"type": "culotte"}}))
+        return lambda nm, x, yy: G(corps.soldat(ctx, {**base, **sp(nm)})[0], f"translate({x+111} {yy+8}) scale(.6)")
+    titre("Vestes"); grille(corps.VESTES, 222, 645, corp(lambda n: {"veste": {"type": n, "couleur": "vert_fonce", "revers": "bordeaux"} if n in ("habit", "justaucorps") else {"type": n, "couleur": "kaki"}, "jambes": {"type": "culotte"}}))
     titre("Jambes"); J = ["culotte", "pantalon", "treillis", "kilt", "sarouel", "chausses", "armure"]
-    grille(J, 286, 850, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {"type": n, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if n == "kilt" else "gris", "chaussures": "sabatons" if n == "armure" else "bottes"}}))
+    grille(J, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu"}, "jambes": {"type": n, "couleur": {"tartan": ["vert_fonce", "bleu_nuit", "jaune"]} if n == "kilt" else "gris", "chaussures": "sabatons" if n == "armure" else "bottes"}}))
     titre("Chaussures"); grille(["bottes", "bottes_souples", "brodequins", "bandes_molletieres", "guetres", "guetres_courtes", "leggings_cuir", "souliers", "rangers", "sabatons", "sandales"], 251, 500,
         lambda n, x, yy: G('<g clip-path="url(#pied)">' + corps.jambes(ctx, {"type": "culotte", "couleur": "gris", "chaussures": n, "couleur_chaussures": "cuir"}) + "</g>", f"translate({x+125} {yy-450*.85+20}) scale(.85)"))
     ctx.defs.append('<clipPath id="pied"><rect x="-140" y="450" width="280" height="540"/></clipPath>')
-    titre("Équipement"); grille(corps.EQUIP, 286, 850, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu_horizon"}, "jambes": {"couleur": "bleu_horizon"}, "equipement": [{"type": n, **({"rouleau": "gris"} if n == "sac" else {})}]}))
-    titre("Insignes"); grille(corps.INSIGNES, 286, 850, corp(lambda n: {"veste": {"type": "tunique", "couleur": "gris"}, "jambes": {"couleur": "gris"}, "insignes": [n]}))
-    titre("Armes"); grille(ARMES, 668, 190, lambda n, x, yy: (lambda r: G(r[0], f"translate({x+334-r[1]*min(.95,600/r[1])/2} {yy+66}) scale({min(.95,600/r[1])})"))(ARMES[n](ctx, Opt(n))))
+    titre("Équipement"); grille(corps.EQUIP, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "bleu_horizon"}, "jambes": {"couleur": "bleu_horizon"}, "equipement": [{"type": n, **({"rouleau": "gris"} if n == "sac" else {})}]}))
+    titre("Insignes"); grille(corps.INSIGNES, 222, 645, corp(lambda n: {"veste": {"type": "tunique", "couleur": "gris"}, "jambes": {"couleur": "gris"}, "insignes": [n]}))
+    def arme_seule(n, x, yy):
+        v, l = ARMES[n](ctx, Opt(n))[:2]
+        z = min(.82, 470 / l)
+        return G(v, f"translate({x+250-l*z/2:.0f} {yy+62}) scale({z:.3f})")
+    titre("Armes"); grille(ARMES, 500, 205, arme_seule)
     titre("Emblèmes"); grille([*EMBLEMES, *DOUBLES], 200, 190, lambda n, x, yy: emblem(ctx, {"type": n, "couleur": "bordeaux"}, x + 100, yy + 76, 62))
     ctx.warn.clear()
     return png(svgdoc(ctx, s, W, y + 20), dest)

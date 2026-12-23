@@ -1,8 +1,9 @@
 """Corps, vestes, jambes, équipement, insignes. Repère : axe x=0, y=0 crâne, y=970 semelles, 1 unité = 1 px à l'échelle 1.
 La gauche de l'image est la droite du soldat."""
+import re
 from dessin.base import *
 from dessin.drapeau import emblem, cocarde, drapeau
-from armes import arme, corps_arme, ARMES, ECHELLE, PRISES
+from armes import arme, corps_arme, pend, ARMES, BOUCLE, ECHELLE, PRISES
 from coiffes import COIFFES, FERMEES, coiffe
 
 
@@ -204,7 +205,7 @@ def _poche(ctx, c, x, y, w, h, bouton, soufflet=True, pas=None):
     return s + (O(x + w / 2, y + 12, 2.7, ctx.c(bouton), F) if bouton else "")
 
 
-VESTES = "habit justaucorps tunique vareuse capote blouson treillis dolman surcot gambison combinaison manteau_cuir bras_de_chemise veste_matelassee debardeur".split()
+VESTES = "habit justaucorps tunique vareuse capote blouson treillis dolman surcot gambison combinaison manteau_cuir bras_de_chemise veste_matelassee debardeur gymnasterka blouse_saut".split()
 
 
 def veste(ctx, spec):
@@ -219,7 +220,7 @@ def veste(ctx, spec):
     bouts = lambda x, ys, r=3.4: "".join(O(x, y, r, b, F) for y in ys)
     man = ctx.c(o("couleur_manches", c))
     m = P(MANCHE, man) + L("M104,214C110,280 118,350 122,404", F, ctx.ton(o("couleur_manches", c), .75))
-    par = o("parements", None if t in ("blouson", "treillis", "combinaison", "bras_de_chemise") else c)
+    par = o("parements", None if t in ("blouson", "treillis", "combinaison", "bras_de_chemise", "gymnasterka", "blouse_saut") else c)
     if par:
         haut = o("hauteur_parements", 398)
         m += _bandeau_manche(haut, 434, 5, ctx.c(par))
@@ -227,7 +228,7 @@ def veste(ctx, spec):
             m += L(f"M80,{haut-4}L{xo(haut)+4:.0f},{haut+2}", 2.8, ctx.c(pas))
         if o("pattes_parements"):
             m += P(f"M108,{haut-6}H126V430H108Z", ctx.c(o("pattes_parements")), D) + bouts(117, (haut + 3, haut + 15, haut + 27), 2.4)
-    elif t in ("treillis", "combinaison", "blouson", "bras_de_chemise"):
+    elif t in ("treillis", "combinaison", "blouson", "bras_de_chemise", "gymnasterka", "blouse_saut"):
         m += L("M96,418L139,422", D)
     if t in ("vareuse", "capote", "treillis", "blouson"):
         m += L("M82,300C100,306 116,304 128,298", F)
@@ -369,6 +370,20 @@ def veste(ctx, spec):
         s = torse("L78,378C30,390 -30,390 -78,378L-76,346")
         colt = o("col", "rabattu")
         s += P("M-77,350C-30,362 30,362 77,350L78,378C30,390 -30,390 -78,378Z", ctx.c(o("ceinture", c)), D + .6) + L("M2,188V354", D) + poches(2, 0) + (bouts(0, (214, 250, 286, 322)) if not o("zip", False) else L("M2,190V352", 3.4, ctx.c("argent")))
+    elif t == "gymnasterka":             # chemise-vareuse enfilée par la tête, ceinturée
+        s = torse("C82,390 92,430 98,478C40,492 -40,492 -98,478C-92,430 -82,390 -76,346")
+        s += P("M-9,186H9V300L0,308L-9,300Z", k, D) + bouts(0, (206, 238, 270), 2.8)
+        if o("poches", 2):
+            s += mir(P("M22,232H64V246L43,254L22,246Z", k, D) + bouts(43, (244,), 2.4))
+        s += L("M-40,372C-46,410 -52,440 -58,476M34,372C40,410 44,440 48,478M-6,376L-8,484", F, fonce)
+        colt = o("col", "droit")
+    elif t == "blouse_saut":             # blouse ample de parachutiste ou surtout de neige
+        y = o("longueur", 566)
+        s = torse(f"C86,400 100,470 104,{y}C74,{y+10} 44,{y+12} 6,{y+8}L0,{y-46}L-6,{y+8}C-44,{y+12} -74,{y+10} -104,{y}C-100,470 -86,400 -76,346")
+        s += L(f"M0,184V{y-46}", 4.4) + L(f"M0,186V{y-50}", 1.8, ctx.c("acier"))
+        s += mir(L("M24,236L56,264", 4.4) + L("M25,237L55,263", 1.6, ctx.c("acier")) + P("M32,424L86,418L90,436L62,446L34,440Z", k, D) + bouts(62, (436,), 2.4))
+        s += L(f"M-100,{y-10}C-60,{y} -30,{y+2} -8,{y-2}M100,{y-10}C60,{y} 30,{y+2} 8,{y-2}", F, fonce)
+        colt = o("col", "rabattu")
     elif t == "dolman":
         s = torse("C40,366 12,376 0,392C-12,376 -40,366 -76,346")
         br = ctx.c(o("brandebourgs", "or"))
@@ -487,6 +502,11 @@ def equip(ctx, spec):
         r = R(33, G(P("M52,352H84L90,372L82,424C76,432 66,432 62,424L52,384Z", c()) + P("M50,348H86L88,376C74,388 60,384 50,374Z", c(), D) + O(68, 374, 3, ctx.c("laiton"), F), "" if x == "gauche" else "scale(-1 1)"))
     elif t == "gourde":
         r = R(7, G(P("M74,372C66,372 64,440 74,446H104C114,440 112,372 104,372Z", c("kaki")) + P("M82,360H96V374H82Z", ctx.c("gris_fonce"), D) + L("M66,404H111M89,374V446", D + 1, ctx.c("cuir")), "scale(-1 1)" if o("cote", "droite") == "droite" else ""))
+    elif t == "boite_masque":            # étui cylindrique de masque à gaz
+        k = o("couleur", "feldgrau")
+        r = R(6, G(P("M72,366L104,360L116,442L84,450Z", ctx.c(k)) + P("M70,360L103,354L106,370L73,377Z", ctx.c(k), D + .6) + L("M80,380L90,446M90,378L100,444M100,376L108,440", F, ctx.ton(k, .55)) + L("M86,358V350", 5, ctx.c("cuir")), "scale(-1 1)" if o("cote", "droite") == "droite" else "")) + (R(20, L("M-54,166C-30,220 20,300 74,350" if o("cote", "droite") != "droite" else "M54,166C30,220 -20,300 -74,350", 8) + L("M-54,166C-30,220 20,300 74,350" if o("cote", "droite") != "droite" else "M54,166C30,220 -20,300 -74,350", 5, ctx.c(o("sangle", "toile")))) if o("sangle") else [])
+    elif t == "jumelles":
+        r = R(33, L("M-26,160L-13,238M26,160L13,238", 3.4, ctx.c("cuir")) + mir(P("M4,234H21L25,272H3Z", c("noir")) + P("M6,226H18V236H6Z", c("noir"), D) + L("M4,264H24", F, "#8a8a8f")) + P("M-6,240H6V256H-6Z", ctx.c("gris_fonce"), D))
     elif t == "sac":
         k = c("cuir")
         s = P("M-88,176V136C-60,122 60,122 88,136V176L80,340H-80Z", k)
@@ -621,7 +641,7 @@ def equip(ctx, spec):
 
 EQUIP = ("ceinturon buffleteries bandouliere bretelles cartouchieres giberne_ventrale etui_pistolet gourde sac couverture echarpe "
          "ceinture_etoffe cuirasse gilet_pare_balles armure epaulieres cape pelisse "
-         "plastron_tranchee carapace boitier_respirateur reservoirs radio_dorsale grenades tablier tabard harnais_saut bras_mecanique bouclier").split()
+         "boite_masque jumelles plastron_tranchee carapace boitier_respirateur reservoirs radio_dorsale grenades tablier tabard harnais_saut bras_mecanique bouclier").split()
 INSIGNES = "epaulettes contre_epaulettes pattes_epaule brassard ecusson galons_manche medailles croix_cou aiguillettes hausse_col ruban_boutonniere chiffre_col plaques_identite".split()
 
 
@@ -721,7 +741,42 @@ def _sur(p, ang, t, dy=0):
     return p[0] + math.cos(a) * t - math.sin(a) * dy, p[1] + math.sin(a) * t + math.cos(a) * dy
 
 
-PORTS = ("pied", "bretelle", "dos", "patrouille", "port_haut", "main", "fourreau")
+PORTS = ("pied", "bretelle", "dos", "patrouille", "port_haut", "main")
+PORTS_LAME = ("pommeau", "sol", "canne", "garde", "dos", "fourreau", "main")
+MIN_SOL = 440              # en dessous, la main n'atteint pas le pommeau d'une arme posée au sol
+
+
+def posture(o, n, p, une_main):
+    """Posture d'une arme blanche. « main » choisit selon l'arme : grande épée au sol, sabre en appui, hache et arme courte en garde."""
+    if p == "main":
+        p = "sol" if o.type in ("epee", "epee_chaine", "lame_energie") else "canne" if o.type in ("sabre", "rapiere") else "garde"
+    if p == "sol" and une_main:
+        p = "canne"
+    return "garde" if p in ("sol", "canne") and n < MIN_SOL else p
+
+
+def port_lame(ctx, pose, svg, o, n, une_main):
+    """Arme blanche tenue. Renvoie (devant, bras pliés {côté: (coude, main)}, poings, sommet)."""
+    ke, choc = ECHELLE.get(o.type, 1), o.type in BOUCLE        # arme de choc : manche long, poids au bout
+    if pose == "sol":            # pointe entre les pieds, deux mains sur le pommeau
+        y = max(966 - n, 392)
+        e = 322 + max(0, y - 440) * .35
+        return G(pend(svg, -90), f"translate(0 {y:.1f}) rotate(90) scale(1 -1)"), {1: ((122, e), (15, y - 2)), -1: ((122, e), (15, y + 7))}, [(-1, -7, y + 8, 90), (1, 6, y - 5, 90)], 99
+    if pose == "canne":          # pointe au sol sur le côté, une main sur le pommeau
+        y = max(966 - n, 372)
+        return G(pend(svg, -92), f"translate(146 {y:.1f}) rotate(88) scale(1 -1)"), {1: ((136, 318 + max(0, y - 400) * .3), (142, y - 4))}, [(1, 146, y - 2, 88)], 99
+    # en garde : arme relevée vers l'épaule ; deux mains si le manche le permet
+    deux = not une_main and (choc or o.type in ("epee", "epee_chaine", "lame_energie"))
+    an = -62 if deux else -70
+    c, q = math.cos(math.radians(an)), math.sin(math.radians(an))
+    H = (18, 372) if deux else (58, 378)
+    t = (44 if choc else 50 if deux else 32) * ke
+    autre = (H[0] + c * (104 if choc else -26), H[1] + q * (104 if choc else -26))
+    g, d = (autre, H) if choc else (H, autre)                  # main gauche (côté 1), main droite
+    dessin = G(pend(svg, -an), f"translate({H[0]-c*t:.1f} {H[1]-q*t:.1f}) rotate({an})")
+    if not deux:
+        return dessin, {1: ((132, 322), H)}, [(1, *H, an)], H[1] - n * .9
+    return dessin, {1: ((128, 326), g), -1: ((124, 330), (-d[0], d[1]))}, [(-1, *d, an), (1, *g, an)], H[1] - n * .85
 
 
 def port_long(ctx, pose, svg, o, n, sangle):
@@ -793,6 +848,36 @@ def soldat(ctx, spec):
         defaut = {"longue": "main", "hast": "main", "assaut": "patrouille", "blanche": "fourreau", "poing": "main", "outil": "main"}[cat]
         p = {"poitrine": "patrouille"}.get(o("porte", defaut), o("porte", defaut))
         longue = cat in ("longue", "assaut")
+        lame = cat in ("blanche", "outil")
+        if lame:
+            autres = len(liste) > 1 or 1 in plies          # l'autre arme occupe déjà la main
+            if p == "fourreau" and "porte" not in a and not autres and ctx.lame and cat == "blanche":
+                p = "pommeau"
+            p = posture(o, n, p, bouclier)
+        if lame and p in ("sol", "canne", "garde"):
+            a3, pl, po, som = port_lame(ctx, p, svg, o, n, bouclier)
+            av, top = av + a3, min(top, som)
+            plies.update(pl)
+            poings += po
+            o.verifie(ctx, f"{ou} / arme")
+            continue
+        if lame and p == "pommeau":            # à la ceinture, main posée sur le pommeau
+            if not ctx.lame:
+                raise Erreur(f"{ou} : le port « pommeau » demande une lame, pas « {o.type} » (essayer « garde », « dos » ou « fourreau »).")
+            plies[1] = ((156, 304), (94, 338))
+            poings.append((1, 88, 338, 83))
+            p = "fourreau"
+        if lame and p == "dos":                # en travers du dos, poignée au-dessus de l'épaule
+            ke, gaine, tt = ECHELLE.get(o.type, 1), "", o.type in BOUCLE
+            if ctx.lame and ctx.lame[0]:
+                sc = ctx.c(o("fourreau", "noir" if o("orne", False) else "gris_fonce"))
+                gaine = G(P(ctx.lame[0], sc, 9.5) + P(ctx.lame[0], sc, 6, sc), f"scale({ke})")
+            pose = f"translate({126-n*.5:.0f} {34+n*.866:.0f}) rotate(-60)" if tt else "translate(118 74) rotate(118)"
+            arr += G(pend(svg, 60 if tt else -118) + gaine, pose)
+            brides += L("M66,160L-72,338", 9) + L("M66,160L-72,338", 5.4, ctx.c(o("sangle", "cuir")))
+            top = min(top, 30)
+            o.verifie(ctx, f"{ou} / arme")
+            continue
         if p in ("bretelle", "patrouille", "port_haut") and not longue:
             raise Erreur(f"{ou} : le port « {p} » demande une arme longue, pas « {o.type} ».")
         if bouclier and p in ("patrouille", "port_haut"):
@@ -820,27 +905,30 @@ def soldat(ctx, spec):
                 arr += G(ctx.etoffe, "translate(128 968) rotate(-90)")
             prise = True
             top = min(top, 968 - n)
-        elif p == "main" and cat in ("blanche", "outil"):      # lame au clair, contre l'épaule
-            av += G(svg, "translate(124 486) rotate(-86)")
-            prise = True
-            top = min(top, 480 - n)
         elif p == "main":
             av += G(svg, "translate(112 446) rotate(90) scale(1 -1)")
             prise = True
         elif p == "dos":
-            arr += G(svg, "translate(-96 520) rotate(-68) scale(.92)")
+            arr += G(pend(svg, 68), "translate(-96 520) rotate(-68) scale(.92)")
             top = min(top, 40)
         elif p == "fourreau":
-            sc, ke = ctx.c(o("fourreau", "gris_fonce")), ECHELLE.get(o.type, 1)
-            k = 0 if o("droit", False) or cat == "blanche" and o.type == "epee" else 1
-            f = P(f"M52,-8C200,{-10-16*k} 320,{-10-8*k} 460,{-6+26*k}L466,{4+26*k}C330,{10+4*k} 200,{8-4*k} 52,8Z", sc) + P(f"M430,{-7+20*k}C444,{-7+23*k} 456,{-6+25*k} 460,{-6+26*k}L466,{4+26*k}L428,{8+16*k}Z", ctx.c("laiton"), D)
-            arr += G(svg + G(f, f"scale({ke})"), "translate(86 344) rotate(83) scale(.95 -.95)")
-            av += G(f'<g clip-path="url(#garde{o.type})">{svg}</g>', "translate(86 344) rotate(83) scale(.95 -.95)")
-            if "garde" + o.type not in ctx.cache:
-                ctx.cache["garde" + o.type] = 1
-                ctx.defs.append(f'<clipPath id="garde{o.type}"><rect x="-20" y="-60" width="{(76 if o.type == "epee" else 62) * ke + 20:.0f}" height="120"/></clipPath>')
+            ke = ECHELLE.get(o.type, 1)
+            if ctx.lame:                       # fourreau taillé sur le contour de la lame, garde devant la tunique
+                d, xg, an = ctx.lame
+                svg = pend(svg, an - 180)
+                bout = d and max(float(v) for v in re.findall(r"(-?[\d.]+),-?[\d.]+", d))
+                sc, bc, i = ctx.c(o("fourreau", "noir" if o("orne", False) else "gris_fonce")), ctx.c("laiton"), ctx.uid()
+                gaine = lambda c: P(d, c, 9.5) + P(d, c, 6, c)
+                ctx.defs.append(f'<clipPath id="{i}g"><rect x="-60" y="-110" width="{xg*ke+60:.0f}" height="220"/></clipPath>')
+                if d:
+                    ctx.defs.append(f'<clipPath id="{i}b"><path d="M{bout-44:.0f},-120H{bout+40:.0f}V120H{bout-44:.0f}ZM{xg-6:.0f},-120H{xg+18:.0f}V120H{xg-6:.0f}Z"/></clipPath>')
+                pose = f"translate(86 344) rotate({an}) scale(.95 -.95)"
+                arr += G(svg + (G(gaine(sc) + G(gaine(bc), "", f'clip-path="url(#{i}b)"'), f"scale({ke})") if d else ""), pose)
+                av += G(G(svg, "", f'clip-path="url(#{i}g)"'), pose)
+            else:                              # hache, masse… passée à la ceinture, tête en haut
+                av += G(svg, f"translate(98 {354+BOUCLE.get(o.type, 200)*ke*.9:.0f}) rotate(-90) scale(.9)") + P("M88,346H108V362H88Z", ctx.c("cuir"), D)
         else:
-            raise Erreur(f"{ou} : port d'arme inconnu {p!r}. Types : {', '.join(PORTS)}")
+            raise Erreur(f"{ou} : port d'arme inconnu {p!r}. Types : {', '.join(PORTS_LAME if lame else PORTS)}")
         o.verifie(ctx, f"{ou} / arme")
     if prise:
         av += P("M100,440C104,434 134,432 141,438C144,450 142,464 137,472C126,478 108,476 102,468C98,458 98,448 100,440Z", mc) + L("M104,450H138M103,460H139", F, ctx.ton(gant or peau, .6))

@@ -25,8 +25,20 @@ Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la ga
 - `ctx.c(couleur)` donne le remplissage (motifs compris), `ctx.ton(couleur, 0.6)` une nuance plus sombre pour les plis.
 - `o("option", défaut)` lit une option et l'inscrit dans `--liste` ; passer par lui pour chaque réglage.
 
+## Style des armes
+« Planche d'arsenal » : silhouette cernée d'un trait net, lignes intérieures fines, aplats mats sans reflet, un ton par matière (`METAL`, `POLY`, `CLAIR`, `NOYER`), arêtes nettes, pontet ouvert, petites pièces distinctes. Des coins trop ronds ou des reflets donnent un air de jouet.
+
+Construire l'arme avec `Pieces(ctx)` (`armes.py`), qui pose d'abord tous les cernes, puis les pièces :
+- `a.p(tracé, couleur, lignes…)` : pièce (un second contour dans le tracé la perce) ; `a.tige(tracé, épaisseur, couleur)` : tube, sangle, branche ; `a.l(…)` : trait ; `a.n(…)` : creux ;
+- `a.vis((x, y), …)`, `a.pontet(…)`, `a.poignee(…)`, `a.rail(…)`, `a.fentes(…)`, `a.bois(couleur, veines…)` ; finir par `a.svg()`.
+
+Arme blanche : `Lame(ctx, o)` ajoute `a.lame(contour, tranchant, gorge, ombre, arête, garde=, angle=)`. Le contour sert aussi à tailler le fourreau. `a.orne` indique la version ornée : ne changer que les finitions (`a.frise`, `a.rinceau`, `a.lacer`, `a.gemme`), jamais le contour, ce qu'un test vérifie. `a.pendant(x, y, dessin)` : gland qui reste vertical quelle que soit la posture. Une arme à tête lourde s'inscrit dans `BOUCLE` (point du manche tenu par la ceinture).
+
+## Casques
+`_coque(ctx, o, contour, évasé, pli, couleur)` (`coiffes.py`) gère camouflage, filet et bord plus clair. De face, un casque se reconnaît à la ligne de son bord : la dessiner avec soin, ajouter l'ombre sur le front et `_jugulaire`. Fourrure et astrakan : `_laine(ctx, points, couleur)`.
+
 ## Taille des armes
-Un soldat fait 970 unités pour environ 1,78 m : **545 unités par mètre**. Dessiner l'arme, puis régler `ECHELLE` (`armes.py`) pour obtenir sa longueur réelle ; elle s'applique partout, en main, sur la poitrine et au fourreau. Si elle a une baïonnette, ajouter sa part à `LAME`.
+Un soldat fait 970 unités pour environ 1,78 m : **545 unités par mètre**. Dessiner l'arme, puis régler `ECHELLE` (`armes.py`) pour obtenir sa longueur réelle ; elle s'applique partout, en main, au sol et au fourreau. Si elle a une baïonnette, ajouter sa part à `LAME`.
 
 ## Prises de main
 Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis la crosse et retrait sous l'axe, pour la poignée puis pour le fût. Une veste dont les manches ne suivent pas `couleur_manches` doit fixer `ctx.bras` (couleur, parement, passepoil, pli), utilisé pour les bras pliés.

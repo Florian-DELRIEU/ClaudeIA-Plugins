@@ -1,0 +1,216 @@
+{
+ "titre": "CHEFS ET LÉGENDES",
+ "soustitre": "Armes blanches ornées",
+ "armes": [
+  {
+   "type": "epee",
+   "orne": true,
+   "nom": "« Aube »"
+  },
+  {
+   "type": "hache",
+   "orne": true,
+   "nom": "« Briseuse de rois »"
+  },
+  {
+   "type": "epee_chaine",
+   "orne": true,
+   "nom": "« Litanie de fer »"
+  }
+ ],
+ "soldats": [
+  {
+   "role": "Général",
+   "unite": "Grand état-major",
+   "coiffe": {
+    "type": "bicorne",
+    "couleur": "bleu_nuit",
+    "galon": "or",
+    "plumet": "rouge"
+   },
+   "visage": [
+    "favoris"
+   ],
+   "gants": "creme",
+   "veste": {
+    "type": "habit",
+    "couleur": "#26324a",
+    "revers": "rouge",
+    "parements": "rouge",
+    "couleur_col": "rouge",
+    "passepoil": "or"
+   },
+   "jambes": {
+    "couleur": "creme",
+    "chaussures": "bottes_souples"
+   },
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "cape",
+     "couleur": "rouge"
+    }
+   ],
+   "insignes": [
+    "epaulettes",
+    "medailles"
+   ],
+   "arme": {
+    "type": "sabre",
+    "orne": true
+   }
+  },
+  {
+   "role": "Porte-lame",
+   "unite": "Garde du Serment",
+   "peau": "mate",
+   "coiffe": {
+    "type": "heaume",
+    "couleur": "acier",
+    "plumet": "rouge"
+   },
+   "gants": "gris_fonce",
+   "veste": {
+    "type": "surcot",
+    "couleur": "#26324a",
+    "embleme": {
+     "type": "soleil",
+     "couleur": "or"
+    }
+   },
+   "jambes": {
+    "couleur": "gris_fonce",
+    "jambieres": "acier"
+   },
+   "equipement": [
+    "ceinturon"
+   ],
+   "arme": {
+    "type": "epee",
+    "orne": true,
+    "porte": "main"
+   }
+  },
+  {
+   "role": "Seigneur",
+   "unite": "Cour stellaire",
+   "peau": "brune",
+   "coiffe": {
+    "type": "casquette",
+    "couleur": "#3f4757",
+    "hauteur": 12,
+    "passepoil": "or",
+    "bandeau": "noir"
+   },
+   "gants": "creme",
+   "veste": {
+    "type": "tunique",
+    "couleur": "#3f4757",
+    "croise": true,
+    "passepoil": "or"
+   },
+   "jambes": {
+    "couleur": "noir"
+   },
+   "equipement": [
+    "ceinturon"
+   ],
+   "insignes": [
+    "epaulettes"
+   ],
+   "arme": {
+    "type": "lame_energie",
+    "orne": true,
+    "porte": "main"
+   }
+  },
+  {
+   "role": "Chef de clan",
+   "unite": "Hauts plateaux",
+   "coiffe": {
+    "type": "papakha",
+    "couleur": "#4d3a2c"
+   },
+   "visage": [
+    "barbe"
+   ],
+   "veste": {
+    "type": "gambison",
+    "couleur": "#5a4a38"
+   },
+   "jambes": {
+    "couleur": "#3a3f36",
+    "chaussures": "bottes_souples"
+   },
+   "equipement": [
+    "ceinturon"
+   ],
+   "arme": {
+    "type": "hache",
+    "orne": true,
+    "porte": "main"
+   }
+  },
+  {
+   "role": "Champion",
+   "unite": "9e régiment d'assaut",
+   "coiffe": {
+    "type": "vide_combat",
+    "couleur": "#2f4a5c"
+   },
+   "gants": "noir",
+   "veste": {
+    "type": "combinaison",
+    "couleur": "#3a4048"
+   },
+   "jambes": {
+    "couleur": "#3a4048",
+    "jambieres": "#2f4a5c"
+   },
+   "equipement": [
+    {
+     "type": "armure",
+     "couleur": "#2f4a5c"
+    },
+    "ceinturon"
+   ],
+   "arme": {
+    "type": "epee_chaine",
+    "orne": true,
+    "porte": "main"
+   }
+  },
+  {
+   "role": "Corsaire",
+   "unite": "Escadre des Brisants",
+   "peau": "halee",
+   "coiffe": {
+    "type": "tricorne",
+    "couleur": "noir",
+    "galon": "or"
+   },
+   "visage": [
+    "moustache"
+   ],
+   "veste": {
+    "type": "justaucorps",
+    "couleur": "bordeaux",
+    "gilet": "creme",
+    "parements": "noir",
+    "passepoil": "or"
+   },
+   "jambes": {
+    "couleur": "noir",
+    "chaussures": "bottes_souples"
+   },
+   "equipement": [
+    "ceinturon"
+   ],
+   "arme": {
+    "type": "sabre_abordage",
+    "orne": true,
+    "porte": "main"
+   }
+  }
+ ]
+}

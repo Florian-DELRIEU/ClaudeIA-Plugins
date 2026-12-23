@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.5.0** (23 déc. 2026) : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.6.0** (23 déc. 2026) : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -20,7 +20,7 @@ Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-syst
 ## Déroulé
 
 1. **Réunir la matière** : nation, époque, couleurs, 4 à 6 rôles, lore. Ce que Florian n'a pas précisé, l'inventer de façon cohérente et le signaler en une ligne ; ne poser une question que si l'époque ou la nation est impossible à deviner. Si la nation vient de son lore, reprendre ses noms et ses faits tels quels.
-2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`, `regiments_gothiques`.
+2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`, `regiments_gothiques`, `uniformes_1914_1918`, `uniformes_1939_1945_a` et `_b` (24 tenues historiques à reprendre ou à mélanger), `chefs_et_legendes` (armes ornées).
 3. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
 4. **Regarder le PNG** en entier, puis agrandir une zone en cas de doute. Vérifier : silhouettes distinctes, contraste entre veste, équipement et cuir, texte lisible, rien de coupé au bord, emblème non caché par l'arme.
 5. **Livrer le PNG**. Garder la fiche JSON : une retouche (“ passe les parements en vert ”) se fait dans la fiche, puis on régénère. Joindre le SVG ou le JSON si Florian veut retoucher lui-même.
@@ -64,9 +64,20 @@ Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
   - `dos` : en travers du dos, bras libres ; médecin, artilleur, radio, uniforme décoré à montrer ;
   - `patrouille` : à deux mains, canon bas (défaut des armes d'assaut) ; fantassin, sapeur ;
   - `port_haut` : à deux mains, canon haut ; assaut, troupe de choc, une ou deux par planche au plus ;
-  - `main` (lame au clair, pistolet, arme courte canon vers le bas) et `fourreau` (défaut des lames).
+  - `main` : pistolet, ou arme à feu courte canon vers le bas.
+- **Port d'une arme blanche** (`porte`), choisi par Florian ; sans précision, le script décide selon l'arme :
+  - `pommeau` : au fourreau, main posée sur le pommeau (défaut des lames) ; officier au repos ;
+  - `sol` : pointe entre les pieds, deux mains sur le pommeau ; garde d'honneur, chef ;
+  - `canne` : pointe au sol sur le côté, une main dessus ; officier détendu ;
+  - `garde` : arme relevée vers l'épaule, à deux mains (une seule pour une lame courte) ; combattant, un ou deux par planche ;
+  - `dos` : en travers du dos, poignée au-dessus de l'épaule ; seulement sur demande ;
+  - `fourreau` : à la ceinture, bras libres ; choisi seul si une autre arme occupe la main. Une hache ou une masse se passe alors dans la ceinture ;
+  - `main` : arme sortie, posture automatique (épée au sol, sabre en appui, hache et arme courte en garde).
 
-  Mélanger trois ou quatre positions par planche selon les rôles : tout le monde en `patrouille` cacherait les uniformes. Un `bouclier` impose `main`. Avec `bretelle`, `dos`, `patrouille` et `port_haut`, la baïonnette du fusil et du mousquet est retirée sauf `"baionnette": true`.
+  Une arme trop courte pour toucher le sol passe d'elle-même en `garde` ; un `bouclier` impose une seule main.
+- **Mélanger les positions** : trois ou quatre par planche selon les rôles, car tout le monde en `patrouille` cacherait les uniformes. Un `bouclier` impose `main` aux armes à feu. Avec `bretelle`, `dos`, `patrouille` et `port_haut`, la baïonnette du fusil et du mousquet est retirée sauf `"baionnette": true`.
+- **Armes ornées** : `"orne": true` sur une arme blanche, réservé aux généraux, chefs et personnages de légende (un ou deux par planche). C'est la **même arme en plus belle** : même lame, mêmes proportions, garde dorée, gravure, petite gemme. Régler `garde`, `poignee`, `gemme`. Florian refuse qu'une version ornée change la nature de l'arme (pas de lame élargie, de pointe fourchue ni de second tranchant). Pas de version ornée pour `pelle` et `massue`.
+- **Couvre-nuque** : `"couvre_nuque": couleur` sur n'importe quelle coiffe.
 - **Lunettes relevées** : `"lunettes": couleur` sur n'importe quelle coiffe (`hauteur_lunettes` pour les descendre ou les monter).
 - **Jambes** : `renforts` (empiècements de cuisse), `genouilleres`, `jambieres` (plaques de tibia) s'ajoutent à tout pantalon.
 - **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
@@ -108,6 +119,23 @@ Un régiment = **un monde d'origine + une référence historique + un détail é
 Tous acceptent `couleur`, `garniture`, `visiere` et `insigne`. `casque_scaphandre`, plus moderne, va à la science-fiction classique.
 
 Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer un régiment **à lui** (nom, couleurs, emblème, silhouette différents), en partant de la même source historique. Ne pas reproduire l'uniforme, l'aigle ou les insignes d'un régiment ou d'une faction de Games Workshop, et le lui dire en une phrase. Pour ses propres unités, lire d'abord le lore personnel du skill `warhammer40k-lore`.
+
+## Les deux guerres mondiales
+
+Les 24 tenues des exemples servent de base à une armée historique ou à une nation fictive (reprendre une coupe, changer drap, insignes et coiffe). Repères :
+
+| Pays | Pièces qui le font reconnaître |
+|---|---|
+| Allemagne | `casque_acier` (`"modele": "1916"` avec ergots, `"1935"` par défaut), vareuse feldgrau, étui `boite_masque` ; parachutiste : `casque_para` + `blouse_saut` à éclats |
+| France | `casque_crete`, capote à `pans_releves` ; bleu horizon à partir de 1915, kaki en 1940 |
+| Royaume-Uni | `casque_plat`, équipement de toile ; parachutiste : béret bordeaux + `blouse_saut` à taches |
+| États-Unis | `casque_plat` en 1918, `casque_rond` en 1944, guêtres de toile, blouson |
+| Russie, URSS | `papakha` en 1916, `casque_bol` ou `chapka` en 39-45, `gymnasterka`, bottes, `couverture` roulée ; pattes d'épaule à partir de 1943 |
+| Italie | gris-vert, col ouvert ; bersaglier : `casque_bol` `"modele": "italien"` avec `plumes` ; Ardito : fez noir et poignard |
+| Japon | casquette souple à étoile et `couvre_nuque`, ou `casque_bol` `"modele": "japonais"` |
+| Autres | Pologne `rogatywka`, Empire ottoman `kabalak`, équipage de char `casque_tankiste`, neige `blouse_saut` blanche + capuche |
+
+Pour une tenue réelle, vérifier l'année et les détails par une recherche avant de l'affirmer. Aucun insigne nazi (croix gammée, runes SS) : laisser l'emplacement vide ou mettre un emblème neutre. Les armes sont des modèles génériques, pas des copies de modèles réels.
 
 ## Ce qui fait une bonne planche
 

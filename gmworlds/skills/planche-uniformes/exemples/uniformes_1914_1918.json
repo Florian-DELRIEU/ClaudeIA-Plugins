@@ -1,0 +1,344 @@
+{
+ "titre": "1914-1918",
+ "soldats": [
+  {
+   "role": "1. Poilu",
+   "unite": "France, 1916",
+   "coiffe": {
+    "type": "casque_crete",
+    "couleur": "bleu_horizon",
+    "insigne": {
+     "type": "flamme",
+     "couleur": "#6f8296"
+    }
+   },
+   "visage": [
+    "moustache"
+   ],
+   "veste": {
+    "type": "capote",
+    "couleur": "bleu_horizon",
+    "boutons": "#7a8da0",
+    "pans_releves": true,
+    "col": "rabattu",
+    "parements": "bleu_horizon",
+    "longueur": 720
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "bleu_horizon",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#7d92a8",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "bretelles",
+    "cartouchieres",
+    {
+     "type": "bandouliere",
+     "sacoche": "#a79a72",
+     "couleur": "#a79a72"
+    }
+   ],
+   "arme": "fusil"
+  },
+  {
+   "role": "2. Soldat d'assaut",
+   "unite": "Allemagne, 1918",
+   "coiffe": {
+    "type": "casque_acier",
+    "modele": "1916",
+    "couleur": {
+     "camo": [
+      "#6b6f4e",
+      "#7d5a3a",
+      "#3f4a3a"
+     ],
+     "style": "eclats",
+     "taille": 0.6
+    }
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "feldgrau",
+    "col": "rabattu",
+    "boutons": "acier",
+    "poches": 0,
+    "pattes_col": null
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#6a6c66",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#77786c",
+    "couleur_chaussures": "cuir",
+    "renforts": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    {
+     "type": "grenades",
+     "style": "manche"
+    },
+    {
+     "type": "boite_masque",
+     "couleur": "#6f7466",
+     "sangle": "toile"
+    }
+   ],
+   "arme": {
+    "type": "mitraillette",
+    "chargeur": "tambour"
+   }
+  },
+  {
+   "role": "3. Tommy",
+   "unite": "Royaume-Uni, 1916",
+   "coiffe": {
+    "type": "casque_plat",
+    "couleur": "#6d6a48"
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#7b6c48",
+    "col": "rabattu",
+    "boutons": "laiton"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7b6c48",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#85764f",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    {
+     "type": "bretelles",
+     "couleur": "#a79a72"
+    },
+    {
+     "type": "cartouchieres",
+     "couleur": "#a79a72",
+     "nombre": 2
+    },
+    "gourde"
+   ],
+   "insignes": [
+    {
+     "type": "pattes_epaule",
+     "couleur": "#7b6c48"
+    }
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "bretelle"
+   }
+  },
+  {
+   "role": "4. Fantassin",
+   "unite": "Russie, 1916",
+   "coiffe": {
+    "type": "papakha",
+    "couleur": "#8b8880",
+    "fond": "#84805a",
+    "cocarde": [
+     "#c9762c",
+     "#222222",
+     "#c9762c"
+    ]
+   },
+   "visage": [
+    "barbe"
+   ],
+   "veste": {
+    "type": "gymnasterka",
+    "couleur": "#84805a",
+    "boutons": "#6a5b3c"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7a7752",
+    "chaussures": "bottes"
+   },
+   "equipement": [
+    "ceinturon",
+    "cartouchieres",
+    {
+     "type": "couverture",
+     "couleur": "#8a7f6c"
+    }
+   ],
+   "insignes": [
+    {
+     "type": "pattes_epaule",
+     "couleur": "#84805a",
+     "bord": "rouge"
+    }
+   ],
+   "arme": "fusil"
+  },
+  {
+   "role": "5. Doughboy",
+   "unite": "États-Unis, 1918",
+   "coiffe": {
+    "type": "casque_plat",
+    "couleur": "#5f6040"
+   },
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#77714a",
+    "col": "droit",
+    "boutons": "#5a4a30"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#77714a",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#7f7a55",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "ceinturon",
+     "couleur": "#a79a72",
+     "couleur_boucle": "laiton"
+    },
+    {
+     "type": "cartouchieres",
+     "couleur": "#a79a72",
+     "nombre": 3
+    },
+    {
+     "type": "boitier_respirateur",
+     "couleur": "#a79a72",
+     "tuyau": false
+    }
+   ],
+   "arme": {
+    "type": "fusil_pompe",
+    "porte": "patrouille"
+   }
+  },
+  {
+   "role": "6. Ardito",
+   "unite": "Italie, 1918",
+   "coiffe": {
+    "type": "fez",
+    "couleur": "noir",
+    "gland": "noir"
+   },
+   "visage": [
+    "moustache"
+   ],
+   "peau": "halee",
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#7f8671",
+    "col": "ouvert",
+    "chemise": "creme",
+    "cravate": "noir",
+    "pattes_col": "noir",
+    "boutons": "#5c6150"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7f8671",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#6f7663",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "grenades"
+   ],
+   "arme": "poignard_tranchee"
+  },
+  {
+   "role": "7. Chasseur de montagne",
+   "unite": "Autriche-Hongrie, 1915",
+   "coiffe": {
+    "type": "casquette_souple",
+    "couleur": "#7f8d9b",
+    "visiere": "noir",
+    "insigne": {
+     "type": "disque",
+     "couleur": "laiton"
+    }
+   },
+   "visage": [
+    "moustache_large"
+   ],
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#7f8d9b",
+    "col": "rabattu",
+    "pattes_col": "vert",
+    "boutons": "acier"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#7f8d9b",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#74818e",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    {
+     "type": "sac",
+     "rouleau": "#8b8577"
+    },
+    "ceinturon",
+    "cartouchieres"
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "port_haut"
+   }
+  },
+  {
+   "role": "8. Fantassin",
+   "unite": "Empire ottoman, 1915",
+   "coiffe": {
+    "type": "kabalak",
+    "couleur": "#a08c5e"
+   },
+   "visage": [
+    "moustache"
+   ],
+   "peau": "mate",
+   "veste": {
+    "type": "vareuse",
+    "couleur": "#94824f",
+    "col": "rabattu",
+    "boutons": "laiton",
+    "pattes_col": "#5e6b3a"
+   },
+   "jambes": {
+    "type": "culotte",
+    "couleur": "#94824f",
+    "chaussures": "bandes_molletieres",
+    "couleur_guetres": "#a5966a",
+    "couleur_chaussures": "cuir"
+   },
+   "equipement": [
+    "ceinturon",
+    "cartouchieres",
+    "gourde"
+   ],
+   "arme": {
+    "type": "fusil",
+    "porte": "patrouille"
+   }
+  }
+ ],
+ "par_rangee": 4,
+ "defauts": {
+  "peau": "claire"
+ }
+}
