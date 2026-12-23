@@ -29,6 +29,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.16.0 | Skill autonome `planche-uniformes` : planches d'uniformes militaires (PNG, SVG), avec lecture facultative de `moteur/etats/` |
 | 0.17.0 | Skill autonome `drapeaux`, séparé de `planche-uniformes` ; dessin commun aux deux dans `commun/dessin/` |
 | 0.18.0 | `planche-uniformes` : lot « science-fiction gothique » (armures, masques, armes laser, tenues par milieu) |
+| 0.19.0 | `planche-uniformes` : bras pliés, cinq façons de porter une arme longue |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 

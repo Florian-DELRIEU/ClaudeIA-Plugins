@@ -28,6 +28,9 @@ Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la ga
 ## Taille des armes
 Un soldat fait 970 unités pour environ 1,78 m : **545 unités par mètre**. Dessiner l'arme, puis régler `ECHELLE` (`armes.py`) pour obtenir sa longueur réelle ; elle s'applique partout, en main, sur la poitrine et au fourreau. Si elle a une baïonnette, ajouter sa part à `LAME`.
 
+## Prises de main
+Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis la crosse et retrait sous l'axe, pour la poignée puis pour le fût. Une veste dont les manches ne suivent pas `couleur_manches` doit fixer `ctx.bras` (couleur, parement, passepoil, pli), utilisé pour les bras pliés.
+
 ## Où brancher
 | Pièce | Fichier | Contrat |
 |---|---|---|

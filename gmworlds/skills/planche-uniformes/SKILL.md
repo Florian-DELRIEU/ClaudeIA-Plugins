@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.3.1** (23 déc. 2026) : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.4.0** (23 déc. 2026) : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -58,7 +58,15 @@ Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
 - **Héritage** : `defauts`, puis `modeles`, puis le soldat. Deux dictionnaires du même type se complètent ; un type différent repart de zéro (redonner alors la couleur). Les listes (`equipement`, `insignes`, `visage`) sont remplacées, pas fusionnées. `null` retire une pièce.
 - **Champs d'un soldat** : `unite`, `role`, `coiffe`, `veste`, `jambes` (avec `chaussures`), `equipement`, `insignes`, `arme` (une ou une liste), `visage`, `cheveux` (couleur ou `chauve`), `peau`, `gants` (couleur), `crispins`.
 - **Visage** : moustache, moustache_large, barbe, barbe_longue, favoris, bouc, lunettes, lunettes_soleil, lunettes_protection, masque_gaz, masque_acier, respirateur, foulard, cagoule, cicatrice, bandeau_oeil, oeil_bionique. Pas d'yeux ni d'expression : c'est la signature du style.
-- **Port de l'arme** (`porte`) : `main`, `poitrine`, `dos`, `fourreau`. Le défaut dépend de l'arme ; `main` met la lame au clair.
+- **Port de l'arme** (`porte`), positions choisies par Florian :
+  - `pied` : crosse au sol (défaut des fusils) ; parade, infanterie de ligne ;
+  - `bretelle` : à l'épaule, main sur la sangle ; marche, éclaireur, tireur ;
+  - `dos` : en travers du dos, bras libres ; médecin, artilleur, radio, uniforme décoré à montrer ;
+  - `patrouille` : à deux mains, canon bas (défaut des armes d'assaut) ; fantassin, sapeur ;
+  - `port_haut` : à deux mains, canon haut ; assaut, troupe de choc, une ou deux par planche au plus ;
+  - `main` (lame au clair, pistolet, arme courte canon vers le bas) et `fourreau` (défaut des lames).
+
+  Mélanger trois ou quatre positions par planche selon les rôles : tout le monde en `patrouille` cacherait les uniformes. Un `bouclier` impose `main`. Avec `bretelle`, `dos`, `patrouille` et `port_haut`, la baïonnette du fusil et du mousquet est retirée sauf `"baionnette": true`.
 - **Lunettes relevées** : `"lunettes": couleur` sur n'importe quelle coiffe (`hauteur_lunettes` pour les descendre ou les monter).
 - **Jambes** : `renforts` (empiècements de cuisse), `genouilleres`, `jambieres` (plaques de tibia) s'ajoutent à tout pantalon.
 - **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
@@ -99,7 +107,7 @@ Quand Florian cite un régiment officiel, s'en tenir à l'inspiration : composer
 
 ## Limites à dire franchement
 
-Personnages de face, au garde-à-vous, sans autre pose ; pas d'animaux ni de véhicules. Le style est proche de celui des planches Reddit, mais les pièces sont originales : ne pas chercher à recopier la planche d'un autre auteur, un personnage connu ou un logo. Pas de symboles haineux réels.
+Personnages debout, de face, jambes droites ; seuls les bras changent, selon le port de l'arme ; pas d'animaux ni de véhicules. Le style est proche de celui des planches Reddit, mais les pièces sont originales : ne pas chercher à recopier la planche d'un autre auteur, un personnage connu ou un logo. Pas de symboles haineux réels.
 
 ## Ajouter une pièce
 

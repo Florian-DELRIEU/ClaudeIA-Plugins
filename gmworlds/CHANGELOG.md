@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.19.0 — 23/12/2026
+- `planche-uniformes` 1.4.0 : bras pliés et mains qui tiennent l'arme. Ports `pied`, `bretelle`, `dos`, `patrouille` (remplace l'arme posée sur la poitrine ; `poitrine` reste accepté) et `port_haut`, choisis par Florian. Les bras mécaniques et les avant-bras d'armure suivent la position ; un bouclier impose le port à une main.
+- Exemples variés, test de toutes les armes dans toutes les positions.
+
 ## 0.18.1 — 23/12/2026
 - `planche-uniformes` 1.3.1 : armes agrandies et mises à l'échelle du soldat (545 unités par mètre). Une arme portée sur la poitrine a la même taille qu'en main (elle était réduite à 68 %) ; armes du bandeau plus grandes, sur toute la largeur dès qu'il y en a deux.
 

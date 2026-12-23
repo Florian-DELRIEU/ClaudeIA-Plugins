@@ -221,6 +221,9 @@ def arme(ctx, spec, ou="arme"):
 ECHELLE = {"fusil": 1.15, "mousquet": 1.18, "fusil_assaut": 1.13, "fusil_laser": 1.16, "fusil_energie": 1.12, "fusil_pompe": 1.28, "mitraillette": 1.28,
            "mitrailleuse": 1.25, "lance_grenades": 1.22, "lance_flammes": 1.14, "pistolet": 1.1, "pistolet_laser": 1.1, "sabre": 1.12, "epee": 1.12,
            "pelle": 1.08, "massue": 1.12}
+# prises de main (poignée : distance et retrait sous l'axe ; fût : idem), avant mise à l'échelle
+PRISES = {"fusil": (118, 14, 290, 8), "mousquet": (138, 14, 300, 6), "fusil_assaut": (112, 32, 262, 6), "fusil_laser": (106, 32, 238, 6), "fusil_energie": (116, 32, 334, 4),
+          "fusil_pompe": (112, 10, 264, 10), "mitraillette": (92, 14, 214, 6), "mitrailleuse": (104, 28, 268, 4), "lance_grenades": (106, 32, 259, 26), "lance_flammes": (80, 30, 223, 26)}
 LAME = {"fusil": 120, "mousquet": 130, "fusil_laser": 96}      # part de la baïonnette dans la longueur
 
 

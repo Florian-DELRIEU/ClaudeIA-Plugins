@@ -65,6 +65,20 @@ class Drapeaux(unittest.TestCase):
                     r = lancer(script, *args)
                     self.assertEqual((r.returncode, r.stderr), (0, ""), f"{script.name} {args[0]}")
 
+    def test_ports_d_arme(self):
+        longues = ("fusil", "mousquet", "fusil_assaut", "fusil_laser", "fusil_energie", "fusil_pompe", "mitraillette", "mitrailleuse", "lance_grenades", "lance_flammes")
+        ports = ("pied", "bretelle", "dos", "patrouille", "port_haut", "poitrine", "main")
+        charge = [{"type": "bras_mecanique"}, "armure", "sac"]
+        with tempfile.TemporaryDirectory() as t:
+            fiche = Path(t) / "f.json"
+            soldats = [{"arme": {"type": a, "porte": p}, "equipement": charge if i % 2 else []} for a in longues for i, p in enumerate(ports)]
+            fiche.write_text(json.dumps({"soldats": soldats}), encoding="utf-8")
+            r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            fiche.write_text(json.dumps({"soldats": [{"arme": {"type": "sabre", "porte": "bretelle"}}]}), encoding="utf-8")
+            r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
+            self.assertNotEqual(r.returncode, 0)
+
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:
             fiche = Path(t) / "f.json"
