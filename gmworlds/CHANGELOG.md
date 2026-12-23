@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.22.1 — 23/12/2026
+- `planche-uniformes` 1.7.1 : avant de dessiner, inventaire obligatoire des pièces demandées (existe, approchant, manque). Plus de remplacement silencieux : Florian choisit entre l'approchant, une nouvelle pièce ou rien.
+
 ## 0.22.0 — 23/12/2026
 - Nouveau skill **`armurerie`** (0.1.0) : une arme se dessine une fois, dans une fiche cotée en millimètres ; le script en tire la planche détaillée (repères, détail agrandi, caractéristiques), la silhouette et la version simplifiée portée par un soldat. Comparaison de silhouettes, habillages par univers, contrôle des fiches.
 - Les armes créées sont conservées dans le plugin `lore-perso` (`concepts/armes/`), pas ici.

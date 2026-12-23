@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.7.0** (23 déc. 2026) : une arme conçue avec le skill `armurerie` se porte par sa fiche (`"arme": {"fiche": …}`) ; crosses affinées à la poignée, avec un creux pour le pouce ; tambour de mitraillette vu par la tranche. 1.6.0 : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.7.1** (23 déc. 2026) : inventaire obligatoire des pièces manquantes avant de dessiner. 1.7.0 : une arme conçue avec le skill `armurerie` se porte par sa fiche (`"arme": {"fiche": …}`) ; crosses affinées à la poignée, avec un creux pour le pouce ; tambour de mitraillette vu par la tranche. 1.6.0 : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -21,9 +21,17 @@ Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-syst
 
 1. **Réunir la matière** : nation, époque, couleurs, 4 à 6 rôles, lore. Ce que Florian n'a pas précisé, l'inventer de façon cohérente et le signaler en une ligne ; ne poser une question que si l'époque ou la nation est impossible à deviner. Si la nation vient de son lore, reprendre ses noms et ses faits tels quels.
 2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`, `regiments_gothiques`, `uniformes_1914_1918`, `uniformes_1939_1945_a` et `_b` (24 tenues historiques à reprendre ou à mélanger), `chefs_et_legendes` (armes ornées).
-3. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
-4. **Regarder le PNG** en entier, puis agrandir une zone en cas de doute. Vérifier : silhouettes distinctes, contraste entre veste, équipement et cuir, texte lisible, rien de coupé au bord, emblème non caché par l'arme.
-5. **Livrer le PNG**. Garder la fiche JSON : une retouche (“ passe les parements en vert ”) se fait dans la fiche, puis on régénère. Joindre le SVG ou le JSON si Florian veut retoucher lui-même.
+3. **Inventaire des pièces, avant toute fiche.** Comparer chaque élément demandé (coiffe, veste, jambes, équipement, insigne, arme) à `--liste` et donner le résultat à Florian :
+   - ✅ **existe** : la pièce du catalogue ;
+   - 🟡 **approchant** : la pièce la plus proche, et ce qui diffère (« `casque_plat`, mais sans le bord relevé ») ;
+   - ❌ **manque** : rien de proche.
+
+   Tout est ✅ : le dire en une ligne et continuer sans attendre. Sinon, s'arrêter et demander, pour chaque 🟡 et ❌ : prendre l'approchant, créer la pièce ou s'en passer. **Ne jamais remplacer une pièce en silence** : une substitution non signalée trompe Florian sur ce qu'il regarde. Lire les options avant de conclure (`modele`, `couvre_nuque`, `patte`…) : une pièce absente par son nom existe souvent par une option. Une arme absente se dessine avec `armurerie`.
+
+   Pour créer une forme nouvelle (casque, manteau, armure), conseiller Opus si le modèle en cours est plus léger ; une petite variante d'une pièce existante passe avec Sonnet. Si personne ne peut répondre (tâche planifiée), prendre l'approchant et l'écrire en tête du résultat.
+4. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
+5. **Regarder le PNG** en entier, puis agrandir une zone en cas de doute. Vérifier : silhouettes distinctes, contraste entre veste, équipement et cuir, texte lisible, rien de coupé au bord, emblème non caché par l'arme.
+6. **Livrer le PNG**, en rappelant les approchants utilisés. Garder la fiche JSON : une retouche (“ passe les parements en vert ”) se fait dans la fiche, puis on régénère. Joindre le SVG ou le JSON si Florian veut retoucher lui-même.
 
 ## Nation issue d'une carte gmworlds
 
