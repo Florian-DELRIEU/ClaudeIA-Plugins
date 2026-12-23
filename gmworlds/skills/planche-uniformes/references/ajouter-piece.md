@@ -17,7 +17,7 @@ Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la ga
 | Genou | 700 | 12 à 76 |
 | Semelle | 970 | 15 à 88 |
 
-## Primitives (`base.py`)
+## Primitives (`dessin/base.py`)
 - `P(chemin, remplissage, épaisseur)` : forme cernée ; `L(chemin, épaisseur, couleur)` : trait ; `O(cx, cy, r, …)` : ellipse.
 - Épaisseurs : `T` contour, `D` détail, `F` pli ou couture. S'y tenir, sinon la pièce jure avec les autres.
 - `mir(svg)` ajoute le symétrique : ne dessiner que le côté x>0.
@@ -33,6 +33,8 @@ Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la ga
 | Veste | `corps.py`, `veste()` | nouvelle branche + nom dans `VESTES` |
 | Équipement | `corps.py`, `equip()` | liste de `(z, svg)` + nom dans `EQUIP`. z<0 derrière le corps, 0-9 entre manches et buste, 10+ devant (cuirasse 12, bretelles 22, ceinturon 30, cartouchières 32) |
 | Insigne | `corps.py`, `insigne()` | idem + nom dans `INSIGNES` |
-| Emblème | `drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour |
+| Emblème | `gmworlds/commun/dessin/drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour ; profite aussi au skill `drapeaux` |
+
+`scripts/dessin/` est une **copie** : ne jamais l'éditer ici. Modifier `gmworlds/commun/dessin/` dans le dépôt, puis lancer `python construire.py`.
 
 Contrôle : `--catalogue`, puis une planche avec la pièce sur un drap clair et un drap sombre.

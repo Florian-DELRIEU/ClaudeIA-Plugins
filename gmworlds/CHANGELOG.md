@@ -1,5 +1,12 @@
 # Changelog — gmworlds
 
+## 0.17.0 — 23/12/2026
+- Nouveau skill **`drapeaux`** (1.0.0), séparé de `planche-uniformes` à la demande de Florian : drapeau seul en PNG et SVG (fond transparent, aux bonnes proportions), variantes (civil, guerre, étendard…), planche légendée d'une nation ou d'un monde entier.
+- Source unique **`commun/dessin/`** (primitives, drapeaux et emblèmes, rendu), recopiée par `construire.py` dans les deux skills. `scripts/base.py` et `scripts/drapeau.py` de `planche-uniformes` y sont déplacés.
+- Drapeaux : `ratio`, 5 formes, fonds `gironne` et `damier`, `guindant`, emblèmes répétés (cercle, arc, ligne, colonne), armoiries (`champ`, `charge`, `bord`), 10 emblèmes de plus.
+- `planche-uniformes` 1.2.0 : accepte une fiche du skill `drapeaux` (`"drapeau": "nation.json#variante"`) ; correction de l'étendard porté, dont la hampe était du mauvais côté.
+- Tests : `test_dessin.py`.
+
 ## 0.16.0 — 23/12/2026
 - Nouveau skill **`planche-uniformes`** (1.1.0) : planches d'uniformes militaires fictifs en PNG et SVG (drapeau, titre, lore, armes, soldats étiquetés), du Moyen Âge à la science-fiction, à partir d'une fiche JSON. Autonome : rien n'est recopié de `commun/` ; il peut lire une fiche de `moteur/etats/` pour rester fidèle à un État, sans jamais y écrire. Rendu PNG par `rsvg-convert`, `cairosvg` ou Chrome (seul skill du plugin à sortir de la bibliothèque standard).
 

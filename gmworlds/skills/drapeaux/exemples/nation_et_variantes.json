@@ -1,0 +1,16 @@
+{
+  "nom": "Royaume de Valmorène",
+  "texte": "Le bleu nuit rappelle les cols d'Aldrane, l'ivoire la neige, l'orange l'aurore de la victoire de 1811. La montagne est l'emblème de la maison royale.",
+  "palette": {"nuit": "#26375e", "aurore": "#d9822b", "ivoire": "#e4dfcf"},
+  "drapeau": {
+    "ratio": "2:3", "type": "bandes_verticales", "couleurs": ["nuit", "ivoire", "aurore"], "proportions": [1, 2, 1],
+    "emblemes": [{"type": "laurier", "couleur": "or", "taille": 0.36}, {"type": "montagne", "couleur": "nuit", "taille": 0.19}]
+  },
+  "variantes": {
+    "Pavillon civil": {"emblemes": [], "legende": "Navires marchands et particuliers"},
+    "Pavillon de guerre": {"forme": "queue", "ratio": "1:2", "emblemes": [{"type": "ancre", "couleur": "nuit", "taille": 0.3}], "legende": "Marine royale, depuis 1814"},
+    "Étendard royal": {"type": "uni", "couleurs": ["nuit"], "proportions": null, "ratio": "1:1", "bordure": "or",
+      "emblemes": [{"type": "ecu", "taille": 0.24, "y": 0.56, "bord": "or", "champ": {"type": "bandes", "couleurs": ["ivoire", "aurore"]}, "charge": {"type": "montagne", "couleur": "nuit"}}, {"type": "couronne", "couleur": "or", "taille": 0.09, "y": 0.2}],
+      "legende": "Hissé en présence du souverain"}
+  }
+}

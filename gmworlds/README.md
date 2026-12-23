@@ -27,6 +27,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.13.0 | Partis et mouvements, lot B : skill `gmworlds-partis` (domaine `partis` rattaché à lui, plus à `gmworlds-politique`), vérificateur V19 à V25 (partis, mouvements, approbation), inertie de `partis` et `mouvements`, tableaux `partis.csv` et `mouvements.csv`, `--reperes` étendu ; essai et Azgaars à venir (0.14.0) |
 | 0.15.0 | Valeurs calculées écrites dans les fiches (format 1.3) : `niveau` de chaque groupe de la scène, `poids` et `niveau` de chaque parti, écrits par `gmw_section.py` (et remis à jour après une correction) ; vérificateur V26 ; Azgaars n'a plus rien à recalculer (lot 1 à venir) |
 | 0.16.0 | Skill autonome `planche-uniformes` : planches d'uniformes militaires (PNG, SVG), avec lecture facultative de `moteur/etats/` |
+| 0.17.0 | Skill autonome `drapeaux`, séparé de `planche-uniformes` ; dessin commun aux deux dans `commun/dessin/` |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
@@ -40,6 +41,7 @@ gmworlds/
   commun/             SOURCE UNIQUE (ne jamais éditer les copies des skills)
     lib/fmg/          copie d'Azgaars, lecture seule (voir ORIGINE.md)
     lib/gmw/          bibliothèque du moteur
+    dessin/           dessin vectoriel des skills drapeaux et planche-uniformes
     schemas/          contrat des fichiers de moteur/
     references/       contrat, règles, jugement, frontieres.md (qui fait quoi), banque.md (bascule)
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
@@ -56,6 +58,6 @@ python construire.py --verifier    # contrôle : copies, versions, CHANGELOG, em
 GMW_CARTE_TEST=/chemin/carte.map GMW_BANQUE_TEST=/chemin/docs python -m unittest discover -s tests
 ```
 
-- Bibliothèque standard de Python seulement (3.10+), sauf `skills/planche-uniformes` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
+- Bibliothèque standard de Python seulement (3.10+), sauf `skills/drapeaux` et `skills/planche-uniformes` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
 - **Dépôt public** : jamais de carte, de note ni de banque `docs/` dans ce dossier. Les tests qui ont besoin d'une carte lisent la variable `GMW_CARTE_TEST` et passent leur tour si elle manque.
 - Versions : règle du `CLAUDE.md` du dépôt (`0.X.Y` tant que Florian n'a pas déclaré la première version finie).

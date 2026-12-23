@@ -1,7 +1,7 @@
 """Armes. Repère horizontal : crosse à x=0, bouche vers +x, axe du canon y=0, dessous = +y.
 Chaque fonction renvoie (svg, longueur, categorie)."""
-from base import *
-from drapeau import emblem, drapeau as _drap
+from dessin.base import *
+from dessin.drapeau import dimensions, emblem, drapeau as _drap
 
 
 def _baionnette(ctx, x, m, L_=128):
@@ -133,8 +133,9 @@ def baton(ctx, o):
 def etendard(ctx, o):
     """Porte-drapeau : reprend le drapeau de la planche si « drapeau » est absent."""
     d = o("drapeau") or ctx.pal.get("_drapeau") or {"type": "bandes", "couleurs": ["blanc", "rouge"]}
-    # étoffe flottant vers l'intérieur ; soldat() la place derrière la tête
-    ctx.etoffe = G(_drap(ctx, dict(d, contour=5), 232, 150), "translate(1086 -236) rotate(90)")
+    # étoffe flottant vers l'intérieur, donc vue de revers (guindant contre la hampe) ; soldat() la place derrière la tête
+    w, h = dimensions(d, 232, 150)
+    ctx.etoffe = G(_drap(ctx, dict(d, contour=5), w, h), "translate(1086 -4) rotate(90) scale(-1 1)")
     s = _hampe(ctx, o, 1094) + P("M1090,-6L1104,-11L1140,0L1104,11L1090,6Z", ctx.c("or"), D)
     return s, 1140, "hast"
 

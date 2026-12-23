@@ -1,11 +1,11 @@
 ---
 name: planche-uniformes
-description: Dessine des planches d'uniformes militaires de worldbuilding (drapeau, titre, encart de lore, armes légendées, rangée de soldats de face étiquetés par unité et par rôle), dans le style des fiches de r/MilitaryWorldbuilding, en PNG et SVG. Déclencher dès que Florian tape /planche-uniformes ou /uniformes, ou demande une planche, une fiche ou une image d'uniformes, de soldats, de régiments ou d'une armée fictive ou historique, par exemple “ fais les uniformes de cette nation ”, “ dessine l'infanterie de X ”, “ une planche comme sur Reddit ”, “ ajoute un cuirassier ”, “ change la couleur des vestes ”. Couvre du Moyen Âge à la science-fiction. Aussi pour créer seulement un drapeau dans ce style. Ne pas utiliser pour rédiger un prompt destiné à un générateur d'images (c'est /prompt-image), ni pour les icônes .dds.
+description: Dessine des planches d'uniformes militaires de worldbuilding (drapeau, titre, encart de lore, armes légendées, rangée de soldats de face étiquetés par unité et par rôle), dans le style des fiches de r/MilitaryWorldbuilding, en PNG et SVG. Déclencher dès que Florian tape /planche-uniformes ou /uniformes, ou demande une planche, une fiche ou une image d'uniformes, de soldats, de régiments ou d'une armée fictive ou historique, par exemple “ fais les uniformes de cette nation ”, “ dessine l'infanterie de X ”, “ une planche comme sur Reddit ”, “ ajoute un cuirassier ”, “ change la couleur des vestes ”. Couvre du Moyen Âge à la science-fiction. Un drapeau seul, des armoiries ou des variantes de pavillon → skill drapeaux. Ne pas utiliser pour rédiger un prompt destiné à un générateur d'images (c'est /prompt-image), ni pour les icônes .dds.
 ---
 
 # Planche d'uniformes
 
-**Version 1.1.0** (23 déc. 2026) : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.2.0** (23 déc. 2026) : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -31,7 +31,7 @@ Si la nation est un État d'un monde qui a un dossier `moteur/`, lire sa fiche `
 
 - `identite` (`nomComplet`, `forme`) → titre ; `militaire` (`recrutement`, `doctrine`, `equipement`, `marine`) et `forces.emploi` → choix des rôles et du matériel ; `synthese`, `diplomatie.strategie` → texte de lore.
 - `moteur/index.json` › `carte.annee` et `profils` → époque des uniformes.
-- Le drapeau et les couleurs ne sont pas dans la fiche : reprendre ceux que donne Florian, sinon les proposer comme invention.
+- Le drapeau et les couleurs ne sont pas dans la fiche : reprendre la fiche du skill `drapeaux` si elle existe, sinon ceux que donne Florian, sinon les proposer comme invention.
 
 Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
 
@@ -61,7 +61,10 @@ Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
 - **Port de l'arme** (`porte`) : `main`, `poitrine`, `dos`, `fourreau`. Le défaut dépend de l'arme ; `main` met la lame au clair.
 - **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
 - **Couleurs** : `#rrggbb`, nom de palette, ou motif : `{"camo": ["#..", "#..", "#.."], "style": "pixel", "taille": 1}`, `{"rayures": [..], "largeur": 12}`, `{"tartan": [..]}`, `{"mailles": "acier"}`.
-- **Drapeau** : uni, bandes, bandes_verticales, croix, croix_nordique, sautoir, ecartele, diagonale, rayons ; plus `triangle`, `canton`, `bordure`, `proportions`, `epaisseur`. Un emblème absent de la liste se donne en tracé SVG : `{"type": "loup", "chemin": "M…Z"}`, dans un cercle de rayon 1 centré sur 0,0.
+- **Drapeau**, deux possibilités :
+  - reprendre une fiche du skill `drapeaux` : `"drapeau": "valmorene.json"`, ou `"valmorene.json#Pavillon de guerre"` pour une variante. Chemin relatif à la fiche de la planche. Les noms de sa palette deviennent utilisables pour les uniformes. À préférer dès que la nation a déjà son drapeau : tout reste identique d'une image à l'autre ;
+  - le décrire sur place, avec les mêmes clés : `type` (uni, bandes, bandes_verticales, croix, croix_nordique, sautoir, ecartele, diagonale, rayons, gironne, damier), `couleurs`, `emblemes`, etc. Sans `ratio`, il remplit le cadre.
+- **Emblème** absent de la liste : tracé SVG, `{"type": "loup", "chemin": "M…Z"}`, dans un cercle de rayon 1 centré sur 0,0.
 - **Nombre de soldats** : 4 à 6 idéalement ; de 8 à 14, deux rangées (`par_rangee` pour forcer).
 
 ## Ce qui fait une bonne planche

@@ -1,6 +1,6 @@
 """Coiffes. Axe x=0 ; bas de coiffe vers y=72 ; crâne ±37. Renvoie (svg_arrière, svg_avant, y_sommet)."""
-from base import *
-from drapeau import emblem, cocarde
+from dessin.base import *
+from dessin.drapeau import emblem, cocarde
 
 
 def _insigne(ctx, o, x, y, r):

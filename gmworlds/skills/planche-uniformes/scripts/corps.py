@@ -1,7 +1,7 @@
 """Corps, vestes, jambes, équipement, insignes. Repère : axe x=0, y=0 crâne, y=970 semelles, 1 unité = 1 px à l'échelle 1.
 La gauche de l'image est la droite du soldat."""
-from base import *
-from drapeau import emblem, cocarde, drapeau
+from dessin.base import *
+from dessin.drapeau import emblem, cocarde, drapeau
 from armes import arme, ARMES
 from coiffes import COIFFES, FERMEES
 

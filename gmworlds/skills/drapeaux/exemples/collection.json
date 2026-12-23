@@ -1,0 +1,11 @@
+{
+  "nom": "Drapeaux du détroit de Kessar",
+  "drapeaux": [
+    {"nom": "République de Tessaly", "drapeau": {"ratio": "3:5", "type": "bandes", "couleurs": ["#1f5f6b", "creme", "#1f5f6b"], "proportions": [1, 2, 1], "emblemes": [{"type": "navire", "couleur": "#b5442e", "taille": 0.2}]}},
+    {"nom": "Principauté d'Orvane", "drapeau": {"ratio": "2:3", "type": "ecartele", "couleurs": ["bordeaux", "or"], "emblemes": [{"type": "cles_croisees", "couleur": "creme", "taille": 0.28, "contour": 5}]}},
+    {"nom": "Ligue des Neuf Ports", "drapeau": {"ratio": "1:2", "type": "uni", "couleurs": ["bleu_nuit"], "emblemes": [{"type": "etoile", "couleur": "or", "disposition": "cercle", "nombre": 9, "rayon": 0.3, "taille": 0.06}, {"type": "ancre", "couleur": "creme", "taille": 0.17}]}},
+    {"nom": "Émirat de Sahar", "drapeau": {"ratio": "2:3", "type": "bandes", "couleurs": ["#2c6b4a", "creme"], "guindant": {"couleur": "#7c1f26", "largeur": 0.3}, "emblemes": [{"type": "croissant", "couleur": "creme", "taille": 0.16, "x": 0.15}]}},
+    {"nom": "Union ouvrière de Brask", "drapeau": {"ratio": "2:3", "type": "gironne", "couleurs": ["#a3222b", "#2a2a2e"], "nombre": 12, "emblemes": [{"type": "engrenage", "couleur": "or", "taille": 0.27}, {"type": "epi", "couleur": "or", "taille": 0.13}]}},
+    {"nom": "Marche de Skelde", "drapeau": {"ratio": "5:8", "type": "croix_nordique", "couleurs": ["#4a5b6b", "creme", "#8f3a2e"], "forme": "dentele"}}
+  ]
+}

@@ -3,69 +3,15 @@
   planche.py fiche.json [-o sortie.png]      produit la planche
   planche.py --liste [type]                  liste les pièces et leurs options
   planche.py --catalogue sortie.png          planche-contact des pièces"""
-import json, os, shutil, subprocess, sys, functools
-from base import *
-from drapeau import drapeau, emblem, EMBLEMES, DOUBLES, FONDS
+import json, os, sys
+from dessin.base import *
+from dessin.drapeau import drapeau, emblem, charger, dimensions, EMBLEMES, DOUBLES, FONDS
+from dessin.rendu import *
 from armes import arme, ARMES, DESSOUS
 import corps
 from coiffes import COIFFES
 
 W = 2048
-POLICE = "Roboto, 'Noto Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif"
-
-
-@functools.lru_cache(None)
-def _fonte(t):
-    from PIL import ImageFont
-    f = "DejaVuSans-Bold.ttf"
-    if shutil.which("fc-match"):
-        for nom in ("Roboto", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Arial"):
-            r = subprocess.run(["fc-match", "-f", "%{family}|%{file}", nom + ":bold"], capture_output=True, text=True).stdout
-            if nom.lower() in r.split("|")[0].lower():
-                f = r.split("|")[1]
-                break
-    try:
-        q = ImageFont.truetype(f, t)
-    except OSError:
-        return None
-    try:
-        q.set_variation_by_name("Bold")
-    except Exception:
-        pass
-    return q
-
-
-def larg(txt, t):
-    f = _fonte(100)
-    return (f.getlength(txt) if f else len(txt) * 58) * t / 100 * 1.02
-
-
-def coupe(txt, t, w):
-    lignes = []
-    txt = re.sub(r"« +", "«\u00a0", re.sub(r" +([»;:!?])", "\u00a0\\1", str(txt)))   # espaces insécables
-    for par in txt.split("\n"):
-        cur = ""
-        for m in par.split(" "):
-            if cur and larg(cur + " " + m, t) > w:
-                lignes.append(cur)
-                cur = m
-            else:
-                cur = (cur + " " + m).strip()
-        lignes.append(cur)
-    return lignes
-
-
-def ajuste(txt, w, h, tmax, tmin, inter=1.16):
-    """Plus grande taille telle que le texte tienne dans w x h."""
-    for t in range(tmax, tmin - 1, -1):
-        l = coupe(txt, t, w)
-        if len(l) * t * inter <= h and all(larg(x, t) <= w for x in l):
-            return t, l
-    return tmin, coupe(txt, tmin, w)
-
-
-def texte(x, y, s, t, a="middle", c=NOIR):
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{t}" text-anchor="{a}" fill="{c}" class="t">{escape(s)}</text>'
 
 
 def fusionne(a, b):
@@ -83,7 +29,10 @@ def fusionne(a, b):
 CLES = "titre soustitre texte drapeau palette armes insignes_planche defauts modeles soldats par_rangee fond couleur_texte signature".split()
 
 
-def planche(f):
+def planche(f, dossier="."):
+    f = dict(f)
+    f["drapeau"], pal = charger(f.get("drapeau"), dossier)      # fiche du skill drapeaux, ou drapeau décrit sur place
+    f["palette"] = {**pal, **(f.get("palette") or {})}
     for k in f:
         if k not in CLES and not k.startswith("_"):
             print(f"⚠ clé de planche ignorée : {k} (acceptées : {', '.join(CLES)})", file=sys.stderr)
@@ -94,7 +43,7 @@ def planche(f):
     enc = ctx.c(f.get("couleur_texte", NOIR))
     M, out = 24, []
     # --- en-tête : drapeau à gauche, titre et texte à droite
-    fw, fh = 930, 500
+    fw, fh = dimensions(f["drapeau"], 930, 500) if f.get("drapeau") else (930, 500)
     y0 = 24
     if f.get("drapeau"):
         out.append(G(drapeau(ctx, f["drapeau"], fw, fh), f"translate({M} {y0})"))
@@ -226,35 +175,6 @@ def planche(f):
     return svgdoc(ctx, "".join(out), W, H, ctx.c(f.get("fond", "#ffffff"))).replace(f'fill="{NOIR}" class="t"', f'fill="{enc}" class="t"')
 
 
-def svgdoc(ctx, s, w, h, fond="#fff"):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-            f'<style>.t{{font-family:{POLICE};font-weight:700}}</style><defs>{"".join(ctx.defs)}</defs>'
-            f'<rect width="{w}" height="{h}" fill="{fond}"/><g stroke-linejoin="round" stroke-linecap="round">{s}</g></svg>')
-
-
-def png(svg, dest):
-    """SVG -> PNG : rsvg-convert, sinon cairosvg, sinon Chrome."""
-    src = os.path.splitext(dest)[0] + ".svg"
-    open(src, "w", encoding="utf-8").write(svg)
-    if dest.endswith(".svg"):
-        return src
-    if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "--unlimited", src, "-o", dest], check=True)
-        return dest
-    try:
-        import cairosvg
-        cairosvg.svg2png(url=src, write_to=dest)
-        return dest
-    except ImportError:
-        pass
-    for b in ("google-chrome", "chromium", "chromium-browser", "chrome"):
-        if shutil.which(b):
-            w, h = re.search(r'width="(\d+)" height="(\d+)"', svg).groups()
-            subprocess.run([b, "--headless", "--no-sandbox", "--hide-scrollbars", f"--window-size={w},{h}", f"--screenshot={os.path.abspath(dest)}", "file://" + os.path.abspath(src)], check=True, capture_output=True)
-            return dest
-    sys.exit(f"SVG écrit ({src}) mais aucun convertisseur PNG. Installer : pip install cairosvg")
-
-
 def liste(filtre=None):
     """Options réelles de chaque pièce, relevées en la dessinant."""
     ctx = Ctx()
@@ -324,9 +244,9 @@ def main(a):
             return liste(a[1] if len(a) > 1 else None)
         if a[0] == "--catalogue":
             return print(catalogue(a[1] if len(a) > 1 else "catalogue.png"))
-        f = json.load(open(a[0], encoding="utf-8"))
+        f = json.load(open(a[0], encoding="utf-8-sig"))
         dest = a[a.index("-o") + 1] if "-o" in a else os.path.splitext(a[0])[0] + ".png"
-        print(png(planche(f), dest))
+        print(png(planche(f, os.path.dirname(os.path.abspath(a[0]))), dest))
     except Erreur as e:
         sys.exit(f"✗ {e}")
     except json.JSONDecodeError as e:
