@@ -6,8 +6,9 @@
 import json, os, sys
 from dessin.base import *
 from dessin.drapeau import drapeau, emblem, charger, dimensions, EMBLEMES, DOUBLES, FONDS
+from dessin.fiche_arme import lire
 from dessin.rendu import *
-from armes import arme, ARMES, DESSOUS, ECHELLE
+from armes import arme, depuis_fiche, ARMES, DESSOUS, DESSUS, ECHELLE
 import corps
 from coiffes import COIFFES, coiffe as dessine_coiffe
 
@@ -29,10 +30,23 @@ def fusionne(a, b):
 CLES = "titre soustitre texte drapeau palette armes insignes_planche defauts modeles soldats par_rangee fond couleur_texte signature".split()
 
 
+def armes_fiches(f, dossier):
+    """Remplace partout {"fiche": …} par l'arme dessinée avec le skill armurerie."""
+    conv = lambda v: [depuis_fiche(a, dossier) for a in v] if isinstance(v, list) else depuis_fiche(v, dossier)
+    if f.get("armes"):
+        nom = lambda a: {"nom": lire(a["fiche"], dossier, a.get("habillage"))["nom"], **a} if isinstance(a, dict) and "fiche" in a else a
+        f["armes"] = conv([nom(a) for a in (f["armes"] if isinstance(f["armes"], list) else [f["armes"]])])
+    bloc = lambda s: {**s, "arme": conv(s["arme"])} if isinstance(s, dict) and s.get("arme") else s
+    f["defauts"] = bloc(f.get("defauts") or {})
+    f["modeles"] = {k: bloc(v) for k, v in (f.get("modeles") or {}).items()}
+    f["soldats"] = [bloc(s) for s in f.get("soldats") or []]
+
+
 def planche(f, dossier="."):
     f = dict(f)
     f["drapeau"], pal = charger(f.get("drapeau"), dossier)      # fiche du skill drapeaux, ou drapeau décrit sur place
     f["palette"] = {**pal, **(f.get("palette") or {})}
+    armes_fiches(f, dossier)
     for k in f:
         if k not in CLES and not k.startswith("_"):
             print(f"⚠ clé de planche ignorée : {k} (acceptées : {', '.join(CLES)})", file=sys.stderr)
@@ -96,7 +110,7 @@ def planche(f, dossier="."):
         # même échelle pour toutes : les proportions entre armes restent justes
         mes = [arme(ctx, {k: v for k, v in a.items() if k not in ("nom", "porte", "sangle", "fourreau")}) for a in pan]
         ech = min(1.5, *(cw * .86 / m[1] for m in mes))
-        axe = 22 + 36 * ech * 1.15            # place pour lunette et chien au-dessus du canon
+        axe = 22 + max(41.4, *(DESSUS.get(m[3].type, 0) * ECHELLE.get(m[3].type, 1) for m in mes)) * ech            # place pour lunette et chien au-dessus du canon
         sous = max(DESSOUS.get(m[3].type, 62) * ECHELLE.get(m[3].type, 1) for m in mes) * ech
         for i, a in enumerate(pan):
             a = {"type": a} if isinstance(a, str) else dict(a)

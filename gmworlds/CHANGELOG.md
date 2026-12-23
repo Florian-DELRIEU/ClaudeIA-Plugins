@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.22.0 — 23/12/2026
+- Nouveau skill **`armurerie`** (0.1.0) : une arme se dessine une fois, dans une fiche cotée en millimètres ; le script en tire la planche détaillée (repères, détail agrandi, caractéristiques), la silhouette et la version simplifiée portée par un soldat. Comparaison de silhouettes, habillages par univers, contrôle des fiches.
+- Les armes créées sont conservées dans le plugin `lore-perso` (`concepts/armes/`), pas ici.
+- `planche-uniformes` 1.7.0 : `"arme": {"fiche": …}` fait porter une arme de l'armurerie, recolorable. Crosses affinées à la poignée avec un creux pour le pouce (`fusil`, `mousquet`, `fusil_barillet`, `fusil_semi`, `fusil_pompe`, `mitraillette`) et mains replacées dessus. Le tambour de la `mitraillette` se voit par la tranche.
+- Dessin commun : `commun/dessin/fiche_arme.py`.
+
 ## 0.21.0 — 23/12/2026
 - `planche-uniformes` 1.6.0. **Armes à feu** redessinées dans un style « planche d'arsenal » (trait fin, aplats mats, pièces mécaniques lisibles), d'après des références choisies par Florian ; quatre modèles de plus : `fusil_levier`, `fusil_barillet`, `fusil_semi`, `fusil_compact`.
 - **Armes blanches** biseautées ; dix de plus : `glaive`, `rapiere`, `sabre_abordage`, `machette`, `couteau`, `poignard_tranchee`, `hache`, `masse`, `epee_chaine`, `lame_energie`. Option `orne` pour les chefs et les légendes : même silhouette, finitions plus riches. Fourreaux taillés sur la lame ; courbure du sabre corrigée.

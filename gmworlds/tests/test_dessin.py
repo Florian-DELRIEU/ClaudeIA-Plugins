@@ -1,4 +1,4 @@
-"""Skills drapeaux et planche-uniformes : fiches, variantes, reprise d'un drapeau (sortie SVG, sans convertisseur PNG)."""
+"""Skills drapeaux, armurerie et planche-uniformes : fiches, variantes, reprise d'un drapeau (sortie SVG, sans convertisseur PNG)."""
 import json
 import re
 import subprocess
@@ -14,6 +14,8 @@ from dessin.drapeau import DOUBLES, EMBLEMES, FONDS, FORMES, charger, dimensions
 
 DRAPEAUX = PLUGIN / "skills" / "drapeaux"
 UNIFORMES = PLUGIN / "skills" / "planche-uniformes"
+ARMURERIE = PLUGIN / "skills" / "armurerie"
+CONCEPTS = PLUGIN.parent / "lore-perso" / "skills" / "lore-perso" / "concepts" / "armes"
 NATION = DRAPEAUX / "exemples" / "nation_et_variantes.json"
 
 
@@ -110,6 +112,33 @@ class Drapeaux(unittest.TestCase):
             fiche.write_text(json.dumps({"soldats": [{"coiffe": x} for x in c]}), encoding="utf-8")
             r = lancer(UNIFORMES / "scripts" / "planche.py", fiche, "-o", f"{t}/u.svg")
             self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_armurerie(self):
+        script = ARMURERIE / "scripts" / "armurerie.py"
+        fiches = sorted((ARMURERIE / "exemples").glob("*.json")) + sorted(CONCEPTS.glob("*/arme.json"))
+        self.assertGreaterEqual(len(fiches), 2)
+        r = lancer(script, "--verifier", *fiches)
+        self.assertEqual((r.returncode, r.stderr), (0, ""), r.stdout)
+        with tempfile.TemporaryDirectory() as t:
+            r = lancer(script, "--comparer", *fiches, "-o", f"{t}/c.svg")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            for f in fiches:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                for args in ([], ["--vue", "detail"], ["--vue", "simple"], ["--vue", "silhouette"], *(["--habillage", h] for h in d.get("habillages", {}))):
+                    r = lancer(script, f, *args, "-o", f"{t}/a.svg")
+                    self.assertEqual((r.returncode, r.stderr), (0, ""), f"{f} {args}")
+            # une fiche portée dans une planche, dans toutes les positions, sans déborder sur la palette de la planche
+            ports = {"longue": ("pied", "bretelle", "dos", "patrouille", "port_haut", "main"), "assaut": ("bretelle", "dos", "patrouille", "port_haut", "main"),
+                     "poing": ("main",), "blanche": ("pommeau", "sol", "canne", "garde", "dos", "fourreau")}
+            soldats = [{"arme": {"fiche": str(f), "porte": p}} for f in fiches for p in ports[json.loads(f.read_text(encoding="utf-8"))["port"]]]
+            q = Path(t) / "f.json"
+            q.write_text(json.dumps({"palette": {"fer": "#ff00ff"}, "armes": [{"fiche": str(f)} for f in fiches], "soldats": soldats}), encoding="utf-8")
+            r = lancer(UNIFORMES / "scripts" / "planche.py", q, "-o", f"{t}/u.svg")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            self.assertNotIn("#ff00ff", (Path(t) / "u.svg").read_text(encoding="utf-8"))
+            for faux in ({"id": "x"}, {**json.loads(fiches[0].read_text(encoding="utf-8")), "pieces": [["z", "M0,0"]]}):
+                q.write_text(json.dumps(faux), encoding="utf-8")
+                self.assertNotEqual(lancer(script, q, "-o", f"{t}/a.svg").returncode, 0)
 
     def test_uniformes_reprennent_le_drapeau(self):
         with tempfile.TemporaryDirectory() as t:

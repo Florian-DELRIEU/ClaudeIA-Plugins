@@ -5,7 +5,7 @@ description: Dessine des planches d'uniformes militaires de worldbuilding (drape
 
 # Planche d'uniformes
 
-**Version 1.6.0** (23 déc. 2026) : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+**Version 1.7.0** (23 déc. 2026) : une arme conçue avec le skill `armurerie` se porte par sa fiche (`"arme": {"fiche": …}`) ; crosses affinées à la poignée, avec un creux pour le pouce ; tambour de mitraillette vu par la tranche. 1.6.0 : toutes les armes redessinées, quatre fusils et dix armes blanches de plus, versions ornées, postures naturelles pour les armes blanches, lot des deux guerres mondiales, casques refaits. 1.5.0 : six casques étanches gothiques. 1.4.0 : bras pliés et cinq façons de porter une arme longue. 1.3.1 : armes à l'échelle du soldat. 1.3.0 : lot « science-fiction gothique » (façon 40K : armures, masques, armes laser, tenues de jungle, désert, hiver, vide). 1.2.0 : le drapeau a son propre skill (`drapeaux`), une planche peut reprendre sa fiche ; étendard porté vu du bon côté. 1.1.0 : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -75,6 +75,11 @@ Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
   - `main` : arme sortie, posture automatique (épée au sol, sabre en appui, hache et arme courte en garde).
 
   Une arme trop courte pour toucher le sol passe d'elle-même en `garde` ; un `bouclier` impose une seule main.
+- **Arme sur mesure** (skill `armurerie`) : `{"fiche": "corbeau", "porte": "port_haut"}`, dans `arme` comme dans `armes`.
+  - `fiche` : nom d'un concept de `lore-perso` (`concepts/armes/<nom>/`), ou chemin d'un `arme.json` relatif à la planche ;
+  - `habillage` : nom d'un habillage de la fiche (nation, couleurs) ; `couleurs` : `{"chene": "noir"}` pour recolorer sans toucher au modèle ;
+  - `baionnette` ou un autre groupe de la fiche : `true` pour l'ajouter.
+  - Une arme nommée ou importante pour le lore mérite sa fiche ; le catalogue suffit pour les autres.
 - **Mélanger les positions** : trois ou quatre par planche selon les rôles, car tout le monde en `patrouille` cacherait les uniformes. Un `bouclier` impose `main` aux armes à feu. Avec `bretelle`, `dos`, `patrouille` et `port_haut`, la baïonnette du fusil et du mousquet est retirée sauf `"baionnette": true`.
 - **Armes ornées** : `"orne": true` sur une arme blanche, réservé aux généraux, chefs et personnages de légende (un ou deux par planche). C'est la **même arme en plus belle** : même lame, mêmes proportions, garde dorée, gravure, petite gemme. Régler `garde`, `poignee`, `gemme`. Florian refuse qu'une version ornée change la nature de l'arme (pas de lame élargie, de pointe fourchue ni de second tranchant). Pas de version ornée pour `pelle` et `massue`.
 - **Couvre-nuque** : `"couvre_nuque": couleur` sur n'importe quelle coiffe.

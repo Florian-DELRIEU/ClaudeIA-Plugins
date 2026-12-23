@@ -1,0 +1,21 @@
+{
+ "id": "pistolet-automatique", "nom": "Pistolet automatique", "type": "pistolet semi-automatique", "epoque": "XXe siècle",
+ "port": "poing", "longueur": 204, "prises": [36, 74, 36, 74],
+ "couleurs": {"glissiere": "#4b5258", "carcasse": "#5d646a", "plaquette": "#6b4128"},
+ "specs": [["Type", "pistolet semi-automatique"], ["Calibre", "9 mm"], ["Chargeur", "8 cartouches"], ["Longueur", "0,20 m"]],
+ "loupe": [124, -2, 46], "loupe_titre": "La fenêtre d'éjection",
+ "annotations": [[8, -14, "Chien", "haut"], [44, -20, "Hausse", "haut"], [120, -8, "Fenêtre d'éjection", "haut"], [188, -20, "Guidon", "haut"], [30, 80, "Plaquette en bois", "bas"], [106, 62, "Pontet", "bas"], [34, 128, "Talon du chargeur", "bas"]],
+ "porteur": {"porte": "main"},
+ "pieces": [
+  ["p", "M10,122L52,128L51,134L10,128Z", "sombre"],
+  ["p", "M20,8L14,30L2,118L6,124L54,130L58,124L68,62L78,40H120V26H196V8Z", "carcasse", {"+l": "M78,26H120"}],
+  ["p", "M22,36L10,114L50,120L62,60L58,40Z", "plaquette"], ["+l", "M20,54L56,60M18,64L54,70M17,74L53,80M15,84L51,90M14,94L50,100M12,104L48,110"], ["v", [[36, 48], [28, 108]], 3.4],
+  ["t", "M72,56C82,62 96,64 108,62C120,60 124,48 122,30", 6, "carcasse"], ["t", "M88,28C94,38 94,46 88,54", 5, "clair"],
+  ["p", "M194,-8H204V6H194Z", "clair"],
+  ["p", "M16,-16H196L200,-12V10H16Z", "glissiere", {"l": "M16,4H200", "+l": "M24,-14V2M30,-14V2M36,-14V2M42,-14V2M48,-14V2M54,-14V2"}],
+  ["n", "M104,-13H142V-2H104Z", "clair"], ["+l", "M132,-13V-2M110,-9H128"],
+  ["p", "M18,-6L4,-16L6,-24L14,-22L22,-14Z", "carcasse"],
+  ["p", "M36,-16V-23H52L54,-16Z", "glissiere"], ["p", "M182,-16L185,-23H191L193,-16Z", "glissiere"],
+  ["p", "M60,14H92L96,18L92,22H60Z", "glissiere"], ["v", [[64, 18]], 2.6], ["+marque", 160, 0, "9 mm", 8, "clair"]
+ ]
+}

@@ -56,3 +56,9 @@ Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis
 `scripts/dessin/` est une **copie** : ne jamais l'éditer ici. Modifier `gmworlds/commun/dessin/` dans le dépôt, puis lancer `python construire.py`.
 
 Contrôle : `--catalogue`, puis une planche avec la pièce sur un drap clair et un drap sombre.
+
+## Vraisemblance des armes (remarques de Florian)
+
+- **Poignée** : derrière la culasse, le bois s'amincit (40 à 50 mm réels, soit 20 à 24 unités une fois l'échelle appliquée) et le dessus se creuse pour le passage du pouce. La culasse s'arrête avant ce creux.
+- **Tambour** : de côté, on voit sa tranche, jamais le disque.
+- Liste complète dans `../armurerie/references/fiche.md`.

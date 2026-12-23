@@ -894,7 +894,7 @@ def soldat(ctx, spec):
             continue
         if p == "main" and cat in ("longue", "assaut"):
             if corps_arme(o, n) < 495:         # arme courte : portée canon vers le bas, main sur la poignée
-                av += G(svg, f"translate(118 {456-100*ECHELLE.get(o.type, 1):.0f}) rotate(90) scale(1 -1)")
+                av += G(svg, f"translate(118 {456-(PRISES[o.type][0] if o.type.startswith('fiche:') else 100)*ECHELLE.get(o.type, 1):.0f}) rotate(90) scale(1 -1)")
             else:
                 av += G(svg, "translate(118 966) rotate(-90)")
                 top = min(top, 966 - n)

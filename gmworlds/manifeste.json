@@ -12,6 +12,9 @@
     "regles.json": "regles.json"
   },
   "skills": {
+    "armurerie": [
+      "dessin/"
+    ],
     "drapeaux": [
       "dessin/"
     ],

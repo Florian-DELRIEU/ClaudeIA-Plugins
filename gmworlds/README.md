@@ -32,6 +32,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.19.0 | `planche-uniformes` : bras pliés, cinq façons de porter une arme longue |
 | 0.20.0 | `planche-uniformes` : six casques étanches gothiques |
 | 0.21.0 | `planche-uniformes` : armes redessinées, armes blanches classiques et ornées, postures, uniformes des deux guerres mondiales |
+| 0.22.0 | Skill `armurerie` : armes dessinées en détail, simplifiées pour les soldats, conservées dans `lore-perso` |
 
 Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
 
@@ -45,7 +46,7 @@ gmworlds/
   commun/             SOURCE UNIQUE (ne jamais éditer les copies des skills)
     lib/fmg/          copie d'Azgaars, lecture seule (voir ORIGINE.md)
     lib/gmw/          bibliothèque du moteur
-    dessin/           dessin vectoriel des skills drapeaux et planche-uniformes
+    dessin/           dessin vectoriel des skills armurerie, drapeaux et planche-uniformes
     schemas/          contrat des fichiers de moteur/
     references/       contrat, règles, jugement, frontieres.md (qui fait quoi), banque.md (bascule)
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
@@ -62,6 +63,6 @@ python construire.py --verifier    # contrôle : copies, versions, CHANGELOG, em
 GMW_CARTE_TEST=/chemin/carte.map GMW_BANQUE_TEST=/chemin/docs python -m unittest discover -s tests
 ```
 
-- Bibliothèque standard de Python seulement (3.10+), sauf `skills/drapeaux` et `skills/planche-uniformes` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
+- Bibliothèque standard de Python seulement (3.10+), sauf `skills/armurerie`, `skills/drapeaux` et `skills/planche-uniformes` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
 - **Dépôt public** : jamais de carte, de note ni de banque `docs/` dans ce dossier. Les tests qui ont besoin d'une carte lisent la variable `GMW_CARTE_TEST` et passent leur tour si elle manque.
 - Versions : règle du `CLAUDE.md` du dépôt (`0.X.Y` tant que Florian n'a pas déclaré la première version finie).

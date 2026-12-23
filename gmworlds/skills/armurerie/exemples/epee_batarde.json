@@ -1,0 +1,18 @@
+{
+ "id": "epee-batarde", "nom": "Épée bâtarde", "type": "épée à une main et demie", "epoque": "XVe siècle",
+ "port": "blanche", "longueur": 1120, "lame": {"trace": "M232,-24L1010,-15L1120,0L1010,15L232,24Z", "garde": 212, "angle": 83},
+ "couleurs": {"acier_lame": "#c3c9ce", "gorge": "#9aa2a9", "fer": "#7b828a", "cuir_noir": "#3a2a22"},
+ "specs": [["Type", "épée à une main et demie"], ["Longueur", "1,12 m"], ["Lame", "0,89 m, double tranchant"], ["Masse", "1,5 kg"]],
+ "loupe": [180, 0, 112], "loupe_titre": "La garde et la poignée",
+ "annotations": [[4, -20, "Pommeau", "haut"], [222, -104, "Quillon", "haut"], [660, -10, "Tranchant", "haut"], [120, 14, "Poignée lacée", "bas"], [420, 4, "Gorge (allège la lame)", "bas"], [1100, 2, "Pointe", "bas"]],
+ "porteur": {"porte": "sol"},
+ "pieces": [
+  ["p", "M232,-24L1010,-15L1120,0L1010,15L232,24Z", "acier_lame", {"l": "M740,0H1108"}],
+  ["n", "M234,-7L700,-5L740,0L700,5L234,7Z", "gorge"],
+  ["+l", "M234,-15L1004,-9M234,15L1004,9"],
+  ["p", "M24,-13L110,-18L214,-14V14L110,18L24,13Z", "cuir_noir"],
+  ["+l", "M34,13L48,-14M50,14L64,-15M66,15L80,-16M82,16L96,-17M98,17L112,-17M114,17L128,-17M130,17L144,-16M146,16L160,-16M162,16L176,-15M178,15L192,-15M194,15L208,-14", 0, "#8a7458"],
+  ["p", "M210,-14L216,-92L206,-104L222,-116L238,-104L228,-92L234,-14V14L228,92L238,104L222,116L206,104L216,92L210,14Z", "fer", {"+l": "M222,-88V88"}],
+  ["p", "M26,-15L10,-27H1L-8,-14V14L1,27H10L26,15Z", "fer"], ["v", [[8, 0]], 9, "fer"]
+ ]
+}
