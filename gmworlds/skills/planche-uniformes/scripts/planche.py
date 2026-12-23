@@ -7,7 +7,7 @@ import json, os, sys
 from dessin.base import *
 from dessin.drapeau import drapeau, emblem, charger, dimensions, EMBLEMES, DOUBLES, FONDS
 from dessin.rendu import *
-from armes import arme, ARMES, DESSOUS
+from armes import arme, ARMES, DESSOUS, ECHELLE
 import corps
 from coiffes import COIFFES, coiffe as dessine_coiffe
 
@@ -87,16 +87,17 @@ def planche(f, dossier="."):
     lib = (xt - 40) if f.get("drapeau") else W - 2 * M
     if pan:
         n = len(pan)
-        large = lib if n <= 2 else W - 2 * M
-        if n > 2:
+        large = lib if n == 1 else W - 2 * M
+        if n > 1:
             yb = max(yb, fin + 24)
         cw = large / n
         hb = 0
         pan = [{"type": a} if isinstance(a, str) else a for a in pan]
         # même échelle pour toutes : les proportions entre armes restent justes
         mes = [arme(ctx, {k: v for k, v in a.items() if k not in ("nom", "porte", "sangle", "fourreau")}) for a in pan]
-        ech = min(1.32, *(cw * .82 / m[1] for m in mes), 9)
-        sous = max(DESSOUS.get(m[3].type, 62) for m in mes) * ech
+        ech = min(1.5, *(cw * .86 / m[1] for m in mes))
+        axe = 22 + 36 * ech * 1.15            # place pour lunette et chien au-dessus du canon
+        sous = max(DESSOUS.get(m[3].type, 62) * ECHELLE.get(m[3].type, 1) for m in mes) * ech
         for i, a in enumerate(pan):
             a = {"type": a} if isinstance(a, str) else dict(a)
             nom = a.pop("nom", "")
@@ -104,16 +105,16 @@ def planche(f, dossier="."):
                 a.pop(q, None)
             svg, lg, cat, o = arme(ctx, a)
             cx = M + cw * (i + .5)
-            out.append(G(svg, f"translate({cx-lg*ech/2:.0f} {yb+52}) scale({ech:.3f})"))
+            out.append(G(svg, f"translate({cx-lg*ech/2:.0f} {yb+axe:.0f}) scale({ech:.3f})"))
             o.verifie(ctx, "armes")
             tn, ln = ajuste(nom, cw * .92, 80, 38, 20)
             for j, l in enumerate(ln):
-                out.append(texte(cx, yb + 62 + sous + tn * (j + .8), l, tn))
-            hb = max(hb, 62 + sous + tn * 1.1 * len(ln) + 12)
+                out.append(texte(cx, yb + axe + 10 + sous + tn * (j + .8), l, tn))
+            hb = max(hb, axe + 10 + sous + tn * 1.1 * len(ln) + 12)
         haut = yb + hb
     ins = f.get("insignes_planche") or []
     if ins:
-        xx0 = xt if (pan and len(pan) <= 2 and f.get("drapeau")) else M
+        xx0 = xt if (pan and len(pan) == 1 and f.get("drapeau")) else M
         ww = W - M - xx0
         yi = max(fin + 26, haut + 10 if xx0 == M else 0)
         cw = ww / len(ins)

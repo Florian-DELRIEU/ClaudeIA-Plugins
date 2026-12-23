@@ -25,6 +25,9 @@ Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la ga
 - `ctx.c(couleur)` donne le remplissage (motifs compris), `ctx.ton(couleur, 0.6)` une nuance plus sombre pour les plis.
 - `o("option", défaut)` lit une option et l'inscrit dans `--liste` ; passer par lui pour chaque réglage.
 
+## Taille des armes
+Un soldat fait 970 unités pour environ 1,78 m : **545 unités par mètre**. Dessiner l'arme, puis régler `ECHELLE` (`armes.py`) pour obtenir sa longueur réelle ; elle s'applique partout, en main, sur la poitrine et au fourreau. Si elle a une baïonnette, ajouter sa part à `LAME`.
+
 ## Où brancher
 | Pièce | Fichier | Contrat |
 |---|---|---|

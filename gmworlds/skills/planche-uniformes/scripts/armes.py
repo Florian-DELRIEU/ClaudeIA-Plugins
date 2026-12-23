@@ -211,7 +211,22 @@ def arme(ctx, spec, ou="arme"):
     o = spec if isinstance(spec, Opt) else Opt(spec)
     if o.type not in ARMES:
         raise Erreur(f"{ou} : arme inconnue {o.type!r}. Types : {', '.join(ARMES)}")
-    return ARMES[o.type](ctx, o) + (o,)
+    svg, n, cat = ARMES[o.type](ctx, o)
+    k = ECHELLE.get(o.type, 1)
+    return (G(svg, f"scale({k})") if k != 1 else svg), n * k, cat, o
+
+
+# Taille réelle : un soldat fait 970 unités pour environ 1,78 m, soit 545 unités par mètre.
+# Fusil 1,10 m sans baïonnette, fusil d'assaut 0,85 m, fusil à pompe 0,90 m, mitrailleuse 1,10 m, sabre 0,95 m…
+ECHELLE = {"fusil": 1.15, "mousquet": 1.18, "fusil_assaut": 1.13, "fusil_laser": 1.16, "fusil_energie": 1.12, "fusil_pompe": 1.28, "mitraillette": 1.28,
+           "mitrailleuse": 1.25, "lance_grenades": 1.22, "lance_flammes": 1.14, "pistolet": 1.1, "pistolet_laser": 1.1, "sabre": 1.12, "epee": 1.12,
+           "pelle": 1.08, "massue": 1.12}
+LAME = {"fusil": 120, "mousquet": 130, "fusil_laser": 96}      # part de la baïonnette dans la longueur
+
+
+def corps_arme(o, n):
+    """Longueur sans la baïonnette : c'est elle qui dit où la main peut saisir l'arme."""
+    return n - (LAME[o.type] * ECHELLE[o.type] if o.type in LAME and o("baionnette", o.type != "fusil_laser") else 0)
 
 
 # encombrement sous l'axe du canon, pour poser les légendes

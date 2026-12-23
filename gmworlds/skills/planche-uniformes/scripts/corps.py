@@ -2,7 +2,7 @@
 La gauche de l'image est la droite du soldat."""
 from dessin.base import *
 from dessin.drapeau import emblem, cocarde, drapeau
-from armes import arme, ARMES
+from armes import arme, corps_arme, ARMES, ECHELLE
 from coiffes import COIFFES, FERMEES, coiffe
 
 
@@ -730,8 +730,8 @@ def soldat(ctx, spec):
         defaut = {"longue": "main", "hast": "main", "assaut": "poitrine", "blanche": "fourreau", "poing": "main", "outil": "main"}[cat]
         p = o("porte", defaut)
         if p == "main" and cat in ("longue", "assaut"):
-            if n < 475:         # arme courte : portée canon vers le bas, main sur la poignée
-                av += G(svg, "translate(118 356) rotate(90) scale(1 -1)")
+            if corps_arme(o, n) < 495:         # arme courte : portée canon vers le bas, main sur la poignée
+                av += G(svg, f"translate(118 {456-100*ECHELLE.get(o.type, 1):.0f}) rotate(90) scale(1 -1)")
             else:
                 av += G(svg, "translate(118 966) rotate(-90)")
                 top = min(top, 966 - n)
@@ -745,24 +745,29 @@ def soldat(ctx, spec):
         elif p == "main" and cat in ("blanche", "outil"):      # lame au clair, contre l'épaule
             av += G(svg, "translate(124 486) rotate(-86)")
             prise = True
-            top = min(top, 30)
+            top = min(top, 480 - n)
         elif p == "main":
             av += G(svg, "translate(112 446) rotate(90) scale(1 -1)")
             prise = True
         elif p == "poitrine":
-            av += L("M-60,166L40,330", 8) + L("M-60,166L40,330", 4.6, ctx.c(o("sangle", "cuir"))) + G(svg, "translate(-104 222) rotate(28) scale(.68)")
+            # même échelle qu'en main ; inclinée pour tenir dans la largeur du soldat
+            an = math.radians(54 if n < 520 else 60)
+            pt = lambda q: (2 + math.cos(an) * n * (q - .47), 292 + math.sin(an) * n * (q - .47))
+            (x0, y0), (x1, y1), (x2, y2) = pt(0), pt(.1), pt(.66)
+            d = f"M{x1:.0f},{y1:.0f}L-46,163M46,163L{x2:.0f},{y2:.0f}"
+            av += L(d, 8) + L(d, 4.6, ctx.c(o("sangle", "cuir"))) + G(svg, f"translate({x0:.1f} {y0:.1f}) rotate({math.degrees(an):.0f})")
         elif p == "dos":
             arr += G(svg, "translate(-96 520) rotate(-68) scale(.92)")
             top = min(top, 40)
         elif p == "fourreau":
-            sc = ctx.c(o("fourreau", "gris_fonce"))
+            sc, ke = ctx.c(o("fourreau", "gris_fonce")), ECHELLE.get(o.type, 1)
             k = 0 if o("droit", False) or cat == "blanche" and o.type == "epee" else 1
             f = P(f"M52,-8C200,{-10-16*k} 320,{-10-8*k} 460,{-6+26*k}L466,{4+26*k}C330,{10+4*k} 200,{8-4*k} 52,8Z", sc) + P(f"M430,{-7+20*k}C444,{-7+23*k} 456,{-6+25*k} 460,{-6+26*k}L466,{4+26*k}L428,{8+16*k}Z", ctx.c("laiton"), D)
-            arr += G(svg + f, "translate(86 344) rotate(83) scale(.95 -.95)")
+            arr += G(svg + G(f, f"scale({ke})"), "translate(86 344) rotate(83) scale(.95 -.95)")
             av += G(f'<g clip-path="url(#garde{o.type})">{svg}</g>', "translate(86 344) rotate(83) scale(.95 -.95)")
             if "garde" + o.type not in ctx.cache:
                 ctx.cache["garde" + o.type] = 1
-                ctx.defs.append(f'<clipPath id="garde{o.type}"><rect x="-20" y="-60" width="{96 if o.type == "epee" else 82}" height="120"/></clipPath>')
+                ctx.defs.append(f'<clipPath id="garde{o.type}"><rect x="-20" y="-60" width="{(76 if o.type == "epee" else 62) * ke + 20:.0f}" height="120"/></clipPath>')
         else:
             raise Erreur(f"{ou} : port d'arme inconnu {p!r}. Types : main, poitrine, dos, fourreau")
         o.verifie(ctx, f"{ou} / arme")

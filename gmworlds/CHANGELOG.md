@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.18.1 — 23/12/2026
+- `planche-uniformes` 1.3.1 : armes agrandies et mises à l'échelle du soldat (545 unités par mètre). Une arme portée sur la poitrine a la même taille qu'en main (elle était réduite à 68 %) ; armes du bandeau plus grandes, sur toute la largeur dès qu'il y en a deux.
+
 ## 0.18.0 — 23/12/2026
 - `planche-uniformes` 1.3.0, lot « science-fiction gothique » : 5 coiffes (casque_joues, casque_scaphandre, bandana, chech, mitre), lunettes relevées sur toute coiffe, 3 éléments de visage (masque_acier, respirateur, oeil_bionique), 2 vestes (veste_matelassee, debardeur), 11 équipements (plastron_tranchee, carapace, boitier_respirateur, reservoirs, radio_dorsale, grenades, tablier, tabard, harnais_saut, bras_mecanique, bouclier), plaques d'identité, 7 armes (fusil_laser, lance_flammes, fusil_pompe, lance_grenades, pistolet_laser, pelle, massue).
 - Options : camouflage `eclats`, capote à `pans_releves`, `patte` de boutonnage, `anneaux` de combinaison, `renforts` et `jambieres`, genouillères sur tout pantalon, cartouchières `longue`. Une arme courte tenue en main se porte canon vers le bas.
