@@ -11,6 +11,7 @@
     "regles.json": "regles.json"
   },
   "skills": {
+    "planche-uniformes": [],
     "gmworlds-politique": [
       "lib/",
       "scripts/",

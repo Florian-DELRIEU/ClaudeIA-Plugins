@@ -1,0 +1,24 @@
+{
+  "titre": "FÉDÉRATION D'OSTRAVIE",
+  "texte": "L'armée fédérale entra en guerre en novembre 1939. Équipée pour les forêts et les longs hivers du nord, elle retarda l'invasion durant onze mois avant de se replier derrière la ligne Kolva.",
+  "palette": {"drap": "#66694f", "drap_clair": "#85866a", "brique": "#8f3a2e", "neige": "#e9e9e4"},
+  "drapeau": {"type": "croix_nordique", "couleurs": ["#2f5a4a", "neige", "brique"], "emblemes": [{"type": "etoile_8", "couleur": "or", "taille": 0.13, "x": 0.36, "contour": 3}]},
+  "armes": [{"type": "fusil", "nom": "Karabin wz. 31"}, {"type": "mitraillette", "nom": "PM-38 « Szczur »", "chargeur": "tambour"}],
+  "defauts": {
+    "coiffe": {"type": "casque_crete", "couleur": "drap", "cocarde": ["brique", "neige", "#2f5a4a"]},
+    "veste": {"type": "vareuse", "couleur": "drap", "boutons": "argent", "pattes_col": "brique", "chemise": "drap_clair", "cravate": "kaki_fonce"},
+    "jambes": {"type": "culotte", "couleur": "drap", "chaussures": "bandes_molletieres", "couleur_guetres": "gris_fonce"},
+    "equipement": ["ceinturon", "bretelles", "cartouchieres"],
+    "insignes": [{"type": "pattes_epaule", "couleur": "brique", "extremite": "argent"}, {"type": "ecusson", "couleur": "#2f5a4a", "embleme": "etoile_8"}],
+    "arme": "fusil"
+  },
+  "soldats": [
+    {"role": "Infanterie", "unite": "12e régiment d'infanterie « Mur de Fer »", "equipement": [{"type": "sac", "rouleau": "gris", "bretelles": false}, "ceinturon", "bretelles", "cartouchieres", "gourde"]},
+    {"role": "Éclaireur", "unite": "4e bataillon de chasseurs des neiges", "coiffe": {"type": "chapka", "couleur": "drap", "fourrure": "gris"}, "visage": ["lunettes_protection"], "veste": {"type": "capote", "couleur": "neige", "pattes_col": null, "croise": true}, "gants": "gris_fonce", "arme": {"type": "mitraillette", "chargeur": "tambour"}, "insignes": []},
+    {"role": "Montagnard", "unite": "2e brigade alpine « Les Bouquetins »", "coiffe": {"type": "beret", "couleur": "#2f5a4a"}, "visage": ["moustache"], "equipement": ["ceinturon", "couverture", "cartouchieres"]},
+    {"role": "Médecin", "unite": "3e corps sanitaire de campagne", "coiffe": {"type": "casquette_souple", "couleur": "drap"}, "visage": ["lunettes"], "equipement": ["ceinturon", {"type": "bandouliere", "sacoche": "cuir"}], "insignes": ["brassard", {"type": "pattes_epaule", "couleur": "brique"}], "arme": null},
+    {"role": "Officier", "unite": "État-major général fédéral", "coiffe": {"type": "casquette", "couleur": "drap", "bandeau": "brique", "passepoil": "or", "cordon": "or", "insigne_haut": {"type": "etoile_8", "couleur": "or"}}, "visage": ["moustache_large"], "gants": "cuir",
+      "veste": {"passepoil": "or", "poches": 4}, "jambes": {"chaussures": "bottes", "bande": "brique"}, "equipement": ["ceinturon", "bandouliere", "etui_pistolet"], "insignes": [{"type": "pattes_epaule", "couleur": "or", "etoiles": 2, "couleur_etoiles": "brique"}, "medailles", "aiguillettes", "croix_cou"], "arme": null},
+    {"role": "Artilleur", "unite": "8e régiment d'artillerie lourde", "visage": ["masque_gaz"], "equipement": ["ceinturon", {"type": "bandouliere", "cartouches": true}], "arme": null}
+  ]
+}

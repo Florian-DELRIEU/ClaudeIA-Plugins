@@ -1,0 +1,22 @@
+{
+  "titre": "PACTE DE CALLIDÈNE",
+  "soustitre": "Forces d'intervention orbitales",
+  "texte": "Vingt-deux colonies minières fondèrent le Pacte en 2371. Leur armée mêle matériel civil renforcé et armures prises à l'ennemi pendant le blocus de Meridia.",
+  "palette": {"petrole": "#24505a", "sodium": "#e08a2c", "beton": "#8b8f8c"},
+  "drapeau": {"type": "diagonale", "couleurs": ["petrole", "#1b2226", "sodium"], "epaisseur": 0.08, "emblemes": [{"type": "engrenage", "couleur": "beton", "taille": 0.3, "contour": 4}, {"type": "etoile_4", "couleur": "sodium", "taille": 0.18, "contour": 4}]},
+  "armes": [{"type": "fusil_energie", "nom": "Carabine à induction K-7", "lueur": "sodium"}, {"type": "fusil_assaut", "nom": "Fusil AR-22 « Mineur »", "garniture": "olive"}, {"type": "mitrailleuse", "nom": "Mitrailleuse d'appui M9"}],
+  "insignes_planche": [{"type": "etoile_4", "couleur": "sodium", "fond": "petrole", "nom": "Troupes de choc"}, {"type": "eclair", "couleur": "or", "fond": "noir", "nom": "Transmissions"}, {"type": "croix", "couleur": "blanc", "fond": "rouge", "nom": "Santé"}, {"type": "ancre", "couleur": "blanc", "fond": "bleu_nuit", "nom": "Flotte"}],
+  "defauts": {
+    "veste": {"type": "treillis", "couleur": {"camo": ["#6f7a74", "#4a5651", "#2c3432", "#98a19a"]}},
+    "jambes": {"type": "treillis", "couleur": {"camo": ["#6f7a74", "#4a5651", "#2c3432", "#98a19a"]}, "chaussures": "rangers", "genouilleres": "gris_fonce"},
+    "coiffe": {"type": "casque_moderne", "couleur": "#4a5651"}, "gants": "gris_fonce",
+    "equipement": [{"type": "gilet_pare_balles", "couleur": "#4a5651", "ecusson": true}, "ceinturon"], "arme": {"type": "fusil_assaut", "garniture": "olive"}
+  },
+  "soldats": [
+    {"role": "Fantassin", "unite": "1er bataillon colonial"},
+    {"role": "Troupe de choc", "unite": "Section Meridia", "coiffe": {"type": "casque_ferme", "couleur": "petrole", "visiere": "sodium", "antenne": true}, "veste": {"type": "combinaison", "couleur": "gris_fonce"}, "jambes": {"type": "armure", "couleur": "gris_fonce", "couleur_plaques": "petrole", "chaussures": "sabatons"}, "equipement": [{"type": "armure", "couleur": "petrole", "garniture": "sodium", "embleme": "etoile_4"}, {"type": "epaulieres", "couleur": "petrole", "garniture": "sodium"}], "arme": {"type": "fusil_energie", "lueur": "sodium"}},
+    {"role": "Tireur de précision", "unite": "Éclaireurs des Hautes Plaines", "coiffe": {"type": "capuche", "couleur": "beton"}, "visage": [{"type": "foulard", "couleur": "sable"}, "lunettes_protection"], "equipement": [{"type": "cape", "couleur": "beton", "longueur": 700}, "ceinturon"], "arme": {"type": "fusil", "lunette": true, "baionnette": false, "bois": "gris_fonce"}},
+    {"role": "Infirmier", "unite": "Service de santé du Pacte", "insignes": ["brassard"], "equipement": [{"type": "gilet_pare_balles", "couleur": "#4a5651", "texte": "MED", "radio": true}, {"type": "bandouliere", "sacoche": "olive"}], "arme": null},
+    {"role": "Officier", "unite": "Conseil militaire", "coiffe": {"type": "casquette", "couleur": "petrole", "passepoil": "sodium", "insigne": {"type": "etoile_4", "couleur": "sodium"}}, "veste": {"type": "tunique", "couleur": "petrole", "croise": true, "passepoil": "sodium", "boutons": "argent"}, "jambes": {"type": "pantalon", "couleur": "petrole", "bande": "sodium", "chaussures": "bottes"}, "gants": "blanc", "equipement": ["ceinturon", "etui_pistolet"], "insignes": [{"type": "pattes_epaule", "couleur": "sodium", "barres": 3, "couleur_etoiles": "noir"}, "medailles"], "arme": null}
+  ]
+}

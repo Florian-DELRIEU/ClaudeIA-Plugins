@@ -1,0 +1,13 @@
+{
+  "titre": "SERMENT DE HAUTE-BRUME",
+  "texte": "Neuf seigneuries unies par un même serment gardent les cols du nord. Chaque printemps, elles envoient leurs hommes tenir la Longue Digue contre les royaumes des marais.",
+  "palette": {"brume": "#3d5a6c", "lin": "#e3ddcb"},
+  "drapeau": {"type": "ecartele", "couleurs": ["brume", "lin"], "bordure": "or", "emblemes": [{"type": "tour", "couleur": "lin", "taille": 0.15, "x": 0.25, "y": 0.27}, {"type": "sapin", "couleur": "brume", "taille": 0.16, "x": 0.75, "y": 0.27}, {"type": "sapin", "couleur": "brume", "taille": 0.16, "x": 0.25, "y": 0.73}, {"type": "tour", "couleur": "lin", "taille": 0.15, "x": 0.75, "y": 0.73}]},
+  "defauts": {"jambes": {"type": "chausses", "couleur": "gris_fonce", "chaussures": "bottes_souples", "couleur_chaussures": "cuir"}},
+  "soldats": [
+    {"role": "Chevalier", "unite": "Ordre de la Tour Grise", "coiffe": "heaume", "veste": {"type": "surcot", "couleur": "brume", "couleur2": "lin", "embleme": {"type": "tour", "couleur": "or"}, "passepoil": "or"}, "jambes": {"type": "armure", "couleur": "gris_fonce", "chaussures": "sabatons", "couleur_chaussures": "acier"}, "gants": "acier", "equipement": [{"type": "cape", "couleur": "brume"}, {"type": "ceinturon", "boucle": "ouverte", "couleur_boucle": "or"}], "arme": {"type": "epee", "porte": "main"}},
+    {"role": "Homme d'armes", "unite": "Garde de la Digue", "coiffe": "chapel_fer", "visage": ["barbe"], "veste": {"type": "tunique", "couleur": "gris_fonce"}, "jambes": {"type": "armure", "couleur": "gris_fonce", "chaussures": "sabatons", "couleur_chaussures": "acier"}, "equipement": [{"type": "armure", "embleme": {"type": "sapin", "couleur": "brume"}}], "arme": "hallebarde"},
+    {"role": "Milicien", "unite": "Levée des Neuf Vallées", "coiffe": "capuche", "veste": {"type": "gambison", "couleur": "toile"}, "equipement": [{"type": "ceinturon", "boucle": "ronde"}, "gourde"], "arme": {"type": "lance", "flamme": ["brume", "lin"]}},
+    {"role": "Capitaine", "unite": "Compagnie franche de Valbrume", "coiffe": {"type": "morion", "plumet": "rouge"}, "visage": ["bouc", "moustache"], "veste": {"type": "tunique", "couleur": "bordeaux"}, "jambes": {"type": "sarouel", "couleur": {"rayures": ["bordeaux", "or"], "largeur": 13}, "chaussures": "bottes"}, "equipement": ["cuirasse", {"type": "echarpe", "couleur": "brume", "lisere": "or"}], "arme": "epee"}
+  ]
+}

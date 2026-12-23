@@ -1,0 +1,28 @@
+{
+  "titre": "ROYAUME DE VALMORÈNE",
+  "texte": "Uniformes portés pendant la guerre des Trois Cols (1806-1811), quand la jeune armée royale tint les passes d'Aldrane contre une coalition trois fois plus nombreuse.",
+  "palette": {"nuit": "#26375e", "aurore": "#d9822b", "ivoire": "#e4dfcf"},
+  "drapeau": {"type": "bandes_verticales", "couleurs": ["nuit", "ivoire", "aurore"],
+    "emblemes": [{"type": "laurier", "couleur": "or", "taille": 0.34}, {"type": "montagne", "couleur": "nuit", "taille": 0.17}]},
+  "armes": [{"type": "mousquet", "nom": "Mousquet Mle 1798 « Corbeau »"}],
+  "defauts": {
+    "veste": {"type": "habit", "couleur": "nuit", "revers": "aurore", "parements": "aurore", "passepoil": "ivoire", "couleur_col": "aurore"},
+    "jambes": {"type": "culotte", "couleur": "ivoire", "chaussures": "guetres", "couleur_guetres": "noir"},
+    "coiffe": {"type": "shako", "cocarde": ["nuit", "ivoire", "aurore"]}
+  },
+  "modeles": {
+    "troupe": {"arme": "mousquet", "equipement": [{"type": "sac", "rouleau": "gris", "bretelles": false}, "buffleteries"]}
+  },
+  "soldats": [
+    {"role": "Officier", "unite": "État-major de la Garde royale", "coiffe": {"type": "bicorne", "galon": "or", "plumet": "blanc"}, "visage": ["favoris"], "gants": "blanc",
+      "jambes": {"chaussures": "bottes_souples"}, "equipement": [{"type": "ceinture_etoffe", "couleur": "aurore"}], "insignes": ["epaulettes", {"type": "hausse_col", "couleur": "or"}], "arme": "sabre"},
+    {"modele": "troupe", "role": "Fusilier", "unite": "3e régiment de ligne d'Aldrane", "coiffe": {"plumet": ["ivoire", "aurore"], "cordon": "blanc", "plaque": {"type": "montagne", "couleur": "or"}, "cocarde": null}, "visage": ["moustache"], "insignes": [{"type": "epaulettes", "couleur": "blanc"}]},
+    {"modele": "troupe", "role": "Grenadier", "unite": "1er grenadiers « Les Ours »", "coiffe": {"type": "bonnet_poil", "plumet": "rouge", "insigne": {"type": "flamme", "couleur": "or"}}, "visage": ["barbe"], "insignes": [{"type": "epaulettes", "couleur": "rouge"}, {"type": "galons_manche", "nombre": 2, "couleur": "rouge"}]},
+    {"role": "Hussard", "unite": "7e hussards de la Sorgue", "coiffe": {"couleur": "aurore", "galon": "or", "plumet": "noir", "cordon": "or"}, "visage": ["moustache_large"],
+      "veste": {"type": "dolman", "couleur": "nuit", "parements": "aurore", "couleur_col": "aurore"}, "jambes": {"couleur": "nuit", "bande": "or", "chaussures": "bottes"},
+      "equipement": [{"type": "pelisse", "couleur": "aurore"}, {"type": "ceinture_etoffe", "couleur": "bordeaux", "pan": false}], "arme": "sabre"},
+    {"role": "Cuirassier", "unite": "2e cuirassiers de la Reine", "coiffe": {"type": "casque_cimier", "criniere": "noir", "crin": "aurore", "turban": "nuit"}, "visage": ["moustache"], "gants": "ivoire", "crispins": true,
+      "jambes": {"chaussures": "bottes"}, "equipement": ["cuirasse", {"type": "ceinturon", "couleur": "ivoire"}], "insignes": [{"type": "epaulettes", "couleur": "rouge"}], "arme": {"type": "epee", "porte": "main"}},
+    {"role": "Porte-drapeau", "unite": "3e régiment de ligne d'Aldrane", "coiffe": {"plumet": "aurore"}, "gants": "blanc", "equipement": [{"type": "echarpe", "couleur": "ivoire", "lisere": "or"}], "insignes": ["epaulettes"], "arme": "etendard"}
+  ]
+}

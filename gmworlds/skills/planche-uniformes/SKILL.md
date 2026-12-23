@@ -1,0 +1,82 @@
+---
+name: planche-uniformes
+description: Dessine des planches d'uniformes militaires de worldbuilding (drapeau, titre, encart de lore, armes légendées, rangée de soldats de face étiquetés par unité et par rôle), dans le style des fiches de r/MilitaryWorldbuilding, en PNG et SVG. Déclencher dès que Florian tape /planche-uniformes ou /uniformes, ou demande une planche, une fiche ou une image d'uniformes, de soldats, de régiments ou d'une armée fictive ou historique, par exemple “ fais les uniformes de cette nation ”, “ dessine l'infanterie de X ”, “ une planche comme sur Reddit ”, “ ajoute un cuirassier ”, “ change la couleur des vestes ”. Couvre du Moyen Âge à la science-fiction. Aussi pour créer seulement un drapeau dans ce style. Ne pas utiliser pour rédiger un prompt destiné à un générateur d'images (c'est /prompt-image), ni pour les icônes .dds.
+---
+
+# Planche d'uniformes
+
+**Version 1.1.0** (23 déc. 2026) : rangé dans le plugin gmworlds, lecture facultative des fiches d'État de `moteur/`. 1.0.0 : première version.
+
+Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
+
+```bash
+python3 scripts/planche.py fiche.json -o "Nation 1809.png"   # planche (PNG + SVG à côté)
+python3 scripts/planche.py --liste [coiffe|veste|jambes|equipement|insignes|arme]   # pièces, options, valeurs par défaut
+python3 scripts/planche.py --catalogue catalogue.png         # aperçu dessiné de toutes les pièces
+```
+
+Rendu PNG : `rsvg-convert`, sinon `cairosvg` (`pip install cairosvg --break-system-packages`), sinon Chrome. Pillow sert à mesurer le texte.
+
+## Déroulé
+
+1. **Réunir la matière** : nation, époque, couleurs, 4 à 6 rôles, lore. Ce que Florian n'a pas précisé, l'inventer de façon cohérente et le signaler en une ligne ; ne poser une question que si l'époque ou la nation est impossible à deviner. Si la nation vient de son lore, reprendre ses noms et ses faits tels quels.
+2. **Lancer `--liste`** avant d'écrire la fiche : c'est la référence exacte des options. Partir de l'exemple le plus proche dans `exemples/` : `medieval`, `empire_1809`, `guerre_1940`, `colonie_2380`.
+3. **Écrire la fiche**, générer, corriger les lignes `⚠` (option ignorée = faute de frappe ou option inexistante).
+4. **Regarder le PNG** en entier, puis agrandir une zone en cas de doute. Vérifier : silhouettes distinctes, contraste entre veste, équipement et cuir, texte lisible, rien de coupé au bord, emblème non caché par l'arme.
+5. **Livrer le PNG**. Garder la fiche JSON : une retouche (“ passe les parements en vert ”) se fait dans la fiche, puis on régénère. Joindre le SVG ou le JSON si Florian veut retoucher lui-même.
+
+## Nation issue d'une carte gmworlds
+
+Si la nation est un État d'un monde qui a un dossier `moteur/`, lire sa fiche `moteur/etats/{id}-{slug}.json` avant d'inventer (lecture seule, ne jamais écrire dans `moteur/`) :
+
+- `identite` (`nomComplet`, `forme`) → titre ; `militaire` (`recrutement`, `doctrine`, `equipement`, `marine`) et `forces.emploi` → choix des rôles et du matériel ; `synthese`, `diplomatie.strategie` → texte de lore.
+- `moteur/index.json` › `carte.annee` et `profils` → époque des uniformes.
+- Le drapeau et les couleurs ne sont pas dans la fiche : reprendre ceux que donne Florian, sinon les proposer comme invention.
+
+Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
+
+## Structure de la fiche
+
+```json
+{
+  "titre": "NOM DE LA NATION",
+  "soustitre": "facultatif",
+  "texte": "2 ou 3 phrases de lore, 25 à 45 mots.",
+  "palette": {"nuit": "#26375e", "aurore": "#d9822b"},
+  "drapeau": {"type": "bandes", "couleurs": ["nuit", "blanc", "aurore"], "emblemes": [{"type": "soleil", "couleur": "or", "taille": 0.3, "x": 0.5, "y": 0.5}]},
+  "armes": [{"type": "fusil", "nom": "Fusil Mle 1936"}],
+  "insignes_planche": [{"type": "eclair", "couleur": "or", "fond": "noir", "nom": "Transmissions"}],
+  "defauts": {"veste": {"type": "vareuse", "couleur": "nuit"}, "jambes": {"type": "culotte", "couleur": "nuit"}},
+  "modeles": {"troupe": {"arme": "fusil", "equipement": ["ceinturon", "bretelles", "cartouchieres"]}},
+  "soldats": [
+    {"modele": "troupe", "unite": "1er régiment « Les Lions »", "role": "Infanterie", "coiffe": "casque_crete", "visage": ["moustache"]}
+  ]
+}
+```
+
+- **Raccourci** : `"arme": "fusil"` équivaut à `{"type": "fusil"}`. Vaut pour toutes les pièces.
+- **Héritage** : `defauts`, puis `modeles`, puis le soldat. Deux dictionnaires du même type se complètent ; un type différent repart de zéro (redonner alors la couleur). Les listes (`equipement`, `insignes`, `visage`) sont remplacées, pas fusionnées. `null` retire une pièce.
+- **Champs d'un soldat** : `unite`, `role`, `coiffe`, `veste`, `jambes` (avec `chaussures`), `equipement`, `insignes`, `arme` (une ou une liste), `visage`, `cheveux` (couleur ou `chauve`), `peau`, `gants` (couleur), `crispins`.
+- **Visage** : moustache, moustache_large, barbe, barbe_longue, favoris, bouc, lunettes, lunettes_soleil, lunettes_protection, masque_gaz, foulard, cagoule, cicatrice, bandeau_oeil. Pas d'yeux ni d'expression : c'est la signature du style.
+- **Port de l'arme** (`porte`) : `main`, `poitrine`, `dos`, `fourreau`. Le défaut dépend de l'arme ; `main` met la lame au clair.
+- **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
+- **Couleurs** : `#rrggbb`, nom de palette, ou motif : `{"camo": ["#..", "#..", "#.."], "style": "pixel", "taille": 1}`, `{"rayures": [..], "largeur": 12}`, `{"tartan": [..]}`, `{"mailles": "acier"}`.
+- **Drapeau** : uni, bandes, bandes_verticales, croix, croix_nordique, sautoir, ecartele, diagonale, rayons ; plus `triangle`, `canton`, `bordure`, `proportions`, `epaisseur`. Un emblème absent de la liste se donne en tracé SVG : `{"type": "loup", "chemin": "M…Z"}`, dans un cercle de rayon 1 centré sur 0,0.
+- **Nombre de soldats** : 4 à 6 idéalement ; de 8 à 14, deux rangées (`par_rangee` pour forcer).
+
+## Ce qui fait une bonne planche
+
+- **Une couleur nationale commune, un écart par soldat.** Mettre le drap dans `defauts`, puis distinguer chacun par la coiffe, l'équipement ou un détail de grade. Six soldats identiques, ou six sans lien, ratent le but.
+- **Reprendre les couleurs du drapeau** en petites touches : revers, parements, cocarde, pattes d'épaule.
+- **Assourdir les draps** (saturation basse), réserver les tons vifs aux insignes. Dans les tons sombres, éclaircir un peu le drap : sous `#303030`, les traits noirs disparaissent.
+- **Hiérarchie lisible** : officier avec bottes, gants, étui ou sabre et médailles ; troupe avec sac, cartouchières et fusil.
+- **Cohérence d'époque** : habit et shako vers 1810, tunique et képi vers 1870, vareuse et bandes molletières vers 1914-1940, treillis et gilet après 1980. Un mélange doit être voulu par le lore.
+- **Noms d'unités** : numéro + type + surnom entre guillemets ; varier les numéros. Une langue fictive peut servir pour le surnom (grec et cyrillique pris en charge).
+
+## Limites à dire franchement
+
+Personnages de face, au garde-à-vous, sans autre pose ; pas d'animaux ni de véhicules. Le style est proche de celui des planches Reddit, mais les pièces sont originales : ne pas chercher à recopier la planche d'un autre auteur, un personnage connu ou un logo. Pas de symboles haineux réels.
+
+## Ajouter une pièce
+
+Quand aucune pièce ne convient, lire `references/ajouter-piece.md`, puis coder la pièce dans une copie du skill. Si elle est réussie et réutilisable, proposer à Florian une mise à jour du skill (version à incrémenter).

@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.16.0 — 23/12/2026
+- Nouveau skill **`planche-uniformes`** (1.1.0) : planches d'uniformes militaires fictifs en PNG et SVG (drapeau, titre, lore, armes, soldats étiquetés), du Moyen Âge à la science-fiction, à partir d'une fiche JSON. Autonome : rien n'est recopié de `commun/` ; il peut lire une fiche de `moteur/etats/` pour rester fidèle à un État, sans jamais y écrire. Rendu PNG par `rsvg-convert`, `cairosvg` ou Chrome (seul skill du plugin à sortir de la bibliothèque standard).
+
 ## 0.15.1 — 20/12/2026
 - Bibliothèque `fmg/` d'Azgaars 1.15.0 : cartes **FMG 1.163.0** (biomes et bases de noms rangés dans les réglages, climats de Köppen) et lecture des anciennes cartes depuis la 1.108, converties en mémoire.
 - `gmw.io.charger_carte` : une ancienne carte convertie est lue avec un avertissement qui dit ce qui manque ; une carte que la bibliothèque ne sait pas convertir est refusée clairement.

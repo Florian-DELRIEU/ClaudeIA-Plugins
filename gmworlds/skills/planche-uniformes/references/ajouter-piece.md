@@ -1,0 +1,38 @@
+# Ajouter une pièce à la bibliothèque
+
+## Repère du soldat
+Axe du corps x=0, y vers le bas, 1 unité = 1 px. La droite de l'image est la gauche du soldat.
+
+| Repère | y | Demi-largeur |
+|---|---|---|
+| Bas de coiffe / front | 66-74 | 42 |
+| Yeux | 87 | — |
+| Menton | 140 | — |
+| Base du cou, col | 150-188 | 25 |
+| Épaule (bout) | 184 | 104 |
+| Aisselle | 235 | 80 |
+| Ceinture | 342-364 | 79 |
+| Poignet, poing | 398-434, 430-480 | 98 à 140 |
+| Bas de vareuse | 500 | 96 |
+| Genou | 700 | 12 à 76 |
+| Semelle | 970 | 15 à 88 |
+
+## Primitives (`base.py`)
+- `P(chemin, remplissage, épaisseur)` : forme cernée ; `L(chemin, épaisseur, couleur)` : trait ; `O(cx, cy, r, …)` : ellipse.
+- Épaisseurs : `T` contour, `D` détail, `F` pli ou couture. S'y tenir, sinon la pièce jure avec les autres.
+- `mir(svg)` ajoute le symétrique : ne dessiner que le côté x>0.
+- `lis(chemin, couleur, largeur)` : galon liseré ; `poil(…)` : fourrure ou plumes.
+- `ctx.c(couleur)` donne le remplissage (motifs compris), `ctx.ton(couleur, 0.6)` une nuance plus sombre pour les plis.
+- `o("option", défaut)` lit une option et l'inscrit dans `--liste` ; passer par lui pour chaque réglage.
+
+## Où brancher
+| Pièce | Fichier | Contrat |
+|---|---|---|
+| Coiffe | `coiffes.py` | fonction `(ctx, o)` → `(svg derrière la tête, svg devant, y du sommet)`, nom ajouté à `COIFFES` |
+| Arme | `armes.py` | fonction `(ctx, o)` → `(svg, longueur, catégorie)`, horizontale, crosse à x=0, bouche vers +x ; nom dans `ARMES`, dépassement sous l'axe dans `DESSOUS`. Catégories : longue, assaut, poing, blanche, hast |
+| Veste | `corps.py`, `veste()` | nouvelle branche + nom dans `VESTES` |
+| Équipement | `corps.py`, `equip()` | liste de `(z, svg)` + nom dans `EQUIP`. z<0 derrière le corps, 0-9 entre manches et buste, 10+ devant (cuirasse 12, bretelles 22, ceinturon 30, cartouchières 32) |
+| Insigne | `corps.py`, `insigne()` | idem + nom dans `INSIGNES` |
+| Emblème | `drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour |
+
+Contrôle : `--catalogue`, puis une planche avec la pièce sur un drap clair et un drap sombre.
