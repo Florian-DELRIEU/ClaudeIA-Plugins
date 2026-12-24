@@ -39,6 +39,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.26.0 | `planche-uniformes` : principales armées de 14-18 et 39-45 (192 tenues), casques, cols et armes d'époque |
 | 0.27.0 | Skills de dessin renommés `gm-planche-uniformes`, `gm-drapeaux` et `gm-armurerie` |
 | 0.28.0 | Skills du moteur renommés de `gmworlds-…` en `gm-…` (`gm-moteur`, `gm-politique`…) |
+| 0.35.0 | Skill `gm-incarnation` : une discussion joue un État, une faction ou le coordinateur, avec brouillard de guerre |
 
 Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 

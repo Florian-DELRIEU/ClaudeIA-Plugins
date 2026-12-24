@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Dossier de rôle d'un État ou d'un acteur : seulement ce que ce camp peut savoir (brouillard de guerre).
+
+Usage :
+    python gmw_incarnation.py lister   MOTEUR [--etat 24]
+    python gmw_incarnation.py etat     MOTEUR 24 [--carte CARTE.map]
+    python gmw_incarnation.py acteur   MOTEUR 24 "Clergé d'Afin" [--carte CARTE.map] [--acces pouvoir|dehors]
+    python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer]
+
+- `etat` : la fiche complète de l'État, et la vue publique des autres.
+- `acteur` : un groupe, parti, mouvement ou personnage de cet État, avec ce que lui seul sait en plus du public.
+- `preparer` : écrit le dossier de l'État dans `incarnations/<id>-<slug>/dossier.md`, à côté de `moteur/`,
+  et crée `journal.md` s'il manque. C'est la seule commande qui écrit ; jamais dans `moteur/` ni la carte.
+
+Le filtre est une liste de champs AUTORISÉS : un champ inconnu ou ajouté plus tard reste caché.
+Codes de sortie : 0 bon · 1 lecture ou écriture impossible · 2 État ou acteur introuvable ou ambigu.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+
+_ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(_ICI))
+
+from gmw import chemins, io  # noqa: E402
+
+# --- Ce que tout le monde voit ---------------------------------------------------------------------
+# section → champs publics ; pour une liste d'objets : (champ, [sous-champs])
+
+PUBLIC = {
+    "identite": ["nomComplet", "forme", "capitale", "population", "villes", "cultureDominante", "religionDominante"],
+    "politique": ["regime", "souverain", "legislatif", "organes", "processusLegislatif", ("lois", ["domaine", "regime"])],
+    "economie": [("secteurs", ["nom"])],
+    "culture": ["arts", "traditions", "langues", "valeurs"],
+    "militaire": ["recrutement", "marine", "traditions", "devise", ("unitesEmblematiques", ["nom", "description"])],
+    "forces": ["rang"],
+    "personnages": [("fiches", ["nom", "role"])],
+    "evenements": [("liste", ["titre"])],
+}
+RELATION_PUBLIQUE = ["nom", "statutFMG", "relation", "mesureCommerciale"]
+#: Vie publique, en plus, pour qui vit dans le pays.
+PUBLIC_INTERIEUR = {
+    "politique": ["gouvernement", "glossaire", ("lois", ["domaine", "regime", "consequence"])],
+    "societe": ["synthese", "urbanisation", "tensions", "strates", "cultures", "religions"],
+    "economie": ["orientation", "ressources", "echanges", "infrastructures"],
+    "culture": ["education", "sciences"],
+}
+GROUPE_PUBLIC = ["nom", "type", "porteurs", "chef", "orientation", "revendications", "libellePosition", "niveau", "tendance"]
+PARTI_PUBLIC = ["nom", "forme", "chef", "plateforme", "libellePosition", "niveau"]
+MOUVEMENT_PUBLIC = ["nom", "categorie", "orientation", "radicalisme", "tendance", "libellePosition"]
+#: Réservé à qui gouverne.
+GOUVERNEMENT = ["finances", "forces", "militaire", "diplomatie", "synthese"]
+#: Fiche d'un personnage : ce que les autres perçoivent de lui.
+CHAMPS_VISIBLES = {"fonction", "defend", "voix", "niveau", "statut"}
+GENRES_NOTES_PUBLICS = {"culture", "religion"}
+
+LIBELLES = {"nomComplet": "nom complet", "cultureDominante": "culture dominante", "religionDominante": "religion dominante",
+            "processusLegislatif": "processus législatif", "libellePosition": "position affichée", "statutFMG": "statut (carte)",
+            "mesureCommerciale": "mesure commerciale", "partPopulation": "part de la population", "partDepenses": "part des dépenses",
+            "rangRecettes": "rang des recettes", "rangSolde": "rang du solde", "corruptionPct": "corruption (%)",
+            "aSurveiller": "à surveiller", "atoutDurable": "atout durable", "unitesEmblematiques": "unités emblématiques",
+            "legislatif": "législatif", "identite": "identité", "economie": "économie", "societe": "société", "scene": "scène",
+            "synthese": "synthèse", "evenements": "événements", "reputation": "réputation", "regime": "régime",
+            "strategie": "stratégie", "fragilites": "fragilités", "consequence": "conséquence", "categorie": "catégorie",
+            "designation": "désignation", "detourne": "détourné", "taxeVentes": "taxe sur les ventes", "depenses": "dépenses",
+            "regiments": "régiments", "formationsNavales": "formations navales", "role": "rôle", "intensite": "intensité",
+            "education": "éducation", "modePartis": "mode des partis", "electionsAns": "élections (années)"}
+CACHES_TECHNIQUES = {"meta", "format", "id", "generation", "regimeId", "recrutementId"}
+
+
+class Introuvable(Exception):
+    pass
+
+
+# --- Filtre et mise en texte -----------------------------------------------------------------------
+
+def garder(objet: dict, champs: list) -> dict:
+    """Ne garde que les champs autorisés ; un couple (champ, sous-champs) filtre une liste d'objets."""
+    sortie = {}
+    for c in champs:
+        if isinstance(c, tuple):
+            nom, sous = c
+            elements = [garder(e, sous) for e in objet.get(nom) or [] if isinstance(e, dict)]
+            if any(elements):
+                sortie[nom] = [e for e in elements if e]
+        elif objet.get(c) not in (None, "", [], {}):
+            sortie[c] = objet[c]
+    return sortie
+
+
+def en_texte(valeur, niveau: int = 0) -> list[str]:
+    marge = "  " * niveau
+    lignes = []
+    if isinstance(valeur, dict):
+        for k, v in valeur.items():
+            if k in CACHES_TECHNIQUES or v in (None, "", [], {}):
+                continue
+            nom = LIBELLES.get(k, k)
+            if isinstance(v, dict) and set(v) <= {"id", "nom", "part"} and "nom" in v:
+                v = v["nom"] + (f" ({v['part']:.0%})" if isinstance(v.get("part"), (int, float)) else "")
+            if isinstance(v, (dict, list)):
+                lignes += [f"{marge}- **{nom}** :", *en_texte(v, niveau + 1)]
+            else:
+                lignes.append(f"{marge}- **{nom}** : {v}")
+    elif isinstance(valeur, list):
+        for e in valeur:
+            if isinstance(e, dict):
+                e = {k: v for k, v in e.items() if k not in CACHES_TECHNIQUES}
+                if all(not isinstance(v, (dict, list)) for v in e.values()):
+                    lignes.append(f"{marge}- " + " · ".join(
+                        str(v) if k == "nom" else f"{LIBELLES.get(k, k)} : {v}" for k, v in e.items() if v not in (None, "")))
+                else:
+                    lignes.append(f"{marge}- {e.pop('nom', '…')}")
+                    lignes += en_texte(e, niveau + 1)
+            else:
+                lignes.append(f"{marge}- {e}")
+    else:
+        lignes.append(f"{marge}- {valeur}")
+    return lignes
+
+
+def bloc(titre: str, valeur, rang: int = 2) -> list[str]:
+    lignes = en_texte(valeur) if valeur not in (None, "", [], {}) else []
+    return ["", f"{'#' * rang} {titre}", *lignes] if lignes else []
+
+
+# --- Lecture ---------------------------------------------------------------------------------------
+
+class Monde:
+    """Dossier `moteur/` d'un monde, en lecture seule."""
+
+    def __init__(self, dossier: str | Path):
+        self.m = chemins.Moteur(Path(dossier).resolve())
+        if not self.m.etats.is_dir():
+            raise OSError(f"{self.m.etats} introuvable : donner le dossier moteur/ d'un monde généré (skill gm-moteur).")
+        self.fiches = {}
+        for chemin in sorted(self.m.etats.glob("*.json")):
+            fiche = io.lire_json(chemin)
+            self.fiches[fiche["id"]] = fiche
+        self.index = io.lire_json(self.m.index) if self.m.index.is_file() else None
+
+    @property
+    def incarnations(self) -> Path:
+        return self.m.dossier.parent / "incarnations"
+
+    def dossier_etat(self, fiche: dict) -> Path:
+        return self.incarnations / f"{fiche['id']}-{chemins.slug(fiche['nom'])}"
+
+    def etat(self, ident: str) -> dict:
+        if str(ident).isdigit():
+            if int(ident) in self.fiches:
+                return self.fiches[int(ident)]
+        else:
+            trouves = [f for f in self.fiches.values() if chemins.slug(f["nom"]) == chemins.slug(ident)]
+            if len(trouves) == 1:
+                return trouves[0]
+        raise Introuvable(f"État « {ident} » introuvable ou ambigu. États : "
+                          + ", ".join(f"{i} {f['nom']}" for i, f in sorted(self.fiches.items())))
+
+    def avertissements(self, fiche: dict, carte: str | None) -> list[str]:
+        sortie = []
+        if self.index is None:
+            sortie.append("index.json absent : génération non contrôlée.")
+        else:
+            if (self.index.get("autres") or {}).get("termine") is False:
+                sortie.append("génération du moteur inachevée : la fiche peut être incomplète (gm-moteur).")
+            if carte and self.index.get("carte", {}).get("empreinte") != io.empreinte_fichier(carte):
+                sortie.append("la carte a changé depuis la dernière génération : actualiser avec gm-moteur.")
+        manquantes = [s for s in ("politique", "scene", "diplomatie", "personnages", "culture", "societe") if s not in fiche]
+        if manquantes:
+            sortie.append("sections absentes de la fiche : " + ", ".join(manquantes) + ".")
+        return sortie
+
+    def fichier_banque(self, nom: str) -> Path | None:
+        for dossier in (self.m.banque, self.m.dossier.parent / "docs"):
+            if (dossier / nom).is_file():
+                return dossier / nom
+        return None
+
+    def fiche_personnage(self, fiche: dict, nom: str) -> str:
+        """Bloc de personnages.md dont le titre porte ce nom, jusqu'au titre suivant de même rang ou au-dessus.
+
+        Un homonyme rangé sous le titre d'un AUTRE État n'est jamais pris : ce serait livrer sa fiche secrète.
+        """
+        chemin = self.fichier_banque("personnages.md")
+        if chemin is None:
+            return ""
+        autres = [f["nom"] for f in self.fiches.values() if f["id"] != fiche["id"]]
+        prises, rang, etranger = [], 0, 0
+        for ligne in chemin.read_text(encoding="utf-8-sig").splitlines():
+            titre = re.match(r"(#{1,6})\s+(.*)", ligne)
+            if titre:
+                niveau, texte = len(titre.group(1)), titre.group(2)
+                if rang and niveau <= rang:
+                    break
+                if etranger and niveau <= etranger:
+                    etranger = 0
+                if not rang and not etranger:
+                    if niveau > 1 and contient(texte, nom):
+                        rang = niveau
+                        continue
+                    if any(re.sub(r"-\d+$", "", chemins.slug(texte)) == chemins.slug(a) for a in autres):
+                        etranger = niveau
+            if rang and ligne.strip():
+                prises.append(ligne)
+        return "\n".join(prises)
+
+    def liens(self, noms: list[str]) -> list[str]:
+        chemin = self.fichier_banque("liens-dirigeants.csv")
+        if chemin is None or not noms:
+            return []
+        with chemin.open(encoding="utf-8-sig", newline="") as f:
+            lignes = [{(k or "").strip(): (v or "").strip() for k, v in r.items() if isinstance(v, str)}
+                      for r in csv.DictReader(f, delimiter=";")]
+        cles = {chemins.slug(n) for n in noms}
+        # une ligne dont « jusqu'à » est rempli est un lien terminé
+        return [" · ".join(f"{k} : {v}" for k, v in r.items() if v) for r in lignes
+                if any(chemins.slug(v) in cles for v in r.values() if v)
+                and not any(chemins.slug(k) == "jusqu-a" and v for k, v in r.items())]
+
+
+def contient(texte: str, nom: str) -> bool:
+    """Le nom apparaît en mots entiers (« Ada » n'est pas dans « Adama »)."""
+    return bool(nom) and f"-{chemins.slug(nom)}-" in f"-{chemins.slug(texte)}-"
+
+
+def perception(texte: str) -> str:
+    """Fiche d'un personnage réduite à ce que les autres voient. Champ non reconnu : caché."""
+    gardes = []
+    for ligne in texte.splitlines():
+        for champ, valeur in re.findall(r"\*\*(.+?)\*\*\s*:?\s*(.*?)(?=\s*·\s*\*\*|$)", ligne):
+            if chemins.slug(champ.rstrip(" :")) in CHAMPS_VISIBLES:
+                gardes.append(f"- **{champ.rstrip(' :')}** : {valeur.strip()}")
+    return "\n".join(gardes)
+
+
+# --- Journal ---------------------------------------------------------------------------------------
+
+def filtrer_journal(texte: str, noms: list[str], pouvoir: bool) -> str:
+    """Lignes visibles : « Public », « Interne » (qui gouverne), « Secret [A ; B] » (nommés). Sans étiquette : interne."""
+    cles = {chemins.slug(n) for n in noms if n}
+    sortie, titre, visible = [], None, False
+    for ligne in texte.splitlines():
+        if ligne.startswith("#"):
+            titre, visible = (ligne if ligne.startswith("##") else None), False
+            continue
+        if not ligne.strip():
+            continue
+        if not ligne[0].isspace():   # une ligne en retrait suit le sort de la précédente
+            corps = re.sub(r"^[-*]\s*", "", ligne).replace("**", "")
+            secret = re.match(r"secret\s*(?:\[(.*?)\])?", corps, re.I)
+            if secret:
+                visible = bool(cles & {chemins.slug(n) for n in (secret.group(1) or "").split(";") if n.strip()})
+            elif re.match(r"public\s*:", corps, re.I):
+                visible = True
+            else:
+                visible = pouvoir
+        if visible:
+            if titre:
+                sortie += ["", re.split(r"\s+[—–-]\s+", titre)[0] if not pouvoir else titre]
+                titre = None
+            sortie.append(ligne)
+    return "\n".join(sortie).strip()
+
+
+def lire(chemin: Path) -> str:
+    return chemin.read_text(encoding="utf-8-sig").strip() if chemin.is_file() else ""
+
+
+# --- Dossiers --------------------------------------------------------------------------------------
+
+def vue_publique(fiche: dict) -> dict:
+    vue = {s: garder(fiche.get(s) or {}, champs) for s, champs in PUBLIC.items()}
+    synthese = fiche.get("synthese") or {}
+    vue["reputation"] = {"puissance": (synthese.get("puissance") or {}).get("categorie"), "statut": synthese.get("statut")}
+    vue["diplomatie"] = [garder(r, RELATION_PUBLIQUE) for r in (fiche.get("diplomatie") or {}).get("relations") or []]
+    return {k: v for k, v in vue.items() if v}
+
+
+def autres_etats(monde: Monde, fiche: dict) -> list[str]:
+    """Vue publique des États liés ; les autres en une ligne."""
+    lies = {r.get("etat") for r in (fiche.get("diplomatie") or {}).get("relations") or []}
+    lignes, reste = ["", "# Les autres États, vus de l'extérieur"], []
+    for i, f in sorted(monde.fiches.items()):
+        if i == fiche["id"]:
+            continue
+        if i in lies:
+            lignes += ["", f"## {f['nom']} ({i})"]
+            for section, valeur in vue_publique(f).items():
+                lignes += [f"- **{LIBELLES.get(section, section)}** :", *en_texte(valeur, 1)]
+        else:
+            reste.append(f"{f['nom']} ({(f.get('identite') or {}).get('forme') or 'forme inconnue'})")
+    if reste:
+        lignes += ["", "## Sans lien connu", "- " + ", ".join(reste)]
+    return lignes if len(lignes) > 2 else []
+
+
+def notes_carte(carte: str | None, etat: int, public: bool) -> list[str]:
+    """Notes (lore) rattachées à l'État. Jamais celles du reste de la carte : elles peuvent trahir les autres."""
+    if not carte:
+        return []
+    import gmw_notes
+    siennes, _ = gmw_notes.notes_de_l_etat(io.charger_carte(carte).fmg, etat)
+    lignes = []
+    for n in siennes:
+        if public and n["kind"] not in GENRES_NOTES_PUBLICS:
+            continue
+        texte = gmw_notes.texte_brut(n["note"])
+        if texte:
+            lignes += ["", f"## {gmw_notes.GENRES.get(n['kind'], n['kind'])} : {n['name'] or n['id']}", texte]
+    return ["", "# Notes de la carte", *lignes] if lignes else []
+
+
+def entete(monde: Monde, titre: str, fiche: dict, carte: str | None) -> list[str]:
+    lignes = [f"# {titre}"]
+    index = (monde.index or {}).get("carte") or {}
+    if index.get("annee"):
+        lignes.append(f"Année {index['annee']} {index.get('ere') or ''}".rstrip() + f" · génération {fiche.get('generation')}")
+    return lignes + [f"> Attention : {a}" for a in monde.avertissements(fiche, carte)]
+
+
+def noms_personnages(fiche: dict) -> list[str]:
+    noms = [f["nom"] for f in (fiche.get("personnages") or {}).get("fiches") or []]
+    for section, cle in (("scene", "groupes"), ("partis", "partis"), ("mouvements", "mouvements")):
+        noms += [e["chef"] for e in (fiche.get(section) or {}).get(cle) or [] if e.get("chef")]
+    return list(dict.fromkeys(noms))
+
+
+def dossier_etat(monde: Monde, fiche: dict, carte: str | None = None) -> str:
+    lignes = entete(monde, f"Dossier de l'État : {fiche['nom']} ({fiche['id']})", fiche, carte)
+    lignes.append("> Confidentiel : tout ce qui suit est connu de cet État, sauf « Les autres États » (vue publique).")
+    for section, valeur in fiche.items():
+        if isinstance(valeur, dict):
+            lignes += bloc(LIBELLES.get(section, section).capitalize(), valeur)
+    cartes = [(n, monde.fiche_personnage(fiche, n)) for n in noms_personnages(fiche)]
+    if any(t for _, t in cartes):
+        lignes += ["", "# Fiches des personnages"]
+        for nom, texte in cartes:
+            lignes += ["", f"## {nom}", texte] if texte else []
+    lignes += bloc("Liens entre personnages", monde.liens([n for n, _ in cartes]), 1)
+    lignes += notes_carte(carte, fiche["id"], public=False)
+    journal = lire(monde.dossier_etat(fiche) / "journal.md")
+    lignes += ["", "# Journal de l'État", re.sub(r"^# .*\n?", "", journal)] if journal else []
+    chronique = lire(monde.incarnations / "chronique.md")
+    lignes += ["", "# Chronique publique du monde", re.sub(r"^# .*\n?", "", chronique)] if chronique else []
+    return "\n".join(lignes + autres_etats(monde, fiche)) + "\n"
+
+
+def acteurs(fiche: dict) -> list[tuple[str, dict]]:
+    """(genre, élément) de tous les acteurs d'une fiche."""
+    liste = [("groupe", g) for g in (fiche.get("scene") or {}).get("groupes") or []]
+    liste += [("parti", p) for p in (fiche.get("partis") or {}).get("partis") or []]
+    liste += [("mouvement", x) for x in (fiche.get("mouvements") or {}).get("mouvements") or []]
+    connus = set()
+    fiches = (fiche.get("personnages") or {}).get("fiches") or []
+    for p in [*fiches, *({"nom": n} for n in noms_personnages(fiche))]:
+        if chemins.slug(p["nom"]) not in connus:
+            connus.add(chemins.slug(p["nom"]))
+            liste.append(("personnage", p))
+    return liste
+
+
+def trouver_acteur(fiche: dict, nom: str) -> tuple[str, dict]:
+    tous = acteurs(fiche)
+    cle = chemins.slug(nom)
+    exacts = [a for a in tous if cle in (chemins.slug(a[1]["nom"]), a[1].get("id"))]
+    trouves = exacts or [a for a in tous if contient(a[1]["nom"], nom)]
+    if len(trouves) != 1:
+        raise Introuvable(f"acteur « {nom} » {'ambigu' if trouves else 'introuvable'} dans {fiche['nom']}. Choix : "
+                          + " ; ".join(f"{a['nom']} ({g})" for g, a in (trouves or tous)))
+    return trouves[0]
+
+
+def au_pouvoir(fiche: dict, genre: str, acteur: dict) -> bool:
+    """Gouverne-t-il ? Un personnage : cité comme souverain ou gouvernement, ou chef d'un groupe ou parti au pouvoir."""
+    if genre in ("groupe", "parti"):
+        return acteur.get("position") == "pouvoir"
+    if genre == "mouvement":
+        return False
+    politique = fiche.get("politique") or {}
+    if any(contient(politique.get(c) or "", acteur["nom"]) for c in ("souverain", "gouvernement")):
+        return True
+    return any(e.get("position") == "pouvoir" and chemins.slug(e.get("chef") or "") == chemins.slug(acteur["nom"])
+               for g, e in acteurs(fiche) if g in ("groupe", "parti"))
+
+
+def dossier_acteur(monde: Monde, fiche: dict, nom: str, carte: str | None = None, acces: str | None = None) -> str:
+    genre, acteur = trouver_acteur(fiche, nom)
+    pouvoir = acces == "pouvoir" if acces else au_pouvoir(fiche, genre, acteur)
+    lignes = entete(monde, f"Dossier d'acteur : {acteur['nom']} ({genre}), {fiche['nom']}", fiche, carte)
+    lignes.append(f"> Accès aux dossiers du gouvernement : {'oui' if pouvoir else 'non'}. "
+                  "Ce qui n'est pas dans ce dossier, l'acteur l'ignore.")
+    lignes += bloc("Lui-même", acteur)
+
+    # les siens : ceux dont il connaît les cartes de l'intérieur
+    siens = [acteur]
+    groupes = (fiche.get("scene") or {}).get("groupes") or []
+    partis = (fiche.get("partis") or {}).get("partis") or []
+    if genre == "personnage":
+        siens += [e for g, e in acteurs(fiche) if g != "personnage" and chemins.slug(e.get("chef") or "") == chemins.slug(acteur["nom"])]
+    if genre == "parti":
+        siens += [g for g in groupes if g.get("id") in acteur.get("groupes", [])]
+    lignes += bloc("Les siens", siens[1:])
+
+    # un parti n'apprend pas pour autant les secrets de chaque groupe qui le compose
+    inities = [acteur] if genre == "parti" else siens
+    mes_noms = [str(e[c]) for e in inities for c in ("nom", "id", "chef") if e.get(c)]
+    mes_chefs = [acteur["nom"]] if genre == "personnage" else [acteur["chef"]] if acteur.get("chef") else []
+    for chef in mes_chefs:
+        texte = monde.fiche_personnage(fiche, chef)
+        lignes += ["", f"## Fiche personnelle : {chef}", texte] if texte else []
+    lignes += bloc("Liens personnels", monde.liens(mes_chefs))
+
+    lignes += ["", "# La scène politique, vue de sa place"]
+    prises = {id(e) for e in siens}
+    lignes += bloc("Groupes", [garder(g, GROUPE_PUBLIC) for g in groupes if id(g) not in prises])
+    lignes += bloc("Partis", [garder(p, PARTI_PUBLIC) for p in partis if id(p) not in prises])
+    lignes += bloc("Mouvements", [garder(x, MOUVEMENT_PUBLIC) for x in (fiche.get("mouvements") or {}).get("mouvements") or []
+                                  if id(x) not in prises])
+    autres = [p for p in noms_personnages(fiche) if chemins.slug(p) not in {chemins.slug(c) for c in mes_chefs}]
+    if autres:
+        lignes += ["", "## Personnages, tels qu'on les perçoit"]
+        roles = {p["nom"]: p.get("role") for p in (fiche.get("personnages") or {}).get("fiches") or []}
+        for p in autres:
+            lignes += [f"### {p}" + (f" ({roles[p]})" if roles.get(p) else ""), *filter(None, [perception(monde.fiche_personnage(fiche, p))])]
+
+    lignes += ["", "# Le pays"]
+    vue = vue_publique(fiche)
+    for section in dict.fromkeys([*vue, *PUBLIC_INTERIEUR]):
+        if section in ("personnages", "reputation") or (pouvoir and section in GOUVERNEMENT):
+            continue
+        valeur = vue.get(section) or {}
+        if isinstance(valeur, dict):
+            valeur = {**valeur, **garder(fiche.get(section) or {}, PUBLIC_INTERIEUR.get(section, []))}
+        lignes += bloc(LIBELLES.get(section, section).capitalize(), valeur)
+    if pouvoir:
+        lignes += ["", "# Dossiers du gouvernement"]
+        for section in GOUVERNEMENT:
+            lignes += bloc(LIBELLES.get(section, section).capitalize(), fiche.get(section))
+
+    lignes += notes_carte(carte, fiche["id"], public=True)
+    journal = filtrer_journal(lire(monde.dossier_etat(fiche) / "journal.md"), mes_noms, pouvoir)
+    lignes += ["", "# Ce qu'il sait des affaires récentes", journal] if journal else []
+    chronique = lire(monde.incarnations / "chronique.md")
+    lignes += ["", "# Chronique publique du monde", re.sub(r"^# .*\n?", "", chronique)] if chronique else []
+    return "\n".join(lignes + autres_etats(monde, fiche)) + "\n"
+
+
+def preparer(monde: Monde, fiche: dict, carte: str | None = None, remplacer: bool = False) -> list[Path]:
+    dossier = monde.dossier_etat(fiche)
+    cible = dossier / "dossier.md"
+    if cible.exists() and not remplacer:
+        raise OSError(f"{cible} existe déjà : --remplacer pour le régénérer (le journal est gardé).")
+    texte = dossier_etat(monde, fiche, carte)
+    dossier.mkdir(parents=True, exist_ok=True)
+    cible.write_text(texte, encoding="utf-8")
+    ecrits = [cible]
+    journal = dossier / "journal.md"
+    if not journal.exists():
+        journal.write_text(f"# Journal de {fiche['nom']}\n", encoding="utf-8")
+        ecrits.append(journal)
+    return ecrits
+
+
+def lister(monde: Monde, etat: str | None) -> str:
+    if etat is None:
+        return "\n".join(f"{i} {f['nom']} : {len(acteurs(f))} acteurs" for i, f in sorted(monde.fiches.items()))
+    fiche = monde.etat(etat)
+    return "\n".join([f"{fiche['nom']} ({fiche['id']})"] + [
+        f"- {genre} : {a['nom']}" + (f" ({a['role']})" if a.get("role") else "")
+        + (" [au pouvoir]" if au_pouvoir(fiche, genre, a) else "") for genre, a in acteurs(fiche)])
+
+
+def main(argv: list[str] | None = None) -> int:
+    chemins.amorcer()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sous = parser.add_subparsers(dest="commande", required=True)
+    for nom in ("lister", "etat", "acteur", "preparer"):
+        p = sous.add_parser(nom)
+        p.add_argument("moteur", help="dossier moteur/ du monde")
+        if nom == "lister":
+            p.add_argument("--etat")
+            continue
+        p.add_argument("etat", help="numéro FMG ou nom de l'État")
+        if nom == "acteur":
+            p.add_argument("nom", help="nom ou id d'un groupe, parti, mouvement ou personnage")
+            p.add_argument("--acces", choices=("pouvoir", "dehors"), help="impose l'accès aux dossiers du gouvernement")
+        if nom == "preparer":
+            p.add_argument("--remplacer", action="store_true")
+        p.add_argument("--carte", help="carte .map, pour y lire les notes de l'État (lecture seule)")
+    a = parser.parse_args(argv)
+    try:
+        monde = Monde(a.moteur)
+        if a.commande == "lister":
+            print(lister(monde, a.etat))
+        elif a.commande == "etat":
+            print(dossier_etat(monde, monde.etat(a.etat), a.carte), end="")
+        elif a.commande == "acteur":
+            print(dossier_acteur(monde, monde.etat(a.etat), a.nom, a.carte, a.acces), end="")
+        else:
+            for chemin in preparer(monde, monde.etat(a.etat), a.carte, a.remplacer):
+                print(f"Écrit : {chemin}")
+    except Introuvable as e:
+        print(f"ERREUR : {e}", file=sys.stderr)
+        return 2
+    except (OSError, ValueError, KeyError, io.ErreurCarte) as e:
+        print(f"ERREUR : {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

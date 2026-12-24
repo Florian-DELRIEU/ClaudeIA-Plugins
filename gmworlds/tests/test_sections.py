@@ -162,7 +162,7 @@ class Skills(unittest.TestCase):
     def test_descriptions(self):
         dessin = {"gm-armurerie", "gm-drapeaux", "gm-planche-uniformes"}   # skills de dessin : pas de carte
         moteur = [p for p in sorted((PLUGIN / "skills").glob("gm-*/SKILL.md")) if p.parent.name not in dessin]
-        self.assertEqual(len(moteur), 11)
+        self.assertEqual(len(moteur), 12)
         for skill_md in moteur:
             texte = skill_md.read_text(encoding="utf-8")
             m = re.search(r"^name:\s*(\S+)", texte, re.M)
