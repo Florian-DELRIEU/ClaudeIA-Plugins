@@ -157,7 +157,57 @@ class Incarnation(unittest.TestCase):
         texte = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         for ref in re.findall(r"`(references/[\w-]+\.md)`", texte):
             self.assertTrue((SKILL / ref).is_file(), ref)
-        self.contient(texte, "Tu acceptes, ou je joue la scène normalement ?", "Ne jamais lancer d'abord")
+        for t in (texte, (SKILL / "references" / "agents.md").read_text(encoding="utf-8")):
+            self.contient(t, "ou je joue la scène normalement ?", "Ne jamais lancer d'abord")
+
+    def carte(self, nom, texte="## Réactions\n- JEU-CARTE\n", code=0):
+        f = self.monde / "brouillon.md"
+        f.write_text(texte, encoding="utf-8")
+        return self.lancer("carte", "24", nom, "--ecrire", str(f), code=code)
+
+    def test_carte_suit_la_fiche(self):
+        avant = empreintes(self.moteur)
+        self.contient(self.lancer("carte", "24", "Adewale III"), "absente", "VEUT-DUC")
+        self.carte("Adewale III")
+        self.assertEqual(avant, empreintes(self.moteur))
+        self.contient(self.lancer("carte", "24"), "- à jour : Adewale III", "- absente : Tunde Afolabi")
+        t = self.lancer("acteur", "24", "Adewale III")
+        self.contient(t, "JEU-CARTE", "VEUT-DUC")
+        self.cache(self.lancer("acteur", "24", "Tunde Afolabi"), "JEU-CARTE")
+        banque = self.moteur / "banque" / "personnages.md"
+        banque.write_text(PERSONNAGES.replace("VEUT-GENERAL", "AUTRE") + "\n", encoding="utf-8")   # un autre change
+        self.contient(self.lancer("carte", "24"), "- à jour : Adewale III")
+        banque.write_text(PERSONNAGES.replace("VEUT-DUC", "VEUT-NOUVEAU"), encoding="utf-8")   # lui change
+        self.contient(self.lancer("carte", "24"), "- périmée : Adewale III")
+        t = self.lancer("acteur", "24", "Adewale III")
+        self.contient(t, "carte de jeu périmée", "VEUT-NOUVEAU")
+        self.cache(t, "JEU-CARTE")
+        self.carte("Adewale III")
+        self.contient(self.lancer("carte", "24"), "- à jour : Adewale III")
+
+    def test_carte_d_un_groupe_ignore_le_poids(self):
+        self.carte("clerge")
+        chemin = self.moteur / "etats" / "24-mshiris.json"
+        fiche = json.loads(chemin.read_text(encoding="utf-8"))
+        clerge = next(g for g in fiche["scene"]["groupes"] if g["id"] == "clerge")
+        clerge.update(poids=17, tendance="↑")
+        chemin.write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+        self.contient(self.lancer("carte", "24"), "- à jour : Clergé d'Afin")
+        clerge["orientation"] = "Bénir la guerre."
+        chemin.write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+        self.contient(self.lancer("carte", "24"), "- périmée : Clergé d'Afin")
+
+    def test_carte_refuse_les_doublons(self):
+        self.contient(self.carte("Adewale III", "- **Veut** : le trône", code=1), "recopie la fiche")
+        self.contient(self.carte("Adewale III", "\n", code=1), "vide")
+        self.contient(self.lancer("carte", "24"), "- absente : Adewale III")
+
+    def test_preparer_les_acteurs(self):
+        self.lancer("preparer", "24", "--acteurs")
+        dossiers = {f.name: f.read_text(encoding="utf-8") for f in (self.monde / "incarnations" / "24-mshiris" / "acteurs").glob("*.md")}
+        self.assertEqual(len(dossiers), len(self.lancer("carte", "24").splitlines()))
+        self.contient(dossiers["groupe-clerge-d-afin.md"], "FAIT-SECRET", "Empreinte de sa fiche")
+        self.cache(dossiers["groupe-clerge-d-afin.md"], "VEUT-DUC", "FAIT-INTERNE")
 
 
 if __name__ == "__main__":

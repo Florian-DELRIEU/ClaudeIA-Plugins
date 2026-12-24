@@ -28,11 +28,12 @@ python3 scripts/gmw_incarnation.py lister   "<moteur>" --etat 24
 python3 scripts/gmw_incarnation.py etat     "<moteur>" 24 --carte "<carte>.map"
 python3 scripts/gmw_incarnation.py acteur   "<moteur>" 24 "Clergé d'Afin" --carte "<carte>.map"
 python3 scripts/gmw_incarnation.py preparer "<moteur>" 24 --carte "<carte>.map"
+python3 scripts/gmw_incarnation.py carte    "<moteur>" 24          # cartes de jeu : à jour, périmées, absentes
 ```
 
 - `--carte` est facultatif : il ajoute le lore des notes de la carte qui concernent cet État.
 - **Ne jamais ouvrir directement** les fiches de `moteur/etats/`, la banque, les tableaux ou le journal d'un autre État : le script filtre, une lecture directe casse le brouillard de guerre.
-- **Cloisonnement le plus sûr** : le coordinateur lance `preparer`, et la discussion de l'État n'a accès qu'au dossier `incarnations/<id>-<slug>/` (ou reçoit `dossier.md` en pièce jointe).
+- **Cloisonnement le plus sûr** : le coordinateur lance `preparer`, et la discussion de l'État n'a accès qu'au dossier `incarnations/<id>-<slug>/` (ou reçoit `dossier.md` en pièce jointe). `preparer --acteurs` y ajoute un dossier par acteur, pour les agents.
 - Accès au gouvernement déduit pour un acteur ; si la déduction est fausse (un général bien informé, un ministre écarté), `--acces pouvoir` ou `--acces dehors`.
 - Fiche absente ou incomplète : le dire et proposer `gm-moteur`. Compléter un détail manquant est permis, marqué `(déduit)` ; inventer un fait de la carte ne l'est pas.
 
@@ -81,17 +82,23 @@ Proportion : une question simple reçoit la réponse d'un personnage ou deux ; l
 - **Initiatives** : désactivées. « Active les initiatives » : à chaque tour annoncé par Florian, l'État propose une action au plus, tirée de ses intérêts, et ne l'applique qu'avec l'accord de l'arbitre.
 - **Forcer n'est pas réécrire** : un acteur garde son caractère et ses griefs après une décision imposée.
 
-## 5. Sous-agents : toujours demander
+## 5. Agents : un personnage, une IA
 
-Dans une seule discussion, le secret entre acteurs est **joué** : je connais tout et je m'interdis de m'en servir. Avec des **sous-agents** (une IA secondaire par acteur, chacune avec son seul dossier), il est bien plus solide, mais plus lent et plus coûteux.
+Dans une seule discussion, le secret entre acteurs est **joué** : je connais tout et je m'interdis de m'en servir. Avec des **agents** (une IA secondaire par personnage ou groupe, chacune avec son seul dossier), les désaccords sont plus vrais et les secrets mieux gardés, mais c'est plus lent et plus coûteux.
 
-Le proposer seulement quand l'issue dépend de ce que les acteurs ignorent les uns des autres : complot, trahison, négociation à cartes cachées, grande crise. Puis **attendre la réponse** :
+**Lire `references/agents.md` avant de proposer ou de lancer un agent.** L'essentiel :
 
-> Cette affaire se prête à des sous-agents : **[raison]**. J'en lancerais **[n]** : [acteurs]. C'est plus lent et plus coûteux. Tu acceptes, ou je joue la scène normalement ?
+- **Quand** : complot, trahison, négociation à cartes cachées, vrai conflit au conseil, grande crise. Jamais pour une question simple.
+- **Toujours demander avant** :
 
-- Sans un oui clair : jouer la scène normalement. Ne jamais lancer d'abord.
-- L'accord vaut **pour cette scène** ; redemander à la suivante. Refus : ne pas reproposer pour la même affaire.
-- Lancement après accord, consigne type et limites : `references/savoir.md`, section « Sous-agents ».
+> Cette affaire se prête à des agents : **[raison]**. J'en lancerais **[n]** : [personnage : modèle, …].
+> Tu acceptes **pour cette scène**, **en les gardant dormants** ensuite, ou je joue la scène normalement ?
+
+- Sans un oui clair : jouer la scène normalement. Ne jamais lancer d'abord. Un oui sans précision vaut pour cette scène.
+- **Modèle** : Haiku par défaut ; Sonnet pour un personnage central et ambigu. La discussion garde le rapport de force, la décision et la réponse officielle.
+- **Durée** : agents créés à chaque scène. Exception, si Florian veut les garder un moment : agents dormants, réveillés quand leur personnage intervient. Le journal reste la sauvegarde.
+- **Fiche et carte de jeu** : la fiche `gmworlds` dit qui il est et fait foi ; la carte, générée depuis elle, dit comment le jouer. Fiche modifiée : carte périmée, à refaire.
+- **Contrôle** de chaque réplique avant de la montrer ; une seule reprise.
 
 ## 6. Mémoire de partie
 
@@ -100,6 +107,9 @@ Le proposer seulement quand l'issue dépend de ce que les acteurs ignorent les u
   chronique.md                 ce que tout le monde sait (tenue par le coordinateur)
   <id>-<slug>/dossier.md       écrit par « preparer », régénérable
   <id>-<slug>/journal.md       décisions de cet État, privé
+  <id>-<slug>/acteurs/*.md     dossiers d'acteurs, écrits par « preparer --acteurs », régénérables
+  <id>-<slug>/cartes/*.md      cartes de jeu, générées depuis les fiches, jamais corrigées à la main
+  <id>-<slug>/troupe.md        agents gardés dormants, s'il y en a
 ```
 
 Après une décision qui engage l'État, ajouter au journal, sans réécrire le passé :

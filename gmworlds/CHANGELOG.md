@@ -1,5 +1,13 @@
 # Changelog — gmworlds
 
+## 0.37.0 — 24/12/2026
+- `gm-incarnation` : système d'**agents** pour jouer les personnages (`references/agents.md`). Haiku par défaut, Sonnet pour un personnage central et ambigu ; la discussion garde la décision.
+- Agents créés à chaque scène ; **agents dormants** en option, gardés un moment quand Florian le veut et réveillés quand leur personnage intervient. Le journal reste la sauvegarde.
+- **Cartes de jeu** : comment jouer un personnage, générées depuis sa fiche, qui fait toujours foi. Une empreinte signale une carte périmée dès que la fiche change (`gmw_incarnation.py carte`).
+- Consignes contre la caricature et la dérive ; contrôle de chaque réplique, une seule reprise.
+- Accord toujours demandé avant de lancer, pour la scène ou en gardant les agents, au choix de Florian.
+- `preparer --acteurs` : un dossier par acteur, pour une discussion qui n'a pas accès à `moteur/`.
+
 ## 0.36.0 — 24/12/2026
 - Nouveau skill `gm-incarnation` : une discussion **joue** un État, une faction, ou tient le rôle de coordinateur / maître du jeu. Souverain, partis, assemblées et contre-pouvoirs prennent position selon leurs intérêts, leur culture, leur religion et leur caractère, puis l'État décide.
 - Trois modes : libre, forcé, dé (lancé par Florian, sur demande). Initiatives désactivées par défaut.

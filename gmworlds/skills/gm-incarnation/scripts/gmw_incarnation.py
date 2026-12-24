@@ -5,12 +5,17 @@ Usage :
     python gmw_incarnation.py lister   MOTEUR [--etat 24]
     python gmw_incarnation.py etat     MOTEUR 24 [--carte CARTE.map]
     python gmw_incarnation.py acteur   MOTEUR 24 "Clergé d'Afin" [--carte CARTE.map] [--acces pouvoir|dehors]
-    python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer]
+    python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer] [--acteurs]
+    python gmw_incarnation.py carte    MOTEUR 24 ["Kayode Ajayi"] [--ecrire carte.md]
 
 - `etat` : la fiche complète de l'État, et la vue publique des autres.
 - `acteur` : un groupe, parti, mouvement ou personnage de cet État, avec ce que lui seul sait en plus du public.
 - `preparer` : écrit le dossier de l'État dans `incarnations/<id>-<slug>/dossier.md`, à côté de `moteur/`,
-  et crée `journal.md` s'il manque. C'est la seule commande qui écrit ; jamais dans `moteur/` ni la carte.
+  et crée `journal.md` s'il manque ; `--acteurs` ajoute un dossier par acteur dans `acteurs/`.
+- `carte` : cartes de jeu (comment jouer un acteur). Sans nom : état de toutes. Avec un nom : état et fiche à traduire.
+  `--ecrire` range la carte dans `cartes/` avec l'empreinte de la fiche ; si la fiche change, la carte est périmée.
+
+Seuls `preparer` et `carte --ecrire` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
 
 Le filtre est une liste de champs AUTORISÉS : un champ inconnu ou ajouté plus tard reste caché.
 Codes de sortie : 0 bon · 1 lecture ou écriture impossible · 2 État ou acteur introuvable ou ambigu.
@@ -19,6 +24,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -388,13 +395,20 @@ def au_pouvoir(fiche: dict, genre: str, acteur: dict) -> bool:
                for g, e in acteurs(fiche) if g in ("groupe", "parti"))
 
 
-def dossier_acteur(monde: Monde, fiche: dict, nom: str, carte: str | None = None, acces: str | None = None) -> str:
-    genre, acteur = trouver_acteur(fiche, nom)
+def dossier_acteur(monde: Monde, fiche: dict, nom: str, carte: str | None = None, acces: str | None = None,
+                   choisi: tuple[str, dict] | None = None) -> str:
+    genre, acteur = choisi or trouver_acteur(fiche, nom)
     pouvoir = acces == "pouvoir" if acces else au_pouvoir(fiche, genre, acteur)
     lignes = entete(monde, f"Dossier d'acteur : {acteur['nom']} ({genre}), {fiche['nom']}", fiche, carte)
     lignes.append(f"> Accès aux dossiers du gouvernement : {'oui' if pouvoir else 'non'}. "
                   "Ce qui n'est pas dans ce dossier, l'acteur l'ignore.")
+    lignes.append(f"> Empreinte de sa fiche : {empreinte_acteur(monde, fiche, genre, acteur)}")
     lignes += bloc("Lui-même", acteur)
+    statut, jeu = carte_de_jeu(monde, fiche, genre, acteur)
+    if statut == "à jour":
+        lignes += ["", "# Carte de jeu : comment le jouer (en cas de contradiction, la fiche l'emporte)", jeu]
+    elif statut == "périmée":
+        lignes.append("> Attention : carte de jeu périmée, non jointe. La refaire depuis la fiche.")
 
     # les siens : ceux dont il connaît les cartes de l'intérieur
     siens = [acteur]
@@ -450,12 +464,83 @@ def dossier_acteur(monde: Monde, fiche: dict, nom: str, carte: str | None = None
     return "\n".join(lignes + autres_etats(monde, fiche)) + "\n"
 
 
-def preparer(monde: Monde, fiche: dict, carte: str | None = None, remplacer: bool = False) -> list[Path]:
+# --- Cartes de jeu -----------------------------------------------------------------------------------
+# La fiche dit qui il est, la carte comment le jouer. La carte est dérivée : elle porte l'empreinte de sa fiche.
+
+#: Ce qui définit durablement un groupe, un parti ou un mouvement. Poids, tendance et soutien varient sans le changer.
+FOND = ("nom", "type", "forme", "categorie", "porteurs", "chef", "leviers", "orientation", "revendications", "plateforme",
+        "demandes", "groupes", "position", "radicalisme", "role")
+
+
+def fiche_source(monde: Monde, fiche: dict, genre: str, acteur: dict) -> str:
+    """Texte dont la carte est la traduction : l'entrée de l'acteur, et la fiche du personnage (ou du chef)."""
+    lignes = en_texte({c: acteur[c] for c in FOND if acteur.get(c)})
+    personne = acteur["nom"] if genre == "personnage" else acteur.get("chef")
+    texte = monde.fiche_personnage(fiche, personne) if personne else ""
+    return "\n".join(lignes + ([f"## {personne}", texte] if texte else []))
+
+
+def empreinte_acteur(monde: Monde, fiche: dict, genre: str, acteur: dict) -> str:
+    # les espaces et la mise en page ne comptent pas ; le moindre mot, si
+    brut = json.dumps({c: acteur.get(c) for c in FOND}, ensure_ascii=False, sort_keys=True)
+    texte = " ".join((brut + " " + fiche_source(monde, fiche, genre, acteur)).split())
+    return hashlib.sha256(texte.encode("utf-8")).hexdigest()[:12]
+
+
+def nom_fichier(genre: str, acteur: dict) -> str:
+    return f"{genre}-{chemins.slug(acteur['nom'])}.md"
+
+
+def chemin_carte(monde: Monde, fiche: dict, genre: str, acteur: dict) -> Path:
+    return monde.dossier_etat(fiche) / "cartes" / nom_fichier(genre, acteur)
+
+
+MARQUE = re.compile(r"^<!-- empreinte : (\w+).*?-->\n?", re.M)
+
+
+def carte_de_jeu(monde: Monde, fiche: dict, genre: str, acteur: dict) -> tuple[str, str]:
+    """(« absente », « périmée » ou « à jour », texte sans l'empreinte)."""
+    texte = lire(chemin_carte(monde, fiche, genre, acteur))
+    if not texte:
+        return "absente", ""
+    marque = MARQUE.search(texte)
+    bonne = marque and marque.group(1) == empreinte_acteur(monde, fiche, genre, acteur)
+    return ("à jour" if bonne else "périmée"), MARQUE.sub("", texte).strip()
+
+
+def ecrire_carte(monde: Monde, fiche: dict, genre: str, acteur: dict, texte: str) -> Path:
+    texte = MARQUE.sub("", texte).strip()
+    if not texte:
+        raise ValueError("carte de jeu vide.")
+    doublons = {c for c in re.findall(r"\*\*(.+?)\*\*", texte) if chemins.slug(c.rstrip(" :")) in ("veut", "craint", "limite", "defend")}
+    if doublons:
+        raise ValueError(f"la carte recopie la fiche ({', '.join(sorted(doublons))}) : ne garder que la façon de jouer.")
+    cible = chemin_carte(monde, fiche, genre, acteur)
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    marque = f"<!-- empreinte : {empreinte_acteur(monde, fiche, genre, acteur)} · générée depuis la fiche, ne pas corriger ici -->"
+    cible.write_text(f"{marque}\n{texte}\n", encoding="utf-8")
+    return cible
+
+
+def etat_cartes(monde: Monde, fiche: dict, nom: str | None) -> str:
+    if nom is None:
+        return "\n".join(f"- {carte_de_jeu(monde, fiche, g, a)[0]} : {a['nom']} ({g})" for g, a in acteurs(fiche))
+    genre, acteur = trouver_acteur(fiche, nom)
+    lignes = [f"{acteur['nom']} ({genre}) : carte {carte_de_jeu(monde, fiche, genre, acteur)[0]}"]
+    if genre == "personnage" and not monde.fiche_personnage(fiche, acteur["nom"]):
+        lignes.append("Attention : aucune fiche de caractère dans la banque ; la créer d'abord avec gm-personnages.")
+    return "\n".join([*lignes, "", "# Fiche à traduire", fiche_source(monde, fiche, genre, acteur)])
+
+
+def preparer(monde: Monde, fiche: dict, carte: str | None = None, remplacer: bool = False,
+             avec_acteurs: bool = False) -> list[Path]:
     dossier = monde.dossier_etat(fiche)
     cible = dossier / "dossier.md"
     if cible.exists() and not remplacer:
         raise OSError(f"{cible} existe déjà : --remplacer pour le régénérer (le journal est gardé).")
     texte = dossier_etat(monde, fiche, carte)
+    dossiers_acteurs = {nom_fichier(g, a): dossier_acteur(monde, fiche, a["nom"], carte, choisi=(g, a))
+                        for g, a in acteurs(fiche)} if avec_acteurs else {}
     dossier.mkdir(parents=True, exist_ok=True)
     cible.write_text(texte, encoding="utf-8")
     ecrits = [cible]
@@ -463,6 +548,10 @@ def preparer(monde: Monde, fiche: dict, carte: str | None = None, remplacer: boo
     if not journal.exists():
         journal.write_text(f"# Journal de {fiche['nom']}\n", encoding="utf-8")
         ecrits.append(journal)
+    for nom, contenu in dossiers_acteurs.items():
+        (dossier / "acteurs").mkdir(exist_ok=True)
+        ecrits.append(dossier / "acteurs" / nom)
+        ecrits[-1].write_text(contenu, encoding="utf-8")
     return ecrits
 
 
@@ -479,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
     chemins.amorcer()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parser.add_subparsers(dest="commande", required=True)
-    for nom in ("lister", "etat", "acteur", "preparer"):
+    for nom in ("lister", "etat", "acteur", "preparer", "carte"):
         p = sous.add_parser(nom)
         p.add_argument("moteur", help="dossier moteur/ du monde")
         if nom == "lister":
@@ -489,7 +578,12 @@ def main(argv: list[str] | None = None) -> int:
         if nom == "acteur":
             p.add_argument("nom", help="nom ou id d'un groupe, parti, mouvement ou personnage")
             p.add_argument("--acces", choices=("pouvoir", "dehors"), help="impose l'accès aux dossiers du gouvernement")
+        if nom == "carte":
+            p.add_argument("nom", nargs="?", help="acteur ; sans nom : état de toutes les cartes de jeu")
+            p.add_argument("--ecrire", metavar="FICHIER.md", help="carte rédigée, à ranger avec l'empreinte de la fiche")
+            continue
         if nom == "preparer":
+            p.add_argument("--acteurs", action="store_true", help="écrire aussi un dossier par acteur")
             p.add_argument("--remplacer", action="store_true")
         p.add_argument("--carte", help="carte .map, pour y lire les notes de l'État (lecture seule)")
     a = parser.parse_args(argv)
@@ -501,8 +595,17 @@ def main(argv: list[str] | None = None) -> int:
             print(dossier_etat(monde, monde.etat(a.etat), a.carte), end="")
         elif a.commande == "acteur":
             print(dossier_acteur(monde, monde.etat(a.etat), a.nom, a.carte, a.acces), end="")
+        elif a.commande == "carte":
+            fiche = monde.etat(a.etat)
+            if a.ecrire and not a.nom:
+                raise Introuvable("--ecrire demande le nom d'un acteur.")
+            if a.ecrire:
+                genre, acteur = trouver_acteur(fiche, a.nom)
+                print(f"Écrit : {ecrire_carte(monde, fiche, genre, acteur, Path(a.ecrire).read_text(encoding='utf-8-sig'))}")
+            else:
+                print(etat_cartes(monde, fiche, a.nom))
         else:
-            for chemin in preparer(monde, monde.etat(a.etat), a.carte, a.remplacer):
+            for chemin in preparer(monde, monde.etat(a.etat), a.carte, a.remplacer, a.acteurs):
                 print(f"Écrit : {chemin}")
     except Introuvable as e:
         print(f"ERREUR : {e}", file=sys.stderr)
