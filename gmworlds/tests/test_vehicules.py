@@ -67,6 +67,13 @@ class Vehicules(unittest.TestCase):
             f.write_text(json.dumps({k: v for k, v in d.items() if k != "dessus"}), encoding="utf-8")
             self.assertIn("dessus", lancer(f, "--vues", "-o", f"{t}/b.svg").stderr)
 
+    def test_trois_schemas(self):
+        char = SKILL / "exemples" / "char_moyen_1943.json"
+        with tempfile.TemporaryDirectory() as t:
+            for args, mot in (([], "Caractéristiques"), (["--schema", "presentation"], "Caractéristiques"), (["--schema", "generale"], "vue générale"), (["--schema", "technique"], "vue technique")):
+                self.ok(char, *args, "-o", f"{t}/a.svg")
+                self.assertTrue(mot in (Path(t) / "a.svg").read_text(encoding="utf-8"), args)
+
     def test_coupe(self):
         char = SKILL / "exemples" / "char_moyen_1943.json"
         d = json.loads(char.read_text(encoding="utf-8"))

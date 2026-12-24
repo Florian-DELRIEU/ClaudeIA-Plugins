@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.34.1 — 24/12/2026
+- `gm-vehicules` 0.6.1 : trois schémas nommés avec `--schema` : `presentation` (par défaut), `generale` (trois vues), `technique` (coupe). `--vues` et `--coupe` marchent toujours.
+
 ## 0.34.0 — 24/12/2026
 - `gm-vehicules` 0.6.0 : **vues de face et de dessus** ; planche « trois vues » (`--vues`) à la même échelle, avec cotes et traits de rappel. Les neuf exemples les ont, variantes et camouflages compris.
 - 11 nouvelles pièces vues de face ou de dessus ; `symetrie` pour ne dessiner qu'un côté ; contrôle de la largeur.

@@ -5,16 +5,16 @@ description: "Dessine des schémas de véhicules militaires fictifs ou d'époque
 
 # Véhicules
 
-**Version 0.6.0** (24 déc. 2026) : vues de face et de dessus (`--vues`). 0.5.0 : vue en coupe sur demande (`--coupe`), mesures estimées (« ≈ »). 0.4.0 : bande « Armement » (calibres, repères numérotés). 0.3.0 : catalogue de pièces, variantes, camouflages et comparaison à l'échelle. 0.2.0 : catalogue et recherche. 0.1.0 : fiche cotée et planche de profil.
+**Version 0.6.1** (24 déc. 2026) : trois schémas nommés, présentation, vue générale, vue technique. 0.6.0 : vues de face et de dessus (`--vues`). 0.5.0 : vue en coupe sur demande (`--coupe`), mesures estimées (« ≈ »). 0.4.0 : bande « Armement » (calibres, repères numérotés). 0.3.0 : catalogue de pièces, variantes, camouflages et comparaison à l'échelle. 0.2.0 : catalogue et recherche. 0.1.0 : fiche cotée et planche de profil.
 
 Un véhicule se décrit dans une **fiche JSON en millimètres réels**. Roues, chenilles, canons et accessoires viennent du **catalogue** (par ID) ; la **caisse et la tourelle se dessinent sur mesure**, car ce sont elles qui donnent son caractère au véhicule.
 
 ```bash
-python3 scripts/vehicules.py fiche.json -o "Char.png"                       # planche (PNG + SVG à côté)
+python3 scripts/vehicules.py fiche.json -o "Char.png"                       # présentation (PNG + SVG à côté)
 python3 scripts/vehicules.py fiche.json --variante "Ambulance" --habillage "Désert" -o p.png
 python3 scripts/vehicules.py fiche.json --vue detail -o v.png               # le véhicule seul (detail | simple | silhouette)
-python3 scripts/vehicules.py fiche.json --vues -o vues.png                  # profil, face et dessus à la même échelle
-python3 scripts/vehicules.py fiche.json --coupe -o coupe.png                # vue en coupe légendée, sur demande
+python3 scripts/vehicules.py fiche.json --schema generale -o g.png          # vue générale
+python3 scripts/vehicules.py fiche.json --schema technique -o t.png         # vue technique
 python3 scripts/vehicules.py --comparer a.json b.json --titre "…" -o c.png  # même échelle, avec un soldat
 python3 scripts/vehicules.py --chercher "roue de camion"                    # pièces, camouflages, fiches de départ
 python3 scripts/vehicules.py --fiche equipement.phare                       # réglages d'une pièce
@@ -23,6 +23,16 @@ python3 scripts/vehicules.py --verifier fiche.json                          # co
 ```
 
 Rendu PNG : `rsvg-convert`, sinon `cairosvg`, sinon Chrome. Le soldat vient de `gm-planche-uniformes` ; sans lui, une silhouette grise le remplace.
+
+## Les trois schémas (choix de Florian)
+
+| Schéma | Contenu | Quand |
+|---|---|---|
+| **Présentation** | profil annoté, détail agrandi, armement, caractéristiques, variantes | **par défaut**, sans rien demander |
+| **Vue générale** | profil, face et dessus à la même échelle, cotés | « vue générale », « de face », « de haut », « trois vues » |
+| **Vue technique** | coupe : intérieur simplifié, repères numérotés par système | « vue technique », « en coupe », « l'intérieur » |
+
+Les trois sortent de la même fiche. Livrer la présentation seule ; proposer les autres en une ligne, sans les dessiner d'office.
 
 ## Déroulé
 
@@ -35,8 +45,8 @@ Rendu PNG : `rsvg-convert`, sinon `cairosvg`, sinon Chrome. Le soldat vient de `
 
 ## Autres vues et modèle relevé sur une image
 
-- **Trois vues** (« de face », « de haut », « sous tous les angles ») : lire `references/vues.md`.
-- **Coupe** : seulement si Florian la demande (« en coupe », « l'intérieur », « version technique »). Lire alors `references/coupe.md`.
+- **Vue générale** : lire `references/vues.md`.
+- **Vue technique** : lire `references/coupe.md`.
 - **Véhicule vu sur une capture ou une photo** : éclaircir et agrandir l'image, déduire les proportions de la perspective, mettre `"estime": true` (affiche « ≈ » devant les mesures). Nommer « supposé » ce qui est caché et lister les doutes à Florian.
 
 ## Règle de tri

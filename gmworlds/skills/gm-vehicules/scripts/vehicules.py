@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Schémas de véhicules militaires : fiche JSON (millimètres réels) -> planche de profil, à l'échelle.
-  vehicules.py fiche.json -o planche.png [--variante NOM] [--habillage NOM]   planche complète
+  vehicules.py fiche.json -o planche.png [--variante NOM] [--habillage NOM]   présentation (par défaut) : profil et détails
   vehicules.py fiche.json --vue detail|simple|silhouette -o a.png             le véhicule seul, fond transparent
-  vehicules.py fiche.json --coupe -o coupe.png                                vue en coupe légendée (clé « coupe » de la fiche)
-  vehicules.py fiche.json --vues -o vues.png                                  profil, face et dessus à la même échelle
+  vehicules.py fiche.json --schema technique -o t.png                         vue technique : coupe légendée (ou --coupe)
+  vehicules.py fiche.json --schema generale -o g.png                          vue générale : profil, face et dessus (ou --vues)
   vehicules.py --comparer a.json b.json … -o c.png [--vue silhouette]         tous à la même échelle, avec un soldat
   vehicules.py --chercher "roue de camion"                                    pièces, camouflages et véhicules de départ
   vehicules.py --index [roue|train|canon|equipement|camo|vehicule]            liste courte des ID
@@ -217,7 +217,7 @@ def planche_coupe(f):
     e = etendue(Dessin(ctx, f, True, 1, vue="coupe").ops)
     k = min(1800 / (e[1] - e[0]), 720 / -e[2])
     s = texte(W / 2, 108, ajuste(f["nom"], W - 120, 100, 88, 40)[1][0], ajuste(f["nom"], W - 120, 100, 88, 40)[0])
-    s += texte(W / 2, 164, "  ·  ".join(["vue en coupe"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
+    s += texte(W / 2, 164, "  ·  ".join(["vue technique"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
     top, R = 200, 25
     ys = top + 150 + -e[2] * k
     h, ox = ys - top + 130, W / 2 - (e[0] + e[1]) / 2 * k
@@ -284,7 +284,7 @@ def trois_vues(f):
     lg, lf, ht, ld = b["profil"][1] - b["profil"][0], b["face"][1] - b["face"][0], max(-b["profil"][2], -b["face"][2]), b["dessus"][3] - b["dessus"][2]
     k = min((W - 440) / (lg + lf), 1150 / (ht + ld))
     tt, tl = ajuste(f["nom"], W - 120, 100, 88, 40)
-    s = texte(W / 2, 108, tl[0], tt) + texte(W / 2, 164, "  ·  ".join(["trois vues"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
+    s = texte(W / 2, 108, tl[0], tt) + texte(W / 2, 164, "  ·  ".join(["vue générale"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
     top, libre = 200, W - 56 - (lg + lf) * k
     xp, xf = 28 + libre * .3, W - 28 - libre * .3 - lf * k            # bords gauches du profil et de la face
     ys = top + 115 + ht * k
@@ -428,11 +428,13 @@ def main(argv):
     p.add_argument("--vue", choices=("detail", "simple", "silhouette"))
     for q in ("--comparer", "--verifier", "--coupe", "--vues"):
         p.add_argument(q, action="store_true")
+    p.add_argument("--schema", choices=("presentation", "generale", "technique"), default="presentation")
     p.add_argument("--chercher")
     p.add_argument("--fiche")
     p.add_argument("--index", nargs="?", const="")
     p.add_argument("--apercu", nargs="?", const="")
     a = p.parse_args(argv)
+    a.coupe, a.vues = a.coupe or a.schema == "technique", a.vues or a.schema == "generale"
     if a.chercher:
         print(chercher(a.chercher))
     elif a.fiche:

@@ -30,7 +30,7 @@
       "name": "gmworlds",
       "source": "./gmworlds",
       "description": "Moteur d'États pour les cartes Azgaar's Fantasy Map Generator : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages) dans un dossier moteur/ lu par Azgaars. Profils d'époque et d'univers en données. Dessine aussi des drapeaux, des planches d'uniformes militaires et des armes détaillées.",
-      "version": "0.34.0"
+      "version": "0.34.1"
     },
     {
       "name": "rimworld",

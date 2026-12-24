@@ -1,9 +1,9 @@
-# Vue en coupe
+# Vue technique : la coupe
 
-À lire seulement quand Florian demande une coupe, une vue technique ou l'intérieur d'un véhicule. La planche extérieure reste la sortie par défaut.
+À lire seulement quand Florian demande une vue technique, une coupe ou l'intérieur d'un véhicule. La présentation reste la sortie par défaut.
 
 ```bash
-python3 scripts/vehicules.py fiche.json --coupe -o "Char - coupe.png"
+python3 scripts/vehicules.py fiche.json --schema technique -o "Char - vue technique.png"
 ```
 
 Exemple complet : `exemples/char_moyen_1943.json`.

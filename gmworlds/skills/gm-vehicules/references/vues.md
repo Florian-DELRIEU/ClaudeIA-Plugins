@@ -1,9 +1,9 @@
-# Vues de face et de dessus
+# Vue générale : profil, face et dessus
 
-À lire quand Florian demande les trois vues, la face ou le dessus. Les neuf exemples les contiennent : partir du plus proche.
+À lire quand Florian demande la vue générale, la face ou le dessus. Les neuf exemples les contiennent : partir du plus proche.
 
 ```bash
-python3 scripts/vehicules.py fiche.json --vues -o "Char - trois vues.png"
+python3 scripts/vehicules.py fiche.json --schema generale -o "Char - vue generale.png"
 ```
 
 La planche aligne le profil, la face et le dessus à la même échelle, avec les cotes et un homme. `--variante` et `--habillage` s'appliquent aux trois vues.
