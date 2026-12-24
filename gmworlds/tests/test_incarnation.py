@@ -197,6 +197,33 @@ class Incarnation(unittest.TestCase):
         chemin.write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
         self.contient(self.lancer("carte", "24"), "- périmée : Clergé d'Afin")
 
+    def test_banque_aux_titres_en_gras(self):
+        """Forme de l'ancienne banque docs/ : « **Nom — fonction** » et champs sans gras."""
+        (self.moteur / "banque" / "personnages.md").write_text("""## La guerre
+### Mshiris
+
+**Adewale III — grand-duc**
+- Caractère : CARACTERE-DUC.
+- Statut : niveau 5 · souverain en guerre.
+- Défend : DEFEND-DUC. · Veut : VEUT-DUC.
+- Craint : CRAINT-DUC · autre peur : PEUR-DUC
+- Voix : VOIX-DUC.
+
+**Tunde Afolabi — général**
+- Veut : VEUT-GENERAL.
+
+---
+## Suite
+HORS-FICHE
+""", encoding="utf-8")
+        t = self.lancer("acteur", "24", "Adewale III")
+        self.contient(t, "CARACTERE-DUC", "VEUT-DUC", "CRAINT-DUC", "VOIX-DUC")
+        self.cache(t, "VEUT-GENERAL", "HORS-FICHE")
+        self.contient(self.lancer("acteur", "24", "Tunde Afolabi"), "VEUT-GENERAL")
+        t = self.lancer("acteur", "24", "paysannerie")
+        self.contient(t, "niveau 5 · souverain en guerre", "DEFEND-DUC", "VOIX-DUC")
+        self.cache(t, "CARACTERE-DUC", "VEUT-DUC", "CRAINT-DUC", "PEUR-DUC", "VEUT-GENERAL")
+
     def test_carte_refuse_les_doublons(self):
         self.contient(self.carte("Adewale III", "- **Veut** : le trône", code=1), "recopie la fiche")
         self.contient(self.carte("Adewale III", "\n", code=1), "vide")

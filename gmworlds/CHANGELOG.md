@@ -1,5 +1,10 @@
 # Changelog — gmworlds
 
+## 0.37.1 — 24/12/2026
+- `gm-incarnation`, premier essai sur de vraies fiches : les fiches de personnages dont le nom est en gras (ancienne banque `docs/`) sont maintenant trouvées ; elles étaient ignorées.
+- Consignes des agents : ne plus réciter les répliques de référence, choisir vraiment une position, lire un seul fichier au lieu d'un dossier collé.
+- Coût mesuré des agents noté dans `references/agents.md` ; cas des chefs de groupes sans fiche de caractère.
+
 ## 0.37.0 — 24/12/2026
 - `gm-incarnation` : système d'**agents** pour jouer les personnages (`references/agents.md`). Haiku par défaut, Sonnet pour un personnage central et ambigu ; la discussion garde la décision.
 - Agents créés à chaque scène ; **agents dormants** en option, gardés un moment quand Florian le veut et réveillés quand leur personnage intervient. Le journal reste la sauvegarde.

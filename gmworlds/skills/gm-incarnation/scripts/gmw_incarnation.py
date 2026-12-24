@@ -191,6 +191,8 @@ class Monde:
     def fiche_personnage(self, fiche: dict, nom: str) -> str:
         """Bloc de personnages.md dont le titre porte ce nom, jusqu'au titre suivant de même rang ou au-dessus.
 
+        Deux formes de titre : « ### Nom — Fonction » (moteur) et une ligne en gras « **Nom — fonction** » (banque docs/).
+
         Un homonyme rangé sous le titre d'un AUTRE État n'est jamais pris : ce serait livrer sa fiche secrète.
         """
         chemin = self.fichier_banque("personnages.md")
@@ -199,9 +201,11 @@ class Monde:
         autres = [f["nom"] for f in self.fiches.values() if f["id"] != fiche["id"]]
         prises, rang, etranger = [], 0, 0
         for ligne in chemin.read_text(encoding="utf-8-sig").splitlines():
-            titre = re.match(r"(#{1,6})\s+(.*)", ligne)
+            titre = re.match(r"(#{1,6})\s+(.*)", ligne) or re.match(r"(\*\*)([^*]+)\*\*\s*$", ligne)
+            if rang and re.fullmatch(r"\s*(-{3,}|\*{3,})\s*", ligne):
+                break
             if titre:
-                niveau, texte = len(titre.group(1)), titre.group(2)
+                niveau, texte = 7 if titre.group(1) == "**" else len(titre.group(1)), titre.group(2)
                 if rang and niveau <= rang:
                     break
                 if etranger and niveau <= etranger:
@@ -239,9 +243,15 @@ def perception(texte: str) -> str:
     """Fiche d'un personnage réduite à ce que les autres voient. Champ non reconnu : caché."""
     gardes = []
     for ligne in texte.splitlines():
-        for champ, valeur in re.findall(r"\*\*(.+?)\*\*\s*:?\s*(.*?)(?=\s*·\s*\*\*|$)", ligne):
-            if chemins.slug(champ.rstrip(" :")) in CHAMPS_VISIBLES:
-                gardes.append(f"- **{champ.rstrip(' :')}** : {valeur.strip()}")
+        visible = False   # un morceau sans étiquette (« niveau 5 · souveraine ») suit le sort du précédent
+        for morceau in re.sub(r"^\s*[-*]\s+", "", ligne).replace("**", "").split(" · "):
+            champ = re.match(r"\s*([^:]{1,30}?)\s*:\s*(.*)", morceau)
+            if champ:
+                visible = chemins.slug(champ.group(1)) in CHAMPS_VISIBLES
+                if visible:
+                    gardes.append(f"- **{champ.group(1)}** : {champ.group(2).strip()}")
+            elif visible:
+                gardes[-1] += f" · {morceau.strip()}"
     return "\n".join(gardes)
 
 
@@ -512,7 +522,8 @@ def ecrire_carte(monde: Monde, fiche: dict, genre: str, acteur: dict, texte: str
     texte = MARQUE.sub("", texte).strip()
     if not texte:
         raise ValueError("carte de jeu vide.")
-    doublons = {c for c in re.findall(r"\*\*(.+?)\*\*", texte) if chemins.slug(c.rstrip(" :")) in ("veut", "craint", "limite", "defend")}
+    doublons = {c for c in re.findall(r"^\s*[-*]?\s*\**(\w+)\**\s*:", texte, re.M)
+                if chemins.slug(c) in ("veut", "craint", "limite", "defend")}
     if doublons:
         raise ValueError(f"la carte recopie la fiche ({', '.join(sorted(doublons))}) : ne garder que la façon de jouer.")
     cible = chemin_carte(monde, fiche, genre, acteur)

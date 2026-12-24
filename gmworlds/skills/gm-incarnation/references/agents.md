@@ -9,7 +9,7 @@ Un **agent** (ou sous-agent) est une IA secondaire, lancée par la discussion, q
 | Question simple, échange court | la discussion seule |
 | Affaire à secrets, vrai conflit au conseil, négociation à cartes cachées, grande crise | des agents, après accord |
 
-Intérêt : de vrais désaccords, des secrets mieux gardés, des voix distinctes. Prix : plus lent, et chaque agent lit son propre dossier.
+Intérêt : de vrais désaccords, des secrets mieux gardés, des voix distinctes. Prix : plus lent, et **coûteux même avec Haiku** : lors de l'essai du 24/12/2026, chaque agent a consommé environ 115 000 à 120 000 jetons (unités de texte lues ou écrites) pour une seule réplique, surtout à cause du contexte chargé d'office au lancement. Donc peu d'agents, et seulement quand la scène le mérite.
 
 ## 2. L'accord de Florian, toujours avant
 
@@ -64,6 +64,7 @@ L'agent reçoit **les deux**. La carte ne recopie donc ni motivation, ni crainte
 - **Des comportements, pas des adjectifs** : « colérique » donne une caricature ; « coupe la parole quand on parle d'argent, reste courtois en public » donne un personnage.
 - Chaque ligne découle d'un élément de la fiche. Un ajout nécessaire est marqué `(déduit)`.
 - La discussion principale écrit la carte, pas un agent Haiku.
+- **Pas de fiche de caractère** (cas courant des chefs de groupes, qui n'ont qu'un nom) : la carte ne s'appuie que sur les intérêts du groupe, le reste est `(déduit)`. Pour un personnage qui revient, proposer de créer sa fiche avec `gm-personnages`.
 
 ### Ne jamais désynchroniser
 
@@ -113,11 +114,11 @@ Un agent déjà lancé peut être **rappelé avec tout son contexte**. Entre deu
 
 ## 7. Consignes types
 
-**Lancement** — contexte neuf, jamais une copie de la discussion, qui connaît tout. Coller en entier la sortie de `acteur` (fiche et carte comprises).
+**Lancement** — contexte neuf, jamais une copie de la discussion, qui connaît tout. Enregistrer la sortie de `acteur` (fiche et carte comprises) dans un fichier par personnage, et donner à l'agent **ce seul fichier** à lire. Sans accès aux fichiers : coller le dossier en entier dans la consigne.
 
 ```
 Tu joues UN personnage dans un jeu de politique-fiction : <nom, fonction>.
-Ton dossier est ci-dessous : c'est tout ce que tu sais. N'ouvre aucun fichier et n'utilise aucun outil.
+Ton dossier est le fichier <chemin> : lis-le en entier. C'est tout ce que tu sais. N'ouvre aucun autre fichier, n'écris rien.
 Ce que tu ignores, tu l'ignores ; tu peux soupçonner ou te tromper, en restant dans le rôle.
 
 Méthode, dans l'ordre :
@@ -126,14 +127,15 @@ Méthode, dans l'ordre :
 3. Comment je le dis, d'après ma carte de jeu ? Le caractère change la manière, rarement la décision.
 Dosage : un seul trait marqué par réplique. Pas de tic à chaque fois. Tu peux être d'accord.
 En cas de contradiction, la fiche l'emporte sur la carte.
+Les répliques de référence donnent le ton : n'en reprends jamais une phrase, même en partie.
+Choisis vraiment ta position. « Sous condition » exige LA condition sans laquelle tu dis non ; si tu
+signerais quand même, tu es pour ; si aucune condition réaliste ne te suffit, tu es contre.
 
 L'affaire : <ce que ce personnage en sait> · Présents : <qui entend>
 Réponds en français, 150 mots au plus :
 - DIT : ta réplique devant les présents
 - POSITION : pour, contre, sous condition ou abstention ; intensité 1 à 3
 - CACHÉ : ce que tu veux vraiment ou prépares, et à qui tu l'as dit
-
-<dossier>
 ```
 
 **Réveil**
@@ -159,8 +161,10 @@ La discussion principale relit chaque réponse :
 | Sans excès : un trait à la fois, pas de cliché ? | recommencer |
 | N'utilise que ce qu'il peut savoir ? | recommencer |
 | Une position fondée sur un intérêt ? | recommencer |
+| Ne récite pas une réplique de référence ? | recommencer |
 
 - **Une seule reprise** par agent et par scène, avec la raison précise (« trop agressif en public, voir ta réplique de référence »). Ensuite, la discussion corrige elle-même.
+- **Tous « sous condition », même intensité** : signe que personne n'a choisi. Demander à chacun sa condition décisive, ou trancher depuis les fiches.
 - **Ne pas lisser** : une position qui dérange l'État mais colle à la fiche est une réussite.
 - Deux dérives pour le même personnage : revoir la carte, puis envisager Sonnet, avec l'accord de Florian.
 - Le CACHÉ devient un 🔒 pour l'arbitre et une ligne `Secret [noms]` au journal.
@@ -168,5 +172,5 @@ La discussion principale relit chaque réponse :
 ## 9. Limites
 
 - La méthode réduit la caricature et la dérive, elle ne les supprime pas.
-- La discussion principale et l'arbitre voient tous les secrets ; le cloisonnement vaut **entre** les personnages. Il repose sur la consigne de n'ouvrir aucun fichier, pas sur un verrou technique.
+- La discussion principale et l'arbitre voient tous les secrets ; le cloisonnement vaut **entre** les personnages. Il repose sur la consigne de n'ouvrir que son dossier, pas sur un verrou technique.
 - Aucun outil d'agents dans la session : le dire et jouer la scène normalement, cartes de jeu comprises.
