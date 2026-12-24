@@ -64,7 +64,7 @@ L'agent reçoit **les deux**. La carte ne recopie donc ni motivation, ni crainte
 - **Des comportements, pas des adjectifs** : « colérique » donne une caricature ; « coupe la parole quand on parle d'argent, reste courtois en public » donne un personnage.
 - Chaque ligne découle d'un élément de la fiche. Un ajout nécessaire est marqué `(déduit)`.
 - La discussion principale écrit la carte, pas un agent Haiku.
-- **Pas de fiche de caractère** (cas courant des chefs de groupes, qui n'ont qu'un nom) : la carte ne s'appuie que sur les intérêts du groupe, le reste est `(déduit)`. Pour un personnage qui revient, proposer de créer sa fiche avec `gm-personnages`.
+- **Pas de fiche de caractère** (cas courant des chefs de groupes, qui n'ont qu'un nom) : déduire un comportement des intérêts, leviers et revendications du groupe, marqué `(déduit)`. C'est suffisant et voulu : ne pas proposer de créer une fiche.
 
 ### Ne jamais désynchroniser
 

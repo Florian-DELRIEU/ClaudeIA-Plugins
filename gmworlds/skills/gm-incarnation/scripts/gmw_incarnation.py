@@ -539,7 +539,7 @@ def etat_cartes(monde: Monde, fiche: dict, nom: str | None) -> str:
     genre, acteur = trouver_acteur(fiche, nom)
     lignes = [f"{acteur['nom']} ({genre}) : carte {carte_de_jeu(monde, fiche, genre, acteur)[0]}"]
     if genre == "personnage" and not monde.fiche_personnage(fiche, acteur["nom"]):
-        lignes.append("Attention : aucune fiche de caractère dans la banque ; la créer d'abord avec gm-personnages.")
+        lignes.append("Pas de fiche de caractère : déduire son comportement des intérêts de son groupe ou mouvement.")
     return "\n".join([*lignes, "", "# Fiche à traduire", fiche_source(monde, fiche, genre, acteur)])
 
 

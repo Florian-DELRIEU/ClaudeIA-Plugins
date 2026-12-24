@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.37.2 — 24/12/2026
+- `gm-incarnation` : un chef de groupe sans fiche de caractère est joué d'après les intérêts de son groupe ; le skill ne propose plus de lui créer une fiche.
+
 ## 0.37.1 — 24/12/2026
 - `gm-incarnation`, premier essai sur de vraies fiches : les fiches de personnages dont le nom est en gras (ancienne banque `docs/`) sont maintenant trouvées ; elles étaient ignorées.
 - Consignes des agents : ne plus réciter les répliques de référence, choisir vraiment une position, lire un seul fichier au lieu d'un dossier collé.
