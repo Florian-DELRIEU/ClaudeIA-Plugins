@@ -72,7 +72,7 @@ Refuse si des travaux restent (code 3). Sinon : tous les CSV générés dans `ta
 python3 scripts/gmw_comparer.py "<carte de référence>.map" "<moteur>" --rapport comparaison.md
 ```
 
-Met les fiches côte à côte avec les notes d'État déjà écrites de la carte (critère M1) : richesse par rubrique, mots, chiffres de la carte, cohérence interne. Les notes ne sont jamais importées (D10) ; le rapport ne va jamais dans `moteur/`.
+Met les fiches côte à côte avec les notes d'État déjà écrites de la carte (critère M1) : richesse par rubrique, mots, chiffres de la carte, cohérence interne. Pour un tel test, les fiches comparées s'écrivent sans lire les notes (D10) ; en usage normal elles se lisent (`references/jugement.md`, §3). Le rapport ne va jamais dans `moteur/`.
 
 ## 7. Compte rendu à Florian
 

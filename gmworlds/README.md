@@ -56,7 +56,7 @@ gmworlds/
     schemas/          contrat des fichiers de moteur/
     references/       contrat, règles, jugement, frontieres.md (qui fait quoi), banque.md (bascule)
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
-    scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py, gmw_comparer.py)
+    scripts/          outils en ligne de commande (gmw_moteur.py, gmw_section.py, gmw_profil.py, gmw_faits.py, gmw_verifier.py, gmw_dependances.py, gmw_relations.py, gmw_migrer_docs.py, gmw_tableaux.py, gmw_etalon.py, gmw_comparer.py, gmw_notes.py)
   skills/<skill>/     SKILL.md, references/, scripts/ (copies)
   tests/              tests ; la carte de test vient de GMW_CARTE_TEST
 ```

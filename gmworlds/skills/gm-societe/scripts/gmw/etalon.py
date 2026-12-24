@@ -1,6 +1,6 @@
 """Étalon : lit les notes d'État en 4 couches d'une carte de référence, pour les tests seulement.
 
-Décision D10 : une note déjà écrite n'est **jamais** une donnée d'entrée du moteur. Ce module sert
+Décision D10 : pendant un test, une note de référence n'est **jamais** une donnée d'entrée. Ce module sert
 uniquement à comparer les fiches du moteur aux notes existantes (étape 13, `gmw_comparer.py`).
 Il ne s'appuie que sur la structure produite par `notes_etat.py` d'Azgaars (bandeaux h3, encart
 d'en-tête, tableaux à en-tête gris) : une section ou un tableau non reconnu est **signalé**, jamais
@@ -515,7 +515,7 @@ def lire_carte(carte) -> dict:
         r = lire_note(note, etat.get("name") or f"#{etat['i']}")
         etats.append({"id": etat["i"], "nom": etat.get("name"), "aUneNote": bool(note.strip()), **r})
     return {
-        "usage": "étalon de comparaison pour les tests (D10) : jamais une donnée d'entrée du moteur",
+        "usage": "étalon de comparaison pour les tests (D10) : jamais une donnée d'entrée des fiches évaluées",
         "carte": {"fichier": carte.chemin.name, "versionFMG": carte.version, "empreinte": carte.empreinte},
         "etats": etats,
         "bilan": {

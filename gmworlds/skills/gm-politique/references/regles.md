@@ -125,7 +125,7 @@ Un fichier `moteur/extensions/*.json` au format profil (`gmworlds-profil/1.0`, `
 
 ## 8. Étalon (`gmw_etalon.py`, tests seulement)
 
-Lit les notes d'État en 4 couches d'une carte de référence (structure de `notes_etat.py` d'Azgaars) sous une forme comparable aux fiches. **Jamais importé** dans `moteur/` (D10) : le script refuse d'écrire dans un dossier `moteur/`. Une section, une ligne d'en-tête ou un tableau non reconnu est signalé, jamais deviné.
+Lit les notes d'État en 4 couches d'une carte de référence (structure de `notes_etat.py` d'Azgaars) sous une forme comparable aux fiches. **L'étalon n'est jamais importé** dans `moteur/` (D10) : le script refuse d'écrire dans un dossier `moteur/`, et les fiches évaluées s'écrivent sans lire les notes (`jugement.md`, §3). Une section, une ligne d'en-tête ou un tableau non reconnu est signalé, jamais deviné.
 
 ## 9. Inertie (gmworlds 0.6.0)
 

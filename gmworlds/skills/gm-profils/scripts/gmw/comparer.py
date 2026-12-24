@@ -1,6 +1,6 @@
 """Comparaison à l'étalon (critère M1) : fiches du moteur côte à côte avec les notes d'une carte de référence.
 
-Décision D10 : les notes ne sont jamais une donnée d'entrée. Ce module ne fait que les **lire**
+Décision D10 : pendant un test, les notes ne sont jamais une donnée d'entrée. Ce module ne fait que les **lire**
 (via `etalon.py`) et les mettre en regard des fiches de `moteur/etats/`, pour que Florian juge si
 les fiches sont au moins aussi riches et cohérentes que les notes.
 

@@ -1,5 +1,10 @@
 # Changelog — gmworlds
 
+## 0.29.0 — 24/12/2026
+- **Les skills de domaine lisent désormais les notes de la carte** (lore) en usage normal : la décision D10 ne les écarte plus que pendant les tests contre l'étalon.
+- Priorité : corrections de Florian, puis fiche à jour, puis notes. Une note d'État au modèle en 4 couches est signalée, car elle peut venir d'une ancienne fiche.
+- Nouvel outil `gmw_notes.py CARTE.map --etat N` : affiche en texte les notes qui concernent un État, sans rien écrire.
+
 ## 0.28.0 — 24/12/2026
 - Les 11 skills du moteur passent du préfixe `gmworlds-` à `gm-` : `gm-culture`, `gm-diplomatie`, `gm-economie`, `gm-militaire`, `gm-moteur`, `gm-partis`, `gm-personnages`, `gm-politique`, `gm-profils`, `gm-societe`, `gm-synthese`. Les anciens noms restent dans les descriptions.
 - Formats de données inchangés (`gmworlds-etat/1.3`, `gmworlds-index/1.0`…) : les dossiers `moteur/` existants restent valides.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare les fiches d'un dossier moteur/ aux notes d'État d'une carte de référence (critère M1).
 
-Décision D10 : les notes sont lues pour comparaison, jamais importées. Le rapport Markdown ne va
+Décision D10 : pendant un test, les notes sont lues pour comparaison, jamais importées. Le rapport Markdown ne va
 jamais dans un dossier moteur/ ni dans une carte.
 
 Usage :
