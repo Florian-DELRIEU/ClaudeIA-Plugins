@@ -82,23 +82,24 @@ Proportion : une question simple reçoit la réponse d'un personnage ou deux ; l
 - **Initiatives** : désactivées. « Active les initiatives » : à chaque tour annoncé par Florian, l'État propose une action au plus, tirée de ses intérêts, et ne l'applique qu'avec l'accord de l'arbitre.
 - **Forcer n'est pas réécrire** : un acteur garde son caractère et ses griefs après une décision imposée.
 
-## 5. Agents : un personnage, une IA
+## 5. Agents : seulement pour les factions à secrets
 
-Dans une seule discussion, le secret entre acteurs est **joué** : je connais tout et je m'interdis de m'en servir. Avec des **agents** (une IA secondaire par personnage ou groupe, chacune avec son seul dossier), les désaccords sont plus vrais et les secrets mieux gardés, mais c'est plus lent et plus coûteux.
+**Par défaut, aucun agent** : la discussion joue seule tous les personnages et toutes les scènes ordinaires. C'est moins cher, et les désaccords y sont aussi vifs si chacun défend vraiment son intérêt.
 
-**Lire `references/agents.md` avant de proposer ou de lancer un agent.** L'essentiel :
+Un **agent** (une IA secondaire) est réservé à une **faction de l'État** qui a des raisons d'agir en secret, dans une affaire **très importante**. Il est dormant : on le réveille quand l'affaire le touche ou en fin de tour. Il tient un **carnet secret** que la discussion n'ouvre pas : elle est ainsi vraiment surprise.
 
-- **Quand** : complot, trahison, négociation à cartes cachées, vrai conflit au conseil, grande crise. Jamais pour une question simple.
+**Lire `references/agents.md` avant d'en proposer un.** L'essentiel :
+
 - **Toujours demander avant** :
 
-> Cette affaire se prête à des agents : **[raison]**. J'en lancerais **[n]** : [personnage : modèle, …].
-> Tu acceptes **pour cette scène**, **en les gardant dormants** ensuite, ou je joue la scène normalement ?
+> **[Faction]** a des raisons d'agir en secret : **[raison visible]**. Je propose un agent dormant pour elle ([modèle]).
+> Tu acceptes, ou je joue la scène normalement ?
 
-- Sans un oui clair : jouer la scène normalement. Ne jamais lancer d'abord. Un oui sans précision vaut pour cette scène.
-- **Modèle** : Haiku par défaut ; Sonnet pour un personnage central et ambigu. La discussion garde le rapport de force, la décision et la réponse officielle.
-- **Durée** : agents créés à chaque scène. Exception, si Florian veut les garder un moment : agents dormants, réveillés quand leur personnage intervient. Le journal reste la sauvegarde.
-- **Fiche et carte de jeu** : la fiche `gmworlds` dit qui il est et fait foi ; la carte, générée depuis elle, dit comment le jouer. Fiche modifiée : carte périmée, à refaire.
-- **Contrôle** de chaque réplique avant de la montrer ; une seule reprise.
+- Sans un oui clair : jouer normalement. Ne jamais lancer d'abord. L'accord vaut pour cette faction, réveils compris.
+- 1 à 3 factions par État ; Haiku par défaut.
+- Trois niveaux de secret : réserve, manœuvre, complot. Un niveau au plus par réveil, avec une cause ; une concession fait redescendre.
+- Un complot prêt n'éclate qu'avec l'accord de l'arbitre.
+- **Ne jamais ouvrir un carnet** (`factions/`), sauf demande de Florian.
 
 ## 6. Mémoire de partie
 
@@ -109,7 +110,8 @@ Dans une seule discussion, le secret entre acteurs est **joué** : je connais to
   <id>-<slug>/journal.md       décisions de cet État, privé
   <id>-<slug>/acteurs/*.md     dossiers d'acteurs, écrits par « preparer --acteurs », régénérables
   <id>-<slug>/cartes/*.md      cartes de jeu, générées depuis les fiches, jamais corrigées à la main
-  <id>-<slug>/troupe.md        agents gardés dormants, s'il y en a
+  <id>-<slug>/factions/*.md    carnets secrets, écrits par les agents ; la discussion ne les ouvre pas
+  <id>-<slug>/troupe.md        agents dormants : faction, identifiant, modèle, dernier réveil
 ```
 
 Après une décision qui engage l'État, ajouter au journal, sans réécrire le passé :

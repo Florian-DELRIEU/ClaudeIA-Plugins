@@ -1,176 +1,143 @@
-# Agents : faire jouer les personnages par des IA séparées
+# Agents : des factions qui ont leur propre volonté
 
-Un **agent** (ou sous-agent) est une IA secondaire, lancée par la discussion, qui joue **un seul** personnage ou groupe avec **ses seules** informations. La discussion principale reste l'État : elle choisit qui parle, pèse le rapport de force, décide et écrit la réponse officielle.
+Un **agent** (ou sous-agent) est une IA secondaire, lancée par la discussion. Ici, il joue **une faction** à l'intérieur d'un État : groupe, parti ou mouvement. Il reste dormant entre deux interventions et tient un **carnet secret** que la discussion n'ouvre pas.
 
-## 1. Quand s'en servir
+## 1. À quoi ils servent
 
-| Situation | Qui joue |
+| Qui | Joué par |
 |---|---|
-| Question simple, échange court | la discussion seule |
-| Affaire à secrets, vrai conflit au conseil, négociation à cartes cachées, grande crise | des agents, après accord |
+| Souverain, ministres, chefs, tous les personnages | **la discussion seule** |
+| Scène ordinaire, délibération, dépêche | **la discussion seule** |
+| Faction qui prépare quelque chose, dans une affaire très importante | **un agent dormant**, après accord |
 
-Intérêt : de vrais désaccords, des secrets mieux gardés, des voix distinctes. Prix : plus lent, et **coûteux même avec Haiku** : lors de l'essai du 24/12/2026, chaque agent a consommé environ 115 000 à 120 000 jetons (unités de texte lues ou écrites) pour une seule réplique, surtout à cause du contexte chargé d'office au lancement. Donc peu d'agents, et seulement quand la scène le mérite.
+Pourquoi : pour faire parler des personnages, l'essai du 24/12/2026 n'a pas montré de gain net, à un coût supérieur. Ce que la discussion seule ne sait pas faire, c'est **ignorer** un secret : un complot qu'elle a écrit elle-même se devine dans tout ce qu'elle joue.
+
+- **Bons candidats** : une faction réprimée ou montante, avec de vrais leviers et une raison d'agir contre le pouvoir ou dans son dos.
+- **Mauvais candidats** : une faction satisfaite, ou sans moyens. La discussion suffit.
+- **1 à 3 factions** par État, pas davantage. Un agent par faction, jamais deux camps dans le même.
+- Un agent pour un personnage : seulement si Florian le demande.
+
+Coût : environ 115 000 à 120 000 jetons (unités de texte lues ou écrites) par agent Haiku et par intervention, mesurés lors de l'essai.
 
 ## 2. L'accord de Florian, toujours avant
 
-> Cette affaire se prête à des agents : **[raison]**. J'en lancerais **[n]** : [personnage : modèle, …].
-> Tu acceptes **pour cette scène**, **en les gardant dormants** ensuite, ou je joue la scène normalement ?
+> **[Faction]** a des raisons d'agir en secret : **[raison visible]**. Je propose un agent dormant pour elle ([modèle]).
+> Tu acceptes, ou je joue la scène normalement ?
 
-- Sans un oui clair : jouer la scène normalement. Ne jamais lancer d'abord.
-- Un oui sans précision vaut **pour cette scène** : c'est le cas habituel, les agents ne resservent pas.
-- « En les gardant » couvre les personnages **nommés**, jusqu'à ce que Florian dise d'arrêter ou que l'affaire soit close : les réveiller ou les recréer ne demande plus rien. Un personnage de plus, ou un modèle plus coûteux : redemander.
-- Refus : ne pas reproposer pour la même affaire. Florian peut retirer son accord à tout moment.
+- Sans un oui clair : jouer normalement. Ne jamais lancer d'abord. Refus : ne pas reproposer pour la même affaire.
+- L'accord vaut pour **cette faction**, jusqu'à ce que Florian dise d'arrêter ou que l'affaire soit close : la réveiller ou la recréer ne demande plus rien. Une faction de plus, ou un modèle plus coûteux : redemander.
+- **Modèle** : Haiku par défaut ; Sonnet pour une faction au centre d'une intrigue longue. Le préciser au lancement.
 
-## 3. Quel modèle
+## 3. Le carnet secret
 
-| Modèle | Pour qui |
-|---|---|
-| **Haiku** (défaut) | la plupart des personnages et des groupes : un dossier, une position, une réplique courte |
-| **Sonnet** | un personnage central et ambigu : manipulateur, double jeu, longue négociation |
+```
+python3 scripts/gmw_incarnation.py carnet "<moteur>" 22                                   # carnets existants (noms seuls)
+python3 scripts/gmw_incarnation.py carnet "<moteur>" 22 "Communautés minoritaires"        # le crée s'il manque, donne son chemin
+```
 
-- 2 à 5 agents par scène. **Un agent par camp** : deux personnages qui se cachent quelque chose n'ont jamais le même agent.
-- Préciser le modèle au lancement ; sinon l'agent prend souvent celui de la discussion, plus coûteux.
-- Modèle indisponible : prendre le plus proche et le dire.
+Rangé dans `incarnations/<id>-<slug>/factions/`. **L'agent l'écrit, la discussion ne l'ouvre pas**, ne le résume pas et ne demande pas à l'agent ce qu'il contient. Florian, arbitre, peut l'ouvrir quand il veut, ou demander à la discussion de le lui lire (`--arbitre`) : le secret est alors perdu pour elle, l'en prévenir.
 
-## 4. Fiche et carte de jeu
+Il contient : ce que la faction veut vraiment, son niveau de secret, ses plans en cours, ses complices, ce qu'elle croit savoir (vrai ou faux), ses promesses et ses mensonges.
 
-| | Fiche du personnage (`gmworlds`) | Carte de jeu |
+### Des secrets qui montent, ou qui retombent
+
+| Niveau | La faction… | Exemple |
 |---|---|---|
-| **Rôle** | dit **qui il est** : caractère, ce qu'il veut, craint, sa limite | dit **comment le jouer** : réactions concrètes, répliques d'exemple |
-| **Exemple** | « Méfiant, pieux » | « Répond à une offre par une question » |
-| **Qui la change** | Florian, ou Claude avec son accord | personne : elle est générée depuis la fiche |
-| **En cas de contradiction** | elle a toujours raison | elle est refaite |
+| **1 Réserve** | se tait, se plaint entre soi | une pétition jamais envoyée |
+| **2 Manœuvre** | agit en cachette sans rompre | contacts, argent, noyautage, fuite |
+| **3 Complot** | prépare un acte qui change l'État | grève générale, coup, sécession, appel à l'étranger |
 
-L'agent reçoit **les deux**. La carte ne recopie donc ni motivation, ni crainte, ni limite, ni secret : ce serait un doublon. Pour un groupe, un parti ou un mouvement, la « fiche » est son entrée dans la fiche de l'État, avec la fiche de son chef s'il en a une.
+- Départ au niveau 1, sauf si la fiche dit déjà autre chose (faction clandestine ou `emeutier` : niveau 2).
+- **Un niveau au plus par réveil**, et seulement avec une cause dans le jeu : loi, humiliation, promesse trahie, État affaibli, main tendue. Une concession sincère fait **redescendre**.
+- La plupart des factions ne dépassent jamais le niveau 2. Une galerie de comploteurs est aussi fausse qu'une galerie de fidèles.
+- Un plan demande des moyens : il s'appuie sur les `leviers` de la fiche.
 
-### Contenu de la carte (une demi-page)
+## 4. Le cycle
 
-```markdown
-## Réactions
-- Quand … , il … (4 ou 5 lignes, toutes observables)
-## Nuances
-- Trait → sa limite (« méfiant, sauf envers son frère »)
-- Une situation où ce trait ne se voit pas
-## Voix
-- Longueur des phrases, adresse, un tic (une réplique sur trois environ)
-## Répliques de référence
-- Calme : « … »
-- Sous pression : « … »
-- En privé : « … »
-## À ne pas faire
-- Contre-exemple caricatural : « … » (pourquoi c'est trop)
-```
+1. **Dossier** : `acteur "<moteur>" 22 "<faction>"` enregistré dans un fichier. Carnet : commande ci-dessus.
+2. **Lancement** (§ 5) avec un contexte neuf, jamais une copie de la discussion. Noter l'identifiant dans `troupe.md` : faction · identifiant · modèle · dernier réveil.
+3. **Il répond et se rendort.** Dormant, il ne tourne pas : **il ne réfléchit pas tout seul entre deux scènes.** Sa volonté avance quand on le réveille.
+4. **Réveil**, par l'outil d'envoi de message aux agents, dans trois cas :
+   - l'affaire touche ses intérêts ou ses demandes ;
+   - Florian annonce la fin d'un tour : c'est le **temps de réflexion** de la faction ;
+   - Florian le demande.
+5. **Ce qui sort** : une parole ou un acte **visible**, et éventuellement un **indice**. Rien d'autre.
 
-- **Des comportements, pas des adjectifs** : « colérique » donne une caricature ; « coupe la parole quand on parle d'argent, reste courtois en public » donne un personnage.
-- Chaque ligne découle d'un élément de la fiche. Un ajout nécessaire est marqué `(déduit)`.
-- La discussion principale écrit la carte, pas un agent Haiku.
-- **Pas de fiche de caractère** (cas courant des chefs de groupes, qui n'ont qu'un nom) : déduire un comportement des intérêts, leviers et revendications du groupe, marqué `(déduit)`. C'est suffisant et voulu : ne pas proposer de créer une fiche.
+- Au réveil, lui dire seulement ce que la faction a pu apprendre.
+- **Le carnet est sa mémoire durable.** Un agent peut disparaître (nouvelle discussion, longue pause) : le recréer avec son dossier et son carnet. Le recréer aussi après une dizaine de réveils, ou s'il dérive.
+- **Carnet sur l'ordinateur** : si l'agent écrit dans un espace de travail distant, recopier le carnet dans le dossier du monde en fin de séance, sans l'ouvrir.
+- Pas d'outil de réveil : recréer l'agent depuis le carnet. Pas d'outil d'agents : le dire, et jouer la faction normalement.
 
-### Ne jamais désynchroniser
+### Quand le secret éclate
 
-La carte porte l'**empreinte** de la fiche : un code calculé à partir de son texte. La fiche change d'un mot, l'empreinte ne correspond plus, la carte est **périmée**.
+- **Indice** : la discussion le joue tel quel, sans l'expliquer. Les personnages peuvent mal l'interpréter.
+- **Enquête, espion, trahison** : l'arbitre décide de ce qui est découvert ; un dé si Florian le demande. L'agent est réveillé et répond **seulement** sur ce point.
+- **Passage à l'acte** (niveau 3) : l'agent annonce « PRÊT » sans détail. La discussion prévient Florian, qui autorise, retarde ou fait lancer un dé. L'acte n'a lieu qu'ensuite.
 
-```
-python3 scripts/gmw_incarnation.py carte "<moteur>" 24                              # état de toutes les cartes
-python3 scripts/gmw_incarnation.py carte "<moteur>" 24 "Kayode Ajayi"               # état, puis fiche à traduire
-python3 scripts/gmw_incarnation.py carte "<moteur>" 24 "Kayode Ajayi" --ecrire carte.md
-```
+## 5. Consignes types
 
-- Rangée dans `incarnations/<id>-<slug>/cartes/`. Le script pose l'empreinte ; `acteur` joint la carte au dossier **seulement si elle est à jour**.
-- Vérifier avant chaque scène avec agents. Périmée ou absente : la refaire, sans demander.
-- Florian veut corriger la façon de jouer quelqu'un : si cela touche **qui il est**, corriger la fiche ; si c'est seulement le ton, le noter dans la fiche (champ « Voix »). Jamais dans la carte seule : elle serait écrasée.
-
-## 5. Si le personnage évolue
-
-1. Un événement marquant le change (trahison, deuil, disgrâce).
-2. Proposer à Florian la modification de sa **fiche**, avec l'ancienne et la nouvelle valeur. Attendre son accord.
-3. La fiche est mise à jour dans la banque du monde, avec l'outil habituel (`gm-personnages`, ou `gm-moteur` pour un groupe). Ce skill n'écrit pas dans `moteur/`.
-4. La carte, devenue périmée, est refaite.
-5. L'agent est prévenu ; il est recréé si le changement est profond.
-
-Une **humeur** (en colère, inquiet ce soir) ne touche ni la fiche ni la carte : journal seulement.
-
-## 6. Durée de vie : une scène, sauf exception
-
-**Par défaut, les agents sont créés pour la scène et ne resservent pas.** À la suivante, on en crée d'autres depuis le dossier à jour (`acteur`) : fiche, carte et part du journal que le personnage connaît. Noter au journal, en fin de scène, ses promesses et ses secrets : c'est tout ce qui passe d'une scène à l'autre.
-
-### Agents dormants, quand Florian veut les garder
-
-Utile pendant un moment : négociation en plusieurs séances, complot, crise qui dure. À proposer dans ce cas, jamais à décider seul.
-
-Un agent déjà lancé peut être **rappelé avec tout son contexte**. Entre deux appels, il ne tourne pas.
-
-1. **Première intervention** : lancer l'agent (§ 7), noter son identifiant.
-2. **Il répond**, puis reste dormant.
-3. **Il revient** : réveiller **le même agent**, par l'outil d'envoi de message aux agents, avec le message de réveil (§ 7).
-
-- **Troupe** : tenir le tableau personnage · identifiant · modèle · étendue de l'accord · dernière scène dans `incarnations/<id>-<slug>/troupe.md`. Il ne sert qu'à la discussion qui a créé les agents.
-- **Garder peu d'agents** : les 3 à 5 personnages de l'affaire. Les autres restent créés à la scène, ou joués par la discussion.
-- **Affaire close** : le dire, noter le journal, et revenir au fonctionnement par scène.
-- **L'agent ne suit pas la partie en dormant** : lui dire, au réveil, seulement ce que son personnage a pu apprendre.
-- **Le journal reste la sauvegarde** : un agent peut disparaître (nouvelle discussion, longue pause). Le recréer avec `acteur`, qui contient la part du journal qu'il peut connaître. Ne pas faire comme s'il se souvenait du reste.
-- **Repartir à neuf** après une dizaine de réveils, ou dès qu'il dérive : son historique grossit et il le relit à chaque fois. Avant, noter au journal ses promesses et ses secrets.
-- Pas d'outil de réveil dans la session : agents créés à chaque scène.
-
-## 7. Consignes types
-
-**Lancement** — contexte neuf, jamais une copie de la discussion, qui connaît tout. Enregistrer la sortie de `acteur` (fiche et carte comprises) dans un fichier par personnage, et donner à l'agent **ce seul fichier** à lire. Sans accès aux fichiers : coller le dossier en entier dans la consigne.
+**Lancement**
 
 ```
-Tu joues UN personnage dans un jeu de politique-fiction : <nom, fonction>.
-Ton dossier est le fichier <chemin> : lis-le en entier. C'est tout ce que tu sais. N'ouvre aucun autre fichier, n'écris rien.
-Ce que tu ignores, tu l'ignores ; tu peux soupçonner ou te tromper, en restant dans le rôle.
+Tu joues UNE faction dans un jeu de politique-fiction : <nom>, dans l'État de <État>.
+Ton dossier : <chemin du dossier>. Ton carnet secret : <chemin du carnet>.
+Lis ces deux fichiers. N'ouvre aucun autre fichier. Tu n'écris que dans ton carnet.
+Ce que tu ignores, tu l'ignores ; tu peux soupçonner ou te tromper.
 
-Méthode, dans l'ordre :
-1. Qu'est-ce que j'y gagne ou j'y perds ? L'intérêt décide.
-2. Est-ce que cela touche ma limite ?
-3. Comment je le dis, d'après ma carte de jeu ? Le caractère change la manière, rarement la décision.
-Dosage : un seul trait marqué par réplique. Pas de tic à chaque fois. Tu peux être d'accord.
-En cas de contradiction, la fiche l'emporte sur la carte.
-Les répliques de référence donnent le ton : n'en reprends jamais une phrase, même en partie.
-Choisis vraiment ta position. « Sous condition » exige LA condition sans laquelle tu dis non ; si tu
-signerais quand même, tu es pour ; si aucune condition réaliste ne te suffit, tu es contre.
+Tu as ta propre volonté. Tu ne cherches ni à plaire ni à saboter : tu sers les intérêts de ta faction.
+1. Qu'est-ce que cette affaire change pour nous ? Est-ce un danger, une occasion, ou rien ?
+2. Que faisons-nous vraiment ? Avec quels leviers ? Ne rien faire est permis.
+3. Que montrons-nous ? Cela peut différer du point 2.
+Secret : niveau 1 réserve, 2 manœuvre, 3 complot. Monte d'un niveau au plus, et seulement avec une cause
+précise. Redescends si l'on t'a sincèrement accordé quelque chose.
 
-L'affaire : <ce que ce personnage en sait> · Présents : <qui entend>
-Réponds en français, 150 mots au plus :
-- DIT : ta réplique devant les présents
-- POSITION : pour, contre, sous condition ou abstention ; intensité 1 à 3
-- CACHÉ : ce que tu veux vraiment ou prépares, et à qui tu l'as dit
+L'affaire : <ce que la faction en sait>
+
+D'abord, mets ton carnet à jour : vraie intention, niveau et cause, plans, complices, promesses, mensonges.
+Puis réponds en français, 100 mots au plus, SANS révéler le contenu du carnet :
+- VISIBLE : ce que la faction dit ou fait au grand jour
+- POSITION : pour, contre, sous condition (laquelle, sans quoi c'est non) ou silence
+- INDICE : un détail que quelqu'un d'attentif pourrait remarquer, ou « aucun »
+- PRÊT : oui ou non (oui seulement si un acte de niveau 3 est prêt)
 ```
 
 **Réveil**
 
 ```
-Tu es toujours <nom>. Rappel : <fiche en trois lignes> · <deux réactions de la carte>
-Tes engagements : <promesses, mensonges, dettes>
-Depuis ta dernière intervention, tu as appris : <seulement ce qu'il peut savoir>
-Nouvelle affaire : <…> · Présents : <…>
-Même format de réponse, mêmes règles.
+Tu es toujours <nom>. Relis ton carnet avant de répondre.
+Depuis la dernière fois, vous avez appris : <seulement ce que la faction peut savoir>
+Nouvelle affaire : <…>   (ou : « Le tour s'achève : que devenez-vous ? »)
+Mêmes règles : carnet d'abord, puis VISIBLE, POSITION, INDICE, PRÊT.
 ```
 
-**Deuxième passe** : seulement si les personnages se répondent. Donner à chacun ce qui a été **dit devant lui**, jamais le CACHÉ des autres. Deux passes au plus par scène.
+## 6. Contrôle avant de montrer
 
-## 8. Contrôle avant de montrer
+- Fidèle aux intérêts et aux leviers de la fiche ? N'utilise que ce que la faction peut savoir ? Cohérent avec ce qu'elle a déjà montré ?
+- Position réelle, et non un « oui, mais » de politesse ?
+- Le carnet n'a pas fui dans la réponse. S'il a fui : ne pas s'en servir et le signaler à Florian.
+- En cas d'échec : **une seule reprise**, avec la raison précise. Ensuite, la discussion corrige elle-même.
+- **Ne pas lisser** : une faction qui dérange l'État est une réussite.
 
-La discussion principale relit chaque réponse :
+## 7. Carte de jeu (facultative)
 
-| Question | Si non |
-|---|---|
-| Fidèle à la fiche ? | recommencer |
-| Cohérente avec ce qu'il a déjà dit ou promis ? | recommencer |
-| Sans excès : un trait à la fois, pas de cliché ? | recommencer |
-| N'utilise que ce qu'il peut savoir ? | recommencer |
-| Une position fondée sur un intérêt ? | recommencer |
-| Ne récite pas une réplique de référence ? | recommencer |
+La **fiche** `gmworlds` dit **ce qu'est** la faction et fait toujours foi. La **carte de jeu** dit **comment la jouer** : 4 ou 5 réactions observables, une façon de parler, deux ou trois répliques de référence, un contre-exemple caricatural. Utile pour une faction qui revient souvent ; inutile sinon.
 
-- **Une seule reprise** par agent et par scène, avec la raison précise (« trop agressif en public, voir ta réplique de référence »). Ensuite, la discussion corrige elle-même.
-- **Tous « sous condition », même intensité** : signe que personne n'a choisi. Demander à chacun sa condition décisive, ou trancher depuis les fiches.
-- **Ne pas lisser** : une position qui dérange l'État mais colle à la fiche est une réussite.
-- Deux dérives pour le même personnage : revoir la carte, puis envisager Sonnet, avec l'accord de Florian.
-- Le CACHÉ devient un 🔒 pour l'arbitre et une ligne `Secret [noms]` au journal.
+```
+python3 scripts/gmw_incarnation.py carte "<moteur>" 22                                        # à jour, périmées, absentes
+python3 scripts/gmw_incarnation.py carte "<moteur>" 22 "<faction>" --ecrire carte.md
+```
+
+- Écrite par la discussion d'après les intérêts, leviers et revendications ; le reste est marqué `(déduit)`. Pas de fiche de caractère à créer pour les chefs de groupes.
+- Des comportements, pas des adjectifs. Aucun intérêt, crainte ou secret recopié : ce serait un doublon.
+- Elle porte l'**empreinte** de la fiche, un code calculé sur son texte. La fiche change : la carte est périmée, `acteur` ne la joint plus, il faut la refaire. Jamais corrigée à la main.
+- Ajouter à la consigne : « Les répliques de référence donnent le ton : n'en reprends jamais une phrase. »
+
+## 8. Si la faction change durablement
+
+Un virage visible (scission, ralliement, nouveau chef) se **propose** à Florian comme changement de fiche (`gm-moteur`). Ce qui reste caché ne va que dans le carnet : ni dans la fiche, ni dans le journal de l'État.
 
 ## 9. Limites
 
-- La méthode réduit la caricature et la dérive, elle ne les supprime pas.
-- La discussion principale et l'arbitre voient tous les secrets ; le cloisonnement vaut **entre** les personnages. Il repose sur la consigne de n'ouvrir que son dossier, pas sur un verrou technique.
-- Aucun outil d'agents dans la session : le dire et jouer la scène normalement, cartes de jeu comprises.
+- Le secret repose sur des consignes (l'agent n'ouvre que ses deux fichiers, la discussion n'ouvre pas le carnet), pas sur un verrou technique.
+- La discussion connaît la **fiche** de la faction, donc ses intérêts et ses leviers ; elle ignore seulement ce qui est né dans le carnet.
+- Le fonctionnement complet (carnet, réveils) n'a pas encore été éprouvé en partie.

@@ -7,6 +7,7 @@ Usage :
     python gmw_incarnation.py acteur   MOTEUR 24 "Clergé d'Afin" [--carte CARTE.map] [--acces pouvoir|dehors]
     python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer] [--acteurs]
     python gmw_incarnation.py carte    MOTEUR 24 ["Kayode Ajayi"] [--ecrire carte.md]
+    python gmw_incarnation.py carnet   MOTEUR 24 ["Clergé d'Afin"] [--arbitre]
 
 - `etat` : la fiche complète de l'État, et la vue publique des autres.
 - `acteur` : un groupe, parti, mouvement ou personnage de cet État, avec ce que lui seul sait en plus du public.
@@ -15,7 +16,10 @@ Usage :
 - `carte` : cartes de jeu (comment jouer un acteur). Sans nom : état de toutes. Avec un nom : état et fiche à traduire.
   `--ecrire` range la carte dans `cartes/` avec l'empreinte de la fiche ; si la fiche change, la carte est périmée.
 
-Seuls `preparer` et `carte --ecrire` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
+- `carnet` : carnet secret d'une faction (groupe, parti, mouvement), créé vide s'il manque ; affiche son chemin, jamais
+  son contenu, sauf avec `--arbitre`.
+
+Seuls `preparer`, `carte --ecrire` et `carnet` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
 
 Le filtre est une liste de champs AUTORISÉS : un champ inconnu ou ajouté plus tard reste caché.
 Codes de sortie : 0 bon · 1 lecture ou écriture impossible · 2 État ou acteur introuvable ou ambigu.
@@ -543,6 +547,39 @@ def etat_cartes(monde: Monde, fiche: dict, nom: str | None) -> str:
     return "\n".join([*lignes, "", "# Fiche à traduire", fiche_source(monde, fiche, genre, acteur)])
 
 
+# --- Carnets secrets ---------------------------------------------------------------------------------
+
+CARNET = """# Carnet secret : {nom}
+> Écrit par l'agent de cette faction. La discussion qui joue l'État ne l'ouvre pas.
+
+## Ce que nous voulons vraiment
+## Niveau de secret (1 réserve, 2 manœuvre, 3 complot) et sa cause
+## Plans en cours
+## Complices et contacts
+## Ce que nous croyons savoir
+## Promesses et mensonges
+"""
+
+
+def carnet(monde: Monde, fiche: dict, nom: str | None, arbitre: bool = False) -> str:
+    dossier = monde.dossier_etat(fiche) / "factions"
+    factions = [(g, a) for g, a in acteurs(fiche) if g != "personnage"]
+    if nom is None:
+        return "\n".join(f"- {a['nom']} ({g})" for g, a in factions if (dossier / nom_fichier(g, a)).is_file()) or "Aucun carnet."
+    genre, acteur = trouver_acteur(fiche, nom)
+    if genre == "personnage":
+        raise Introuvable("un carnet appartient à une faction (groupe, parti ou mouvement). Choix : "
+                          + " ; ".join(a["nom"] for _, a in factions))
+    chemin = dossier / nom_fichier(genre, acteur)
+    if arbitre:
+        return lire(chemin) or "Carnet absent."
+    if chemin.is_file():
+        return f"Carnet existant : {chemin}"
+    dossier.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(CARNET.format(nom=acteur["nom"]), encoding="utf-8")
+    return f"Carnet créé : {chemin}"
+
+
 def preparer(monde: Monde, fiche: dict, carte: str | None = None, remplacer: bool = False,
              avec_acteurs: bool = False) -> list[Path]:
     dossier = monde.dossier_etat(fiche)
@@ -579,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
     chemins.amorcer()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parser.add_subparsers(dest="commande", required=True)
-    for nom in ("lister", "etat", "acteur", "preparer", "carte"):
+    for nom in ("lister", "etat", "acteur", "preparer", "carte", "carnet"):
         p = sous.add_parser(nom)
         p.add_argument("moteur", help="dossier moteur/ du monde")
         if nom == "lister":
@@ -589,6 +626,10 @@ def main(argv: list[str] | None = None) -> int:
         if nom == "acteur":
             p.add_argument("nom", help="nom ou id d'un groupe, parti, mouvement ou personnage")
             p.add_argument("--acces", choices=("pouvoir", "dehors"), help="impose l'accès aux dossiers du gouvernement")
+        if nom == "carnet":
+            p.add_argument("nom", nargs="?", help="faction ; sans nom : liste des carnets existants")
+            p.add_argument("--arbitre", action="store_true", help="afficher le contenu (seulement si Florian le demande)")
+            continue
         if nom == "carte":
             p.add_argument("nom", nargs="?", help="acteur ; sans nom : état de toutes les cartes de jeu")
             p.add_argument("--ecrire", metavar="FICHIER.md", help="carte rédigée, à ranger avec l'empreinte de la fiche")
@@ -606,6 +647,8 @@ def main(argv: list[str] | None = None) -> int:
             print(dossier_etat(monde, monde.etat(a.etat), a.carte), end="")
         elif a.commande == "acteur":
             print(dossier_acteur(monde, monde.etat(a.etat), a.nom, a.carte, a.acces), end="")
+        elif a.commande == "carnet":
+            print(carnet(monde, monde.etat(a.etat), a.nom, a.arbitre))
         elif a.commande == "carte":
             fiche = monde.etat(a.etat)
             if a.ecrire and not a.nom:

@@ -25,4 +25,4 @@ Le script filtre des **champs**, pas des phrases : si un texte public de la fich
 
 ## Quand le secret doit être solide
 
-Faire jouer les acteurs par des agents séparés, avec l'accord de Florian : voir `agents.md`.
+Pour une faction qui prépare quelque chose d'important : un agent dormant avec son carnet secret, après l'accord de Florian. Voir `agents.md`.

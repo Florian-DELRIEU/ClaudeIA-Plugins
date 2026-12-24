@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.38.0 — 24/12/2026
+- `gm-incarnation` : les agents sont réservés aux **factions à secrets**, dans les affaires très importantes. Les personnages et les scènes ordinaires sont joués par la discussion seule.
+- **Carnet secret** par faction (`gmw_incarnation.py carnet`) : écrit par l'agent, jamais ouvert par la discussion, lisible par l'arbitre.
+- Secrets à trois niveaux (réserve, manœuvre, complot) qui montent ou retombent selon le jeu ; un complot n'éclate qu'avec l'accord de l'arbitre.
+- Agents dormants, réveillés quand l'affaire les touche ou en fin de tour. Accord demandé une fois par faction. Cartes de jeu facultatives.
+
 ## 0.37.2 — 24/12/2026
 - `gm-incarnation` : un chef de groupe sans fiche de caractère est joué d'après les intérêts de son groupe ; le skill ne propose plus de lui créer une fiche.
 
