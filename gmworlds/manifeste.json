@@ -12,13 +12,13 @@
     "regles.json": "regles.json"
   },
   "skills": {
-    "armurerie": [
+    "gm-armurerie": [
       "dessin/"
     ],
-    "drapeaux": [
+    "gm-drapeaux": [
       "dessin/"
     ],
-    "planche-uniformes": [
+    "gm-planche-uniformes": [
       "dessin/"
     ],
     "gmworlds-politique": [

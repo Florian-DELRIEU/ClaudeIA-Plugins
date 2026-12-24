@@ -15,7 +15,7 @@
   "chaussure": {"nom": "Chaussures", "cle": "jambes.chaussures", "contenu": "Chaussures avec bandes ou guêtres"},
   "equipement": {"nom": "Équipement", "cle": "equipement", "contenu": "Tout ce qui se porte sur la tenue"},
   "insigne": {"nom": "Insignes", "cle": "insignes", "contenu": "Grades, décorations, unités"},
-  "arme": {"nom": "Armes", "cle": "arme", "contenu": "Armes du catalogue (sur mesure : skill armurerie)"},
+  "arme": {"nom": "Armes", "cle": "arme", "contenu": "Armes du catalogue (sur mesure : skill gm-armurerie)"},
   "tenue": {"nom": "Tenues", "cle": "tenue", "contenu": "Recettes complètes pour un soldat"}
  },
  "reserves": {}

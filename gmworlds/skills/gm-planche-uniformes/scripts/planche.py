@@ -38,7 +38,7 @@ CLES = "titre soustitre texte drapeau palette armes insignes_planche defauts mod
 
 
 def armes_fiches(f, dossier):
-    """Remplace partout {"fiche": …} par l'arme dessinée avec le skill armurerie."""
+    """Remplace partout {"fiche": …} par l'arme dessinée avec le skill gm-armurerie."""
     conv = lambda v: [depuis_fiche(a, dossier) for a in v] if isinstance(v, list) else depuis_fiche(v, dossier)
     if f.get("armes"):
         nom = lambda a: {"nom": lire(a["fiche"], dossier, a.get("habillage"))["nom"], **a} if isinstance(a, dict) and "fiche" in a else a
@@ -56,7 +56,7 @@ def armes_fiches(f, dossier):
 
 def planche(f, dossier="."):
     f = dict(f)
-    f["drapeau"], pal = charger(f.get("drapeau"), dossier)      # fiche du skill drapeaux, ou drapeau décrit sur place
+    f["drapeau"], pal = charger(f.get("drapeau"), dossier)      # fiche du skill gm-drapeaux, ou drapeau décrit sur place
     f["palette"] = {**pal, **(f.get("palette") or {})}
     armes_fiches(f, dossier)
     for k in f:

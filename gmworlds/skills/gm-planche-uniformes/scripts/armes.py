@@ -979,7 +979,7 @@ DESSOUS = {"pistolet_mitrailleur": 100, "mitrailleuse_legere": 74, "lance_roquet
            "lance": 54, "hallebarde": 42, "baton": 28, "etendard": 14}
 
 
-# ---------------------------------------------------------------- armes décrites par une fiche (skill armurerie)
+# ---------------------------------------------------------------- armes décrites par une fiche (skill gm-armurerie)
 DESSUS = {"mitrailleuse_legere": 96}                 # encombrement au-dessus de l'axe, quand il dépasse celui des armes du catalogue
 
 

@@ -1,11 +1,11 @@
 ---
-name: planche-uniformes
-description: Dessine des planches d'uniformes militaires de worldbuilding (drapeau, titre, encart de lore, armes légendées, rangée de soldats de face étiquetés par unité et par rôle), dans le style des fiches de r/MilitaryWorldbuilding, en PNG et SVG. Déclencher dès que Florian tape /planche-uniformes ou /uniformes, ou demande une planche, une fiche ou une image d'uniformes, de soldats, de régiments ou d'une armée fictive ou historique, par exemple “ fais les uniformes de cette nation ”, “ dessine l'infanterie de X ”, “ une planche comme sur Reddit ”, “ ajoute un cuirassier ”, “ change la couleur des vestes ”. Couvre du Moyen Âge à la science-fiction. Un drapeau seul, des armoiries ou des variantes de pavillon → skill drapeaux. Ne pas utiliser pour rédiger un prompt destiné à un générateur d'images (c'est /prompt-image), ni pour les icônes .dds.
+name: gm-planche-uniformes
+description: Dessine des planches d'uniformes militaires de worldbuilding (drapeau, titre, encart de lore, armes légendées, rangée de soldats de face étiquetés par unité et par rôle), dans le style des fiches de r/MilitaryWorldbuilding, en PNG et SVG. Déclencher dès que Florian tape /gm-planche-uniformes (ou /planche-uniformes, /uniformes), ou demande une planche, une fiche ou une image d'uniformes, de soldats, de régiments ou d'une armée fictive ou historique, par exemple “ fais les uniformes de cette nation ”, “ dessine l'infanterie de X ”, “ une planche comme sur Reddit ”, “ ajoute un cuirassier ”, “ change la couleur des vestes ”. Couvre du Moyen Âge à la science-fiction. Un drapeau seul, des armoiries ou des variantes de pavillon → skill gm-drapeaux. Ne pas utiliser pour rédiger un prompt destiné à un générateur d'images (c'est /prompt-image), ni pour les icônes .dds.
 ---
 
 # Planche d'uniformes
 
-**Version 1.11.0** (23 déc. 2026) : 19 nouvelles pièces (veste de char, bonnet de marin, casque de vol, short, armes automatiques d'époque…) et 127 tenues des principales armées de 1914-1918 et 1939-1945. 1.10.0 : 27 tenues allemandes 1939-1945 (armée d'essai), recherche qui liste aussi les tenues au-delà des six premières. 1.9.0 : vestes découpées en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) et bas de pantalon, 62 nouveaux ID. 1.8.2 : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
+**Version 1.11.1** (24 déc. 2026) : skill renommé `gm-planche-uniformes` (avant : `planche-uniformes`). 1.11.0 : 19 nouvelles pièces (veste de char, bonnet de marin, casque de vol, short, armes automatiques d'époque…) et 127 tenues des principales armées de 1914-1918 et 1939-1945. 1.10.0 : 27 tenues allemandes 1939-1945 (armée d'essai), recherche qui liste aussi les tenues au-delà des six premières. 1.9.0 : vestes découpées en éléments interchangeables (col, manches, poignets, fermeture, poches, bas) et bas de pantalon, 62 nouveaux ID. 1.8.2 : détentes remises dans le bon sens, pontets et leviers dessinés sous l'arme. 1.8.1 : crosses en bois redessinées en lignes droites. 1.8.0 : catalogue avec ID, fiches d'identité, recherche en langage courant, tenues prêtes. Historique complet dans le `CHANGELOG.md` du plugin.
 
 Une planche se décrit dans une **fiche JSON** ; `scripts/planche.py` assemble des pièces vectorielles et produit le PNG et le SVG. Ne pas dessiner les soldats à la main : la bibliothèque garantit que les proportions, les traits et les alignements restent identiques d'une planche à l'autre.
 
@@ -41,7 +41,7 @@ Si la nation est un État d'un monde qui a un dossier `moteur/`, lire sa fiche `
 
 - `identite` (`nomComplet`, `forme`) → titre ; `militaire` (`recrutement`, `doctrine`, `equipement`, `marine`) et `forces.emploi` → choix des rôles et du matériel ; `synthese`, `diplomatie.strategie` → texte de lore.
 - `moteur/index.json` › `carte.annee` et `profils` → époque des uniformes.
-- Le drapeau et les couleurs ne sont pas dans la fiche : reprendre la fiche du skill `drapeaux` si elle existe, sinon ceux que donne Florian, sinon les proposer comme invention.
+- Le drapeau et les couleurs ne sont pas dans la fiche : reprendre la fiche du skill `gm-drapeaux` si elle existe, sinon ceux que donne Florian, sinon les proposer comme invention.
 
 Sans `moteur/`, le skill fonctionne seul, pour n'importe quelle nation.
 
@@ -118,7 +118,7 @@ Un **ID** est unique et ne change jamais : `emplacement.famille.precision`, par 
   - `main` : arme sortie, posture automatique (épée au sol, sabre en appui, hache et arme courte en garde).
 
   Une arme trop courte pour toucher le sol passe d'elle-même en `garde` ; un `bouclier` impose une seule main.
-- **Arme sur mesure** (skill `armurerie`) : `{"fiche": "corbeau", "porte": "port_haut"}`, dans `arme` comme dans `armes`.
+- **Arme sur mesure** (skill `gm-armurerie`) : `{"fiche": "corbeau", "porte": "port_haut"}`, dans `arme` comme dans `armes`.
   - `fiche` : nom d'un concept de `lore-perso` (`concepts/armes/<nom>/`), ou chemin d'un `arme.json` relatif à la planche ;
   - `habillage` : nom d'un habillage de la fiche (nation, couleurs) ; `couleurs` : `{"chene": "noir"}` pour recolorer sans toucher au modèle ;
   - `baionnette` ou un autre groupe de la fiche : `true` pour l'ajouter.
@@ -133,7 +133,7 @@ Un **ID** est unique et ne change jamais : `emplacement.famille.precision`, par 
 - **Étendard** : l'arme `etendard` reprend seule le drapeau de la planche.
 - **Couleurs** : `#rrggbb`, nom de palette, ou motif : `{"camo": ["#..", "#..", "#.."], "style": "pixel", "taille": 1}` (`style` : taches par défaut, `pixel` ou `eclats`), `{"rayures": [..], "largeur": 12}`, `{"tartan": [..]}`, `{"mailles": "acier"}`.
 - **Drapeau**, deux possibilités :
-  - reprendre une fiche du skill `drapeaux` : `"drapeau": "valmorene.json"`, ou `"valmorene.json#Pavillon de guerre"` pour une variante. Chemin relatif à la fiche de la planche. Les noms de sa palette deviennent utilisables pour les uniformes. À préférer dès que la nation a déjà son drapeau : tout reste identique d'une image à l'autre ;
+  - reprendre une fiche du skill `gm-drapeaux` : `"drapeau": "valmorene.json"`, ou `"valmorene.json#Pavillon de guerre"` pour une variante. Chemin relatif à la fiche de la planche. Les noms de sa palette deviennent utilisables pour les uniformes. À préférer dès que la nation a déjà son drapeau : tout reste identique d'une image à l'autre ;
   - le décrire sur place, avec les mêmes clés : `type` (uni, bandes, bandes_verticales, croix, croix_nordique, sautoir, ecartele, diagonale, rayons, gironne, damier), `couleurs`, `emblemes`, etc. Sans `ratio`, il remplit le cadre.
 - **Emblème** absent de la liste : tracé SVG, `{"type": "loup", "chemin": "M…Z"}`, dans un cercle de rayon 1 centré sur 0,0.
 - **Nombre de soldats** : 4 à 6 idéalement ; de 8 à 14, deux rangées (`par_rangee` pour forcer).

@@ -52,7 +52,7 @@ Pour les ports à deux mains, renseigner `PRISES` (`armes.py`) : distance depuis
 | Élément de veste (col, manche, poignet, fermeture, poche, bas) ou bas de pantalon | `elements.py` | nom ajouté à la liste (`COLS`, `MANCHES`…) et branche dans la fonction du même nom. Manche ou poignet : prévoir aussi le bras plié (`avant_bras`, `haut_bras`). Bas : renvoyer `d`, `y` (ourlet), `yc` (bas du devant) |
 | Équipement | `corps.py`, `equip()` | liste de `(z, svg)` + nom dans `EQUIP`. z<0 derrière le corps, 0-9 entre manches et buste, 10+ devant (cuirasse 12, bretelles 22, ceinturon 30, cartouchières 32) |
 | Insigne | `corps.py`, `insigne()` | idem + nom dans `INSIGNES` |
-| Emblème | `gmworlds/commun/dessin/drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour ; profite aussi au skill `drapeaux` |
+| Emblème | `gmworlds/commun/dessin/drapeau.py`, `EMBLEMES` | tracé dans un cercle de rayon 1, sans contour ; profite aussi au skill `gm-drapeaux` |
 
 `scripts/dessin/` est une **copie** : ne jamais l'éditer ici. Modifier `gmworlds/commun/dessin/` dans le dépôt, puis lancer `python construire.py`.
 
@@ -67,4 +67,4 @@ Contrôle : `--verifier`, `--apercu <ID>`, puis une planche avec la pièce sur u
 - **Crosse en bois** : toujours passer par `_crosse(talon, pointe, nez, creux, haut, bas, coin)` et `_plaque(…)` (`armes.py`). Lignes droites, crosse qui descend, décroché court pour le pouce, poignée qui remonte droit vers la culasse ; `coin` ajoute l'angle net d'une demi-poignée. Pas de courbe en S. Épaisseur à la poignée : 40 à 50 mm réels, soit 20 à 24 unités une fois l'échelle appliquée.
 - **Pontet et détente** : `a.pontet(…)` ou, pour un pontet spécial, `a.sous(…)` et `a.detente(x, y, h)`. Ils se dessinent sous le bois et la culasse, et la détente a toujours son creux vers la bouche (à droite).
 - **Tambour** : de côté, on voit sa tranche, jamais le disque.
-- Liste complète dans `../armurerie/references/fiche.md`.
+- Liste complète dans `../gm-armurerie/references/fiche.md`.

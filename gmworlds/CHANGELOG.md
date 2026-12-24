@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.27.0 — 24/12/2026
+- Skills de dessin renommés avec le préfixe `gm-` : `planche-uniformes` → `gm-planche-uniformes`, `drapeaux` → `gm-drapeaux`, `armurerie` → `gm-armurerie`. Contenu et fiches inchangés ; les anciens noms restent dans les phrases de déclenchement.
+
 ## 0.26.0 — 23/12/2026
 - `planche-uniformes` 1.11.0, étape 4 (premier lot) : **19 nouvelles pièces**. Casque de vol, casque d'équipage de char, bonnet de marin, col à grands revers, capuche rabattue, fermeture croisée asymétrique, gilet de sauvetage, short, quatre pistolets-mitrailleurs, cinq mitrailleuses légères, deux lance-roquettes (formes génériques).
 - **127 nouvelles tenues** : 63 pour 1914-1918 (France, Royaume-Uni, Australie, Allemagne, Russie, Autriche-Hongrie, Italie, Empire ottoman, États-Unis) et 64 pour 1939-1945 (URSS, Royaume-Uni, États-Unis, France, Italie, Japon). 192 tenues au catalogue.

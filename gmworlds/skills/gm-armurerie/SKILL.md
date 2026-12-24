@@ -1,11 +1,11 @@
 ---
-name: armurerie
-description: "Conçoit des armes fictives ou d'époque en dessin vectoriel précis (fusils, pistolets, armes futuristes, lames) : planche détaillée avec repères légendés, détail agrandi, silhouette et caractéristiques, puis version simplifiée tirée du même dessin et portée par un soldat dans planche-uniformes. Déclencher dès que Florian tape /armurerie, ou demande de créer, imaginer, dessiner, détailler ou modifier une arme pour un univers : « invente un fusil pour cette nation », « dessine cette arme en détail », « propose des silhouettes », « ajoute une lunette », « corrige la crosse », « mes armes enregistrées ». Lit et range les armes dans lore-perso (concepts/armes). Planche de soldats → planche-uniformes ; drapeau → drapeaux ; prompt pour un générateur d'images → /prompt-image. Dessin de worldbuilding uniquement : pas de plan de fabrication ni de mécanisme interne réel."
+name: gm-armurerie
+description: "Conçoit des armes fictives ou d'époque en dessin vectoriel précis (fusils, pistolets, armes futuristes, lames) : planche détaillée avec repères légendés, détail agrandi, silhouette et caractéristiques, puis version simplifiée tirée du même dessin et portée par un soldat dans gm-planche-uniformes. Déclencher dès que Florian tape /gm-armurerie (ou /armurerie), ou demande de créer, imaginer, dessiner, détailler ou modifier une arme pour un univers : « invente un fusil pour cette nation », « dessine cette arme en détail », « propose des silhouettes », « ajoute une lunette », « corrige la crosse », « mes armes enregistrées ». Lit et range les armes dans lore-perso (concepts/armes). Planche de soldats → gm-planche-uniformes ; drapeau → gm-drapeaux ; prompt pour un générateur d'images → /prompt-image. Dessin de worldbuilding uniquement : pas de plan de fabrication ni de mécanisme interne réel."
 ---
 
 # Armurerie
 
-**Version 0.1.2** (23 déc. 2026) : sens de la détente et ordre des pièces. 0.1.1 : règle de forme des crosses en bois, d'après les références de Florian. 0.1.0 : première version.
+**Version 0.1.3** (24 déc. 2026) : skill renommé `gm-armurerie` (avant : `armurerie`). 0.1.2 : sens de la détente et ordre des pièces. 0.1.1 : règle de forme des crosses en bois, d'après les références de Florian. 0.1.0 : première version.
 
 Une arme se décrit une seule fois, dans une **fiche JSON cotée en millimètres réels**. `scripts/armurerie.py` en tire la grande vue détaillée, la silhouette et la version simplifiée des soldats. Les petits détails portent un `+` et disparaissent d'eux-mêmes sur le soldat : il n'y a jamais deux dessins à tenir d'accord.
 
@@ -39,4 +39,4 @@ Style retenu par Florian : trait net, aplats mats, pièces mécaniques lisibles,
 
 ## Faire porter l'arme
 
-Dans une fiche de `planche-uniformes` : `"arme": {"fiche": "corbeau", "habillage": "Valmorène", "porte": "port_haut"}`, et `"armes": [{"fiche": "corbeau"}]` pour le bandeau. `couleurs` recolore une seule arme, `"baionnette": true` ajoute un groupe.
+Dans une fiche de `gm-planche-uniformes` : `"arme": {"fiche": "corbeau", "habillage": "Valmorène", "porte": "port_haut"}`, et `"armes": [{"fiche": "corbeau"}]` pour le bandeau. `couleurs` recolore une seule arme, `"baionnette": true` ajoute un groupe.

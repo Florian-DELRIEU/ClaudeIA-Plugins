@@ -1,4 +1,4 @@
-"""Skills drapeaux, armurerie et planche-uniformes : fiches, variantes, reprise d'un drapeau (sortie SVG, sans convertisseur PNG)."""
+"""Skills gm-drapeaux, gm-armurerie et gm-planche-uniformes : fiches, variantes, reprise d'un drapeau (sortie SVG, sans convertisseur PNG)."""
 import json
 import re
 import subprocess
@@ -12,9 +12,9 @@ sys.path.insert(0, str(PLUGIN / "commun"))
 from dessin.base import Ctx, Erreur  # noqa: E402
 from dessin.drapeau import DOUBLES, EMBLEMES, FONDS, FORMES, charger, dimensions, drapeau, variante  # noqa: E402
 
-DRAPEAUX = PLUGIN / "skills" / "drapeaux"
-UNIFORMES = PLUGIN / "skills" / "planche-uniformes"
-ARMURERIE = PLUGIN / "skills" / "armurerie"
+DRAPEAUX = PLUGIN / "skills" / "gm-drapeaux"
+UNIFORMES = PLUGIN / "skills" / "gm-planche-uniformes"
+ARMURERIE = PLUGIN / "skills" / "gm-armurerie"
 CONCEPTS = PLUGIN.parent / "lore-perso" / "skills" / "lore-perso" / "concepts" / "armes"
 NATION = DRAPEAUX / "exemples" / "nation_et_variantes.json"
 

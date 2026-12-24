@@ -16,12 +16,12 @@ from dessin.fiche_arme import MM, Dessin, bibliotheques, controle, etendue, lire
 from dessin.rendu import *
 
 W, PAPIER, GRIS = 2048, "#e9e6de", "#6a655c"
-UNIFORMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "planche-uniformes")
+UNIFORMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "gm-planche-uniformes")
 MANNEQUIN = {"peau": "claire", "veste": {"type": "treillis", "couleur": "#a9adaf"}, "jambes": {"type": "treillis", "couleur": "#a9adaf", "chaussures": "rangers"}, "equipement": ["ceinturon"]}
 
 
 def soldat(ctx, f, brut, dossier):
-    """(svg, sommet, légende) du porteur, ou None si le skill planche-uniformes n'est pas installé à côté."""
+    """(svg, sommet, légende) du porteur, ou None si le skill gm-planche-uniformes n'est pas installé à côté."""
     scripts = os.path.join(UNIFORMES, "scripts")
     if not os.path.isfile(os.path.join(scripts, "corps.py")):
         return None
@@ -127,7 +127,7 @@ def planche(f, brut=None, dossier="."):
         ech = (H - b - 80) / (980 - min(som, 0))
         s += G(svg, f"translate(1735 {b+30-min(som,0)*ech:.0f}) scale({ech:.3f})") + texte(1735, H - 14, role, 32)
     else:
-        print("⚠ skill planche-uniformes absent : planche sans soldat", file=sys.stderr)
+        print("⚠ skill gm-planche-uniformes absent : planche sans soldat", file=sys.stderr)
     for w in dict.fromkeys(ctx.warn):
         print("⚠", w, file=sys.stderr)
     return svgdoc(ctx, s, W, int(H + 24))

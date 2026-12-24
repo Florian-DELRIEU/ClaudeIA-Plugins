@@ -1,11 +1,11 @@
 ---
-name: drapeaux
-description: "Dessine des drapeaux fictifs en PNG et SVG : drapeau national seul (sans cadre), variantes (pavillon civil, de guerre, étendard royal), armoiries simples, et planches légendées pour une nation ou pour tous les États d'un monde. Fonds, formes, proportions et emblèmes combinables, dessinés par script. Déclencher dès que Florian tape /drapeaux ou /drapeau, ou demande de créer, dessiner, modifier ou décliner un drapeau, un pavillon, un étendard ou un blason : « fais le drapeau de cette nation », « un drapeau pour chaque État », « une version navale », « remplace l'étoile par une ancre », « ce drapeau est-il lisible ? ». La fiche produite se réutilise dans planche-uniformes. Soldats, uniformes ou planche complète d'une armée → planche-uniformes ; prompt pour un générateur d'images → /prompt-image."
+name: gm-drapeaux
+description: "Dessine des drapeaux fictifs en PNG et SVG : drapeau national seul (sans cadre), variantes (pavillon civil, de guerre, étendard royal), armoiries simples, et planches légendées pour une nation ou pour tous les États d'un monde. Fonds, formes, proportions et emblèmes combinables, dessinés par script. Déclencher dès que Florian tape /gm-drapeaux (ou /drapeaux, /drapeau), ou demande de créer, dessiner, modifier ou décliner un drapeau, un pavillon, un étendard ou un blason : « fais le drapeau de cette nation », « un drapeau pour chaque État », « une version navale », « remplace l'étoile par une ancre », « ce drapeau est-il lisible ? ». La fiche produite se réutilise dans gm-planche-uniformes. Soldats, uniformes ou planche complète d'une armée → gm-planche-uniformes ; prompt pour un générateur d'images → /prompt-image."
 ---
 
 # Drapeaux
 
-**Version 1.0.1** (23 déc. 2026) : emblèmes ailes, oeil, sablier, cloche.
+**Version 1.0.2** (24 déc. 2026) : skill renommé `gm-drapeaux` (avant : `drapeaux`). 1.0.1 : emblèmes ailes, oeil, sablier, cloche.
 
 Un drapeau se décrit dans une **fiche JSON** par nation ; `scripts/drapeaux.py` le dessine. La fiche est la référence de la nation : la garder et la réutiliser, pour que le drapeau reste identique partout.
 
@@ -72,7 +72,7 @@ Vérifier que le résultat n'est pas le drapeau d'un pays réel ; le signaler à
 
 ## Avec les uniformes
 
-Dans la fiche d'une planche d'uniformes : `"drapeau": "nation.json"`, ou `"nation.json#Pavillon de guerre"`. Le skill `planche-uniformes` reprend alors le drapeau, l'étendard porté et la palette.
+Dans la fiche d'une planche d'uniformes : `"drapeau": "nation.json"`, ou `"nation.json#Pavillon de guerre"`. Le skill `gm-planche-uniformes` reprend alors le drapeau, l'étendard porté et la palette.
 
 ## Limites
 

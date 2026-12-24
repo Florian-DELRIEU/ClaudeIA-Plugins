@@ -34,7 +34,7 @@ concepts/
 - **Un dossier par concept**, `concepts/<genre>/<id>/`, avec un `description.md` et, s'il existe, son fichier de travail. Les genres se créent à la volée.
 - **Une ligne par concept** dans `concepts/README.md`.
 - **`description.md`** reprend le format des fiches, avec `Univers : aucun` et `Statut :` vide. Séparer ce que Florian a dit ou validé de ce qui a été inventé pour compléter (ligne « Inventé, à valider »).
-- **Armes** (`concepts/armes/<id>/arme.json`) : fiche de dessin du skill `armurerie` (plugin gmworlds). Pas d'image dans le dossier : elle se régénère avec `armurerie.py <id>`.
+- **Armes** (`concepts/armes/<id>/arme.json`) : fiche de dessin du skill `gm-armurerie` (plugin gmworlds). Pas d'image dans le dossier : elle se régénère avec `armurerie.py <id>`.
 - **Quand un concept rejoint un univers**, à la demande de Florian :
   1. créer sa fiche dans `univers/<NOM>/fiches.md`, avec le nom et l'histoire propres à cet univers, et « Voir aussi : concepts/<genre>/<id> » ;
   2. pour une arme, ajouter un habillage au nom de l'univers dans `arme.json` (nom, nation, couleurs, texte) ;

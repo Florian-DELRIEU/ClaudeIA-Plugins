@@ -1,5 +1,5 @@
 """Arme décrite dans une fiche JSON, cotée en millimètres réels : un seul dessin, trois rendus
-(détaillé, silhouette, version simplifiée portée par un soldat). Partagé par armurerie et planche-uniformes."""
+(détaillé, silhouette, version simplifiée portée par un soldat). Partagé par gm-armurerie et gm-planche-uniformes."""
 import json
 import os
 import re

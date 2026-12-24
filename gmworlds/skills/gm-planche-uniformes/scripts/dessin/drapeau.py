@@ -305,7 +305,7 @@ def _resout(v, pal, coul=False):
 
 
 def charger(src, dossier="."):
-    """Drapeau d'une fiche : dictionnaire tel quel, ou « nation.json[#variante] » écrit pour le skill drapeaux.
+    """Drapeau d'une fiche : dictionnaire tel quel, ou « nation.json[#variante] » écrit pour le skill gm-drapeaux.
     Renvoie (drapeau aux couleurs résolues, palette du fichier)."""
     if not isinstance(src, str):
         return src, {}
