@@ -61,6 +61,7 @@ Le guide explique comment faire **dans FMG**. Si Florian joint une carte et veut
 
 - Lire, résumer, extraire, comparer, diagnostiquer : `azgaars-lire`.
 - Renommer, capitale, diplomatie, supprimer une entité : `azgaars-editer`.
+- Voisins, distances et trajets entre États : `azgaars-geographie`.
 - Marqueurs, zones, voyages, légendes, calques : `azgaars-annotations`.
 - Rédiger ou mettre en page des notes, tenir le lore et les événements du monde : `azgaars-note`.
 - Régiments, types d'unités : `azgaars-militaire`.

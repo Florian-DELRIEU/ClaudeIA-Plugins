@@ -132,6 +132,7 @@ En bref :
 | Après une modification : quelles notes ne sont plus à jour, les corriger | `azgaars-maj` (tu peux montrer la comparaison brute) |
 | Mettre le plugin à jour pour une nouvelle version de FMG (à la demande de Florian, ou si l'écart est notable) | `azgaars-version` |
 | Faire parler un personnage | `jdr-caractere` |
+| Voisins, distances, trajets, position d'un État, atlas | `azgaars-geographie` |
 | Campagne de JDR, faire avancer le monde par tours | `jdr-worlds` |
 
 Si le skill visé n'est pas installé, réponds ici à tout ce qui est lecture, dis que l'édition n'est pas encore disponible dans le plugin, et indique comment la faire dans FMG.

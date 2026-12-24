@@ -46,6 +46,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.37.0 | `gm-incarnation` : agents Haiku ou Sonnet par personnage (créés à chaque scène, dormants en option), cartes de jeu tirées des fiches |
 | 0.38.0 | `gm-incarnation` : agents réservés aux factions à secrets, dormants, avec carnet secret |
 | 0.39.0 | `gm-incarnation` : un gardien des secrets par État, interrogé par la discussion, qui joue tout |
+| 0.40.0 | `gm-incarnation` : géographie lue dans l'atlas d'`azgaars-geographie` |
 
 Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 

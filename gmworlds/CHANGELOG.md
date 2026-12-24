@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.40.0 — 24/12/2026
+- `gm-incarnation` connaît la **géographie** : la fiche de l'atlas (`atlas/`, écrit par `azgaars-geographie`) est jointe aux dossiers d'État et d'acteur. Sans atlas, un avertissement demande de ne rien deviner.
+- Règles de dialogue : vérifier les frontières, pas d'invasion sans frontière commune, passage ou flotte ; délai des nouvelles et des dépêches.
+
 ## 0.39.0 — 24/12/2026
 - `gm-incarnation` : le **gardien des secrets** remplace les agents de faction. Un seul agent par État garde les complots et répond par des faits bruts ; la discussion joue tout et interprète sans connaître l'intrigue.
 - L'intrigue est écrite une seule fois par Sonnet, puis gardée par Haiku. Un carnet unique par État (`secrets/carnet.md`) remplace les carnets par faction.

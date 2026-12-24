@@ -1,4 +1,4 @@
-# Azgaars 1.16.0
+# Azgaars 1.18.0
 
 Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (FMG), format **1.163.0** (57 blocs).
 
@@ -7,6 +7,7 @@ Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (
 | Skill | Rôle |
 |---|---|
 | `azgaars-lire` | Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (jdr-worlds). |
+| `azgaars-geographie` | Donne la géographie d'un monde Azgaar's Fantasy Map Generator (FMG 1.163) sans modifier la carte .map : où se trouve chaque État, qui a une frontière avec qui, directions, distances, trajets par terre (pays traversés) et par mer (ports), durées pour une armée, un courrier ou un navire. Écrit un atlas (une fiche courte par État) que les autres skills et discussions lisent à peu de frais. Déclencher pour /azgaars-geographie, « fais l'atlas de ma carte », « X et Y sont-ils voisins ? », « combien de temps de X à Y ? », « par où passer ? », « où est cet État ? », et avant une invasion, un blocus, une route commerciale ou un dialogue qui dépend des lieux. Chiffres d'un État : azgaars-lire ; déplacer un régiment : azgaars-militaire ; tracer un voyage dans FMG : azgaars-guide. |
 | `azgaars-editer` | Modifie les entités politiques d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163), dans un nouveau fichier : renommer ville, état, province, culture, religion ; couleur, forme, type, capitale, population, bâtiments, groupe, blason, tags, notes ; diplomatie, histoire (Chronique) ; supprimer. Ex. « renomme Norkego », « fais de Yeomyard la capitale », « mets ces états en guerre », « supprime cette ville ». Laisse : notes riches, lore du monde → azgaars-note ; marqueurs, zones, voyages, étiquettes, légendes, calques → azgaars-annotations ; régiments → azgaars-militaire ; taxes, budget, ajustements, biens → azgaars-economie ; carte qui ne charge plus → azgaars-reparer ; lecture → azgaars-lire ; FMG sans carte → azgaars-guide. |
 | `azgaars-annotations` | Modifie les annotations d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : marqueurs (poser sur un lieu connu, renommer, icône, apparence, déplacer, supprimer), zones et voyages (nom, type, couleur, masquer, supprimer), étiquettes posées sur la carte, règles de mesure, légendes, calques affichés. Déclencher pour « ajoute un marqueur sur Birton », « renomme le voyage », « ajoute une légende », « affiche le calque des routes ». Pour le texte d'une note, laisse la main à azgaars-note ; villes, états, diplomatie : azgaars-editer ; « comment faire dans l'éditeur » : azgaars-guide. |
 | `azgaars-note` | Écrit, modifie et met en page le lore d'un monde Azgaar's Fantasy Map Generator (FMG 1.163) : notes HTML riches de la carte (états, villes, provinces, cultures, religions, marqueurs, zones, voyages, régiments, événements de la Chronique), dont la composition d'une formation militaire et la note d'un État tirée du dossier moteur/ de gmworlds ; fichiers Markdown du dossier du monde (événements, chronologie, tableau de bord, instantanés). Déclencher pour « détaille la note de Ferevilia », « écris le lore de cette nation », « enregistre cet événement », « mets à jour la chronologie ». Pour seulement consulter une note ou la banque du monde, laisse la main à azgaars-lire ; notes périmées : azgaars-maj ; tours de jeu : jdr-worlds. |
@@ -20,7 +21,7 @@ Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (
 
 ## Installation
 
-- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.16.0.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
+- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.18.0.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
 - **Claude Code** : copie le dossier `azgaars/` dans un dépôt de plugins (marketplace), puis installe-le avec `/plugin`.
 
 Les scripts n'utilisent que la bibliothèque standard de Python (3.10 ou plus récent).
@@ -39,6 +40,7 @@ Format documenté d'après le code de FMG au commit `6724489453d619e035779b131d6
 
 ## Historique
 
+- **1.18.0** — Nouveau skill **`azgaars-geographie`** : `fmg_atlas.py` calcule, pour toute carte, un atlas à côté du fichier (une fiche courte par État : position, mers, voisins, distances, trajets par terre et par mer, durées, provinces), et répond aux questions de trajet. Trajets en mer calculés sur l'océan, car les `searoutes` de FMG imposent de grands détours. Lecture seule ; `gm-incarnation` (gmworlds) s'en sert.
 - **1.17.0** — Les notes d'État tirées de gmworlds affichent les troupes régionales et coloniales, les adaptations de l'armée à une crise et les points à surveiller (fiche 1.5).
 - **1.16.0** — Les notes d'État tirées de gmworlds affichent l'identité de l'armée (fiche 1.4 : traits, armement, aspect, unités emblématiques…).
 - **1.15.1** — Renvois mis à jour vers les skills renommés du plugin jdr (`jdr-worlds`, `jdr-caractere`, `jdr-obscure-maps`). Aucun changement de fonction.

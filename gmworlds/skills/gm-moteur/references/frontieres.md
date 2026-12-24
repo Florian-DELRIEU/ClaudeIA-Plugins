@@ -7,6 +7,7 @@ Plusieurs ensembles se ressemblent par leurs noms. Cette page dit lequel utilise
 | **Décrire et décider** un État (régime, lois, économie, société, culture, armée, diplomatie, personnages, synthèse) ; générer, reprendre, actualiser ou recalculer `moteur/` | **gmworlds** (`gm-moteur`, puis un skill `gm-<domaine>`) | Il lit la carte sans la modifier et écrit le dossier `moteur/` |
 | **Modifier la carte** (.map) : renommer, changer un budget, une taxe, un embargo, lever un régiment, poser un marqueur ; **mettre en forme les notes HTML** depuis `moteur/` | **Azgaars** (`azgaars-editer`, `-economie`, `-militaire`, `-annotations`, `-note`…) | Il écrit un nouveau fichier .map ; gmworlds ne le fait jamais |
 | **Tirer un événement** au hasard pour une campagne (incident, crise, rumeur à l'échelle d'un monde ou d'une région) | **`jdr:jdr-worlds`** (plugin jdr) | Packs d'époque et tirages ; il ne décrit pas les États de la carte |
+| Voisins, distances, trajets, atlas du monde | `azgaars-geographie` | gmworlds lit l'atlas, ne le calcule pas |
 | **Jouer** un État ou une faction (réactions, débats, négociations, décisions), relayer entre discussions | **`gm-incarnation`** (gmworlds) | Il lit les fiches à travers un filtre et ne modifie ni la carte ni `moteur/` |
 
 ## Pièges de confusion

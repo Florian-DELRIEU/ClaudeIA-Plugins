@@ -224,6 +224,16 @@ HORS-FICHE
         self.contient(t, "niveau 5 · souverain en guerre", "DEFEND-DUC", "VOIX-DUC")
         self.cache(t, "CARACTERE-DUC", "VEUT-DUC", "CRAINT-DUC", "PEUR-DUC", "VEUT-GENERAL")
 
+    def test_atlas(self):
+        """La fiche de l'atlas est jointe aux dossiers ; sans elle, un avertissement."""
+        self.contient(self.lancer("etat", "24"), "pas d'atlas")
+        (self.monde / "atlas").mkdir()
+        (self.monde / "atlas" / "24-mshiris.md").write_text("# Géographie\nATLAS-MSHIRIS\n", encoding="utf-8")
+        (self.monde / "atlas" / "3-tseia.md").write_text("# Géographie\nATLAS-TSEIA\n", encoding="utf-8")
+        for t in (self.lancer("etat", "24"), self.lancer("acteur", "24", "clerge")):
+            self.contient(t, "ATLAS-MSHIRIS")
+            self.cache(t, "ATLAS-TSEIA", "pas d'atlas")
+
     def test_carnet_secret(self):
         """Le carnet n'apparaît dans aucun dossier ni aucune sortie, sauf pour l'arbitre ; jamais écrasé."""
         avant = empreintes(self.moteur)

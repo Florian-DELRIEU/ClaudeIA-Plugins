@@ -182,9 +182,18 @@ class Monde:
             if carte and self.index.get("carte", {}).get("empreinte") != io.empreinte_fichier(carte):
                 sortie.append("la carte a changé depuis la dernière génération : actualiser avec gm-moteur.")
         manquantes = [s for s in ("politique", "scene", "diplomatie", "personnages", "culture", "societe") if s not in fiche]
+        if not self.geographie(fiche):
+            sortie.append("pas d'atlas à côté de moteur/ : positions et distances inconnues, ne pas les deviner "
+                          "(le créer avec azgaars-geographie).")
         if manquantes:
             sortie.append("sections absentes de la fiche : " + ", ".join(manquantes) + ".")
         return sortie
+
+    def geographie(self, fiche: dict) -> str:
+        """Fiche de l'atlas (azgaars-geographie), à côté de moteur/. Publique : la géographie est connue de tous."""
+        fichiers = sorted((self.m.dossier.parent / "atlas").glob(f"{fiche['id']}-*.md"))
+        exact = [f for f in fichiers if f.stem == f"{fiche['id']}-{chemins.slug(fiche['nom'])}"]
+        return lire((exact or fichiers)[0]) if fichiers else ""
 
     def fichier_banque(self, nom: str) -> Path | None:
         for dossier in (self.m.banque, self.m.dossier.parent / "docs"):
@@ -368,7 +377,7 @@ def dossier_etat(monde: Monde, fiche: dict, carte: str | None = None) -> str:
     lignes += ["", "# Journal de l'État", re.sub(r"^# .*\n?", "", journal)] if journal else []
     chronique = lire(monde.incarnations / "chronique.md")
     lignes += ["", "# Chronique publique du monde", re.sub(r"^# .*\n?", "", chronique)] if chronique else []
-    return "\n".join(lignes + autres_etats(monde, fiche)) + "\n"
+    return "\n".join(lignes + ["", monde.geographie(fiche)] + autres_etats(monde, fiche)) + "\n"
 
 
 def acteurs(fiche: dict) -> list[tuple[str, dict]]:
@@ -475,7 +484,7 @@ def dossier_acteur(monde: Monde, fiche: dict, nom: str, carte: str | None = None
     lignes += ["", "# Ce qu'il sait des affaires récentes", journal] if journal else []
     chronique = lire(monde.incarnations / "chronique.md")
     lignes += ["", "# Chronique publique du monde", re.sub(r"^# .*\n?", "", chronique)] if chronique else []
-    return "\n".join(lignes + autres_etats(monde, fiche)) + "\n"
+    return "\n".join(lignes + ["", monde.geographie(fiche)] + autres_etats(monde, fiche)) + "\n"
 
 
 # --- Cartes de jeu -----------------------------------------------------------------------------------

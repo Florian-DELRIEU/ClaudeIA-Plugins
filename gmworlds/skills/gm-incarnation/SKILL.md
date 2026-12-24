@@ -35,6 +35,7 @@ python3 scripts/gmw_incarnation.py carte    "<moteur>" 24          # cartes de j
 - **Ne jamais ouvrir directement** les fiches de `moteur/etats/`, la banque, les tableaux ou le journal d'un autre État : le script filtre, une lecture directe casse le brouillard de guerre.
 - **Cloisonnement le plus sûr** : le coordinateur lance `preparer`, et la discussion de l'État n'a accès qu'au dossier `incarnations/<id>-<slug>/` (ou reçoit `dossier.md` en pièce jointe). `preparer --acteurs` y ajoute un dossier par acteur.
 - Accès au gouvernement déduit pour un acteur ; si la déduction est fausse (un général bien informé, un ministre écarté), `--acces pouvoir` ou `--acces dehors`.
+- **Géographie** : la fiche de l'atlas (`atlas/`, à côté de `moteur/`) est jointe au dossier si elle existe. Absente ou périmée : proposer `azgaars-geographie`. Question précise en cours de partie : sa commande `trajet`.
 - Fiche absente ou incomplète : le dire et proposer `gm-moteur`. Compléter un détail manquant est permis, marqué `(déduit)` ; inventer un fait de la carte ne l'est pas.
 
 Après le chargement, répondre en quelques lignes : qui je joue, qui compte dans cet État, ce qui le préoccupe, les réglages (§ 4). Puis attendre une situation.
@@ -44,6 +45,7 @@ Après le chargement, répondre en quelques lignes : qui je joue, qui compte dan
 Détail et exemple : `references/deliberation.md` (à lire avant la première délibération).
 
 1. **Ce qu'on sait** : la dépêche, ou ce que Florian révèle. Rien de plus (`references/savoir.md`).
+   **Où cela se passe** : relire la section « Géographie » du dossier avant de parler de frontière, d'invasion, de blocus, de commerce ou de délai. Pas de frontière commune : pas d'invasion directe, il faut un passage, une flotte ou un allié. Une nouvelle arrive au mieux à l'allure d'un courrier ou d'un navire. Position inconnue : le dire, ne pas la deviner.
 2. **Qui se manifeste** : les 3 à 6 acteurs que l'affaire touche, pas toute la liste.
 3. **Chacun prend position** depuis sa fiche : intérêt, culture et religion, caractère, crainte, limite. Personne n'est d'accord par politesse, personne ne s'oppose par principe.
 4. **Rapport de force** : poids, position, leviers, lois et organes du régime. Dire **qui a le droit de décider** et **qui peut bloquer**.

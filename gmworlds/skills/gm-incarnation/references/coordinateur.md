@@ -5,10 +5,11 @@ Le coordinateur est la seule discussion qui voit plusieurs camps. Il fait circul
 ## Installer la partie
 
 1. `lister` pour choisir les États joués. Commencer petit : 2 à 4.
-2. `preparer` pour chacun : dossier et journal dans `incarnations/<id>-<slug>/`. Avec `--acteurs` pour y ajouter un dossier par faction ou personnage.
-3. Donner à Florian, pour chaque État, la phrase d'ouverture de sa discussion :
+2. Atlas du monde : `azgaars-geographie`, commande `atlas`, une fois ; `verifier` après un changement de frontières.
+3. `preparer` pour chacun : dossier et journal dans `incarnations/<id>-<slug>/`. Avec `--acteurs` pour y ajouter un dossier par faction ou personnage.
+4. Donner à Florian, pour chaque État, la phrase d'ouverture de sa discussion :
    `/gm-incarnation Tu es Mshiris (24). Ton dossier : incarnations/24-mshiris/dossier.md. N'ouvre rien d'autre du monde.`
-4. Tenir la table de correspondance État ↔ discussion.
+5. Tenir la table de correspondance État ↔ discussion.
 
 Un État sans discussion : le coordinateur donne une réaction brève depuis son dossier, en l'annonçant.
 
@@ -32,6 +33,7 @@ Mode : libre
 Réponse attendue : réponse officielle, sous forme de dépêche
 ```
 
+- **Date** : celle où le message **arrive**. Compter le trajet (atlas) entre les deux États.
 - **Canal** : public, privé, lettre, espion, rumeur. Il fixe qui, chez le destinataire, est au courant.
 - **Mode** : celui que Florian a donné ; sinon libre. Seule la dépêche écrite pour Florian par le coordinateur porte un mode ; un État ne force pas la décision d'un autre.
 - Un mensonge de l'expéditeur est transmis tel quel ; le coordinateur le signale à Florian, pas au destinataire.
@@ -54,5 +56,5 @@ Quand Florian le dit :
 
 1. Ajouter à `incarnations/chronique.md` ce que **tout le monde** sait (date, titre, une phrase par fait). Rien d'interne.
 2. Lister pour Florian les changements durables à reporter : fiche (`gm-moteur`) ou carte (`azgaars-editer`).
-3. Si des fiches ont changé : `preparer --remplacer` pour les États touchés ; leurs journaux sont gardés.
+3. Si des frontières ont changé, refaire l'atlas. Si des fiches ont changé : `preparer --remplacer` pour les États touchés ; leurs journaux sont gardés.
 4. Annoncer la nouvelle date aux discussions concernées.
