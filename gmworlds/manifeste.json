@@ -24,6 +24,11 @@
     "gm-vehicules": [
       "dessin/"
     ],
+    "gm-incarnation": [
+      "lib/fmg/",
+      "lib/gmw/",
+      "scripts/gmw_notes.py"
+    ],
     "gm-politique": [
       "lib/",
       "scripts/",

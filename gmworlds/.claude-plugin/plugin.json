@@ -1,7 +1,7 @@
 {
   "name": "gmworlds",
-  "version": "0.35.0",
-  "description": "Moteur d'États pour les cartes d'Azgaar's Fantasy Map Generator (FMG) : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse) dans un dossier moteur/ que le plugin Azgaars lit pour écrire les notes. Profils d'époque et d'univers en données. Dessine aussi des drapeaux (gm-drapeaux), des planches d'uniformes (gm-planche-uniformes), des armes détaillées (gm-armurerie) et des véhicules (gm-vehicules). Distinct du skill jdr:jdr-worlds (tirages d'événements).",
+  "version": "0.36.0",
+  "description": "Moteur d'États pour les cartes d'Azgaar's Fantasy Map Generator (FMG) : lit une carte .map sans la modifier et décrit chaque État (politique, économie, société, culture, militaire, diplomatie, personnages, synthèse) dans un dossier moteur/ que le plugin Azgaars lit pour écrire les notes. Profils d'époque et d'univers en données. Fait jouer un État ou une faction à une discussion, avec brouillard de guerre (gm-incarnation). Dessine aussi des drapeaux (gm-drapeaux), des planches d'uniformes (gm-planche-uniformes), des armes détaillées (gm-armurerie) et des véhicules (gm-vehicules). Distinct du skill jdr:jdr-worlds (tirages d'événements).",
   "author": {
     "name": "Florian DELRIEU"
   },

@@ -1,5 +1,12 @@
 # Changelog — gmworlds
 
+## 0.36.0 — 24/12/2026
+- Nouveau skill `gm-incarnation` : une discussion **joue** un État, une faction, ou tient le rôle de coordinateur / maître du jeu. Souverain, partis, assemblées et contre-pouvoirs prennent position selon leurs intérêts, leur culture, leur religion et leur caractère, puis l'État décide.
+- Trois modes : libre, forcé, dé (lancé par Florian, sur demande). Initiatives désactivées par défaut.
+- **Brouillard de guerre** par script (`gmw_incarnation.py`) : un État ne lit que le côté public des autres, un acteur ne lit que ce que sa place lui permet. Liste de champs autorisés : un champ inconnu reste caché.
+- Sous-agents proposés seulement pour les affaires à secrets, et lancés seulement avec l'accord de Florian, à chaque scène.
+- Mémoire de partie dans `incarnations/`, à côté de `moteur/` : la carte et `moteur/` ne sont jamais modifiés.
+
 ## 0.35.0 — 24/12/2026
 - `gm-vehicules` 0.7.0 : **méthode de dessin** (`references/methode.md`) : cotes, ordre des couches, caisse et tourelle, gabarit de char testé, relevé d'un véhicule sur une image, passage aux autres vues, relecture. Le skill garde la méthode, pas les véhicules dessinés.
 

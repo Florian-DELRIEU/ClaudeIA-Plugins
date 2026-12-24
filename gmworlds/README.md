@@ -42,6 +42,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.32.0 | Skill `gm-vehicules` : schémas de véhicules et d'artillerie, de profil et à l'échelle |
 | 0.33.0 | `gm-vehicules` : vue en coupe légendée sur demande |
 | 0.34.0 | `gm-vehicules` : vues de face et de dessus |
+| 0.36.0 | Skill `gm-incarnation` : une discussion joue un État, une faction ou le coordinateur, avec brouillard de guerre |
 
 Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 
