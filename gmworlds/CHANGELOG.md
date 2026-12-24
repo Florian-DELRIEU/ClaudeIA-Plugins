@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.39.0 — 24/12/2026
+- `gm-incarnation` : le **gardien des secrets** remplace les agents de faction. Un seul agent par État garde les complots et répond par des faits bruts ; la discussion joue tout et interprète sans connaître l'intrigue.
+- L'intrigue est écrite une seule fois par Sonnet, puis gardée par Haiku. Un carnet unique par État (`secrets/carnet.md`) remplace les carnets par faction.
+- Le gardien n'est interrogé que lorsqu'un complot est susceptible d'intervenir : sujets de veille, enquête, geste de l'État, rendez-vous, demande de Florian.
+- Toute manœuvre laisse une trace visible et finit par avoir une conséquence ; un fait ne nomme jamais un contact secret.
+
 ## 0.38.0 — 24/12/2026
 - `gm-incarnation` : les agents sont réservés aux **factions à secrets**, dans les affaires très importantes. Les personnages et les scènes ordinaires sont joués par la discussion seule.
 - **Carnet secret** par faction (`gmw_incarnation.py carnet`) : écrit par l'agent, jamais ouvert par la discussion, lisible par l'arbitre.

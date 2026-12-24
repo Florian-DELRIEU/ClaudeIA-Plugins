@@ -25,4 +25,4 @@ Le script filtre des **champs**, pas des phrases : si un texte public de la fich
 
 ## Quand le secret doit être solide
 
-Pour une faction qui prépare quelque chose d'important : un agent dormant avec son carnet secret, après l'accord de Florian. Voir `agents.md`.
+Pour un complot important : un gardien des secrets, que la discussion interroge sans connaître l'intrigue, après l'accord de Florian. Voir `agents.md`.

@@ -5,7 +5,7 @@ Le coordinateur est la seule discussion qui voit plusieurs camps. Il fait circul
 ## Installer la partie
 
 1. `lister` pour choisir les États joués. Commencer petit : 2 à 4.
-2. `preparer` pour chacun : dossier et journal dans `incarnations/<id>-<slug>/`. Avec `--acteurs` si la discussion doit pouvoir lancer des agents sans lire `moteur/`.
+2. `preparer` pour chacun : dossier et journal dans `incarnations/<id>-<slug>/`. Avec `--acteurs` pour y ajouter un dossier par faction ou personnage.
 3. Donner à Florian, pour chaque État, la phrase d'ouverture de sa discussion :
    `/gm-incarnation Tu es Mshiris (24). Ton dossier : incarnations/24-mshiris/dossier.md. N'ouvre rien d'autre du monde.`
 4. Tenir la table de correspondance État ↔ discussion.

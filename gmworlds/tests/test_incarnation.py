@@ -225,24 +225,22 @@ HORS-FICHE
         self.cache(t, "CARACTERE-DUC", "VEUT-DUC", "CRAINT-DUC", "PEUR-DUC", "VEUT-GENERAL")
 
     def test_carnet_secret(self):
-        """Un carnet n'apparaît dans aucun dossier ni aucune sortie, sauf pour l'arbitre ; jamais écrasé."""
+        """Le carnet n'apparaît dans aucun dossier ni aucune sortie, sauf pour l'arbitre ; jamais écrasé."""
         avant = empreintes(self.moteur)
-        self.contient(self.lancer("carnet", "24"), "Aucun carnet")
-        self.contient(self.lancer("carnet", "24", "clerge"), "Carnet créé")
-        f = self.monde / "incarnations" / "24-mshiris" / "factions" / "groupe-clerge-d-afin.md"
-        f.write_text("COMPLOT-CLERGE", encoding="utf-8")
-        sorties = [self.lancer("carnet", "24", "clerge"), self.lancer("carnet", "24"), self.lancer("etat", "24"),
-                   self.lancer("etat", "3"), self.lancer("acteur", "24", "clerge"), self.lancer("acteur", "24", "armee"),
+        self.contient(self.lancer("carnet", "24", "--arbitre"), "Carnet absent")
+        self.contient(self.lancer("carnet", "24"), "Carnet créé")
+        f = self.monde / "incarnations" / "24-mshiris" / "secrets" / "carnet.md"
+        f.write_text("COMPLOT-SECRET", encoding="utf-8")
+        sorties = [self.lancer("carnet", "24"), self.lancer("etat", "24"), self.lancer("etat", "3"),
+                   self.lancer("acteur", "24", "clerge"), self.lancer("acteur", "24", "Adewale III"),
                    self.lancer("preparer", "24", "--acteurs")]
+        self.contient(sorties[0], "Carnet existant")
         for s in sorties:
-            self.cache(s, "COMPLOT-CLERGE")
+            self.cache(s, "COMPLOT-SECRET")
         for p in (self.monde / "incarnations").rglob("*.md"):
             if p != f:
-                self.cache(p.read_text(encoding="utf-8"), "COMPLOT-CLERGE")
-        self.contient(sorties[0], "Carnet existant")
-        self.contient(sorties[1], "Clergé d'Afin")
-        self.contient(self.lancer("carnet", "24", "clerge", "--arbitre"), "COMPLOT-CLERGE")
-        self.lancer("carnet", "24", "Adewale III", code=2)
+                self.cache(p.read_text(encoding="utf-8"), "COMPLOT-SECRET")
+        self.contient(self.lancer("carnet", "24", "--arbitre"), "COMPLOT-SECRET")
         self.assertEqual(avant, empreintes(self.moteur))
 
     def test_carte_refuse_les_doublons(self):

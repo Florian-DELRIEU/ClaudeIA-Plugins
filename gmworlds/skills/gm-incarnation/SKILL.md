@@ -33,7 +33,7 @@ python3 scripts/gmw_incarnation.py carte    "<moteur>" 24          # cartes de j
 
 - `--carte` est facultatif : il ajoute le lore des notes de la carte qui concernent cet État.
 - **Ne jamais ouvrir directement** les fiches de `moteur/etats/`, la banque, les tableaux ou le journal d'un autre État : le script filtre, une lecture directe casse le brouillard de guerre.
-- **Cloisonnement le plus sûr** : le coordinateur lance `preparer`, et la discussion de l'État n'a accès qu'au dossier `incarnations/<id>-<slug>/` (ou reçoit `dossier.md` en pièce jointe). `preparer --acteurs` y ajoute un dossier par acteur, pour les agents.
+- **Cloisonnement le plus sûr** : le coordinateur lance `preparer`, et la discussion de l'État n'a accès qu'au dossier `incarnations/<id>-<slug>/` (ou reçoit `dossier.md` en pièce jointe). `preparer --acteurs` y ajoute un dossier par acteur.
 - Accès au gouvernement déduit pour un acteur ; si la déduction est fausse (un général bien informé, un ministre écarté), `--acces pouvoir` ou `--acces dehors`.
 - Fiche absente ou incomplète : le dire et proposer `gm-moteur`. Compléter un détail manquant est permis, marqué `(déduit)` ; inventer un fait de la carte ne l'est pas.
 
@@ -82,24 +82,25 @@ Proportion : une question simple reçoit la réponse d'un personnage ou deux ; l
 - **Initiatives** : désactivées. « Active les initiatives » : à chaque tour annoncé par Florian, l'État propose une action au plus, tirée de ses intérêts, et ne l'applique qu'avec l'accord de l'arbitre.
 - **Forcer n'est pas réécrire** : un acteur garde son caractère et ses griefs après une décision imposée.
 
-## 5. Agents : seulement pour les factions à secrets
+## 5. Complots : le gardien des secrets
 
-**Par défaut, aucun agent** : la discussion joue seule tous les personnages et toutes les scènes ordinaires. C'est moins cher, et les désaccords y sont aussi vifs si chacun défend vraiment son intérêt.
+**La discussion joue seule** tous les personnages, toutes les factions et toutes les scènes. Une intrigue ordinaire se tient dans le journal (`Secret [noms]`).
 
-Un **agent** (une IA secondaire) est réservé à une **faction de l'État** qui a des raisons d'agir en secret, dans une affaire **très importante**. Il est dormant : on le réveille quand l'affaire le touche ou en fin de tour. Il tient un **carnet secret** que la discussion n'ouvre pas : elle est ainsi vraiment surprise.
+Pour un complot **très important**, un **gardien des secrets** (une IA secondaire, dormante) sait ce qui se trame et décide de ce qui en sort. La discussion l'interroge, reçoit des **faits bruts**, et les interprète sans connaître le secret.
 
 **Lire `references/agents.md` avant d'en proposer un.** L'essentiel :
 
 - **Toujours demander avant** :
 
-> **[Faction]** a des raisons d'agir en secret : **[raison visible]**. Je propose un agent dormant pour elle ([modèle]).
+> Cette affaire se prête à un complot caché : **[raison visible]**. Je propose un gardien des secrets : Sonnet écrit l'intrigue une fois, puis Haiku la garde.
 > Tu acceptes, ou je joue la scène normalement ?
 
-- Sans un oui clair : jouer normalement. Ne jamais lancer d'abord. L'accord vaut pour cette faction, réveils compris.
-- 1 à 3 factions par État ; Haiku par défaut.
-- Trois niveaux de secret : réserve, manœuvre, complot. Un niveau au plus par réveil, avec une cause ; une concession fait redescendre.
+- Sans un oui clair : jouer normalement. Ne jamais lancer d'abord. L'accord vaut pour l'affaire.
+- Un seul gardien par État.
+- **L'interroger seulement quand un complot est susceptible d'intervenir** : sujet de veille touché, enquête, geste qui pousse ou désarme une faction, rendez-vous fixé, demande de Florian. Jamais à chaque tour.
+- Dès qu'une faction manœuvre, il y a une **trace visible**, et une conséquence finit par arriver. Vrai aussi sans gardien.
 - Un complot prêt n'éclate qu'avec l'accord de l'arbitre.
-- **Ne jamais ouvrir un carnet** (`factions/`), sauf demande de Florian.
+- **Ne jamais ouvrir le carnet** (`secrets/`), sauf demande de Florian.
 
 ## 6. Mémoire de partie
 
@@ -110,8 +111,8 @@ Un **agent** (une IA secondaire) est réservé à une **faction de l'État** qui
   <id>-<slug>/journal.md       décisions de cet État, privé
   <id>-<slug>/acteurs/*.md     dossiers d'acteurs, écrits par « preparer --acteurs », régénérables
   <id>-<slug>/cartes/*.md      cartes de jeu, générées depuis les fiches, jamais corrigées à la main
-  <id>-<slug>/factions/*.md    carnets secrets, écrits par les agents ; la discussion ne les ouvre pas
-  <id>-<slug>/troupe.md        agents dormants : faction, identifiant, modèle, dernier réveil
+  <id>-<slug>/secrets/carnet.md  intrigues, écrites par l'auteur et le gardien ; la discussion ne l'ouvre pas
+  <id>-<slug>/gardien.md       identifiant du gardien, sujets de veille, prochain rendez-vous
 ```
 
 Après une décision qui engage l'État, ajouter au journal, sans réécrire le passé :
