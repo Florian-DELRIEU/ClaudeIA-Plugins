@@ -207,10 +207,11 @@ def autres(section: dict | None) -> str:
                               [[esc(joli(k)), valeur_html(v)] for k, v in a.items()], ["30%", None])
 
 
-# Identité d'une armée (gmworlds, fiche 1.4) : champ → libellé, dans l'ordre d'affichage.
+# Identité d'une armée (gmworlds, fiches 1.4 et 1.5) : champ → libellé, dans l'ordre d'affichage.
 ARMEE = (("traits", "Traits"), ("influences", "Influences"), ("doctrineDetail", "Doctrine par milieu"),
          ("armement", "Armement"), ("modeles", "Modèles"), ("esthetique", "Aspect"), ("traditions", "Traditions"),
-         ("devise", "Devise"), ("unitesEmblematiques", "Unités emblématiques"), ("atouts", "Atouts"),
+         ("devise", "Devise"), ("unitesEmblematiques", "Unités emblématiques"),
+         ("variantes", "Troupes régionales et coloniales"), ("atouts", "Atouts"),
          ("faiblesses", "Faiblesses"))
 MILIEUX = {"mobile": "Cavalerie et véhicules", "aerien": "Aérien", "materiel": "Matériel"}
 
@@ -218,6 +219,8 @@ MILIEUX = {"mobile": "Cavalerie et véhicules", "aerien": "Aérien", "materiel":
 def identite_armee(mil: dict) -> str:
     """Tableau de l'identité d'une armée ; vide pour une fiche antérieure à 1.4."""
     def valeur(v) -> str:
+        if isinstance(v, list) and v and isinstance(v[0], dict) and "territoire" in v[0]:
+            return "<br>".join(f"<strong>{esc(x['territoire'])}</strong> : {esc(x['description'])} ({esc(x['cause'])})" for x in v)
         if isinstance(v, dict):
             return "<br>".join(f"<strong>{esc(MILIEUX.get(k, joli(k)))}</strong> : {esc(x)}" for k, x in v.items())
         if isinstance(v, list):
@@ -227,6 +230,17 @@ def identite_armee(mil: dict) -> str:
 
     lignes = [[libelle, valeur(mil[cle])] for cle, libelle in ARMEE if mil.get(cle)]
     return espace() + tableau([["Armée", "Détail"]] + lignes, ["22%", None]) if lignes else ""
+
+
+def adaptations_armee(forc: dict) -> str:
+    """Adaptations de l'armée à une crise et points à surveiller (fiche 1.5) ; vide sinon."""
+    lignes = [[esc(a["cause"]) + (f" ({esc(a['depuis'])})" if a.get("depuis") else ""), esc(a["effet"]),
+               esc(a["portee"]), esc(a["fin"])] for a in forc.get("adaptations") or []]
+    out = espace() + tableau([["Adaptation : cause", "Effet", "Portée", "Prendrait fin avec"]] + lignes,
+                             ["26%", "34%", "18%", None]) if lignes else ""
+    if forc.get("aSurveiller"):
+        out += f"<p><strong>À surveiller :</strong> {esc(' ; '.join(forc['aSurveiller']))}</p>"
+    return out
 
 
 def rang(n) -> str:
@@ -543,6 +557,7 @@ def construire(fiche: dict, index: dict | None = None, lois_profil: dict | None 
         if lignes:
             p.append("<p>" + "<br>".join(lignes) + "</p>")
         p.append(identite_armee(mil))
+        p.append(adaptations_armee(forc))
         p.append(autres(forc))
         p.append(autres(mil))
 

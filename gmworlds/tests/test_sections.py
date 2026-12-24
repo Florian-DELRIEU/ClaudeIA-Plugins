@@ -105,6 +105,21 @@ class Ecriture(unittest.TestCase):
             self.assertTrue(gmw_section.ecrire(m, "24", "scene", mauvaise)["erreurs"])
             self.assertEqual(m.etat(24, "Mshiris").read_bytes(), avant)
 
+    def test_adaptations(self):
+        une = {"cause": "blocus", "effet": "armes prises à l'ennemi", "portee": "toute l'armée", "fin": "paix"}
+        with tempfile.TemporaryDirectory() as d:
+            m = moteur_fictif(Path(d))
+            lire = lambda: io.lire_json(m.etat(24, "Mshiris"))["forces"]
+            c = gmw_section.ecrire(m, "24", "militaire", {"forces": {"emploi": "a", "adaptations": [une]}})
+            self.assertEqual(c["erreurs"], [])
+            c = gmw_section.ecrire(m, "24", "militaire", {"forces": {"emploi": "b"}})     # oubli : gardée et signalée
+            self.assertEqual(lire()["adaptations"], [une])
+            self.assertTrue(any("adaptations" in a for a in c["avertissements"]))
+            c = gmw_section.ecrire(m, "24", "militaire", {"forces": {"adaptations": [une] * 3}})
+            self.assertTrue(any("trop longue" in e for e in c["erreurs"]))
+            gmw_section.ecrire(m, "24", "militaire", {"forces": {"emploi": "c", "adaptations": []}})
+            self.assertEqual(lire()["adaptations"], [])
+
     def test_section_hors_domaine_refusee(self):
         with tempfile.TemporaryDirectory() as d:
             m = moteur_fictif(Path(d))

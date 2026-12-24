@@ -39,7 +39,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
 from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, tableaux, verif  # noqa: E402
 from gmw import regles as _regles  # noqa: E402
 
-FORMAT_ETAT = "gmworlds-etat/1.4"
+FORMAT_ETAT = "gmworlds-etat/1.5"
 
 
 class Erreur(Exception):
@@ -146,6 +146,12 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
         fiche[section], avs = sections.completer(section, contenu, f, generation, economie,
                                                     banque.get(section, False))
         avertissements += [f"{section} : {a}" for a in avs]
+        if section == "forces" and isinstance(contenu, dict):      # jamais de perte silencieuse (1.5)
+            for cle in ("adaptations", "aSurveiller"):
+                if cle not in contenu and ((ancienne or {}).get("forces") or {}).get(cle):
+                    fiche[section][cle] = ancienne["forces"][cle]
+                    avertissements.append(f"forces.{cle} gardé de la fiche précédente : vérifier que la cause existe "
+                                          "encore (liste vide pour le retirer).")
 
     # hors création : Structure inchangée (écart → propositions.md), Dynamique par glissements limités
     propositions: list[str] = []

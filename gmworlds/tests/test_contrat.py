@@ -54,7 +54,7 @@ class Regles(unittest.TestCase):
         r = schema.valider(d, "x.json")
         self.assertFalse(r.valide)
         self.assertIn("champ inconnu « regmie »", r.erreurs[0])
-        d["format"] = "gmworlds-etat/1.5"
+        d["format"] = "gmworlds-etat/1.6"
         r = schema.valider(d, "x.json")
         self.assertTrue(r.valide, r.texte())
         self.assertTrue(any("regmie" in a for a in r.avertissements))

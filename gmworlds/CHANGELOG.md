@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.31.0 — 24/12/2026
+- `gm-militaire` sépare l'**identité** durable d'une armée de sa **situation** : la guerre ou la crise du moment ne nourrit plus les traits, la doctrine, les atouts ni les faiblesses.
+- La géographie, les colonies et les vassaux sont examinés à chaque fois ; nouveau champ `variantes` pour les troupes régionales, coloniales ou vassales.
+- **Adaptations** à une situation exceptionnelle (`forces.adaptations`, deux au plus), décidées par trois questions ; en cas de doute, `forces.aSurveiller`. Une adaptation ne rejoint l'identité qu'avec l'accord de Florian.
+- `gmw_section.py` garde et signale une adaptation oubliée lors d'une réécriture. Fiche d'État en `gmworlds-etat/1.5` : champs facultatifs, les fiches existantes restent valides. Azgaars 1.17.0 les affiche.
+
 ## 0.30.0 — 24/12/2026
 - `gm-militaire` définit l'identité d'une armée : traits signature, influences partagées, doctrine par milieu, armement, aspect (en texte), traditions, devise, unités emblématiques, atouts et faiblesses ; modèles précis d'armes sur demande.
 - Méthode en cinq étapes ; les ressemblances entre armées proches sont admises quand elles s'expliquent.

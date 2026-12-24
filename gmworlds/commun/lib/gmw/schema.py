@@ -2,7 +2,7 @@
 
 Lit le champ `format` (`gmworlds-<type>/<MAJEUR>.<MINEUR>`), choisit `schemas/<type>.schema.json`
 et contrôle le fichier avec un sous-ensemble de JSON Schema : type, enum, const, pattern,
-minLength, minimum, maximum, required, properties, additionalProperties, items, minItems,
+minLength, minimum, maximum, required, properties, additionalProperties, items, minItems, maxItems,
 uniqueItems, anyOf, $ref local (`#/$defs/...`). Messages en français, avec le chemin du champ.
 
 Règles de version (references/format-moteur.md) :
@@ -183,6 +183,8 @@ class _Validateur:
         if isinstance(valeur, list):
             if "minItems" in schema and len(valeur) < schema["minItems"]:
                 self.erreurs.append((chemin, f"liste trop courte ({len(valeur)} élément(s), au moins {schema['minItems']})."))
+            if "maxItems" in schema and len(valeur) > schema["maxItems"]:
+                self.erreurs.append((chemin, f"liste trop longue ({len(valeur)} éléments, au plus {schema['maxItems']})."))
             if schema.get("uniqueItems"):
                 vus = [json.dumps(v, sort_keys=True) for v in valeur]
                 if len(set(vus)) != len(vus):

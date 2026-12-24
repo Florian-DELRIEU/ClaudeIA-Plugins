@@ -3,7 +3,7 @@
   "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
   "x-gmworlds": {
     "type": "etat",
-    "version": "1.4"
+    "version": "1.5"
   },
   "type": "object",
   "required": [
@@ -1394,6 +1394,37 @@
             "minLength": 1
           },
           "description": "points faibles de l'armée (1.4)"
+        },
+        "variantes": {
+          "type": "array",
+          "description": "troupes durablement différentes selon la région, la colonie ou le vassal (1.5)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "une variante",
+            "properties": {
+              "territoire": {
+                "type": "string",
+                "minLength": 1,
+                "description": "région, colonie, vassal ou milieu"
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui l'explique : relief, climat, distance, statut, culture"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui change : tenue, armes, encadrement, rôle"
+              }
+            },
+            "required": [
+              "territoire",
+              "cause",
+              "description"
+            ]
+          }
         }
       }
     },
@@ -1443,6 +1474,57 @@
         "autres": {
           "type": "object",
           "description": "champs libres d'une extension (D17)"
+        },
+        "adaptations": {
+          "type": "array",
+          "maxItems": 2,
+          "description": "changements imposés par une situation exceptionnelle et durable, revus à chaque actualisation (1.5)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "une adaptation",
+            "properties": {
+              "cause": {
+                "type": "string",
+                "minLength": 1,
+                "description": "fait de la carte ou du lore"
+              },
+              "effet": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui change dans l'armée"
+              },
+              "portee": {
+                "type": "string",
+                "minLength": 1,
+                "description": "toute l'armée, une région ou certaines unités"
+              },
+              "fin": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui la ferait disparaître"
+              },
+              "depuis": {
+                "type": "string",
+                "minLength": 1,
+                "description": "date ou durée, si elle est connue"
+              }
+            },
+            "required": [
+              "cause",
+              "effet",
+              "portee",
+              "fin"
+            ]
+          }
+        },
+        "aSurveiller": {
+          "type": "array",
+          "description": "piliers touchés sans que l'armée ait à changer pour l'instant (1.5)",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
