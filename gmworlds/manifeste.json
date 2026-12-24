@@ -21,6 +21,9 @@
     "gm-planche-uniformes": [
       "dessin/"
     ],
+    "gm-vehicules": [
+      "dessin/"
+    ],
     "gm-politique": [
       "lib/",
       "scripts/",

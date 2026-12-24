@@ -1,5 +1,27 @@
 # Changelog — gmworlds
 
+## 0.35.0 — 24/12/2026
+- `gm-vehicules` 0.7.0 : **méthode de dessin** (`references/methode.md`) : cotes, ordre des couches, caisse et tourelle, gabarit de char testé, relevé d'un véhicule sur une image, passage aux autres vues, relecture. Le skill garde la méthode, pas les véhicules dessinés.
+
+## 0.34.1 — 24/12/2026
+- `gm-vehicules` 0.6.1 : trois schémas nommés avec `--schema` : `presentation` (par défaut), `generale` (trois vues), `technique` (coupe). `--vues` et `--coupe` marchent toujours.
+
+## 0.34.0 — 24/12/2026
+- `gm-vehicules` 0.6.0 : **vues de face et de dessus** ; planche « trois vues » (`--vues`) à la même échelle, avec cotes et traits de rappel. Les neuf exemples les ont, variantes et camouflages compris.
+- 11 nouvelles pièces vues de face ou de dessus ; `symetrie` pour ne dessiner qu'un côté ; contrôle de la largeur.
+- Les parties nuancées (masques, casemates) prennent maintenant le camouflage.
+
+## 0.33.0 — 24/12/2026
+- `gm-vehicules` 0.5.0 : **vue en coupe** sur demande (`--coupe`), dans le même style : parois coupées, intérieur simplifié, repères numérotés et légende par système. 17 nouvelles pièces ; exemple sur le char moyen de 1943.
+- Clé `estime` : « ≈ » devant les mesures d'un véhicule relevé sur une image.
+
+## 0.32.0 — 24/12/2026
+- Nouveau skill `gm-vehicules` (0.4.0) : planches de véhicules militaires de profil, cotées en millimètres réels, avec repères, détail agrandi, caractéristiques et taille face à un homme.
+- Catalogue de pièces à ID (roues, trains de chenilles, bouches à feu, équipements, marquages) et 12 camouflages, avec recherche en langage courant.
+- Variantes (forme) et habillages (couleurs) sur une même fiche ; comparaison de plusieurs véhicules à la même échelle.
+- Bande « Armement » : calibre, nombre, emplacement et munition de chaque arme, reliés au dessin par des repères numérotés.
+- Neuf exemples : deux canons, cinq chars, un VCI 8×8, un camion 6×6.
+
 ## 0.31.0 — 24/12/2026
 - `gm-militaire` sépare l'**identité** durable d'une armée de sa **situation** : la guerre ou la crise du moment ne nourrit plus les traits, la doctrine, les atouts ni les faiblesses.
 - La géographie, les colonies et les vassaux sont examinés à chaque fois ; nouveau champ `variantes` pour les troupes régionales, coloniales ou vassales.
