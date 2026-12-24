@@ -1,6 +1,6 @@
 {
   "name": "rimworld",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "RimWorld : chronique d'une colonie extraite de ses sauvegardes (/rimworld-history) et description des colons par 8 aspects (niveau, répartition, sommet, potentiel, mental, rendement, corps, disponibilité), mods compris (/rimworld-profil).",
   "author": {
     "name": "Florian"

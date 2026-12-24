@@ -2,14 +2,14 @@
 name: "rimworld-history"
 description: Extrait et conserve l'histoire d'une colonie RimWorld depuis ses sauvegardes .rws (journaux du jeu, Colony History, RimLore, RimStory) dans un dossier choisi par Florian, en XML cumulatif + Markdown lisible. Déclencher dès que Florian tape /rimworld-history, demande d'extraire, sauvegarder, archiver, mettre à jour ou relire l'histoire, la chronique ou le lore d'une colonie RimWorld, ou pose une question sur ce qui s'est passé dans sa partie (qui est mort, quand, avec qui, quels raids) ou ce qui a été construit, détruit ou volé entre deux sauvegardes, ou pour montrer l'évolution de la colonie avec les images du mod Progress Renderer.
 metadata:
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # /rimworld-history — chronique d'une colonie RimWorld
 
-Version 0.1.6 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
+Version 0.1.7 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
 
-Journal : 0.1.6 — images du mod Progress Renderer (`scripts/images_rendu.py`). 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
+Journal : 0.1.7 — images : recadrage correct quand la zone photographiée par Progress Renderer change en cours de partie. 0.1.6 — images du mod Progress Renderer (`scripts/images_rendu.py`). 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
 
 Le skill lit une sauvegarde `.rws` (un gros fichier XML) avec `scripts/rimworld_history.py` et écrit, dans un dossier de sortie, ces fichiers :
 

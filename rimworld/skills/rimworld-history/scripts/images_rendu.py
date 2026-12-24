@@ -31,12 +31,15 @@ def lire_sauvegarde(chemin):
         if not tuile:
             continue
         taille = [int(v) for v in m.findtext("mapInfo/size").strip("() ").split(",")]
-        zone = None
+        zone, ancienne = None, None
         for c in m.iter("li"):
             if (c.get("Class") or "").endswith("MapComponent_RenderManager"):
                 v = [c.findtext(k) for k in ("rsTargetStartX", "rsTargetStartZ", "rsTargetEndX", "rsTargetEndZ")]
                 if all(v):
                     zone = [int(x) for x in v]
+                v = [c.findtext(k) for k in ("rsOldStartX", "rsOldStartZ", "rsOldEndX", "rsOldEndZ")]
+                if all(v):
+                    ancienne = [int(x) for x in v]
         bats = []
         for t in m.findall("things/thing"):
             cls = t.get("Class") or ""
@@ -44,7 +47,7 @@ def lire_sauvegarde(chemin):
                 x, _, z = (int(v) for v in t.findtext("pos").strip("() ").split(","))
                 bats.append((x, z))
         cartes[tuile.split(",")[0]] = {"taille": (taille[0], taille[2]),
-                                       "zone": zone or [0, 0, taille[0], taille[2]], "bats": bats}
+                                       "zones": [z for z in (zone, ancienne, [0, 0, taille[0], taille[2]]) if z], "bats": bats}
     return seed, cartes
 
 
@@ -86,7 +89,10 @@ def police():
 
 def recadrer(chemin, carte, zone, cote):
     im = Image.open(chemin).convert("RGB")
-    sx0, sz0, sx1, sz1 = carte["zone"]
+    # La zone photographiée peut changer en cours de partie : prendre celle dont les proportions collent à l'image.
+    def ecart(c):
+        return abs((c[2] - c[0]) / (c[3] - c[1]) - im.width / im.height)
+    sx0, sz0, sx1, sz1 = min(carte["zones"], key=lambda c: round(ecart(c), 2))
     ex, ez = im.width / (sx1 - sx0), im.height / (sz1 - sz0)
     x, z, r = zone
     # Le z du jeu monte vers le nord, le y de l'image descend.
