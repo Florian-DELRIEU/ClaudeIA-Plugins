@@ -101,14 +101,20 @@ def _transforme(op, g, ech):
     return [k, *a]
 
 
-def deplier(items, groupes, det=True):
-    """Pièces du catalogue, groupes et opérations -> liste d'opérations à plat."""
+def deplier(items, groupes, axe=None):
+    """Pièces du catalogue, groupes, symétries et opérations -> liste d'opérations à plat. axe : fonction de symétrie de la vue."""
     for it in items:
         if isinstance(it, list):
             yield _transforme(it, lambda x, y: (x, y), 1)
         elif "groupe" in it:
             if groupes is None or it["groupe"] in groupes:
-                yield from deplier(it["ops"], groupes)
+                yield from deplier(it["ops"], groupes, axe)
+        elif "symetrie" in it:
+            if not axe:
+                raise Erreur("« symetrie » ne sert que dans les vues de face et de dessus")
+            for op in list(deplier(it["symetrie"], groupes, axe)):
+                yield op
+                yield _transforme(op, axe, 1)
         elif "id" in it:
             c = PIECES.get(it["id"])
             if not c:
@@ -169,7 +175,8 @@ def reprises(items, profil, groupes):
 
 def operations(f, tout=False, vue="profil"):
     g = None if tout else (f.get("groupes") or [])
-    return list(deplier(reprises(f[vue]["pieces"], f["profil"]["pieces"], g), g))
+    axe = {"face": lambda x, y: (-x, y), "dessus": lambda x, y: (x, -y)}.get(vue)
+    return list(deplier(reprises(f[vue]["pieces"], f["profil"]["pieces"], g), g, axe))
 
 
 def etendue(ops):
@@ -195,11 +202,19 @@ def controle(f):
     if f["famille"] not in FAMILLES:
         m.append(f"! famille inconnue : {f['famille']!r}. Familles : {', '.join(FAMILLES)}")
     m += [f"clé ignorée : {k} (acceptées : {', '.join(CLES)})" for k in f if k not in CLES and not k.startswith("_")]
-    m += [f"vue « {v} » notée mais pas encore dessinée (prévue après la 0.3)" for v in ("face", "dessus") if f.get(v)]
     try:
         toutes, ops = operations(f, True), operations(f)
     except (Erreur, ValueError) as e:
         return m + [f"! {e}"]
+    for v in ("face", "dessus"):
+        if f.get(v):
+            try:
+                toutes += operations(f, True, v)
+                b = etendue(operations(f, vue=v))
+            except (Erreur, ValueError, KeyError) as e:
+                return m + [f"! vue de {v} : {e}"]
+            mesures = [("largeur", b[1] - b[0]), ("hauteur", -b[2])] if v == "face" else [("largeur", b[3] - b[2]), ("longueur", b[1] - b[0])]
+            m += [f"vue de {v} : {n} dessinée {d:.0f} mm, la fiche annonce {f.get(n)}" for n, d in mesures if abs(d - (f.get(n) or 0)) > (f.get(n) or 0) * .03 + 25]
     if f.get("coupe"):
         try:
             toutes += operations(f, True, "coupe")
@@ -238,9 +253,9 @@ def controle(f):
 class Dessin:
     """Exécute les opérations. « + » : seulement en grande vue. px = pixels par millimètre à l'écran."""
     def __init__(self, ctx, f, detail, px, noir=False, vue="profil"):
-        self.ctx, self.f, self.det, self.noir, self.px = ctx, f, detail, noir, px
+        self.ctx, self.f, self.det, self.noir, self.px, self.nom = ctx, f, detail, noir, px, ctx.uid()
         self.cerne, self.trait, self.fil = (v / px for v in ((7.5, 2.1, 1.15) if detail else (4.4, 1.25, .8)))
-        self.ops = operations(f, vue=vue)
+        self.vue, self.ops = vue, operations(f, vue=vue)
         self.boite = etendue(self.ops)
         self.pal = {**NOMS, **TONS, **{k: resoudre(v) for k, v in (f.get("couleurs") or {}).items()}}
         self.fond = self.s = ""
@@ -261,11 +276,18 @@ class Dessin:
         for _ in range(8):
             if isinstance(v, str) and v in self.pal:
                 v = resoudre(self.pal[v])
+        if isinstance(v, list) and v[0] == "ton" and self.vue != "coupe":      # nuance d'un camouflage : chaque couleur est nuancée
+            m = resoudre(v[1])
+            for _ in range(8):
+                if isinstance(m, str) and m in self.pal:
+                    m = resoudre(self.pal[m])
+            if isinstance(m, dict) and "camo" in m:
+                v = {**m, "camo": [["ton", q, v[2]] for q in m["camo"]]}
         if isinstance(v, dict) and "camo" in v:
-            cle = ("veh", id(self), json.dumps(v, sort_keys=True))
+            cle = ("veh", self.nom, json.dumps(v, sort_keys=True))
             if cle not in self.ctx.cache:
-                i, (x0, x1, y0, _) = self.ctx.uid(), self.boite
-                self.ctx.defs.append(motif(i, [self._base(c) for c in v["camo"]], {**v, "_x": x0 - 50, "_y": y0 - 50}, x1 - x0 + 100, 100 - y0))
+                i, (x0, x1, y0, y1) = self.ctx.uid(), self.boite
+                self.ctx.defs.append(motif(i, [self._base(c) for c in v["camo"]], {**v, "_x": x0 - 50, "_y": y0 - 50}, x1 - x0 + 100, y1 - y0 + 100))
                 self.ctx.cache[cle] = f"url(#{i})"
             return self.ctx.cache[cle]
         return self._base(v)

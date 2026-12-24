@@ -1,5 +1,10 @@
 # Changelog — gmworlds
 
+## 0.34.0 — 24/12/2026
+- `gm-vehicules` 0.6.0 : **vues de face et de dessus** ; planche « trois vues » (`--vues`) à la même échelle, avec cotes et traits de rappel. Les neuf exemples les ont, variantes et camouflages compris.
+- 11 nouvelles pièces vues de face ou de dessus ; `symetrie` pour ne dessiner qu'un côté ; contrôle de la largeur.
+- Les parties nuancées (masques, casemates) prennent maintenant le camouflage.
+
 ## 0.33.0 — 24/12/2026
 - `gm-vehicules` 0.5.0 : **vue en coupe** sur demande (`--coupe`), dans le même style : parois coupées, intérieur simplifié, repères numérotés et légende par système. 17 nouvelles pièces ; exemple sur le char moyen de 1943.
 - Clé `estime` : « ≈ » devant les mesures d'un véhicule relevé sur une image.

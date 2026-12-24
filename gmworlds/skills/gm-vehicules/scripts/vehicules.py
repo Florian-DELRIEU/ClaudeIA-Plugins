@@ -3,6 +3,7 @@
   vehicules.py fiche.json -o planche.png [--variante NOM] [--habillage NOM]   planche complète
   vehicules.py fiche.json --vue detail|simple|silhouette -o a.png             le véhicule seul, fond transparent
   vehicules.py fiche.json --coupe -o coupe.png                                vue en coupe légendée (clé « coupe » de la fiche)
+  vehicules.py fiche.json --vues -o vues.png                                  profil, face et dessus à la même échelle
   vehicules.py --comparer a.json b.json … -o c.png [--vue silhouette]         tous à la même échelle, avec un soldat
   vehicules.py --chercher "roue de camion"                                    pièces, camouflages et véhicules de départ
   vehicules.py --index [roue|train|canon|equipement|camo|vehicule]            liste courte des ID
@@ -266,6 +267,52 @@ def planche_coupe(f):
     return svgdoc(ctx, s, W, round(y + 6))
 
 
+def cote_verticale(x, y0, y1, t):
+    """Cote verticale isolée."""
+    g, m = larg(t, 26) / 2 + 12, (y0 + y1) / 2
+    s = L(f"M{x - 10:.0f},{y0:.0f}h20M{x - 10:.0f},{y1:.0f}h20M{x:.0f},{y0:.0f}V{y1:.0f}M{x - 6:.0f},{y0 + 12:.0f}L{x:.0f},{y0:.0f}l6,12M{x - 6:.0f},{y1 - 12:.0f}L{x:.0f},{y1:.0f}l6,-12", 1.8, GRIS)
+    return s + G(f'<rect x="{-g:.0f}" y="-16" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(0, 9, t, 26, c=GRIS), f"translate({x:.0f} {m:.0f}) rotate(-90)")
+
+
+def trois_vues(f):
+    """Profil, face et dessus alignés, à la même échelle : les traits de rappel relient les mêmes points."""
+    manque = [v for v in ("face", "dessus") if not f.get(v)]
+    if manque:
+        raise Erreur(f"{f['id']} : vue(s) absente(s) de la fiche : {', '.join(manque)} (voir references/vues.md)")
+    ctx, pre = Ctx(), approx(f)
+    b = {v: etendue(Dessin(ctx, f, True, 1, vue=v).ops) for v in ("profil", "face", "dessus")}
+    lg, lf, ht, ld = b["profil"][1] - b["profil"][0], b["face"][1] - b["face"][0], max(-b["profil"][2], -b["face"][2]), b["dessus"][3] - b["dessus"][2]
+    k = min((W - 440) / (lg + lf), 1150 / (ht + ld))
+    tt, tl = ajuste(f["nom"], W - 120, 100, 88, 40)
+    s = texte(W / 2, 108, tl[0], tt) + texte(W / 2, 164, "  ·  ".join(["trois vues"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
+    top, libre = 200, W - 56 - (lg + lf) * k
+    xp, xf = 28 + libre * .3, W - 28 - libre * .3 - lf * k            # bords gauches du profil et de la face
+    ys = top + 115 + ht * k
+    yd = ys + 170 + ld * k / 2
+    h = yd + ld * k / 2 + 70 - top
+    s += f'<rect x="28" y="{top}" width="{W - 56}" height="{h:.0f}" rx="10" fill="{PAPIER}" stroke="{NOIR}" stroke-width="3"/>'
+    pose = {"profil": (xp - b["profil"][0] * k, ys), "face": (xf - b["face"][0] * k, ys), "dessus": (xp - b["profil"][0] * k, yd)}
+    for v, nom, x in (("profil", "Profil", xp), ("face", "Face", xf), ("dessus", "Dessus", xp)):
+        s += texte(x + (12 if v == "dessus" else 0), top + 48 if v != "dessus" else yd - ld * k / 2 - 26, nom, 30, "start", GRIS)
+    # traits de rappel entre le profil et le dessus
+    s += "".join(L(f"M{x:.0f},{ys + 60:.0f}V{yd:.0f}", 1.4, "#b9b3a5", 'stroke-dasharray="7 7"') for x in (xp, xp + lg * k))
+    s += sol(xp - 40, xp + lg * k + 40, ys) + sol(xf - 40, xf + lf * k + 40, ys)
+    for v, (x, y) in pose.items():
+        s += G(Dessin(ctx, f, True, k, vue=v).joue().svg(), f"translate({x:.1f} {y:.1f}) scale({k:.5f})")
+
+    def horizontale(x0, x1, y, t):
+        m, g = (x0 + x1) / 2, larg(t, 26) / 2 + 12
+        d = L(f"M{x0:.0f},{y - 10:.0f}v20M{x1:.0f},{y - 10:.0f}v20M{x0:.0f},{y:.0f}H{x1:.0f}M{x0 + 12:.0f},{y - 6:.0f}L{x0:.0f},{y:.0f}l12,6M{x1 - 12:.0f},{y - 6:.0f}L{x1:.0f},{y:.0f}l-12,6", 1.8, GRIS)
+        return d + f'<rect x="{m - g:.0f}" y="{y - 16:.0f}" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(m, y + 9, t, 26, c=GRIS)
+    s += horizontale(xp, xp + lg * k, ys + 42, pre + metres(f["longueur"])) + horizontale(xf, xf + lf * k, ys + 42, pre + metres(f["largeur"]))
+    s += cote_verticale((xp + lg * k + xf) / 2, ys - f["hauteur"] * k, ys, pre + metres(f["hauteur"]))
+    s += cote_verticale(xp + lg * k + 44, yd - ld * k / 2, yd + ld * k / 2, pre + metres(f["largeur"]))
+    # un homme à la même échelle, sous la vue de face
+    yh = min(yd + ld * k / 2, ys + 150 + 1800 * k)
+    s += sol(xf - 40, xf + lf * k + 40, yh) + soldat(ctx, xf + lf * k / 2, yh, k) + texte(xf + lf * k / 2 + 330 * k + 16, yh - 850 * k, "1,78 m", 24, "start", GRIS)
+    return svgdoc(ctx, s, W, round(top + h + 30))
+
+
 def seul(f, mode, largeur=1900):
     ctx = Ctx()
     x0, x1, y0, y1 = etendue(Dessin(ctx, f, False, 1).ops)
@@ -379,7 +426,7 @@ def main(argv):
     p.add_argument("--habillage")
     p.add_argument("--titre")
     p.add_argument("--vue", choices=("detail", "simple", "silhouette"))
-    for q in ("--comparer", "--verifier", "--coupe"):
+    for q in ("--comparer", "--verifier", "--coupe", "--vues"):
         p.add_argument(q, action="store_true")
     p.add_argument("--chercher")
     p.add_argument("--fiche")
@@ -409,7 +456,7 @@ def main(argv):
         for f in fs:
             for m in controle(f):
                 print(f"⚠ {f['id']} : {m}", file=sys.stderr)
-        svg = comparer(fs, a.vue or "detail", a.titre) if a.comparer else planche_coupe(fs[0]) if a.coupe else seul(fs[0], a.vue) if a.vue else planche(fs[0], lire(a.fiches[0]))
+        svg = comparer(fs, a.vue or "detail", a.titre) if a.comparer else planche_coupe(fs[0]) if a.coupe else trois_vues(fs[0]) if a.vues else seul(fs[0], a.vue) if a.vue else planche(fs[0], lire(a.fiches[0]))
         print(png(svg, a.sortie or f"{fs[0]['id']}.png"))
     return 0
 

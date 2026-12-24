@@ -21,7 +21,7 @@ Sommaire : repère · clés · pièces · méthode · variantes et couleurs · v
 | `profil` | `pieces`, `annotations`, `loupe` `[x, y, rayon]`, `loupe_titre` |
 | `coupe` | vue en coupe facultative, voir `coupe.md` |
 | `estime` | `true` : mesures lues sur une image, affichées avec « ≈ » |
-| `face`, `dessus` | réservés aux futures vues, même structure que `profil` |
+| `face`, `dessus` | vues facultatives, voir `vues.md` |
 | `armes` | bande « Armement », une carte par arme : `{"nom", "calibre" (mm), "nombre", "place", "munition", "reperes": [[x, y]], "groupe"}`. Ne pas répéter l'armement dans `specs` |
 | `specs`, `texte` | caractéristiques `[["Masse", "31 t"]]` et 1 ou 2 phrases |
 | `variantes` | `{"Nom": {"nom", "type", "groupes", "hauteur", "specs", "texte", "couleurs"}}` ; les `specs` données complètent les autres |

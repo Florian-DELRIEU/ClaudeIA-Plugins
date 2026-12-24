@@ -234,8 +234,8 @@ def _(longueur, calibre, couleur, site):
 
 
 @piece("canon.bouche.bronze", "Bouche à feu lisse en bronze", "Accroche : tourillons (axes de pointage). Moulures, bouton de culasse, lumière.", "artillerie campagne 19e siecle napoleonien chargement bouche obusier", "1700-1870",
-       longueur=(2000, "longueur totale"), calibre=(120, "calibre en mm"), couleur=("bronze", "bronze ou fonte"), site=(0, "angle vers le haut"), anses=(True, "anses de levage"))
-def _(longueur, calibre, couleur, site, anses):
+       longueur=(2000, "longueur totale"), calibre=(120, "calibre en mm"), couleur=("bronze", "bronze ou fonte"), site=(0, "angle vers le haut"), anses=(True, "anses de levage"), dessus=(False, "true : tube vu de dessus, lumière au milieu, tourillons sur les côtés"))
+def _(longueur, calibre, couleur, site, anses, dessus):
     d = calibre
     L = longueur
     a, b = -L * .42, L * .58 - d * .1          # culasse, bouche
@@ -244,12 +244,16 @@ def _(longueur, calibre, couleur, site, anses):
     haut = [(a, -r0), (m, -r0 * .93), (m, -r0 * .86), (a + L * .46, -r0 * .82), (a + L * .46, -r0 * .77), (b - d * 1.1, -r1), (b - d * .35, -r1 * 1.34), (b, -r1 * 1.28)]
     o = [["p", cercle(a - d * .95, 0, d * .38), couleur], ["p", rect(a - d * .7, -d * .24, d * .5, d * .48), couleur],
          ["p", poly([(a - d * .3, -r0 * .55), (a, -r0), (a, r0), (a - d * .3, r0 * .55)]), couleur]]
+    if dessus:
+        o.append(["p", rect(-d * .5, -d * 2.1, d, d * 4.2, d * .12), couleur])
     if anses:
         for u in (.0,):
             o.append(["t", f"M{f(-L * .07)},{f(-r0 * .7)}C{f(-L * .06)},{f(-r0 * 1.42)} {f(L * .06)},{f(-r0 * 1.42)} {f(L * .07)},{f(-r0 * .7)}", d * .24, couleur])
     o.append(["p", poly(haut + [(x, -y) for x, y in haut[::-1]]), couleur])
     for x, r in ((a + d * .16, r0 * 1.06), (m, r0 * 1.0), (a + L * .46, r0 * .89), (b - d * 1.25, r1 * 1.07), (b - d * .08, r1 * 1.36)):
         o.append(["p", rect(x - d * .14, -r, d * .28, 2 * r, d * .08), couleur])
+    if dessus:
+        return o + [["n", cercle(a + d * .75, 0, d * .1), "sombre"]]
     o += [["+l", f"M{f(m + 40)},{f(-r0 * .4)}H{f(a + L * .44)}"], ["+n", cercle(a + d * .75, -r0 * .82, d * .1), "sombre"],
           ["p", cercle(0, d * .12, d * .5), couleur], ["+l", cercle(0, d * .12, d * .34)]]
     return o
@@ -578,3 +582,86 @@ def _(n):
 @piece("interieur.lunette", "Lunette de tir", "Accroche : oculaire, vers l'avant.", "tireur viseur optique", "1916-", longueur=(700, "longueur"), site=(0, "angle"))
 def _(longueur, site):
     return [["p", rect(0, -26, longueur, 52, 8), "poly"], ["p", rect(-60, -42, 90, 84, 14), "sombre"], ["p", rect(longueur * .5, -36, 70, 72, 6), "metal"]]
+
+
+# ================================================================ vues de face et de dessus
+@piece("vue.face.chenille", "Chenille vue de face", "Vue de face. Accroche : sol, milieu de la chenille.", "avant largeur patin", "1916-", w=(500, "largeur"), h=(1000, "hauteur"), pas=(150, "pas des patins"))
+def _(w, h, pas):
+    n = max(3, round(h / (pas * .8)))
+    y = [-h + h * i / n for i in range(n + 1)]
+    return [["p", rect(-w / 2, -h, w, h, 60), "chenille"], ["l", "".join(f"M{f(-w / 2 + 12)},{f(v)}H{f(w / 2 - 12)}" for v in y[1:-1]), 0],
+            ["+n", "".join(rect(s * w * .27 - w * .15, v + h / n * .22, w * .3, h / n * .5, 6) for v in y[:-1] for s in (-1, 1)), ["ton", "chenille", 1.15]]]
+
+
+@piece("vue.dessus.chenille", "Chenille vue de dessus", "Vue de dessus. Accroche : extrémité arrière, milieu de la chenille.", "largeur patin", "1916-", longueur=(5000, "longueur"), w=(500, "largeur"), pas=(150, "pas des patins"))
+def _(longueur, w, pas):
+    n = round(longueur / pas)
+    x = [longueur * i / n for i in range(n + 1)]
+    return [["p", rect(0, -w / 2, longueur, w, 40), "chenille"], ["l", "".join(f"M{f(v)},{f(-w / 2 + 12)}V{f(w / 2 - 12)}" for v in x[1:-1]), 0]]
+
+
+def _bande(L, w, n):
+    """Bande de roulement d'un pneu : longueur selon x, crampons en chevrons."""
+    q = L / n
+    return "".join(poly([(q * (i + .15), s * w * .46), (q * (i + .5), s * w * .46), (q * (i + .8), s * w * .06), (q * (i + .45), s * w * .06)]) for i in range(n) for s in (-1, 1))
+
+
+@piece("vue.face.pneu", "Pneu vu de face", "Vue de face. Accroche : sol, milieu du pneu.", "roue camion blinde avant", "1920-", r=(520, "rayon"), w=(300, "largeur"), caoutchouc=("caoutchouc", "gomme"))
+def _(r, w, caoutchouc):
+    return [["p", rect(-w / 2, -2 * r, w, 2 * r, w * .28), caoutchouc], ["+n", bouge(_bande(2 * r * .96, w, 9), lambda x, y: (y, x - 2 * r * .98)), ["ton", caoutchouc, 1.2]]]
+
+
+@piece("vue.dessus.pneu", "Pneu vu de dessus", "Vue de dessus. Accroche : moyeu.", "roue camion blinde", "1920-", r=(520, "rayon"), w=(300, "largeur"), caoutchouc=("caoutchouc", "gomme"))
+def _(r, w, caoutchouc):
+    return [["p", rect(-r, -w / 2, 2 * r, w, w * .28), caoutchouc], ["+n", bouge(_bande(2 * r * .96, w, 9), lambda x, y: (x - r * .96, y)), ["ton", caoutchouc, 1.2]]]
+
+
+@piece("vue.face.roue-bois", "Roue à rayons vue de face", "Vue de face. Accroche : sol, milieu de la jante. Le moyeu dépasse des deux côtés.", "canon affut artillerie", "1700-1930", r=(700, "rayon"), e=(90, "épaisseur de la jante"), moyeu=(400, "longueur du moyeu"), couleur=("bois", "bois"), fer=("fer", "cercle et moyeu"))
+def _(r, e, moyeu, couleur, fer):
+    m = moyeu / 2
+    return [["p", poly([(-m, -r - 60), (-e * .7, -r - 110), (e * .7, -r - 110), (m, -r - 60), (m, -r + 60), (e * .7, -r + 110), (-e * .7, -r + 110), (-m, -r + 60)]), couleur], ["p", rect(m - 40, -r - 66, 40, 132, 8), fer], ["p", rect(-m, -r - 66, 40, 132, 8), fer],
+            ["p", rect(-e / 2, -2 * r, e, 2 * r, 22), fer], ["+l", f"M{f(-e * .28)},{f(-2 * r + 30)}V-30M{f(e * .28)},{f(-2 * r + 30)}V-30"]]
+
+
+@piece("vue.dessus.roue-bois", "Roue à rayons vue de dessus", "Vue de dessus. Accroche : moyeu.", "canon affut artillerie", "1700-1930", r=(700, "rayon"), e=(90, "épaisseur de la jante"), moyeu=(400, "longueur du moyeu"), couleur=("bois", "bois"), fer=("fer", "cercle et moyeu"))
+def _(r, e, moyeu, couleur, fer):
+    m = moyeu / 2
+    return [["p", poly([(-60, -m), (-110, -e * .7), (-110, e * .7), (-60, m), (60, m), (110, e * .7), (110, -e * .7), (60, -m)]), couleur], ["p", rect(-66, m - 40, 132, 40, 8), fer], ["p", rect(-66, -m, 132, 40, 8), fer],
+            ["p", rect(-r, -e / 2, 2 * r, e, 22), fer], ["+l", f"M{f(-r + 30)},{f(-e * .28)}H{f(r - 30)}M{f(-r + 30)},{f(e * .28)}H{f(r - 30)}"]]
+
+
+@piece("vue.face.bouche", "Canon vu de face", "Vue de face. Accroche : centre de la bouche.", "tube ame mitrailleuse", "", calibre=(75, "calibre"), epaisseur=(.42, "épaisseur du tube, en part du calibre"), collerette=(0, "rayon du masque ou de la rotule derrière le tube"), frein=(False, "frein de bouche"), couleur=("caisse", "tube"))
+def _(calibre, epaisseur, collerette, frein, couleur):
+    d = calibre
+    r = d * (.5 + epaisseur)
+    o = [["p", cercle(0, 0, collerette), couleur]] if collerette else []
+    o += [["p", rect(-r * 1.55, -r * .8, r * 3.1, r * 1.6, r * .3), couleur]] if frein else []
+    return o + [["p", cercle(0, 0, r), couleur], ["n", cercle(0, 0, d / 2), "sombre"]]
+
+
+@piece("vue.face.phare", "Phare vu de face", "Vue de face. Accroche : centre.", "feu eclairage", "1905-", r=(90, "rayon"), grille=(False, "grille de protection"), couleur=("caisse", "corps"))
+def _(r, grille, couleur):
+    o = [["p", cercle(0, 0, r), couleur], ["n", cercle(0, 0, r * .78), "verre"]]
+    return o + ([["t", f"M{f(-r * 1.3)},{f(r * 1.2)}V{f(-r * 1.3)}H{f(r * 1.3)}V{f(r * 1.2)}M{f(-r * 1.3)},0H{f(r * 1.3)}M0,{f(-r * 1.3)}V{f(r * 1.2)}", 18, couleur]] if grille else [])
+
+
+@piece("vue.dessus.tourelleau", "Tourelleau vu de dessus", "Vue de dessus. Accroche : centre.", "coupole chef episcope", "1935-", r=(350, "rayon"), episcopes=(6, "blocs de vision"), couleur=("caisse", "peinture"))
+def _(r, episcopes, couleur):
+    o = [["p", cercle(0, 0, r), couleur]]
+    for i in range(episcopes):
+        a = i * math.tau / episcopes
+        c, s = math.cos(a), math.sin(a)
+        o.append(["n", poly([(u * c - v * s, u * s + v * c) for u, v in ((r * .74, -r * .16), (r * .93, -r * .16), (r * .93, r * .16), (r * .74, r * .16))]), "verre"])
+    return o + [["p", cercle(0, 0, r * .62), couleur], ["+l", f"M0,{f(-r * .6)}V{f(r * .6)}"], ["+p", rect(r * .12, -r * .1, r * .24, r * .2, 6), "metal"]]
+
+
+@piece("vue.dessus.trappe", "Trappe vue de dessus", "Vue de dessus. Accroche : centre.", "ecoutille panneau", "1916-", r=(260, "rayon, ou demi-longueur"), h=(0, "demi-largeur : trappe rectangulaire ; 0 : ronde"), couleur=("caisse", "peinture"))
+def _(r, h, couleur):
+    o = [["p", rect(-r, -h, 2 * r, 2 * h, 40), couleur]] if h else [["p", cercle(0, 0, r), couleur], ["+l", cercle(0, 0, r * .84)]]
+    b = h or r
+    return o + [["p", rect(-r - 20, -b * .55, 60, b * .3, 8), "metal"], ["p", rect(-r - 20, b * .25, 60, b * .3, 8), "metal"], ["+p", rect(r * .3, -b * .12, r * .34, b * .24, 8), "metal"]]
+
+
+@piece("vue.dessus.antenne", "Pied d'antenne vu de dessus", "Vue de dessus. Accroche : centre.", "radio", "1930-", r=(50, "rayon"))
+def _(r):
+    return [["p", cercle(0, 0, r), "metal"], ["n", cercle(0, 0, r * .3), "sombre"]]

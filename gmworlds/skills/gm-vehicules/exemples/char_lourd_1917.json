@@ -85,6 +85,96 @@
     {"nom": "mitrailleuse", "calibre": 7.7, "nombre": 3, "place": "une par flanc, une à l'avant", "munition": "cartouche de fusil", "reperes": [[3540, -1590], [6640, -2570]], "groupe": "canon"},
     {"nom": "mitrailleuse", "calibre": 7.7, "nombre": 5, "place": "deux par flanc, une à l'avant", "munition": "cartouche de fusil", "reperes": [[3080, -1070], [4180, -1070], [6640, -2570]], "groupe": "mitrailleuses"}
   ],
+  "face": {
+    "pieces": [
+      {"groupe": "poutre", "ops": [
+        {"symetrie": [
+          ["t", "M1060,-2300V-2745", 34, "metal"]
+        ]},
+        ["p", ["rect", -1380, -2560, 2760, 240, 14], "bois", {"+l": "M-1370,-2480H1370M-1370,-2400H1370"}],
+        {"symetrie": [
+          ["n", ["rect", 1035, -2570, 50, 260, 6], "metal"]
+        ]}
+      ]},
+      {"symetrie": [
+        ["p", ["rect", 770, -2250, 590, 2080, 60], ["ton", "caisse", 0.8]]
+      ]},
+      ["p", ["rect", -790, -1960, 1580, 1500, 10], "caisse", {"l": "M-780,-1300H780"}],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[-740, -1910], [740, -1910], [740, -520], [-740, -520], [-740, -1910]], "pas": 125, "r": 15},
+      ["p", ["poly", [[700, -1900], [700, -2640], [640, -2700], [-640, -2700], [-700, -2640], [-700, -1900]], 20], "caisse"],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[-650, -1950], [-650, -2650], [650, -2650], [650, -1950]], "pas": 110, "r": 13},
+      {"symetrie": [
+        ["p", ["rect", 190, -2590, 330, 130, 10], ["ton", "caisse", 0.85]],
+        ["n", ["rect", 250, -2545, 210, 40, 8], "sombre"]
+      ]},
+      {"id": "vue.face.bouche", "x": 0, "y": -2420, "calibre": 26, "epaisseur": 0.6, "collerette": 95, "couleur": "caisse"},
+      ["p", ["rect", -160, -1240, 320, 420, 14], "caisse"],
+      ["+p", ["rect", 100, -1040, 30, 110, 6], "metal"],
+      {"symetrie": [
+        ["p", ["poly", [[1330, -1880], [1800, -1800], [1950, -1650], [1950, -800], [1800, -560], [1330, -520]], 24], ["ton", "caisse", 0.88]],
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[1390, -1810], [1780, -1740], [1890, -1610], [1890, -830], [1770, -630], [1390, -590]], "pas": 120, "r": 15}
+      ]},
+      {"groupe": "canon", "ops": [
+        {"symetrie": [
+          ["p", ["rect", 1440, -1690, 440, 960, 120], ["ton", "caisse", 0.76]],
+          ["n", ["rect", 1590, -1370, 140, 320, 20], "sombre"],
+          ["n", ["rect", 1540, -1560, 240, 40, 8], "sombre"],
+          {"id": "vue.face.bouche", "x": 1660, "y": -1210, "calibre": 57, "epaisseur": 0.45, "couleur": "caisse"}
+        ]}
+      ]},
+      {"groupe": "mitrailleuses", "ops": [
+        {"symetrie": [
+          {"id": "vue.face.bouche", "x": 1650, "y": -1330, "calibre": 30, "epaisseur": 0.6, "collerette": 190, "couleur": ["ton", "caisse", 0.76]}
+        ]}
+      ]},
+      {"symetrie": [
+        {"id": "vue.face.chenille", "x": 1060, "y": 0, "w": 520, "h": 2440, "pas": 200}
+      ]}
+    ]
+  },
+  "dessus": {
+    "pieces": [
+      {"symetrie": [
+        ["p", ["rect", 230, 770, 7220, 590, 60], ["ton", "caisse", 0.8]]
+      ]},
+      ["p", ["rect", 420, -790, 6650, 1580, 20], "caisse", {"l": "M1500,-780V780M3400,-780V780M5100,-780V780"}],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[480, -735], [6980, -735]], "pas": 140, "r": 15},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[480, 735], [6980, 735]], "pas": 140, "r": 15},
+      ["p", ["rect", 3500, -420, 900, 840, 16], "caisse", {"l": "M3950,-420V420"}],
+      ["t", "M3650,0H2300Q2180,0 2150,60", 100, "rouille"],
+      ["p", ["rect", 700, -300, 520, 600, 16], "caisse"],
+      ["+p", ["rect", 1100, -60, 40, 120, 6], "metal"],
+      ["p", ["poly", [[5150, 700], [6200, 700], [6400, 600], [6400, -600], [6200, -700], [5150, -700]], 24], "caisse", {"+l": "M6150,-690V690"}],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[5200, -650], [5200, 650]], "pas": 110, "r": 13},
+      {"id": "vue.dessus.trappe", "x": 5600, "y": 0, "r": 300, "h": 280},
+      {"id": "mitrailleuse.char", "x": 6400, "y": 0, "longueur": 330, "rotule": 85},
+      {"symetrie": [
+        ["p", ["poly", [[2520, 1300], [2760, 1330], [3000, 1950], [4300, 1950], [4700, 1800], [4900, 1500], [4900, 1300]], 20], ["ton", "caisse", 0.88]],
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[3040, 1890], [4280, 1890], [4650, 1760]], "pas": 120, "r": 15},
+        {"groupe": "canon", "ops": [
+          {"id": "canon.char.lisse", "x": 4960, "y": 1660, "longueur": 1120, "calibre": 57, "manchon": 300},
+          ["p", "M4300,1420H4700Q5030,1480 5030,1660Q5030,1840 4700,1900H4300Z", ["ton", "caisse", 0.76]],
+          {"id": "mitrailleuse.char", "x": 3540, "y": 1850, "longueur": 480, "rotule": 90}
+        ]},
+        {"groupe": "mitrailleuses", "ops": [
+          {"id": "mitrailleuse.char", "x": 3140, "y": 1850, "longueur": 560, "rotule": 95},
+          {"id": "mitrailleuse.char", "x": 4180, "y": 1850, "longueur": 560, "rotule": 95}
+        ]}
+      ]},
+      {"symetrie": [
+        {"id": "vue.dessus.chenille", "x": 140, "y": 1060, "longueur": 7430, "w": 520, "pas": 200}
+      ]},
+      {"groupe": "poutre", "ops": [
+        {"symetrie": [
+          ["t", "M1500,1060H5000", 34, "metal"]
+        ]},
+        ["p", ["rect", 2350, -1380, 320, 2760, 14], "bois", {"+l": "M2450,-1370V1370M2560,-1370V1370"}],
+        {"symetrie": [
+          ["n", ["rect", 2340, 1035, 340, 50, 6], "metal"]
+        ]}
+      ]}
+    ]
+  },
   "specs": [
     ["Équipage", "8 hommes"],
     ["Masse", "28 t"],

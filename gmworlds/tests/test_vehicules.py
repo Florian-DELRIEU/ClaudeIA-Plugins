@@ -51,6 +51,22 @@ class Vehicules(unittest.TestCase):
             if d["famille"] != "roues":
                 self.assertTrue(d.get("armes"), f.name)
 
+    def test_trois_vues(self):
+        with tempfile.TemporaryDirectory() as t:
+            for f in EXEMPLES:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                for args in ([], *(["--variante", v] for v in d.get("variantes", {}))):
+                    self.ok(f, "--vues", *args, "-o", f"{t}/a.svg")
+                svg = (Path(t) / "a.svg").read_text(encoding="utf-8")
+                for m in ("Profil", "Face", "Dessus", f"{d['largeur'] / 1000:.2f} m".replace(".", ",")):
+                    self.assertTrue(m in svg, f"{f.name} : {m}")
+            f = Path(t) / "f.json"
+            for faux in ({**d, "largeur": 9000}, {**d, "profil": {"pieces": [{"symetrie": [["p", ["cercle", 0, 0, 5], "caisse"]]}]}}):
+                f.write_text(json.dumps(faux), encoding="utf-8")
+                self.assertNotEqual(lancer("--verifier", f).returncode, 0)
+            f.write_text(json.dumps({k: v for k, v in d.items() if k != "dessus"}), encoding="utf-8")
+            self.assertIn("dessus", lancer(f, "--vues", "-o", f"{t}/b.svg").stderr)
+
     def test_coupe(self):
         char = SKILL / "exemples" / "char_moyen_1943.json"
         d = json.loads(char.read_text(encoding="utf-8"))
