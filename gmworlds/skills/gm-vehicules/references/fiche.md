@@ -1,6 +1,6 @@
 # Fiche de véhicule
 
-Sommaire : repère · clés · pièces · méthode · variantes et couleurs · vraisemblance
+Sommaire : repère · clés · pièces · variantes et couleurs · vraisemblance
 
 ## Repère
 
@@ -53,14 +53,6 @@ Toute pièce du catalogue accepte `x`, `y`, `angle` (vers le haut), `miroir`, `e
 | `embleme` | `["embleme", x, y, rayon, "etoile", couleur]` | emblème de `gm-drapeaux` |
 
 **Préfixe `+` : visible seulement en grand.** Couleurs : `#hex`, nom de `couleurs`, tons de base (`metal`, `sombre`, `chenille`, `caoutchouc`, `verre`, `rouille`, `bronze`, `fer`, `bois`, `toile`, `marquage`) ou `["ton", "caisse", 0.7]` pour une nuance de la peinture (< 1 plus sombre).
-
-## Méthode
-
-1. Poser les cotes : longueur, hauteur, sol, axe des roues, axe du canon.
-2. Bas de caisse sombre, puis train de roulement, puis caisse haute et garde-boue qui recouvrent le haut de la chenille.
-3. Canon **avant** la tourelle : le masque doit recouvrir sa base.
-4. Finir par les équipements, les rivets ou soudures, puis les marquages.
-5. Regarder la silhouette : elle doit suffire à reconnaître le véhicule.
 
 ## Vraisemblance
 

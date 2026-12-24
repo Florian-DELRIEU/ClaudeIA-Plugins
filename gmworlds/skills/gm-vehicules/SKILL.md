@@ -5,7 +5,9 @@ description: "Dessine des schémas de véhicules militaires fictifs ou d'époque
 
 # Véhicules
 
-**Version 0.6.1** (24 déc. 2026) : trois schémas nommés, présentation, vue générale, vue technique. 0.6.0 : vues de face et de dessus (`--vues`). 0.5.0 : vue en coupe sur demande (`--coupe`), mesures estimées (« ≈ »). 0.4.0 : bande « Armement » (calibres, repères numérotés). 0.3.0 : catalogue de pièces, variantes, camouflages et comparaison à l'échelle. 0.2.0 : catalogue et recherche. 0.1.0 : fiche cotée et planche de profil.
+**Version 0.7.0** (24 déc. 2026) : méthode de dessin complète (`references/methode.md`). 0.6.1 : trois schémas nommés, présentation, vue générale, vue technique. 0.6.0 : vues de face et de dessus (`--vues`). 0.5.0 : vue en coupe sur demande (`--coupe`), mesures estimées (« ≈ »). 0.4.0 : bande « Armement » (calibres, repères numérotés). 0.3.0 : catalogue de pièces, variantes, camouflages et comparaison à l'échelle. 0.2.0 : catalogue et recherche. 0.1.0 : fiche cotée et planche de profil.
+
+**Ce skill garde une méthode, pas une collection de véhicules** (choix de Florian). Les exemples sont des points de départ ; un véhicule dessiné pour Florian n'y est pas ajouté. Ce qui s'ajoute : une pièce réutilisable au catalogue, une règle apprise dans `references/`.
 
 Un véhicule se décrit dans une **fiche JSON en millimètres réels**. Roues, chenilles, canons et accessoires viennent du **catalogue** (par ID) ; la **caisse et la tourelle se dessinent sur mesure**, car ce sont elles qui donnent son caractère au véhicule.
 
@@ -37,17 +39,17 @@ Les trois sortent de la même fiche. Livrer la présentation seule ; proposer le
 ## Déroulé
 
 1. **Cadrer** : époque, rôle, nation, et une idée forte qui distingue le véhicule. Inventer le reste et le signaler en une ligne. Ne poser une question que si l'époque ou le rôle est impossible à deviner.
-2. **Partir de l'exemple le plus proche** (`--index vehicule`), pas d'une page blanche.
+2. **Lire `references/methode.md`** : cotes, couches, caisse et tourelle, relecture. Partir de son gabarit ou de l'exemple le plus proche (`--index vehicule`), jamais d'une page blanche.
 3. **Chercher les pièces** (`--chercher`). Si une pièce demandée manque ou n'est qu'approchante, le dire à Florian : ne jamais la remplacer en silence.
 4. **Lire `references/fiche.md`**, écrire la fiche, avec le **calibre de chaque arme** dans `armes`, puis `--verifier`.
-5. **Générer et regarder la planche**, avec la liste « Vraisemblance » de `references/fiche.md`.
+5. **Générer et regarder la planche**, avec la relecture de `methode.md` et la liste « Vraisemblance » de `fiche.md`.
 6. **Livrer le PNG**, corriger dans la fiche. Une demande ouverte (« propose-moi des chars ») se traite d'abord en 3 silhouettes avec `--comparer --vue silhouette`.
 
 ## Autres vues et modèle relevé sur une image
 
 - **Vue générale** : lire `references/vues.md`.
 - **Vue technique** : lire `references/coupe.md`.
-- **Véhicule vu sur une capture ou une photo** : éclaircir et agrandir l'image, déduire les proportions de la perspective, mettre `"estime": true` (affiche « ≈ » devant les mesures). Nommer « supposé » ce qui est caché et lister les doutes à Florian.
+- **Véhicule vu sur une capture ou une photo** : suivre « Relever un véhicule sur une image » dans `references/methode.md`.
 
 ## Règle de tri
 

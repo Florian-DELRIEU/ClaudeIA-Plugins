@@ -67,6 +67,15 @@ class Vehicules(unittest.TestCase):
             f.write_text(json.dumps({k: v for k, v in d.items() if k != "dessus"}), encoding="utf-8")
             self.assertIn("dessus", lancer(f, "--vues", "-o", f"{t}/b.svg").stderr)
 
+    def test_gabarit_de_la_methode(self):
+        texte = (SKILL / "references" / "methode.md").read_text(encoding="utf-8")
+        bloc = texte.split("```json\n", 1)[1].split("```", 1)[0]
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "gabarit.json"
+            f.write_text(bloc, encoding="utf-8")
+            self.ok("--verifier", f)
+            self.ok(f, "-o", f"{t}/a.svg")
+
     def test_trois_schemas(self):
         char = SKILL / "exemples" / "char_moyen_1943.json"
         with tempfile.TemporaryDirectory() as t:

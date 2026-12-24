@@ -1,5 +1,8 @@
 # Changelog — gmworlds
 
+## 0.35.0 — 24/12/2026
+- `gm-vehicules` 0.7.0 : **méthode de dessin** (`references/methode.md`) : cotes, ordre des couches, caisse et tourelle, gabarit de char testé, relevé d'un véhicule sur une image, passage aux autres vues, relecture. Le skill garde la méthode, pas les véhicules dessinés.
+
 ## 0.34.1 — 24/12/2026
 - `gm-vehicules` 0.6.1 : trois schémas nommés avec `--schema` : `presentation` (par défaut), `generale` (trois vues), `technique` (coupe). `--vues` et `--coupe` marchent toujours.
 
