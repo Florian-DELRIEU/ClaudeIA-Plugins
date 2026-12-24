@@ -1,0 +1,86 @@
+{
+  "id": "canon-campagne-1905",
+  "nom": "Canon de campagne à tir rapide Mle 1905",
+  "type": "artillerie de campagne à frein de recul",
+  "famille": "artillerie",
+  "epoque": "1905",
+  "mots": "debut 20e siecle premiere guerre mondiale bouclier 75 77",
+  "longueur": 4330,
+  "largeur": 1900,
+  "hauteur": 1690,
+  "couleurs": {"caisse": "#78888f"},
+  "groupes": ["douilles"],
+  "profil": {
+    "pieces": [
+      ["t", "M3090,-560L2620,-640", 40, "metal"],
+      ["p", ["poly", [[2900, -860], [2560, -900], [2280, -820], [420, -250], [140, -190], [140, -60], [380, -90], [2200, -520], [2900, -560]], 24], "caisse", {"+l": "M480,-215L2260,-700"}],
+      ["p", ["poly", [[140, -240], [230, -240], [230, -60], [190, 0], [20, 0], [0, -40], [110, -80]], 10], "metal"],
+      ["t", "M330,-250V-420Q330,-470 270,-480L130,-505", 36, "bois"],
+      ["t", "M560,-300V-370H800V-365", 28, "metal"],
+      ["t", "M1840,-660V-840", 34, "metal"],
+      ["p", ["poly", [[1660, -900], [2010, -900], [2030, -860], [1980, -835], [1690, -835], [1640, -860]], 20], "cuir"],
+      ["t", "M1690,-900L1610,-1080", 24, "metal"],
+      ["p", ["rect", 1585, -1130, 46, 110, 14], "cuir"],
+      ["p", ["poly", [[2150, -1010], [3830, -1010], [3830, -880], [3700, -850], [2150, -850]], 16], "caisse", {"+l": "M2160,-930H3820"}],
+      ["+v", [[2220, -970], [2520, -970], [3300, -970], [3600, -970], [3780, -970]], 15],
+      ["p", ["poly", [[2080, -1190], [2560, -1180], [2560, -1010], [2080, -1000]], 10], "metal"],
+      ["p", ["poly", [[1880, -1205], [2100, -1205], [2100, -985], [1880, -985]], 14], "metal"],
+      ["+l", "M1950,-1205V-985", 0],
+      ["n", ["cercle", 1930, -1095, 34], "clair"],
+      ["t", "M1960,-1190C1930,-1290 1860,-1300 1800,-1270", 28, "metal"],
+      ["p", ["poly", [[2560, -1168], [4270, -1140], [4270, -1050], [2560, -1022]], 0], "metal"],
+      ["p", ["rect", 4230, -1155, 100, 120, 8], "metal"],
+      ["p", ["rect", 3780, -1160, 60, 150, 6], "metal"],
+      ["t", "M2330,-900L2180,-760", 26, "metal"],
+      ["n", ["anneau", 2170, -740, 110, 86], "metal"],
+      ["+l", "M2080,-740H2260M2170,-830V-650", 14, "metal"],
+      ["p", ["rect", 2380, -1330, 70, 170, 8], "metal"],
+      ["p", ["rect", 2360, -1430, 110, 110, 14], "metal"],
+      ["n", ["rect", 2440, -1410, 36, 60, 6], "verre"],
+      ["p", ["poly", [[2790, -1680], [2850, -1690], [3110, -560], [3050, -540]], 0], "caisse"],
+      ["p", ["poly", [[2500, -1560], [2800, -1680], [2960, -985], [2860, -870], [2640, -870]], 14], "caisse", {"l": "M2560,-1290L2880,-1320"}],
+      ["n", ["poly", [[2650, -1520], [2760, -1560], [2790, -1440], [2675, -1420]], 0], "sombre"],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2835, -1640], [2990, -960]], "pas": 95, "r": 12},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2535, -1520], [2670, -900]], "pas": 95, "r": 12},
+      ["p", ["rect", 2700, -900, 320, 300, 20], "caisse"],
+      {"id": "roue.rayons.bois", "x": 2860, "y": -670, "r": 670, "n": 12, "couleur": "caisse"},
+      {"groupe": "douilles", "ops": [
+        ["p", ["poly", [[1180, 0], [1180, -70], [1410, -70], [1420, -60], [1420, -10], [1410, 0]], 6], "laiton"],
+        ["p", ["poly", [[1450, 0], [1450, -70], [1680, -70], [1690, -60], [1690, -10], [1680, 0]], 6], "laiton"],
+        ["p", ["poly", [[1310, -72], [1310, -142], [1540, -142], [1550, -132], [1550, -82], [1540, -72]], 6], "laiton"],
+        ["+l", "M1200,-70V0M1470,-70V0M1330,-142V-72", 0]
+      ]}
+    ],
+    "annotations": [
+      [210, -495, "Levier de pointage en direction", "haut"],
+      [1800, -870, "Siège du pointeur", "haut"],
+      [1990, -1130, "Culasse à fermeture rapide", "haut"],
+      [2415, -1390, "Lunette de visée", "haut"],
+      [2800, -1600, "Bouclier de 5 mm", "haut"],
+      [3950, -1110, "Tube rayé en acier", "haut"],
+      [80, -30, "Bêche d'ancrage (bloque le recul)", "bas"],
+      [1420, -90, "Douilles tirées", "bas", "douilles"],
+      [2170, -650, "Volant de hausse", "bas"],
+      [3550, -920, "Berceau et frein de recul hydraulique", "bas"]
+    ],
+    "loupe": [2230, -1120, 560],
+    "loupe_titre": "La culasse et la visée"
+  },
+  "armes": [
+    {"nom": "canon rayé à tir rapide", "calibre": 75, "nombre": 1, "place": "berceau à frein de recul", "munition": "obus explosif ou à balles", "reperes": [[4120, -1230]]}
+  ],
+  "specs": [
+    ["Servants", "6 hommes"],
+    ["Masse", "1,1 t en batterie"],
+    ["Munitions", "cartouche complète, obus explosif ou à balles"],
+    ["Portée", "7 500 m"],
+    ["Cadence", "12 à 15 coups par minute"],
+    ["Traction", "6 chevaux"]
+  ],
+  "texte": "Le tube recule seul dans son berceau, l'affût ne bouge plus : l'équipe n'a pas à repointer entre deux coups et reste à l'abri du bouclier.",
+  "habillages": {
+    "Vert olive": {"couleurs": {"caisse": "#626a45"}},
+    "Bariolé de 1917": {"couleurs": {"caisse": {"camo": ["#a88b52", "#59693f", "#7b4f35"], "style": "aplats", "taille": 0.45}}},
+    "Sable colonial": {"couleurs": {"caisse": "#bda677"}}
+  }
+}

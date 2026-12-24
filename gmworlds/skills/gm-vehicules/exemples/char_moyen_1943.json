@@ -1,0 +1,86 @@
+{
+  "id": "char-moyen-1943",
+  "nom": "Char moyen Mle 1943",
+  "type": "char moyen",
+  "famille": "chenille",
+  "epoque": "1943",
+  "mots": "seconde guerre mondiale tank blindage incline",
+  "longueur": 6720,
+  "largeur": 3000,
+  "hauteur": 2660,
+  "couleurs": {"caisse": "#5d6640"},
+  "groupes": ["bidons", "outils"],
+  "profil": {
+    "pieces": [
+      ["p", ["poly", [[330, -560], [900, -420], [5000, -420], [5560, -760], [5200, -1150], [400, -1150]], 0], ["ton", "caisse", 0.62]],
+      {"id": "equipement.crochet", "x": 5560, "y": -640},
+      {"id": "train.chenille.grands-galets", "x": 0, "y": 0, "ar": [560, -690, 310], "av": [5420, -760, 270], "galets": [5, 1330, 4640, 405], "moteur": "ar", "fleche": 70, "pas": 165, "epais": 58, "crampon": 20, "galet": "ajoure"},
+      ["p", ["poly", [[250, -1290], [560, -1700], [3900, -1700], [4180, -1700], [5640, -1010], [5560, -930], [5350, -1130], [280, -1130]], 20], "caisse", {"l": "M560,-1690L560,-1690M700,-1290H5050", "+l": "M4120,-1690L3850,-1290"}],
+      ["s", ["poly", [[280, -1130], [5350, -1130], [5290, -1180], [262, -1190]], 0], 0.22],
+      ["p", ["poly", [[60, -1080], [120, -1180], [5440, -1180], [5830, -960], [5800, -910], [5420, -1125], [150, -1125], [100, -1050]], 0], "caisse"],
+      ["p", ["poly", [[250, -1290], [560, -1700], [1450, -1700], [1450, -1760], [620, -1760], [420, -1600]], 0], ["ton", "caisse", 0.9]],
+      {"id": "equipement.grille", "x": 760, "y": -1640, "w": 620, "h": 250, "n": 5},
+      {"id": "detail.soudure", "x": 0, "y": 0, "points": [[1560, -1690], [1560, -1300]]},
+      ["p", ["rect", 5230, -1240, 50, 60], "metal"],
+      {"id": "equipement.phare", "x": 5210, "y": -1300, "r": 75},
+      {"id": "mitrailleuse.char", "x": 4760, "y": -1400, "longueur": 330, "rotule": 95, "site": 4},
+      ["p", ["poly", [[4200, -1755], [4590, -1570], [4590, -1490], [4200, -1675]], 14], "caisse"],
+      ["n", ["poly", [[4330, -1668], [4450, -1611], [4450, -1580], [4330, -1637]], 0], "sombre"],
+      {"groupe": "bidons", "ops": [
+        ["t", "M900,-1300V-1500M1500,-1300V-1500", 30, "metal"],
+        ["p", ["rect", 720, -1590, 960, 310, 60], "caisse", {"l": "M800,-1590V-1280M1600,-1590V-1280"}],
+        ["+p", ["cercle", 1200, -1575, 34], "metal"],
+        ["n", ["rect", 960, -1595, 46, 320, 6], "metal"],
+        ["n", ["rect", 1400, -1595, 46, 320, 6], "metal"]
+      ]},
+      {"groupe": "outils", "ops": [
+        {"id": "equipement.outils", "x": 1950, "y": -1400, "longueur": 1250},
+        {"id": "equipement.cable", "x": 2300, "y": -1560, "longueur": 2000, "fleche": 20}
+      ]},
+      {"id": "equipement.main-courante", "x": 3500, "y": -1500, "w": 420, "h": 50},
+      {"id": "mitrailleuse.char", "x": 4060, "y": -1935, "longueur": 330, "rotule": 0, "site": 1.5},
+      {"id": "canon.char.lisse", "x": 4080, "y": -2060, "longueur": 2640, "calibre": 76, "manchon": 520, "site": 1.5},
+      ["p", ["rect", 2030, -1770, 1560, 90, 10], ["ton", "caisse", 0.7]],
+      ["p", ["poly", [[3560, -2300], [3960, -2230], [4110, -2130], [4110, -1950], [3960, -1830], [3560, -1800]], 50], ["ton", "caisse", 0.88]],
+      {"id": "equipement.tourelleau", "x": 2480, "y": -2390, "w": 700, "h": 210},
+      {"id": "equipement.periscope", "x": 3080, "y": -2385, "w": 140},
+      ["p", ["poly", [[1530, -2160], [1720, -2370], [2300, -2420], [3260, -2400], [3700, -2270], [3790, -2040], [3640, -1760], [2020, -1760], [1840, -1890], [1580, -1930]], 70], "caisse", {"+l": "M3560,-2260C3640,-2080 3580,-1900 3500,-1775M1840,-1900L1950,-2360"}],
+      ["e", ["poly", [[1760, -2330], [2320, -2390], [3240, -2370], [3500, -2300], [3300, -2260], [2300, -2280], [1740, -2230]], 40], 0.1],
+      {"id": "equipement.main-courante", "x": 1960, "y": -2060, "w": 440, "h": 60},
+      ["+n", ["cercle", 3230, -2090, 38], "sombre"],
+      ["+n", ["cercle", 3230, -2090, 16], "clair"],
+      {"id": "equipement.antenne", "x": 1800, "y": -2350, "h": 620},
+      {"id": "marquage.numero", "x": 2820, "y": -1935, "texte": "312", "h": 230}
+    ],
+    "annotations": [
+      [1200, -1430, "Réservoir de carburant externe", "haut", "bidons"],
+      [2480, -2560, "Tourelleau du chef de char", "haut"],
+      [2700, -2200, "Tourelle moulée", "haut"],
+      [5300, -2090, "Canon de 76 mm", "haut"],
+      [4900, -1290, "Glacis incliné (plaque avant)", "haut"],
+      [560, -690, "Barbotin (roue motrice)", "bas"],
+      [2160, -480, "Grand galet de roulement", "bas"],
+      [4800, -1405, "Mitrailleuse de caisse", "bas"],
+      [5420, -760, "Poulie de tension", "bas"]
+    ],
+    "loupe": [4750, -1450, 620],
+    "loupe_titre": "Le glacis et la mitrailleuse"
+  },
+  "armes": [
+    {"nom": "canon de char", "calibre": 76, "nombre": 1, "place": "tourelle", "munition": "obus explosif ou perforant", "reperes": [[5950, -2260]]},
+    {"nom": "mitrailleuse", "calibre": 7.62, "nombre": 2, "place": "coaxiale et avant de caisse", "munition": "cartouche de fusil", "reperes": [[4480, -1850], [5080, -1560]]}
+  ],
+  "specs": [
+    ["Équipage", "5 hommes"],
+    ["Masse", "31 t"],
+    ["Blindage", "45 à 75 mm"],
+    ["Moteur", "diesel, 500 ch"],
+    ["Vitesse", "53 km/h sur route"]
+  ],
+  "texte": "Char de manœuvre produit en grande série : plaques inclinées, larges chenilles pour la boue et la neige, entretien simple.",
+  "habillages": {
+    "Hiver": {"couleurs": {"caisse": "camo.hiver.badigeon", "marquage": "#9b2f2a"}},
+    "Steppe": {"couleurs": {"caisse": "camo.taches.steppe"}},
+    "Désert": {"couleurs": {"caisse": "camo.bandes.desert", "marquage": "#7d2620"}}
+  }
+}

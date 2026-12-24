@@ -39,6 +39,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.26.0 | `planche-uniformes` : principales armées de 14-18 et 39-45 (192 tenues), casques, cols et armes d'époque |
 | 0.27.0 | Skills de dessin renommés `gm-planche-uniformes`, `gm-drapeaux` et `gm-armurerie` |
 | 0.28.0 | Skills du moteur renommés de `gmworlds-…` en `gm-…` (`gm-moteur`, `gm-politique`…) |
+| 0.32.0 | Skill `gm-vehicules` : schémas de véhicules et d'artillerie, de profil et à l'échelle |
 
 Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 
@@ -52,7 +53,7 @@ gmworlds/
   commun/             SOURCE UNIQUE (ne jamais éditer les copies des skills)
     lib/fmg/          copie d'Azgaars, lecture seule (voir ORIGINE.md)
     lib/gmw/          bibliothèque du moteur
-    dessin/           dessin vectoriel des skills gm-armurerie, gm-drapeaux et gm-planche-uniformes
+    dessin/           dessin vectoriel des skills gm-armurerie, gm-drapeaux, gm-planche-uniformes et gm-vehicules
     schemas/          contrat des fichiers de moteur/
     references/       contrat, règles, jugement, frontieres.md (qui fait quoi), banque.md (bascule)
     profils/          socle/, epoques/, univers/, genres/ : profil.json + profil.md (données, aucun catalogue dans le code)
@@ -69,6 +70,6 @@ python construire.py --verifier    # contrôle : copies, versions, CHANGELOG, em
 GMW_CARTE_TEST=/chemin/carte.map GMW_BANQUE_TEST=/chemin/docs python -m unittest discover -s tests
 ```
 
-- Bibliothèque standard de Python seulement (3.10+), sauf `skills/gm-armurerie`, `skills/gm-drapeaux` et `skills/gm-planche-uniformes` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
+- Bibliothèque standard de Python seulement (3.10+), sauf `skills/gm-armurerie`, `skills/gm-drapeaux`, `skills/gm-planche-uniformes` et `skills/gm-vehicules` (rendu PNG : `rsvg-convert`, `cairosvg` ou Chrome ; Pillow).
 - **Dépôt public** : jamais de carte, de note ni de banque `docs/` dans ce dossier. Les tests qui ont besoin d'une carte lisent la variable `GMW_CARTE_TEST` et passent leur tour si elle manque.
 - Versions : règle du `CLAUDE.md` du dépôt (`0.X.Y` tant que Florian n'a pas déclaré la première version finie).

@@ -1,0 +1,87 @@
+{
+  "id": "canon-campagne-1810",
+  "nom": "Canon de campagne de 12 livres",
+  "type": "artillerie de campagne à chargement par la bouche",
+  "famille": "artillerie",
+  "epoque": "vers 1810",
+  "mots": "19e siecle napoleonien bronze batterie boulet",
+  "longueur": 3990,
+  "largeur": 1950,
+  "hauteur": 1500,
+  "couleurs": {"caisse": "#66704c", "bronze": "#a87f40"},
+  "groupes": ["boulets"],
+  "profil": {
+    "pieces": [
+      ["t", "M2030,-560V-1000", 56, "fer"],
+      ["+l", "M2003,-960H2057M2003,-935H2057M2003,-910H2057M2003,-885H2057M2003,-860H2057", 0],
+      {"id": "canon.bouche.bronze", "x": 2830, "y": -1120, "longueur": 2050, "calibre": 121, "site": 1},
+      ["p", ["rect", 1500, -790, 420, 230, 8], "caisse", {"l": "M1500,-740H1920"}],
+      ["p", ["poly", [[3130, -1050], [3080, -1150], [2560, -1130], [2350, -960], [1700, -720], [180, -190], [20, -150], [0, -60], [60, 0], [330, 0], [520, -60], [1900, -470], [2560, -600], [3130, -740]], 40], "caisse", {"+l": "M560,-250L1720,-650"}],
+      ["p", ["poly", [[2560, -1130], [2620, -1132], [2620, -612], [2560, -600]], 0], "fer"],
+      ["p", ["poly", [[1880, -790], [1940, -812], [1940, -482], [1880, -464]], 0], "fer"],
+      ["p", ["poly", [[1000, -476], [1060, -497], [1060, -222], [1000, -203]], 0], "fer"],
+      ["p", ["poly", [[20, -150], [180, -190], [420, -273], [420, -28], [330, 0], [60, 0], [0, -60]], 36], "fer"],
+      ["p", "M2690,-1140C2690,-1210 2960,-1210 2960,-1140L3060,-1145L3060,-1105L2600,-1100L2600,-1140Z", "fer"],
+      ["+v", [[2590, -1060], [2590, -880], [2590, -700], [1910, -760], [1910, -560], [1030, -440], [1030, -260], [2650, -1120], [3020, -1125], [120, -90], [340, -200]], 16, "clair"],
+      ["t", "M90,-160C40,-330 210,-350 210,-215", 34, "fer"],
+      ["t", "M640,-335V-420H860V-420V-410", 30, "fer"],
+      ["t", "M700,-250L2450,-840", 40, "bois"],
+      ["p", ["poly", [[2430, -893], [2650, -967], [2690, -850], [2470, -776]], 30], "toile"],
+      ["p", ["poly", [[1200, -458], [1240, -471], [1262, -404], [1222, -391]], 0], "cuir"],
+      ["p", ["poly", [[2060, -748], [2100, -761], [2122, -694], [2082, -681]], 0], "cuir"],
+      {"id": "roue.rayons.bois", "x": 2830, "y": -745, "r": 745, "n": 14, "couleur": "caisse"},
+      {"groupe": "boulets", "ops": [
+        ["p", ["cercle", 1330, -60, 60], "noir"],
+        ["p", ["cercle", 1450, -60, 60], "noir"],
+        ["p", ["cercle", 1570, -60, 60], "noir"],
+        ["p", ["cercle", 1690, -60, 60], "noir"],
+        ["p", ["cercle", 1390, -164, 60], "noir"],
+        ["p", ["cercle", 1510, -164, 60], "noir"],
+        ["p", ["cercle", 1630, -164, 60], "noir"],
+        ["p", ["cercle", 1450, -268, 60], "noir"],
+        ["p", ["cercle", 1570, -268, 60], "noir"],
+        ["p", ["cercle", 1510, -372, 60], "noir"],
+        ["+e", ["cercle", 1312, -80, 14], 0.45],
+        ["+e", ["cercle", 1432, -80, 14], 0.45],
+        ["+e", ["cercle", 1552, -80, 14], 0.45],
+        ["+e", ["cercle", 1672, -80, 14], 0.45],
+        ["+e", ["cercle", 1372, -184, 14], 0.45],
+        ["+e", ["cercle", 1492, -184, 14], 0.45],
+        ["+e", ["cercle", 1612, -184, 14], 0.45],
+        ["+e", ["cercle", 1432, -288, 14], 0.45],
+        ["+e", ["cercle", 1552, -288, 14], 0.45],
+        ["+e", ["cercle", 1492, -392, 14], 0.45]
+      ]}
+    ],
+    "annotations": [
+      [120, -280, "Anneau de crosse (attelage à l'avant-train)", "haut"],
+      [1300, -440, "Flasque (côté de l'affût)", "haut"],
+      [1850, -1137, "Bouton de culasse", "haut"],
+      [2830, -1260, "Anses de levage", "haut"],
+      [3700, -1130, "Tube en bronze", "haut"],
+      [1510, -160, "Boulets pleins de 6 kg", "bas", "boulets"],
+      [2030, -905, "Vis de pointage en hauteur", "bas"],
+      [2560, -880, "Écouvillon (nettoie et refoule la charge)", "bas"],
+      [2830, -745, "Essieu et moyeu cerclés de fer", "bas"]
+    ],
+    "loupe": [2560, -1090, 640],
+    "loupe_titre": "La culasse et les anses"
+  },
+  "armes": [
+    {"nom": "canon à âme lisse", "calibre": 121, "nombre": 1, "place": "affût à deux roues", "munition": "boulet de 6 kg ou mitraille", "reperes": [[2080, -1120]]}
+  ],
+  "specs": [
+    ["Servants", "8 à 15 hommes"],
+    ["Masse", "1,9 t avec l'affût"],
+    ["Munitions", "boulet, boîte à mitraille"],
+    ["Portée", "900 m utiles, 1 800 m au plus"],
+    ["Cadence", "1 à 2 coups par minute"],
+    ["Traction", "6 chevaux"]
+  ],
+  "texte": "Pièce lourde des batteries de réserve, massée pour ouvrir une brèche dans la ligne adverse. Le recul la repousse à chaque coup : il faut la remettre en batterie à bras.",
+  "habillages": {
+    "Affût rouge, tube de fonte": {"couleurs": {"caisse": "#8a3a2e", "bronze": "#4a4c50"}},
+    "Affût gris-bleu": {"couleurs": {"caisse": "#6d8294"}},
+    "Bois naturel ferré de noir": {"couleurs": {"caisse": "#8a6440"}}
+  }
+}

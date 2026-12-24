@@ -160,7 +160,7 @@ class Skills(unittest.TestCase):
             self.assertTrue((PLUGIN / "skills" / d["skill"] / "SKILL.md").is_file(), d["skill"])
 
     def test_descriptions(self):
-        dessin = {"gm-armurerie", "gm-drapeaux", "gm-planche-uniformes"}   # skills de dessin : pas de carte
+        dessin = {"gm-armurerie", "gm-drapeaux", "gm-planche-uniformes", "gm-vehicules"}   # skills de dessin : pas de carte
         moteur = [p for p in sorted((PLUGIN / "skills").glob("gm-*/SKILL.md")) if p.parent.name not in dessin]
         self.assertEqual(len(moteur), 11)
         for skill_md in moteur:

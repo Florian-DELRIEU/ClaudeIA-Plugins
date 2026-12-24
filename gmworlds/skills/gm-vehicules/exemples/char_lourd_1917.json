@@ -1,0 +1,104 @@
+{
+  "id": "char-lourd-1917",
+  "nom": "Char lourd de rupture Mle 1917",
+  "type": "char lourd de franchissement",
+  "famille": "chenille",
+  "epoque": "1917",
+  "mots": "premiere guerre mondiale losange tranchee casemate",
+  "longueur": 7440,
+  "largeur": 3900,
+  "hauteur": 2760,
+  "couleurs": {"caisse": "#7a7355"},
+  "groupes": ["canon", "poutre"],
+  "profil": {
+    "pieces": [
+      ["p", ["poly", [[5150, -2200], [5150, -2640], [5230, -2700], [6150, -2700], [6320, -2560], [6500, -2050]], 16], "caisse"],
+      ["n", ["rect", 5980, -2580, 190, 60, 8], "sombre"],
+      ["n", ["rect", 5450, -2570, 150, 50, 8], "sombre"],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[5200, -2620], [5200, -2300]]},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[5250, -2660], [6120, -2660]]},
+      {"id": "mitrailleuse.char", "x": 6340, "y": -2420, "longueur": 380, "rotule": 80},
+      ["p", ["rect", 3500, -2330, 900, 250, 16], "caisse"],
+      ["t", "M3650,-2250H2300Q2180,-2250 2150,-2160", 100, "rouille"],
+      {"groupe": "poutre", "ops": [
+        ["t", "M1500,-1900V-2330L5000,-2760V-2300", 34, "metal"],
+        ["p", ["poly", [[2350, -2560], [2650, -2597], [2680, -2350], [2380, -2313]], 10], "bois"],
+        ["+l", "M2400,-2530L2430,-2340M2500,-2540L2530,-2350M2600,-2555L2625,-2365", 0],
+        ["l", "M2350,-2470L2690,-2510", 26, "metal"]
+      ]},
+      {"id": "train.chenille.enveloppant", "x": 0, "y": 0, "ar": [640, -1040, 420], "av": [7110, -1660, 400], "galets": [2, 2300, 4700, 120], "guides": [[5600, -2050, 320], [1800, -1650, 310]], "fond": "caisse"},
+      ["p", ["poly", [[230, -1000], [330, -1330], [640, -1450], [1800, -1905], [5600, -2300], [5900, -2280], [7180, -2010], [7470, -1880], [7510, -1700], [7400, -1480], [4760, -150], [2240, -150], [420, -720]], 60], "caisse", {"l": "M1500,-1780V-390M6150,-2230V-860"}],
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[330, -1000], [420, -1290], [1800, -1830], [5620, -2225], [7150, -1950], [7420, -1800]], "pas": 125, "r": 15},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[480, -790], [2260, -225], [4740, -225], [7330, -1530]], "pas": 125, "r": 15},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[1440, -1650], [1440, -500]], "pas": 125, "r": 15},
+      {"id": "detail.rivets", "x": 0, "y": 0, "points": [[6210, -2130], [6210, -960]], "pas": 125, "r": 15},
+      ["p", ["cercle", 640, -1040, 150], "metal"],
+      ["p", ["cercle", 640, -1040, 70], "clair"],
+      ["p", ["cercle", 7080, -1680, 150], "metal"],
+      ["p", ["cercle", 7080, -1680, 70], "clair"],
+      ["p", ["rect", 1720, -1560, 560, 1080, 20], "caisse", {"+l": "M1790,-1500V-540"}],
+      ["+n", ["rect", 1960, -1330, 110, 36, 8], "sombre"],
+      ["+p", ["rect", 2170, -1050, 40, 130, 8], "metal"],
+      ["+v", [[1760, -1450], [1760, -600]], 24],
+      {"groupe": "canon", "ops": [
+        ["p", ["poly", [[2520, -1800], [4560, -1950], [4900, -1700], [4900, -760], [4500, -520], [2760, -520], [2520, -760]], 20], "caisse", {"l": "M2980,-1820V-530M4120,-1910V-530"}],
+        {"id": "canon.char.lisse", "x": 5000, "y": -1210, "longueur": 1080, "calibre": 57, "manchon": 300},
+        ["p", "M4120,-1700H4560Q5060,-1580 5060,-1210Q5060,-840 4560,-720H4120Z", ["ton", "caisse", 0.88]],
+        ["n", ["rect", 4960, -1290, 90, 160, 12], "sombre"],
+        ["n", ["rect", 4560, -1520, 170, 46, 8], "sombre"],
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2600, -1740], [4500, -1880]], "pas": 120, "r": 15},
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2790, -580], [4450, -580]], "pas": 120, "r": 15},
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[4180, -1650], [4180, -770]], "pas": 120, "r": 15},
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2580, -1650], [2580, -790]], "pas": 120, "r": 15},
+        ["p", ["cercle", 3540, -1330, 170], ["ton", "caisse", 0.88]],
+        {"id": "mitrailleuse.char", "x": 3540, "y": -1330, "longueur": 480, "rotule": 90}
+      ]},
+      {"groupe": "mitrailleuses", "ops": [
+        ["p", ["poly", [[2700, -1750], [4350, -1880], [4720, -1650], [4720, -900], [4350, -700], [2920, -700], [2700, -900]], 20], "caisse", {"l": "M3540,-1810V-710"}],
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2770, -1690], [4300, -1810]], "pas": 120, "r": 15},
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[2950, -760], [4310, -760]], "pas": 120, "r": 15},
+        {"id": "detail.rivets", "x": 0, "y": 0, "points": [[3480, -1700], [3480, -800]], "pas": 120, "r": 15},
+        ["p", ["cercle", 3080, -1330, 190], ["ton", "caisse", 0.88]],
+        {"id": "mitrailleuse.char", "x": 3140, "y": -1330, "longueur": 620, "rotule": 110},
+        ["p", ["cercle", 4180, -1330, 190], ["ton", "caisse", 0.88]],
+        {"id": "mitrailleuse.char", "x": 4240, "y": -1330, "longueur": 620, "rotule": 110}
+      ]},
+      {"id": "marquage.numero", "x": 1110, "y": -960, "texte": "D 17", "h": 200}
+    ],
+    "annotations": [
+      [2510, -2520, "Poutre de dégagement (sort le char d'un trou)", "haut", "poutre"],
+      [2700, -2250, "Échappement", "haut"],
+      [3950, -2230, "Capot du moteur", "haut"],
+      [5700, -2660, "Poste de conduite", "haut"],
+      [6900, -2140, "Chenille faisant le tour de la caisse", "haut"],
+      [640, -1040, "Axe de la roue motrice", "bas"],
+      [2000, -900, "Porte d'accès", "bas"],
+      [3400, -700, "Casemate latérale (sponson)", "bas"],
+      [5800, -1210, "Canon court de 57 mm", "bas", "canon"],
+      [7080, -1680, "Axe de la poulie de tension", "bas"]
+    ],
+    "loupe": [4550, -1250, 760],
+    "loupe_titre": "La casemate et son canon"
+  },
+  "armes": [
+    {"nom": "canon court", "calibre": 57, "nombre": 2, "place": "un par casemate latérale", "munition": "obus explosif", "reperes": [[5450, -1390]], "groupe": "canon"},
+    {"nom": "mitrailleuse", "calibre": 7.7, "nombre": 3, "place": "une par flanc, une à l'avant", "munition": "cartouche de fusil", "reperes": [[3540, -1590], [6640, -2570]], "groupe": "canon"},
+    {"nom": "mitrailleuse", "calibre": 7.7, "nombre": 5, "place": "deux par flanc, une à l'avant", "munition": "cartouche de fusil", "reperes": [[3080, -1070], [4180, -1070], [6640, -2570]], "groupe": "mitrailleuses"}
+  ],
+  "specs": [
+    ["Équipage", "8 hommes"],
+    ["Masse", "28 t"],
+    ["Blindage", "6 à 12 mm riveté"],
+    ["Moteur", "essence, 105 ch"],
+    ["Vitesse", "6 km/h, au pas d'un homme"],
+    ["Franchissement", "tranchée de 3 m"]
+  ],
+  "texte": "Conçu pour écraser les barbelés et enjamber les tranchées. Bruyant, brûlant et aveugle, il avance devant l'infanterie.",
+  "variantes": {
+    "Version à mitrailleuses": {"groupes": ["mitrailleuses", "poutre"]}
+  },
+  "habillages": {
+    "Bariolé cerné de noir": {"couleurs": {"caisse": "camo.peint.1917"}},
+    "Boue et ocre": {"couleurs": {"caisse": "camo.taches.steppe"}}
+  }
+}

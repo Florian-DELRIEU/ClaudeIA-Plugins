@@ -1,0 +1,97 @@
+{
+  "id": "char-combat-1985",
+  "nom": "Char de combat principal Mle 1985",
+  "type": "char de combat principal",
+  "famille": "chenille",
+  "epoque": "années 1980",
+  "mots": "guerre froide moderne mbt composite 120",
+  "longueur": 9600,
+  "largeur": 3650,
+  "hauteur": 2740,
+  "couleurs": {"caisse": "#5d6649"},
+  "groupes": ["jupes", "panier"],
+  "profil": {
+    "pieces": [
+      ["p", ["poly", [[260, -560], [200, -1080], [7000, -1080], [7420, -900], [7050, -520], [6500, -420], [700, -420]], 30], ["ton", "caisse", 0.6]],
+      {"id": "equipement.crochet", "x": 7180, "y": -720, "echelle": 0.9},
+      {"id": "train.chenille.moderne", "x": 0, "y": 0, "ar": [640, -700, 320], "av": [6830, -740, 290], "galets": [7, 1530, 5980, 345], "rouleaux": [4, 1500, 5700, 85], "moteur": "ar"},
+      ["p", ["poly", [[120, -1130], [160, -1640], [2050, -1660], [2150, -1560], [5450, -1560], [7330, -1230], [7480, -1110], [7400, -1010], [120, -1010]], 24], "caisse", {"+l": "M5450,-1550L5600,-1020M2100,-1570V-1020"}],
+      {"id": "equipement.grille", "x": 330, "y": -1590, "w": 760, "h": 260, "n": 6},
+      {"id": "equipement.grille", "x": 1180, "y": -1590, "w": 620, "h": 260, "n": 6},
+      ["p", ["poly", [[40, -1500], [150, -1560], [150, -1180], [40, -1200]], 10], "metal"],
+      ["n", ["poly", [[6010, -1500], [6240, -1460], [6240, -1420], [6010, -1455]], 0], "verre"],
+      {"id": "equipement.phare-protege", "x": 6900, "y": -1270, "r": 70},
+      {"id": "equipement.manille", "x": 7330, "y": -1010, "echelle": 0.8},
+      {"groupe": "jupes", "ops": [
+        ["p", ["poly", [[1000, -1180], [1900, -1180], [1900, -640], [1000, -640]], 14], "caisse", {"+l": "M1020,-1090H1880"}],
+        ["p", ["poly", [[1910, -1180], [2810, -1180], [2810, -640], [1910, -640]], 14], "caisse", {"+l": "M1930,-1090H2790"}],
+        ["p", ["poly", [[2820, -1180], [3720, -1180], [3720, -640], [2820, -640]], 14], "caisse", {"+l": "M2840,-1090H3700"}],
+        ["p", ["poly", [[3730, -1180], [4630, -1180], [4630, -640], [3730, -640]], 14], "caisse", {"+l": "M3750,-1090H4610"}],
+        ["p", ["poly", [[4640, -1200], [5460, -1200], [5460, -600], [4640, -600]], 14], ["ton", "caisse", 0.9], {"+l": "M4660,-1090H5440"}],
+        ["p", ["poly", [[5470, -1200], [6290, -1200], [6290, -600], [5470, -600]], 14], ["ton", "caisse", 0.9], {"+l": "M5490,-1090H6270"}],
+        ["p", ["poly", [[6300, -1190], [7180, -1190], [7440, -1080], [7240, -900], [6300, -900]], 14], "caisse"],
+        ["+v", [[1110, -1135], [1740, -1135], [2020, -1135], [2650, -1135], [2930, -1135], [3560, -1135], [3840, -1135], [4470, -1135], [4750, -1135], [5380, -1135], [5580, -1135], [6210, -1135]], 18]
+      ]},
+      {"id": "canon.char.moderne", "x": 5380, "y": -1990, "longueur": 4260, "calibre": 120, "evacuateur": 0.5, "site": 1},
+      ["p", ["rect", 2450, -1650, 2250, 110, 8], ["ton", "caisse", 0.6]],
+      {"groupe": "panier", "ops": [
+        ["t", "M1500,-2300H2150M1500,-1960H2150M1500,-1800H2150M1500,-2300V-1800M1720,-2300V-1800M1940,-2300V-1800", 26, "metal"],
+        {"id": "equipement.rouleau", "x": 1820, "y": -2130, "w": 520, "r": 110},
+        ["p", ["rect", 1580, -2110, 480, 290, 20], "kaki_fonce"]
+      ]},
+      {"id": "mitrailleuse.char", "x": 5380, "y": -1845, "longueur": 330, "rotule": 0, "site": 1},
+      ["p", ["poly", [[4700, -2260], [5330, -2150], [5480, -2060], [5480, -1870], [5330, -1760], [4700, -1700]], 24], ["ton", "caisse", 0.82]],
+      {"id": "equipement.viseur", "x": 3370, "y": -2380, "w": 430, "h": 360},
+      {"id": "equipement.tourelleau", "x": 2560, "y": -2370, "w": 640, "h": 130},
+      {"id": "mitrailleuse.affut-toit", "x": 2620, "y": -2390, "longueur": 1000},
+      ["p", ["poly", [[2100, -1700], [2100, -2280], [2280, -2390], [3900, -2400], [4900, -2230], [5160, -1960], [4780, -1640], [2300, -1630]], 20], "caisse", {"l": "M3950,-2390L3720,-1640", "+l": "M2900,-2390V-1640M4900,-2230L4560,-1650"}],
+      {"id": "equipement.viseur", "x": 3950, "y": -2360, "w": 360, "h": 190},
+      {"id": "equipement.fumigenes", "x": 3050, "y": -2020, "n": 5, "echelle": 0.85},
+      {"id": "equipement.coffre", "x": 2180, "y": -1730, "w": 640, "h": 300},
+      {"id": "equipement.antenne", "x": 2220, "y": -2330, "h": 560},
+      {"groupe": "reactif", "ops": [
+        {"id": "equipement.blocs-reactifs", "x": 3800, "y": -2220, "nx": 3, "ny": 2, "w": 290, "h": 260},
+        {"id": "equipement.blocs-reactifs", "x": 4640, "y": -1210, "nx": 6, "ny": 2, "w": 290, "h": 260},
+        {"id": "equipement.blocs-reactifs", "x": 2820, "y": -1210, "nx": 6, "ny": 2, "w": 290, "h": 260}
+      ]},
+      {"id": "marquage.numero", "x": 2480, "y": -2080, "texte": "B21", "h": 150}
+    ],
+    "annotations": [
+      [1700, -2250, "Panier de bagages", "haut", "panier"],
+      [2660, -2660, "Mitrailleuse de 12,7 mm", "haut"],
+      [3560, -2620, "Viseur panoramique du chef", "haut"],
+      [4600, -2080, "Blindage composite en coin", "haut"],
+      [7510, -2027, "Évacuateur de fumées", "haut"],
+      [9000, -2053, "Canon lisse de 120 mm", "haut"],
+      [640, -700, "Barbotin arrière", "bas"],
+      [2350, -900, "Jupe de protection", "bas", "jupes"],
+      [3300, -2080, "Lance-pots fumigènes", "bas"],
+      [5050, -900, "Jupe lourde renforcée", "bas", "jupes"],
+      [6120, -1460, "Poste du conducteur", "bas"]
+    ],
+    "loupe": [3300, -2230, 680],
+    "loupe_titre": "Le toit de la tourelle"
+  },
+  "armes": [
+    {"nom": "canon à âme lisse", "calibre": 120, "nombre": 1, "place": "tourelle stabilisée", "munition": "obus-flèche ou à charge creuse", "reperes": [[6400, -2240]]},
+    {"nom": "mitrailleuse coaxiale", "calibre": 7.62, "nombre": 1, "place": "tourelle, à côté du canon", "munition": "cartouche de fusil", "reperes": [[5800, -1760]]},
+    {"nom": "mitrailleuse lourde", "calibre": 12.7, "nombre": 1, "place": "toit, poste du chef", "munition": "cartouche lourde", "reperes": [[3010, -2870]]}
+  ],
+  "specs": [
+    ["Équipage", "4 hommes"],
+    ["Masse", "56 t"],
+    ["Blindage", "composite (acier et céramique)"],
+    ["Moteur", "diesel, 1 500 ch"],
+    ["Vitesse", "68 km/h sur route"],
+    ["Conduite de tir", "stabilisée, tir en marche, vision thermique"]
+  ],
+  "texte": "Un seul modèle remplace les chars moyens et lourds : il roule vite, encaisse les missiles et touche à 3 km sans s'arrêter.",
+  "variantes": {
+    "Blindage réactif": {"groupes": ["jupes", "panier", "reactif"]}
+  },
+  "habillages": {
+    "Forêt trois tons": {"couleurs": {"caisse": "camo.taches.foret"}},
+    "Désert": {"couleurs": {"caisse": "#c4ac7c", "marquage": "#33302a"}},
+    "Urbain": {"couleurs": {"caisse": "camo.urbain.blocs", "marquage": "#26282a"}}
+  }
+}

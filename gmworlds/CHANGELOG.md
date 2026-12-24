@@ -1,5 +1,12 @@
 # Changelog — gmworlds
 
+## 0.32.0 — 24/12/2026
+- Nouveau skill `gm-vehicules` (0.4.0) : planches de véhicules militaires de profil, cotées en millimètres réels, avec repères, détail agrandi, caractéristiques et taille face à un homme.
+- Catalogue de pièces à ID (roues, trains de chenilles, bouches à feu, équipements, marquages) et 12 camouflages, avec recherche en langage courant.
+- Variantes (forme) et habillages (couleurs) sur une même fiche ; comparaison de plusieurs véhicules à la même échelle.
+- Bande « Armement » : calibre, nombre, emplacement et munition de chaque arme, reliés au dessin par des repères numérotés.
+- Neuf exemples : deux canons, cinq chars, un VCI 8×8, un camion 6×6.
+
 ## 0.31.0 — 24/12/2026
 - `gm-militaire` sépare l'**identité** durable d'une armée de sa **situation** : la guerre ou la crise du moment ne nourrit plus les traits, la doctrine, les atouts ni les faiblesses.
 - La géographie, les colonies et les vassaux sont examinés à chaque fois ; nouveau champ `variantes` pour les troupes régionales, coloniales ou vassales.

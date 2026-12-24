@@ -1,0 +1,120 @@
+{
+  "id": "camion-6x6",
+  "nom": "Camion logistique 6×6",
+  "type": "camion de transport",
+  "famille": "roues",
+  "epoque": "années 1950",
+  "mots": "logistique ravitaillement tactique bache citerne plateau",
+  "longueur": 7000,
+  "largeur": 2450,
+  "hauteur": 2950,
+  "couleurs": {"caisse": "#646a45", "toile": "#8d8360"},
+  "groupes": ["ridelles", "bache"],
+  "profil": {
+    "pieces": [
+      ["p", ["rect", 180, -900, 6420, 150, 8], "sombre"],
+      ["p", ["poly", [[1080, -760], [1320, -640], [2560, -640], [2800, -760]], 30], "sombre"],
+      ["p", ["rect", 1130, -600, 300, 150, 30], "metal"],
+      ["p", ["rect", 2450, -600, 300, 150, 30], "metal"],
+      ["t", "M2900,-640L4700,-700", 70, "metal"],
+      ["n", ["poly", [[560, -1080], [3300, -1080], [3300, -700], [560, -700]], 0], "ombre"],
+      ["n", ["poly", [[5080, -1300], [6300, -1300], [6300, -700], [5080, -700]], 0], "ombre"],
+      ["p", ["rect", 3420, -900, 760, 420, 90], "caisse", {"l": "M3560,-900V-480M4040,-900V-480"}],
+      ["+p", ["rect", 3740, -940, 120, 50, 8], "metal"],
+      ["p", ["rect", 4260, -720, 760, 60, 6], "metal"],
+      ["p", ["rect", 4300, -900, 640, 190, 8], "caisse", {"+l": "M4620,-890V-720"}],
+      ["l", "M4300,-560H4980", 26, "metal"],
+      ["l", "M4330,-660V-560M4950,-660V-560", 22, "metal"],
+      {"groupe": "ridelles", "ops": [
+        {"id": "equipement.ridelle", "x": 60, "y": -1140, "w": 3980, "h": 560, "planches": 0}
+      ]},
+      {"groupe": "citerne", "ops": [
+        {"id": "equipement.citerne", "x": 120, "y": -1140, "w": 3860, "h": 1330},
+        ["marque", 2050, -1500, "CARBURANT", 230, "marquage"]
+      ]},
+      ["p", ["rect", 40, -1150, 4020, 90, 6], ["ton", "caisse", 0.8]],
+      {"groupe": "bache", "ops": [
+        {"id": "equipement.bache", "x": 70, "y": -1690, "w": 3960, "h": 1260, "arceaux": 6}
+      ]},
+      {"groupe": "caisses", "ops": [
+        ["p", ["rect", 420, -2200, 900, 520, 8], "bois", {"+l": "M430,-2030H1310M430,-1860H1310"}],
+        ["p", ["rect", 1360, -2080, 760, 400, 8], "kaki_fonce", {"+l": "M1370,-1960H2110"}],
+        ["p", ["rect", 480, -2560, 760, 370, 8], "bois", {"+l": "M490,-2380H1230"}],
+        {"id": "equipement.jerrican", "x": 2220, "y": -1690},
+        {"id": "equipement.jerrican", "x": 2610, "y": -1690},
+        {"id": "equipement.jerrican", "x": 3000, "y": -1690},
+        {"id": "equipement.jerrican", "x": 3390, "y": -1690},
+        ["l", "M400,-1720L860,-2590L1340,-1720", 22, "creme"]
+      ]},
+      ["p", ["rect", 4190, -2500, 60, 1200, 10], "metal"],
+      ["t", "M4170,-1150V-2700", 90, "rouille"],
+      ["+l", "M4140,-1700V-2300M4200,-1700V-2300"],
+      ["t", "M4170,-2690Q4170,-2800 4090,-2830", 70, "rouille"],
+      ["p", ["poly", [[4230, -1080], [4230, -2560], [4330, -2650], [5120, -2650], [5230, -2560], [5420, -1850], [5420, -1080]], 50], "caisse"],
+      ["p", ["poly", [[4400, -1900], [4400, -2480], [5070, -2480], [5200, -1900]], 40], "verre", {"l": "M4990,-2480V-1900"}],
+      ["e", ["poly", [[4470, -1960], [4660, -2430], [4800, -2430], [4610, -1960]], 0], 0.3],
+      ["l", "M4330,-1130V-2560M5130,-1130V-1850L5290,-1850M4330,-1130H5130", 0],
+      ["p", ["rect", 4420, -1680, 150, 46, 14], "metal"],
+      ["+l", "M4400,-1800H5120"],
+      ["p", ["poly", [[5400, -1080], [5400, -1880], [6560, -1800], [6660, -1700], [6660, -1080]], 40], "caisse"],
+      ["l", "M5410,-1690L6650,-1610", 0],
+      ["n", ["rect", 5560, -1590, 520, 230, 16], ["ton", "caisse", 0.8]],
+      ["+n", ["rect", 5600, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5662, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5724, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5786, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5848, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5910, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 5972, -1560, 30, 170, 8], "sombre"],
+      ["+n", ["rect", 6034, -1560, 30, 170, 8], "sombre"],
+      ["p", ["rect", 6640, -1720, 70, 640, 10], "metal"],
+      ["+l", "M6675,-1700V-1100"],
+      ["t", "M5330,-1880V-2330H5470", 22, "metal"],
+      ["p", ["rect", 5440, -2420, 60, 240, 16], "sombre"],
+      ["p", "M4960,-820L5060,-1130Q5160,-1330 5420,-1330H6060Q6330,-1330 6420,-1130L6640,-1130L6640,-1040L6350,-1040Q6250,-1230 6050,-1230H5440Q5240,-1230 5150,-1040L5080,-800Z", "caisse"],
+      ["p", ["rect", 6600, -960, 400, 210, 16], "caisse"],
+      ["+l", "M6620,-855H6980"],
+      {"id": "equipement.phare-protege", "x": 6750, "y": -960, "r": 85},
+      ["p", ["rect", 0, -900, 200, 140, 10], "metal"],
+      ["p", ["rect", 330, -760, 40, 300, 6], "poly"],
+      ["p", ["rect", 3330, -760, 40, 300, 6], "poly"],
+      ["p", ["rect", 60, -1010, 90, 70, 10], "rouge"],
+      {"id": "roue.pneu.tout-terrain", "x": 1280, "y": -520, "r": 520, "jante": 270},
+      {"id": "roue.pneu.tout-terrain", "x": 2600, "y": -520, "r": 520, "jante": 270},
+      {"id": "roue.pneu.tout-terrain", "x": 5740, "y": -520, "r": 520, "jante": 270},
+      {"id": "marquage.insigne", "x": 4740, "y": -1420, "r": 170, "embleme": "etoile"},
+      ["marque", 6330, -1420, "407", 130, "marquage"]
+    ],
+    "annotations": [
+      [1500, -2600, "Bâche sur arceaux", "haut", "bache"],
+      [800, -2350, "Caisses arrimées", "haut", "caisses"],
+      [4170, -2300, "Échappement vertical (passage de gués)", "haut"],
+      [4800, -2560, "Cabine tôlée", "haut"],
+      [5800, -1480, "Ouïes du moteur", "haut"],
+      [6850, -1110, "Phare sous grille", "haut"],
+      [1280, -520, "Pont arrière double (4 roues motrices)", "bas"],
+      [3000, -1420, "Ridelle en tôle nervurée", "bas", "ridelles"],
+      [3800, -700, "Réservoir de carburant", "bas"],
+      [5740, -520, "Pont avant moteur et directeur", "bas"],
+      [6850, -850, "Pare-chocs renforcé", "bas"]
+    ],
+    "loupe": [5900, -1300, 850],
+    "loupe_titre": "Le capot et l'aile avant"
+  },
+  "specs": [
+    ["Équipage", "2 hommes"],
+    ["Charge utile", "5 t sur route, 2,5 t en terrain"],
+    ["Transmission", "6 roues motrices"],
+    ["Moteur", "essence, 145 ch"],
+    ["Vitesse", "90 km/h sur route"],
+    ["Autonomie", "560 km"]
+  ],
+  "texte": "Le camion à tout faire des colonnes de ravitaillement : même châssis pour les caisses, les hommes, le carburant et l'eau.",
+  "variantes": {
+    "Citerne de carburant": {"hauteur": 2865, "nom": "Camion-citerne 6×6", "type": "camion-citerne", "groupes": ["citerne"]},
+    "Plateau chargé": {"hauteur": 2865, "nom": "Camion plateau 6×6", "groupes": ["ridelles", "caisses"]}
+  },
+  "habillages": {
+    "Désert": {"couleurs": {"caisse": "#bfa877", "toile": "#d0c19a", "marquage": "#3a352b"}}
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "vci-8x8",
+  "nom": "VCI 8×8",
+  "type": "véhicule de combat d'infanterie à roues",
+  "famille": "roues",
+  "epoque": "années 2010",
+  "mots": "vehicule blinde infanterie moderne transport troupe roues",
+  "longueur": 7900,
+  "largeur": 2990,
+  "hauteur": 3130,
+  "couleurs": {"caisse": "#666d4e"},
+  "groupes": ["tourelle"],
+  "profil": {
+    "pieces": [
+      ["p", ["rect", 10, -930, 420, 130, 10], "metal"],
+      ["p", ["poly", [[500, -600], [7000, -600], [7200, -900], [300, -900]], 20], "sombre"],
+      ["p", ["poly", [[60, -1000], [140, -2150], [260, -2230], [5450, -2230], [6250, -1930], [7700, -1480], [7900, -1290], [7830, -1130], [7280, -740], [6700, -690], [520, -690]], 40], "caisse", {"l": "M200,-1480H7690", "+l": "M5450,-2220L5700,-1490"}],
+      ["s", ["poly", [[75, -1000], [110, -1480], [7690, -1480], [7900, -1290], [7830, -1130], [7280, -740], [520, -690]], 0], 0.1],
+      ["n", "M640,-640V-880Q730,-1270 1030,-1270H1630Q1930,-1270 2020,-880V-640Z", "ombre"],
+      ["n", "M2090,-640V-880Q2180,-1270 2480,-1270H3080Q3380,-1270 3470,-880V-640Z", "ombre"],
+      ["n", "M4090,-640V-880Q4180,-1270 4480,-1270H5080Q5380,-1270 5470,-880V-640Z", "ombre"],
+      ["n", "M5430,-640V-880Q5520,-1270 5820,-1270H6420Q6720,-1270 6810,-880V-640Z", "ombre"],
+      ["p", ["poly", [[330, -2130], [1150, -2130], [1150, -1540], [330, -1540]], 20], "caisse"],
+      ["+v", [[400, -2060], [1080, -2060], [400, -1610], [1080, -1610]], 20],
+      ["p", ["poly", [[1190, -2130], [2010, -2130], [2010, -1540], [1190, -1540]], 20], "caisse"],
+      ["+v", [[1260, -2060], [1940, -2060], [1260, -1610], [1940, -1610]], 20],
+      ["p", ["poly", [[2050, -2130], [2870, -2130], [2870, -1540], [2050, -1540]], 20], "caisse"],
+      ["+v", [[2120, -2060], [2800, -2060], [2120, -1610], [2800, -1610]], 20],
+      ["p", ["poly", [[2910, -2130], [3730, -2130], [3730, -1540], [2910, -1540]], 20], "caisse"],
+      ["+v", [[2980, -2060], [3660, -2060], [2980, -1610], [3660, -1610]], 20],
+      ["p", ["poly", [[3770, -2130], [4590, -2130], [4590, -1540], [3770, -1540]], 20], "caisse"],
+      ["+v", [[3840, -2060], [4520, -2060], [3840, -1610], [4520, -1610]], 20],
+      ["p", ["poly", [[4630, -2130], [5450, -2130], [5450, -1540], [4630, -1540]], 20], "caisse"],
+      ["+v", [[4700, -2060], [5380, -2060], [4700, -1610], [5380, -1610]], 20],
+      ["p", ["poly", [[5490, -2110], [6180, -1850], [7250, -1540], [5490, -1540]], 20], "caisse"],
+      ["+v", [[5560, -2010], [5560, -1610], [6950, -1600], [6220, -1770]], 20],
+      ["p", ["poly", [[0, -1080], [70, -2100], [160, -2100], [110, -1000]], 10], ["ton", "caisse", 0.8]],
+      ["p", ["rect", 3440, -1330, 690, 560, 24], "caisse", {"l": "M3440,-1200H4130"}],
+      ["+p", ["rect", 3560, -1250, 60, 90, 6], "metal"],
+      ["+p", ["rect", 3950, -1250, 60, 90, 6], "metal"],
+      {"id": "equipement.grille", "x": 4720, "y": -2080, "w": 640, "h": 460, "n": 8},
+      {"id": "equipement.marchepied", "x": 3600, "y": -770, "w": 380, "n": 1, "pas": 210},
+      ["p", ["poly", [[5500, -2220], [5620, -2310], [6010, -2170], [6060, -2010]], 16], "caisse"],
+      ["n", ["poly", [[5790, -2215], [5960, -2150], [5960, -2090], [5790, -2150]], 0], "verre"],
+      ["p", ["poly", [[7120, -1470], [7180, -1640], [7420, -1570], [7450, -1400]], 14], "caisse"],
+      ["n", ["poly", [[7370, -1560], [7425, -1545], [7445, -1420], [7385, -1430]], 0], "verre"],
+      {"id": "equipement.manille", "x": 7730, "y": -1090, "echelle": 0.8},
+      {"id": "equipement.crochet", "x": 7430, "y": -840, "echelle": 0.9},
+      ["t", "M6500,-1850V-2130H6620", 24, "metal"],
+      ["p", ["rect", 6600, -2240, 60, 230, 16], "sombre"],
+      ["p", ["rect", 420, -1420, 90, 90, 10], "rouge"],
+      {"id": "equipement.trappe", "x": 620, "y": -2225, "w": 620},
+      {"id": "equipement.trappe", "x": 1320, "y": -2225, "w": 620},
+      {"id": "equipement.antenne", "x": 400, "y": -2225, "h": 700},
+      {"groupe": "tourelle", "ops": [
+        {"id": "canon.automatique.petit-calibre", "x": 4720, "y": -2590, "longueur": 2350, "calibre": 30, "site": 2},
+        {"id": "mitrailleuse.char", "x": 4700, "y": -2475, "longueur": 380, "rotule": 0, "site": 2},
+        ["p", ["rect", 2650, -2290, 1700, 80, 8], ["ton", "caisse", 0.6]],
+        {"id": "equipement.viseur", "x": 3150, "y": -2790, "w": 420, "h": 320},
+        ["p", ["poly", [[2480, -2270], [2380, -2640], [2560, -2800], [4000, -2820], [4620, -2680], [4860, -2560], [4560, -2270]], 20], "caisse", {"+l": "M4000,-2810L3900,-2280"}],
+        {"id": "equipement.viseur", "x": 4030, "y": -2740, "w": 330, "h": 170},
+        {"id": "equipement.fumigenes", "x": 4080, "y": -2430, "n": 4, "echelle": 0.7},
+        {"id": "missile.rampe.double", "x": 2760, "y": -2430, "longueur": 1150}
+      ]},
+      {"groupe": "teleoperee", "ops": [
+        ["p", ["rect", 3000, -2300, 700, 90, 10], ["ton", "caisse", 0.7]],
+        ["p", ["poly", [[3120, -2290], [3180, -2520], [3520, -2520], [3580, -2290]], 14], "caisse"],
+        {"id": "mitrailleuse.affut-toit", "x": 3350, "y": -2500, "longueur": 1500},
+        ["p", ["rect", 3420, -2510, 450, 50, 8], "metal"],
+        {"id": "equipement.viseur", "x": 3560, "y": -2505, "w": 300, "h": 230},
+        {"id": "equipement.fumigenes", "x": 3020, "y": -2330, "n": 3, "echelle": 0.6}
+      ]},
+      {"groupe": "poste", "ops": [
+        ["p", ["poly", [[700, -2220], [760, -2760], [880, -2830], [4150, -2830], [4420, -2220]], 30], "caisse", {"l": "M2000,-2825V-2230M3200,-2825V-2230"}],
+        ["n", ["cercle", 1380, -2520, 150], "#2f7a50"],
+        ["n", ["poly", [[1350, -2640], [1410, -2640], [1410, -2550], [1500, -2550], [1500, -2490], [1410, -2490], [1410, -2400], [1350, -2400], [1350, -2490], [1260, -2490], [1260, -2550], [1350, -2550]], 0], "blanc"],
+        ["p", ["rect", 3420, -2920, 420, 90, 10], "metal"]
+      ]},
+      {"groupe": "grilles", "ops": [
+        {"id": "equipement.grille-antiroquette", "x": 260, "y": -2160, "w": 1650, "h": 900, "n": 11},
+        {"id": "equipement.grille-antiroquette", "x": 1960, "y": -2160, "w": 1650, "h": 900, "n": 11},
+        {"id": "equipement.grille-antiroquette", "x": 3660, "y": -2160, "w": 1650, "h": 900, "n": 11}
+      ]},
+      {"id": "roue.pneu.blindee", "x": 1330, "y": -570, "r": 570, "jante": 300},
+      {"id": "roue.pneu.blindee", "x": 2780, "y": -570, "r": 570, "jante": 300},
+      {"id": "roue.pneu.blindee", "x": 4780, "y": -570, "r": 570, "jante": 300},
+      {"id": "roue.pneu.blindee", "x": 6120, "y": -570, "r": 570, "jante": 300},
+      {"id": "marquage.numero", "x": 6940, "y": -1200, "texte": "E-24", "h": 150}
+    ],
+    "annotations": [
+      [950, -2250, "Trappes du groupe de combat", "haut"],
+      [3000, -2620, "Missiles antichars", "haut", "tourelle"],
+      [3380, -2990, "Viseur jour et nuit", "haut", "tourelle"],
+      [4300, -2540, "Pots fumigènes", "haut", "tourelle"],
+      [6200, -2640, "Canon automatique de 30 mm", "haut", "tourelle"],
+      [7400, -1490, "Phare encastré", "haut"],
+      [80, -1500, "Rampe arrière (sortie du groupe)", "bas"],
+      [1330, -570, "Pneu increvable, gonflage central", "bas"],
+      [2450, -1800, "Surblindage boulonné", "bas"],
+      [5040, -1800, "Grille du moteur", "bas"],
+      [5880, -2150, "Poste du conducteur", "bas"]
+    ],
+    "loupe": [3700, -2560, 760],
+    "loupe_titre": "Le toit et son équipement"
+  },
+  "armes": [
+    {"nom": "canon automatique", "calibre": 30, "nombre": 1, "place": "tourelle", "munition": "obus explosif ou perforant", "reperes": [[5600, -2850]], "groupe": "tourelle"},
+    {"nom": "missile antichar", "calibre": 150, "nombre": 2, "place": "flanc de la tourelle", "munition": "charge creuse guidée", "reperes": [[3650, -2520]], "groupe": "tourelle"},
+    {"nom": "mitrailleuse coaxiale", "calibre": 7.62, "nombre": 1, "place": "tourelle, à côté du canon", "munition": "cartouche de fusil", "reperes": [[5200, -2400]], "groupe": "tourelle"},
+    {"nom": "mitrailleuse lourde", "calibre": 12.7, "nombre": 1, "place": "tourelleau téléopéré (tireur à l'abri)", "munition": "cartouche lourde", "reperes": [[3980, -2990]], "groupe": "teleoperee"}
+  ],
+  "specs": [
+    ["Équipage", "3 hommes et 8 fantassins"],
+    ["Masse", "28 t"],
+    ["Blindage", "acier et plaques composites boulonnées"],
+    ["Moteur", "diesel, 600 ch, 8 roues motrices"],
+    ["Vitesse", "105 km/h sur route"],
+    ["Autonomie", "800 km"]
+  ],
+  "texte": "Il amène un groupe de combat au contact, le couvre avec son canon et repart par la route sans porte-char.",
+  "variantes": {
+    "Transport à mitrailleuse téléopérée": {"hauteur": 2850, "nom": "Transport de troupes 8×8", "texte": "Il dépose un groupe de combat à couvert. Ses grilles font exploser les roquettes avant le blindage ; le tireur reste à l'intérieur.", "groupes": ["teleoperee", "grilles"]},
+    "Ambulance": {"hauteur": 2920, "nom": "Ambulance blindée 8×8", "type": "véhicule sanitaire blindé", "texte": "Toit rehaussé pour soigner debout quatre blessés couchés pendant le trajet.", "groupes": ["poste"], "specs": [["Armement", "aucun"]]}
+  },
+  "habillages": {
+    "Pixels tempérés": {"couleurs": {"caisse": "camo.pixel.tempere"}},
+    "Zone aride": {"couleurs": {"caisse": "camo.pixel.desert", "marquage": "#2f2b25"}}
+  }
+}
