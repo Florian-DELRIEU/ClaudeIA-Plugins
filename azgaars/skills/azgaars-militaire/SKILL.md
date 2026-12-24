@@ -1,6 +1,6 @@
 ---
 name: azgaars-militaire
-description: "Modifie les forces armées d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : lever un régiment ou une flotte sur un lieu connu, effectifs en hommes par type d'unité, renommer, icône, déplacer, base, scinder, rattacher, dissoudre, note ; alerte de guerre ; types d'unités (levées, infanterie, archers…). Ex. « ajoute 500 archers à Bingia », « refais l'armée de Rothamia », « types d'unités médiévaux ». Pour payer l'armée (budget, taxes), laisse la main à azgaars-economie ; batailles, azgaars-bataille ; simple lecture des armées, azgaars-lire. Pas pour une campagne de jeu de rôle (gm-worlds)."
+description: "Modifie les forces armées d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : lever un régiment ou une flotte sur un lieu connu, effectifs en hommes par type d'unité, renommer, icône, déplacer, base, scinder, rattacher, dissoudre, note ; alerte de guerre ; types d'unités (levées, infanterie, archers…). Ex. « ajoute 500 archers à Bingia », « refais l'armée de Rothamia », « types d'unités médiévaux ». Pour payer l'armée (budget, taxes), laisse la main à azgaars-economie ; batailles, azgaars-bataille ; simple lecture des armées, azgaars-lire. Pas pour une campagne de jeu de rôle (jdr-worlds)."
 ---
 
 # Azgaars — modifier les forces armées d'une carte FMG
@@ -107,7 +107,7 @@ Avant de créer ou modifier un type, ou pour expliquer la puissance, lis les sec
 | Simple lecture des armées, « combien d'hommes peut-il entretenir » | `azgaars-lire` |
 | États, villes, diplomatie / marqueurs | `azgaars-editer` / `azgaars-annotations` |
 | Carte qui ne charge plus / chemin dans l'interface de FMG | `azgaars-reparer` / `azgaars-guide` |
-| Campagne de jeu de rôle, monde par tours | `gm-worlds` |
+| Campagne de jeu de rôle, monde par tours | `jdr-worlds` |
 
 Skill absent : dis comment le faire dans FMG.
 

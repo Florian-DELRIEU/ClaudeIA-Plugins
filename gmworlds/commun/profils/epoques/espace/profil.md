@@ -1,6 +1,6 @@
 # Profil — Espace
 
-Type : époque · hérite de `socle` · inspiration : Stellaris. Source de départ : pack `jdr:gm-worlds` `epoques/espace/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Stellaris. Source de départ : pack `jdr:jdr-worlds` `epoques/espace/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Des espèces et des empires étalés sur des mondes séparés par des années-lumière : la distance remplace la frontière. À cette échelle, un monde est un village et un secteur un royaume ; la logistique et l'énergie comptent plus que le courage. SF générique (pour Warhammer 40,000, prendre `warhammer-40k`).

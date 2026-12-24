@@ -5,7 +5,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 - **Photo à un instant t**, avec des tendances (↑ ↓ →), sans simulation par tours.
 - Les fichiers de `moteur/` sont le **contrat** avec le plugin Azgaars, qui les lit pour écrire les notes HTML (voir `commun/references/format-moteur.md`).
 - Régimes, lois, groupes d'intérêt et secteurs viennent de **profils d'époque ou d'univers** en données, jamais du code.
-- À ne pas confondre avec le skill `jdr:gm-worlds` (tirages d'événements), qui reste séparé : **décrire et décider = gmworlds ; modifier la carte = Azgaars ; tirer des événements = `jdr:gm-worlds`** (détail : `commun/references/frontieres.md`).
+- À ne pas confondre avec le skill `jdr:jdr-worlds` (tirages d'événements), qui reste séparé : **décrire et décider = gmworlds ; modifier la carte = Azgaars ; tirer des événements = `jdr:jdr-worlds`** (détail : `commun/references/frontieres.md`).
 - **Banque du monde** (relations, attitudes, liens, personnages) : tout se lit depuis `moteur/banque/`, avec repli sur l'ancien `docs/` (jamais supprimé ni écrit). Voir `commun/references/banque.md` ; basculer un monde : `gmw_migrer_docs.py`.
 
 ## État d'avancement
@@ -38,8 +38,9 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.25.0 | `planche-uniformes` : 30 tenues allemandes 1939-1945 |
 | 0.26.0 | `planche-uniformes` : principales armées de 14-18 et 39-45 (192 tenues), casques, cols et armes d'époque |
 | 0.27.0 | Skills de dessin renommés `gm-planche-uniformes`, `gm-drapeaux` et `gm-armurerie` |
+| 0.28.0 | Skills du moteur renommés de `gmworlds-…` en `gm-…` (`gm-moteur`, `gm-politique`…) |
 
-Une génération complète se lance avec `gmworlds-moteur` ; chaque domaine se décide avec son skill.
+Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 
 ## Organisation
 

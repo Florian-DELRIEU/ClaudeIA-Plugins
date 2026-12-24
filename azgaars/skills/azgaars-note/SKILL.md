@@ -1,6 +1,6 @@
 ---
 name: "azgaars-note"
-description: "Écrit, modifie et met en page le lore d'un monde Azgaar's Fantasy Map Generator (FMG 1.163) : notes HTML riches de la carte (états, villes, provinces, cultures, religions, marqueurs, zones, voyages, régiments, événements de la Chronique), dont la composition d'une formation militaire et la note d'un État tirée du dossier moteur/ de gmworlds ; fichiers Markdown du dossier du monde (événements, chronologie, tableau de bord, instantanés). Déclencher pour « détaille la note de Ferevilia », « écris le lore de cette nation », « enregistre cet événement », « mets à jour la chronologie ». Pour seulement consulter une note ou la banque du monde, laisse la main à azgaars-lire ; notes périmées : azgaars-maj ; tours de jeu : gm-worlds."
+description: "Écrit, modifie et met en page le lore d'un monde Azgaar's Fantasy Map Generator (FMG 1.163) : notes HTML riches de la carte (états, villes, provinces, cultures, religions, marqueurs, zones, voyages, régiments, événements de la Chronique), dont la composition d'une formation militaire et la note d'un État tirée du dossier moteur/ de gmworlds ; fichiers Markdown du dossier du monde (événements, chronologie, tableau de bord, instantanés). Déclencher pour « détaille la note de Ferevilia », « écris le lore de cette nation », « enregistre cet événement », « mets à jour la chronologie ». Pour seulement consulter une note ou la banque du monde, laisse la main à azgaars-lire ; notes périmées : azgaars-maj ; tours de jeu : jdr-worlds."
 ---
 
 # Azgaars — notes et lore d'un monde FMG
@@ -109,7 +109,7 @@ Chaque monde vit dans un dossier chez Florian : `monde.md` (tableau de bord), `c
 | Régiments (effectifs, création) | `azgaars-militaire` |
 | Taxes, biens, budget | `azgaars-economie` |
 | Carte qui ne charge plus | `azgaars-reparer` |
-| Faire avancer le monde par tours et jets de dés | `gm-worlds` |
+| Faire avancer le monde par tours et jets de dés | `jdr-worlds` |
 | Usage de l'éditeur FMG sans carte | `azgaars-guide` |
 | Repérer et corriger les notes devenues fausses après une modification de la carte | `azgaars-maj` |
 

@@ -1,6 +1,6 @@
 # Profil — Âge moderne
 
-Type : époque · hérite de `socle` · inspiration : Europa Universalis. Source de départ : pack `jdr:gm-worlds` `epoques/age-moderne/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Europa Universalis. Source de départ : pack `jdr:jdr-worlds` `epoques/age-moderne/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Des couronnes qui s'arrachent des prérogatives aux assemblées, des compagnies à charte, des Églises qui se divisent, des cartes qui se remplissent. La guerre est dynastique, religieuse ou commerciale ; chaque traité réécrit l'équilibre des puissances.

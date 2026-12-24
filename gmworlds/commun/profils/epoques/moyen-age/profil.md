@@ -1,6 +1,6 @@
 # Profil — Moyen Âge
 
-Type : époque · hérite de `socle` · inspiration : Crusader Kings. Source de départ : pack `jdr:gm-worlds` `epoques/moyen-age/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Crusader Kings. Source de départ : pack `jdr:jdr-worlds` `epoques/moyen-age/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Une société d'ordres, de serments et de lignages : le pouvoir se partage entre le roi, les grands vassaux, l'Église et les villes. Rien n'est centralisé, tout se négocie ; les grandes affaires se règlent par des mariages et des morts.

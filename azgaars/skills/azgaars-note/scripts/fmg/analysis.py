@@ -151,7 +151,7 @@ def strategic_snapshot(m) -> dict:
     """Photographie du monde, purement lue : par état, population, forces, industrie, finances,
     ports, provinces, biomes, cultures et religions dominants, capitale, guerres en cours.
 
-    Les clés historiques sont conservées pour `/gm-worlds`. Ajouts de la 1.157 : `finances`
+    Les clés historiques sont conservées pour `/jdr-worlds`. Ajouts de la 1.157 : `finances`
     (recettes, dépenses, taux) et `economieCalculee`.
     """
     computed = economy.is_computed(m)

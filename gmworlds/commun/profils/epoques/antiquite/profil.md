@@ -1,6 +1,6 @@
 # Profil — Antiquité
 
-Type : époque · hérite de `socle` · inspiration : Imperator: Rome. Source de départ : pack `jdr:gm-worlds` `epoques/antiquite/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Imperator: Rome. Source de départ : pack `jdr:jdr-worlds` `epoques/antiquite/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Un monde où la frontière est autant une loyauté qu'une ligne sur la carte. Le divin est une force politique réelle. Citoyenneté, esclavage et dette sont des questions de pouvoir ; les nouvelles mettent des semaines à arriver.

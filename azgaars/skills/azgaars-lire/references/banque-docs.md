@@ -49,7 +49,7 @@ Ne consulte pas pour une question technique sur FMG, une liste brute ou une lect
 ## 4. Utiliser ce qu'on a lu
 
 - **Question de relations** : réponds, pour chaque sens, par le niveau de relation, l'attitude et le statut diplomatique. Pas d'échelle ni d'explication non demandée ; une phrase seulement si les niveaux divergent de façon notable. Ajoute les liens entre dirigeants s'ils servent la demande.
-- **Scène, dialogue, négociation** : la fiche existante **fait foi**. Ne fabrique jamais une nouvelle fiche pour un personnage qui en a une ; ne lui prête ni un caractère, ni une limite, ni un lien qui contredit sa fiche ou le CSV. Si `gm-caractere` est installé, il fait parler le personnage **depuis cette fiche**.
+- **Scène, dialogue, négociation** : la fiche existante **fait foi**. Ne fabrique jamais une nouvelle fiche pour un personnage qui en a une ; ne lui prête ni un caractère, ni une limite, ni un lien qui contredit sa fiche ou le CSV. Si `jdr-caractere` est installé, il fait parler le personnage **depuis cette fiche**.
 - **Événement, scénario** : chaque action d'un État doit être compatible avec ses relations et son statut (on n'attaque pas un État avec lequel on est seulement rival sans un acte qui change le statut). Si la scène exige un changement, dis-le comme un changement, pas comme un fait déjà acquis.
 - **Lien marqué « (déduit) »** : il vient d'une fiche, pas d'un choix de Florian. Utilise-le, mais présente-le comme à confirmer si la réponse en dépend.
 - Cite la source en une ligne quand un chiffre ou un niveau est important (« relations.csv », « fiche de Catalina II »), pour que Florian puisse vérifier.

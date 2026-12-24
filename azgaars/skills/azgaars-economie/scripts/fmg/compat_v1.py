@@ -1,10 +1,10 @@
-"""Compatibilité avec l'ancien `azgaar_lib` (skill /azgaars), pour /gm-worlds. **Lecture seule.**
+"""Compatibilité avec l'ancien `azgaar_lib` (skill /azgaars), pour /jdr-worlds. **Lecture seule.**
 
 `AzgaarMap` expose les fonctions de lecture de l'ancienne lib, avec les mêmes signatures et les
 mêmes unités (effectifs en hommes), sur une carte FMG 1.163.
 
 Les écritures de l'ancienne API (`save`, `set_options`, `mark_dirty`…) lèvent
-`CompatReadOnlyError`. /gm-worlds rangeait son état et sa chronique dans l'ancien bloc des
+`CompatReadOnlyError`. /jdr-worlds rangeait son état et sa chronique dans l'ancien bloc des
 notes : FMG 1.159 l'ignore, donc ces écritures seraient perdues sans erreur. Mieux vaut un
 refus net qu'une perte silencieuse (décision D13).
 """
@@ -19,9 +19,9 @@ __all__ = ["AzgaarMap", "CompatReadOnlyError"]
 
 WRITE_REFUSAL = (
     "L'ancienne API d'écriture ({name}) n'existe plus pour les cartes FMG 1.159 : cette couche de "
-    "compatibilité est en lecture seule. L'ancien bloc des notes, où /gm-worlds rangeait son état et "
+    "compatibilité est en lecture seule. L'ancien bloc des notes, où /jdr-worlds rangeait son état et "
     "sa chronique, est vide et ignoré par FMG depuis la 1.157 : une écriture y serait perdue sans "
-    "erreur. Pour éditer une carte, utilise les skills du plugin azgaars ; pour /gm-worlds, il faut "
+    "erreur. Pour éditer une carte, utilise les skills du plugin azgaars ; pour /jdr-worlds, il faut "
     "d'abord décider où ranger ses données (correctif à venir)."
 )
 
@@ -54,7 +54,7 @@ class AzgaarMap:
             raise MapError(fmg_map.read_only_reason or "Carte non reconnue.")
         self.map = fmg_map
         self.source = str(fmg_map.path) if fmg_map.path else None
-        self._parsed: dict = {}  # l'ancien cache : /gm-worlds y écrivait avant mark_dirty
+        self._parsed: dict = {}  # l'ancien cache : /jdr-worlds y écrivait avant mark_dirty
         self._states: list | None = None
 
     @classmethod

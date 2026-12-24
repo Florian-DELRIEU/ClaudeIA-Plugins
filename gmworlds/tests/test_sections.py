@@ -145,7 +145,10 @@ class Skills(unittest.TestCase):
             self.assertTrue((PLUGIN / "skills" / d["skill"] / "SKILL.md").is_file(), d["skill"])
 
     def test_descriptions(self):
-        for skill_md in sorted((PLUGIN / "skills").glob("gmworlds-*/SKILL.md")):
+        dessin = {"gm-armurerie", "gm-drapeaux", "gm-planche-uniformes"}   # skills de dessin : pas de carte
+        moteur = [p for p in sorted((PLUGIN / "skills").glob("gm-*/SKILL.md")) if p.parent.name not in dessin]
+        self.assertEqual(len(moteur), 11)
+        for skill_md in moteur:
             texte = skill_md.read_text(encoding="utf-8")
             m = re.search(r"^name:\s*(\S+)", texte, re.M)
             self.assertEqual(m.group(1), skill_md.parent.name)

@@ -1,6 +1,6 @@
 # Profil — Contemporain
 
-Type : époque · hérite de `socle` · inspiration : Hearts of Iron moderne (ex. Millennium Dawn). Source de départ : pack `jdr:gm-worlds` `epoques/contemporain/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Hearts of Iron moderne (ex. Millennium Dawn). Source de départ : pack `jdr:jdr-worlds` `epoques/contemporain/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Des États, mais aussi des marchés, des réseaux, des milices, des multinationales et des opinions instantanées. La guerre est rarement déclarée ; presque aucun acte n'est décisif, beaucoup sont ambigus.

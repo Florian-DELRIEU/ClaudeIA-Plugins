@@ -1,5 +1,5 @@
 """gmworlds 0.13.0 : vérificateur V19 à V25, inertie de partis et mouvements, tableaux partis.csv et mouvements.csv,
-domaine rattaché à gmworlds-partis."""
+domaine rattaché à gm-partis."""
 import copy
 import json
 import tempfile
@@ -294,11 +294,11 @@ class Tableaux(unittest.TestCase):
 class Rattachement(unittest.TestCase):
     def test_domaine_partis_au_skill_partis(self):
         domaines = json.loads((PLUGIN / "commun" / "domaines.json").read_text(encoding="utf-8"))["domaines"]
-        self.assertEqual(next(x for x in domaines if x["id"] == "partis")["skill"], "gmworlds-partis")
-        self.assertEqual(next(x for x in domaines if x["id"] == "scene")["skill"], "gmworlds-politique")
-        self.assertTrue((PLUGIN / "skills" / "gmworlds-partis" / "SKILL.md").is_file())
+        self.assertEqual(next(x for x in domaines if x["id"] == "partis")["skill"], "gm-partis")
+        self.assertEqual(next(x for x in domaines if x["id"] == "scene")["skill"], "gm-politique")
+        self.assertTrue((PLUGIN / "skills" / "gm-partis" / "SKILL.md").is_file())
         manifeste = json.loads((PLUGIN / "manifeste.json").read_text(encoding="utf-8"))
-        self.assertIn("gmworlds-partis", manifeste["skills"])
+        self.assertIn("gm-partis", manifeste["skills"])
 
 
 if __name__ == "__main__":

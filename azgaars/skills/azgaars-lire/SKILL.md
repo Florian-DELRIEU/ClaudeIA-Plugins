@@ -1,6 +1,6 @@
 ---
 name: azgaars-lire
-description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (gm-worlds)."
+description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (jdr-worlds)."
 ---
 
 # Azgaars — lire une carte FMG
@@ -131,8 +131,8 @@ En bref :
 | « Comment faire X dans Azgaar ? » | `azgaars-guide` |
 | Après une modification : quelles notes ne sont plus à jour, les corriger | `azgaars-maj` (tu peux montrer la comparaison brute) |
 | Mettre le plugin à jour pour une nouvelle version de FMG (à la demande de Florian, ou si l'écart est notable) | `azgaars-version` |
-| Faire parler un personnage | `gm-caractere` |
-| Campagne de JDR, faire avancer le monde par tours | `gm-worlds` |
+| Faire parler un personnage | `jdr-caractere` |
+| Campagne de JDR, faire avancer le monde par tours | `jdr-worlds` |
 
 Si le skill visé n'est pas installé, réponds ici à tout ce qui est lecture, dis que l'édition n'est pas encore disponible dans le plugin, et indique comment la faire dans FMG.
 

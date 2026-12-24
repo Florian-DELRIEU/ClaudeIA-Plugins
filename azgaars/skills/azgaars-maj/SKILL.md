@@ -111,5 +111,5 @@ section C (lignes 40–66) de `references/details-maj.md`, à lire avant de réd
 | Mettre le plugin à jour pour une nouvelle version de FMG | `azgaars-version` |
 | Comparer deux cartes sans parler des notes, lire, résumer | `azgaars-lire` |
 | Écrire du lore nouveau, un fichier d'événement, la chronologie | `azgaars-note` |
-| Faire avancer le monde par tours | `gm-worlds` |
+| Faire avancer le monde par tours | `jdr-worlds` |
 | Carte qui ne charge plus | `azgaars-reparer` |

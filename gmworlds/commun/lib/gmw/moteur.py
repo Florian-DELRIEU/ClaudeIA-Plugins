@@ -241,7 +241,7 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
         return compte                                 # sinon : reprise de la génération en cours
 
     if not index and not profils and not m.profil.is_file():
-        raise ErreurMoteur("création : aucun profil. Choisir un profil (skill gmworlds-profils), puis --profil ID.")
+        raise ErreurMoteur("création : aucun profil. Choisir un profil (skill gm-profils), puis --profil ID.")
 
     regles = _regles.charger()
     nouveaux = _faits.calculer(carte, regles, plugin=plugin)

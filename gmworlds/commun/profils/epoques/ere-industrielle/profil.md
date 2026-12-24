@@ -1,6 +1,6 @@
 # Profil — Ère industrielle
 
-Type : époque · hérite de `socle` · inspiration : Victoria. Source de départ : pack `jdr:gm-worlds` `epoques/ere-industrielle/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Victoria. Source de départ : pack `jdr:jdr-worlds` `epoques/ere-industrielle/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Un monde qui s'accélère : usines, chemins de fer, télégraphe, presse, suffrage qui s'élargit, nations qui se découvrent et empires qui se partagent le reste. Les groupes d'intérêt pèsent davantage que le souverain : les crises viennent de leurs rapports de force.

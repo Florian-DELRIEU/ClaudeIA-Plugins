@@ -50,7 +50,7 @@ python3 scripts/fmg_extract.py "CARTE" events --state 21       # l'histoire comp
 
 Rediffusion d'une bataille jouée : genre, météo (boue, glace, chaleur), heure de début, durée, fortune réglée, régiments engagés et leurs troupes **au départ**, renforts arrivés, nombre d'ordres à la main. Événement : vainqueur, deux mots du résultat (« attackers decisive victory », « defenders disastrous defeat »…), guerre parente. Les pertes exactes ne sont pas stockées à part : compare les troupes engagées aux troupes actuelles **seulement** si rien d'autre n'a touché ces régiments depuis, et dis-le.
 
-Récit : appuie-toi sur ces faits, sur le terrain (ville, rivière, biome : `fmg_bataille.py` les donne pour un lieu) et sur les règles (une victoire « décisive » veut dire un vaincu en fuite ou capturé en grande partie, environ un tiers de pertes ; le vainqueur perd environ un dixième). Distingue ce que dit la carte de ce que tu imagines. Le récit long va dans le dossier du monde (`azgaars-note`, fichier d'événement et chronologie) ; dans la carte, une note courte sur l'événement (`set_event_note`) avec un lien vers ce fichier. Pour une illustration, la rediffusion s'exporte depuis FMG (*Configure Battle → Export* : GIF, SVG animé, rapport de bataille) ; une carte tactique dessinée relève de `obscure-maps`.
+Récit : appuie-toi sur ces faits, sur le terrain (ville, rivière, biome : `fmg_bataille.py` les donne pour un lieu) et sur les règles (une victoire « décisive » veut dire un vaincu en fuite ou capturé en grande partie, environ un tiers de pertes ; le vainqueur perd environ un dixième). Distingue ce que dit la carte de ce que tu imagines. Le récit long va dans le dossier du monde (`azgaars-note`, fichier d'événement et chronologie) ; dans la carte, une note courte sur l'événement (`set_event_note`) avec un lien vers ce fichier. Pour une illustration, la rediffusion s'exporte depuis FMG (*Configure Battle → Export* : GIF, SVG animé, rapport de bataille) ; une carte tactique dessinée relève de `jdr-obscure-maps`.
 
 ## 4. Questions sur le simulateur
 
@@ -73,9 +73,9 @@ Lis d'abord la section utile de `references/regles.md`, puis celle du wiki angla
 | Peut-il payer la guerre, situation financière | `azgaars-economie` |
 | Guerre, paix, alliances, événements de l'histoire hors bataille | `azgaars-editer` |
 | Récit long, fichiers du monde, notes de formation | `azgaars-note` |
-| Carte de bataille illustrée | `obscure-maps` |
+| Carte de bataille illustrée | `jdr-obscure-maps` |
 | Usage général de FMG | `azgaars-guide` |
-| Faire avancer le monde par tours | `gm-worlds` |
+| Faire avancer le monde par tours | `jdr-worlds` |
 
 ## 7. Références
 

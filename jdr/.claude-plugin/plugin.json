@@ -1,7 +1,7 @@
 {
   "name": "jdr",
-  "version": "0.13.1",
-  "description": "Boîte à outils de Maître du Jeu : narration universelle et Narrateur inspiré de RimWorld (gm-basic), oracle de tirage pondéré à trois mots (gm-oracle), packs d'univers (gm-univers), packs d'époque pour les événements de monde (gm-worlds), mémoire de campagne persistante (gm-memoire), générateur de contenu à la demande (gm-generateur), caractère et statut des personnages qui parlent (gm-caractere), cartes tactiques de bataille dans le style Obscure Battles (obscure-maps) et fiches de personnage à stats dérivées avec modules de santé optionnels, /sante (gm-ficheperso).",
+  "version": "0.14.0",
+  "description": "Boîte à outils de Maître du Jeu : narration universelle et Narrateur inspiré de RimWorld (jdr-basic), oracle de tirage pondéré à trois mots (jdr-oracle), packs d'univers (jdr-univers), packs d'époque pour les événements de monde (jdr-worlds), mémoire de campagne persistante (jdr-memoire), générateur de contenu à la demande (jdr-generateur), caractère et statut des personnages qui parlent (jdr-caractere), cartes tactiques de bataille dans le style Obscure Battles (jdr-obscure-maps) et fiches de personnage à stats dérivées avec modules de santé optionnels, /sante (jdr-ficheperso).",
   "author": {
     "name": "Florian"
   },

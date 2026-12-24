@@ -1,5 +1,11 @@
 # Changelog — gmworlds
 
+## 0.28.0 — 24/12/2026
+- Les 11 skills du moteur passent du préfixe `gmworlds-` à `gm-` : `gm-culture`, `gm-diplomatie`, `gm-economie`, `gm-militaire`, `gm-moteur`, `gm-partis`, `gm-personnages`, `gm-politique`, `gm-profils`, `gm-societe`, `gm-synthese`. Les anciens noms restent dans les descriptions.
+- Formats de données inchangés (`gmworlds-etat/1.3`, `gmworlds-index/1.0`…) : les dossiers `moteur/` existants restent valides.
+- Renvois mis à jour vers les skills du plugin jdr, renommés en `jdr-…`.
+- Bibliothèque `fmg/` recopiée d'azgaars 1.15.1 (textes seulement).
+
 ## 0.27.0 — 24/12/2026
 - Skills de dessin renommés avec le préfixe `gm-` : `planche-uniformes` → `gm-planche-uniformes`, `drapeaux` → `gm-drapeaux`, `armurerie` → `gm-armurerie`. Contenu et fiches inchangés ; les anciens noms restent dans les phrases de déclenchement.
 

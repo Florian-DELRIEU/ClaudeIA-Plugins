@@ -1,6 +1,6 @@
 # Profil — Guerres mondiales
 
-Type : époque · hérite de `socle` · inspiration : Hearts of Iron. Source de départ : pack `jdr:gm-worlds` `epoques/guerres-mondiales/pack.md` (ton et clichés repris, listes écrites pour le moteur).
+Type : époque · hérite de `socle` · inspiration : Hearts of Iron. Source de départ : pack `jdr:jdr-worlds` `epoques/guerres-mondiales/pack.md` (ton et clichés repris, listes écrites pour le moteur).
 
 ## Ton
 Les idéologies sont devenues des États ; l'industrie fait la guerre et la guerre fait l'industrie. L'économie est une arme, la population une ressource et une cible, l'information un champ de bataille.

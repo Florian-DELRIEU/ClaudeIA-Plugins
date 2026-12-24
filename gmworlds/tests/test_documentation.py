@@ -27,8 +27,8 @@ class Descriptions(unittest.TestCase):
             self.assertLess(len(d), LIMITE, f"{f.parent.name}: {len(d)} caractères")
 
     def test_gmworlds_dit_qui_fait_quoi(self):
-        d = description(PLUGIN / "skills" / "gmworlds-moteur" / "SKILL.md")
-        for mot in ("Azgaars", "jdr:gm-worlds"):
+        d = description(PLUGIN / "skills" / "gm-moteur" / "SKILL.md")
+        for mot in ("Azgaars", "jdr:jdr-worlds"):
             self.assertIn(mot, d)
 
 
@@ -36,10 +36,10 @@ class Frontieres(unittest.TestCase):
     def test_frontieres_et_banque_documentees_et_recopiees(self):
         ref = PLUGIN / "commun" / "references"
         texte = (ref / "frontieres.md").read_text(encoding="utf-8")
-        for mot in ("gmworlds", "jdr:gm-worlds", "azgaars-economie", "gmworlds-economie", "Décrire et décider", "Modifier la carte", "Tirer un événement"):
+        for mot in ("gmworlds", "jdr:jdr-worlds", "azgaars-economie", "gm-economie", "Décrire et décider", "Modifier la carte", "Tirer un événement"):
             self.assertIn(mot, texte)
         self.assertIn("docs/", (ref / "banque.md").read_text(encoding="utf-8"))
-        copie = PLUGIN / "skills" / "gmworlds-moteur" / "references"
+        copie = PLUGIN / "skills" / "gm-moteur" / "references"
         for nom in ("frontieres.md", "banque.md"):
             self.assertEqual((ref / nom).read_bytes(), (copie / nom).read_bytes())
 

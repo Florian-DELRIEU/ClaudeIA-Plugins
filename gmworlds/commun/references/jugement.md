@@ -1,6 +1,6 @@
 # Méthode de jugement commune aux skills de domaine gmworlds
 
-Ce document vaut pour les 8 skills de domaine (`gmworlds-politique`, `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages`, `-synthese`). Chaque `SKILL.md` ajoute la méthode propre à son domaine. Contrat des fichiers : `format-moteur.md` ; seuils et vérificateur : `regles.md`.
+Ce document vaut pour les 8 skills de domaine (`gm-politique`, `-economie`, `-societe`, `-culture`, `-militaire`, `-diplomatie`, `-personnages`, `-synthese`). Chaque `SKILL.md` ajoute la méthode propre à son domaine. Contrat des fichiers : `format-moteur.md` ; seuils et vérificateur : `regles.md`.
 
 ## 1. Principe : les scripts comptent, Claude décide
 
@@ -23,7 +23,7 @@ Ce document vaut pour les 8 skills de domaine (`gmworlds-politique`, `-economie`
 
 Prérequis : `faits.json` et `profil.json`. S'ils manquent : `python3 scripts/gmw_faits.py "CARTE"` puis `python3 scripts/gmw_profil.py --resoudre <profil…> --moteur "<dossier>/moteur"` (choix du profil : demande de Florian ; sinon déduction évidente annoncée en une ligne ; sinon une question).
 
-## 3. Modes (orchestrés par `gmworlds-moteur`)
+## 3. Modes (orchestrés par `gm-moteur`)
 
 - **Création** : l'État n'a pas de fiche ; le moteur décide tout depuis la carte et le profil.
 - **Ne jamais lire les notes de la carte** (D10) : ni pour copier, ni pour s'inspirer. Les notes d'un monde de référence servent d'étalon dans les tests, jamais d'entrée.
@@ -80,6 +80,6 @@ python3 scripts/gmw_section.py "<moteur>" <ETAT> <domaine> --entree decision.jso
 ## 8. Frontières
 
 - **gmworlds** : décrit et décide, dans `moteur/`, sans toucher la carte.
-- **Azgaars** : modifie la carte (`azgaars-editer`, `azgaars-economie`, `azgaars-militaire`…) et écrit les notes HTML (`azgaars-note`) ; `azgaars-economie` explique l'économie **de FMG** ; `gmworlds-economie` décide l'orientation et les secteurs d'un État pour la fiche.
-- **jdr:gm-worlds** : tire des événements d'époque ; il ne remplit pas les fiches.
-- **jdr:gm-caractere** : fait parler un personnage ; `gmworlds-personnages` écrit sa fiche dans la banque, au même format.
+- **Azgaars** : modifie la carte (`azgaars-editer`, `azgaars-economie`, `azgaars-militaire`…) et écrit les notes HTML (`azgaars-note`) ; `azgaars-economie` explique l'économie **de FMG** ; `gm-economie` décide l'orientation et les secteurs d'un État pour la fiche.
+- **jdr:jdr-worlds** : tire des événements d'époque ; il ne remplit pas les fiches.
+- **jdr:jdr-caractere** : fait parler un personnage ; `gm-personnages` écrit sa fiche dans la banque, au même format.
