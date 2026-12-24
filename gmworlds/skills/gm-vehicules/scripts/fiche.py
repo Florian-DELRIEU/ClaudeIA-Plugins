@@ -15,10 +15,14 @@ from dessin.fiche_arme import points
 from pieces import PIECES
 
 TONS = {"caisse": "#6b7050", "metal": "#565b5f", "poly": "#363a3d", "clair": "#8b9095", "sombre": "#26292b", "chenille": "#56504a", "caoutchouc": "#35373a", "ombre": "#1f2122",
-        "fer": "#4b4d50", "bronze": "#a57c3c", "verre": "#8fb0bd", "rouille": "#6f4c3b", "marquage": "#e6e3d8", "bois": "#80603f", "acier_nu": "#8d9296"}
+        "fer": "#4b4d50", "bronze": "#a57c3c", "verre": "#8fb0bd", "rouille": "#6f4c3b", "marquage": "#e6e3d8", "bois": "#80603f", "acier_nu": "#8d9296",
+        "blindage": ["ton", "caisse", .42], "interieur": ["ton", "caisse", 1.5], "siege": "#76913f", "munition": "#d9a42c", "affut": "#6f777d", "moteur": "#7d858a", "chaud": "#b4382f",
+        "ventilateur": "#d8a62f", "transmission": "#a3abb0", "carburant": "#a96f3c"}
 OPS = {"p": 3, "l": 2, "n": 3, "t": 4, "v": 3, "s": 2, "e": 2, "marque": 5, "embleme": 5}
 FORMES = {"rect": geo.rect, "cercle": geo.cercle, "poly": geo.arrondi, "anneau": geo.anneau}
-CLES = "id nom type famille epoque nation longueur largeur hauteur couleurs groupes armes profil face dessus specs texte variantes habillages mots notes".split()
+CLES = "id nom type famille epoque nation longueur largeur hauteur couleurs groupes armes profil coupe face dessus specs texte variantes habillages mots notes estime".split()
+SYSTEMES = {"equipage": ("Équipage", "#6d8a38"), "armement": ("Armement", "#5a636b"), "munitions": ("Munitions", "#cf9723"), "moteur": ("Moteur et refroidissement", "#b4382f"),
+            "transmission": ("Transmission et conduite", "#8a9399"), "carburant": ("Carburant", "#a96f3c"), "structure": ("Structure et roulement", "#4a4d42")}
 FAMILLES = ("chenille", "roues", "artillerie")
 ICI = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,7 +42,7 @@ def superpose(f, sorte, nom):
     d = (f.get(sorte) or {}).get(nom)
     if d is None:
         raise Erreur(f"« {nom} » absent de {sorte}. Définis : {', '.join(f.get(sorte) or {}) or 'aucun'}")
-    interdits = ("profil", "face", "dessus") if sorte == "variantes" else ("profil", "face", "dessus", "groupes", "longueur", "largeur", "hauteur")
+    interdits = ("profil", "coupe", "face", "dessus") if sorte == "variantes" else ("profil", "coupe", "face", "dessus", "groupes", "longueur", "largeur", "hauteur")
     for k in interdits:
         if k in d:
             raise Erreur(f"{sorte} › {nom} : « {k} » ne se change pas ici" + (" ; une autre forme est une variante." if sorte == "habillages" else " ; utiliser des groupes de pièces."))
@@ -142,8 +146,30 @@ def armes(f):
     return [a for a in f.get("armes") or [] if not a.get("groupe") or a["groupe"] in (f.get("groupes") or [])]
 
 
-def operations(f, tout=False):
-    return list(deplier(f["profil"]["pieces"], None if tout else (f.get("groupes") or [])))
+def reprises(items, profil, groupes):
+    """Remplace {"du_profil": ["train.chenille", …]} par les pièces du profil dont l'ID commence ainsi."""
+    def plates(l):
+        for i in l:
+            if isinstance(i, dict) and "groupe" in i:
+                if groupes is None or i["groupe"] in groupes:
+                    yield from plates(i["ops"])
+            elif isinstance(i, dict) and "id" in i:
+                yield i
+    out = []
+    for i in items:
+        if isinstance(i, dict) and "du_profil" in i:
+            pris = [p for p in plates(profil) if p["id"].startswith(tuple(i["du_profil"]))]
+            if not pris:
+                raise Erreur(f"du_profil : aucune pièce du profil ne commence par {', '.join(i['du_profil'])}")
+            out += pris
+        else:
+            out.append(i)
+    return out
+
+
+def operations(f, tout=False, vue="profil"):
+    g = None if tout else (f.get("groupes") or [])
+    return list(deplier(reprises(f[vue]["pieces"], f["profil"]["pieces"], g), g))
 
 
 def etendue(ops):
@@ -174,6 +200,12 @@ def controle(f):
         toutes, ops = operations(f, True), operations(f)
     except (Erreur, ValueError) as e:
         return m + [f"! {e}"]
+    if f.get("coupe"):
+        try:
+            toutes += operations(f, True, "coupe")
+        except (Erreur, ValueError, KeyError) as e:
+            return m + [f"! coupe : {e}"]
+        m += [f"! coupe : repère {i + 1} : [x, y, texte, système, haut ou bas] attendu, système parmi {', '.join(SYSTEMES)}" for i, r in enumerate(f["coupe"].get("reperes") or []) if len(r) != 5 or r[3] not in SYSTEMES or r[4] not in ("haut", "bas")]
     for i, op in enumerate(toutes):
         k = str(op[0]).lstrip("+")
         if k not in OPS:
@@ -205,10 +237,10 @@ def controle(f):
 # ---------------------------------------------------------------- dessin
 class Dessin:
     """Exécute les opérations. « + » : seulement en grande vue. px = pixels par millimètre à l'écran."""
-    def __init__(self, ctx, f, detail, px, noir=False):
+    def __init__(self, ctx, f, detail, px, noir=False, vue="profil"):
         self.ctx, self.f, self.det, self.noir, self.px = ctx, f, detail, noir, px
         self.cerne, self.trait, self.fil = (v / px for v in ((7.5, 2.1, 1.15) if detail else (4.4, 1.25, .8)))
-        self.ops = operations(f)
+        self.ops = operations(f, vue=vue)
         self.boite = etendue(self.ops)
         self.pal = {**NOMS, **TONS, **{k: resoudre(v) for k, v in (f.get("couleurs") or {}).items()}}
         self.fond = self.s = ""

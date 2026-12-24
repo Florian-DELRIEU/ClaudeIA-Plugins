@@ -156,6 +156,10 @@ TRAIN = dict(ar=([400, -650, 280], "roue arrière [x, y du centre, rayon]"), av=
              couleur=("caisse", "roues"), gomme=("caoutchouc", "bandage"), fond=("ombre", "ombre derrière les roues, null pour aucune"), entrelace=(False, "galets sur deux rangs qui se recouvrent"))
 
 
+piece("train.barbotin", "Barbotin seul", "Accroche : moyeu. Roue dentée motrice, pour la redessiner devant une coupe.", "roue motrice chenille", "1916-", r=(300, "rayon"), couleur=("caisse", "disque"))(lambda r, couleur: _barbotin(0, 0, r, couleur))
+piece("train.poulie", "Poulie de tension seule", "Accroche : moyeu.", "chenille", "1916-", r=(270, "rayon"), couleur=("caisse", "disque"))(lambda r, couleur: _poulie(0, 0, r, couleur))
+
+
 def _avec(**k):
     return {**TRAIN, **{c: (v, TRAIN[c][1]) for c, v in k.items()}}
 
@@ -454,3 +458,123 @@ def _(embleme, r, couleur, fond):
 def _(w, h, couleurs):
     q = w / len(couleurs)
     return [["n", rect(i * q, 0, q, h), c] for i, c in enumerate(couleurs)]
+
+
+# ================================================================ vue en coupe
+def rentre(pts, ep):
+    """Contour intérieur : chaque côté est reculé de son épaisseur (ep : une valeur, ou une par côté)."""
+    n = len(pts)
+    ep = ep if isinstance(ep, list) else [ep] * n
+    if len(ep) != n:
+        raise ValueError(f"epaisseurs : {len(ep)} valeurs pour {n} côtés")
+    s = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) > 0 else -1
+    dr = []
+    for (a, b), (c, d), e in zip(pts, pts[1:] + pts[:1], ep):
+        q = math.hypot(c - a, d - b) or 1
+        u, v = (c - a) / q, (d - b) / q
+        dr.append((a - v * e * s, b + u * e * s, u, v))
+    out = []
+    for i in range(n):
+        (x0, y0, u0, v0), (x1, y1, u1, v1) = dr[i - 1], dr[i]
+        k = u0 * v1 - v0 * u1
+        t = ((x1 - x0) * v1 - (y1 - y0) * u1) / k if abs(k) > .02 else 0
+        out.append((x0 + u0 * t, y0 + v0 * t) if abs(k) > .02 else (x1, y1))
+    return out
+
+
+@piece("coupe.blindage", "Caisse coupée", "Accroche : 0,0 du véhicule. Contour extérieur de la caisse et de la tourelle réunies ; les parois coupées sont pleines, l'intérieur est clair.", "coupe interieur paroi blindage", "",
+       points=([[0, -400], [0, -1500], [3000, -1500], [3000, -400]], "contour extérieur [[x, y], …]"), epaisseurs=(60, "épaisseur dessinée, ou une valeur par côté"), couleur=("blindage", "paroi coupée"), fond=("interieur", "intérieur"))
+def _(points, epaisseurs, couleur, fond):
+    return [["p", poly(points), couleur], ["n", poly(rentre([tuple(p) for p in points], epaisseurs)), fond]]
+
+
+@piece("interieur.siege", "Siège d'équipage", "Accroche : sous l'assise, au milieu. Regarde vers l'avant.", "equipage fauteuil conducteur tireur chef", "1916-", dossier=(True, "avec dossier"), pied=(250, "hauteur du pied ; négatif : siège suspendu, longueur de la tige"), couleur=("siege", "garniture"))
+def _(dossier, pied, couleur):
+    o = [["p", rect(-35, 0, 70, pied, 6), "metal"], ["p", rect(-150, pied - 40, 300, 40, 8), "metal"]] if pied > 0 else [["t", f"M-230,20V{f(pied)}", 44, "metal"], ["t", "M-230,10H-60", 40, "metal"]] if pied else []
+    o += [["p", rect(-210, -30, 430, 50, 12), "metal"], ["p", arrondi([(-200, -120), (215, -130), (225, -30), (-205, -30)], 40), couleur]]
+    return o + ([["p", arrondi([(-270, -640), (-190, -650), (-150, -110), (-215, -90)], 40), couleur]] if dossier else [])
+
+
+def _obus(x, y, d, L, corps, pointe):
+    """Cartouche debout, base en x, y."""
+    r, h = d / 2, L * .62
+    return [["p", poly([(x - r * 1.1, y), (x - r * 1.1, y - h * .82), (x - r * .92, y - h), (x + r * .92, y - h), (x + r * 1.1, y - h * .82), (x + r * 1.1, y)]), "laiton"], ["+l", f"M{f(x - r * 1.1)},{f(y - 22)}H{f(x + r * 1.1)}"],
+            ["p", f"M{f(x - r * .88)},{f(y - h)}V{f(y - L * .8)}Q{f(x - r * .7)},{f(y - L * .93)} {f(x)},{f(y - L)}Q{f(x + r * .7)},{f(y - L * .93)} {f(x + r * .88)},{f(y - L * .8)}V{f(y - h)}Z", corps], ["n", rect(x - r * .88, y - L * .78, r * 1.76, L * .045), pointe]]
+
+
+@piece("interieur.obus", "Rangée d'obus", "Accroche : base, à gauche. Cartouches debout ; angle -90 pour les coucher vers l'avant.", "munitions ratelier cartouche soute", "1890-", n=(6, "nombre visible"), calibre=(75, "calibre"), longueur=(650, "longueur d'une cartouche"), pas=(None, "écart ; par défaut 1,4 × calibre"), casier=(True, "rebord de casier"), corps=("munition", "couleur de l'obus"), pointe=("rouge", "bague de couleur"))
+def _(n, calibre, longueur, pas, casier, corps, pointe):
+    q = pas or calibre * 1.4
+    o = [z for i in range(n) for z in _obus(q * (i + .5), 0, calibre, longueur, corps, pointe)]
+    return o + ([["p", rect(-20, -longueur * .2, q * n + 40, longueur * .2 + 20, 8), "metal"]] if casier else [])
+
+
+@piece("interieur.culasse", "Culasse et frein de recul", "Accroche : là où le tube entre dans le masque, sur l'axe. S'étend vers l'arrière.", "canon affut berceau recul", "1916-", calibre=(75, "calibre"), longueur=(900, "longueur intérieure"), site=(0, "angle vers le haut"), couleur=("affut", "peinture"))
+def _(calibre, longueur, site, couleur):
+    d, L = calibre, longueur
+    return [["t", f"M{f(-L * .95)},{f(-d * 1.3)}H{f(-L * .45)}M{f(-L * .95)},{f(d * 1.3)}H{f(-L * .45)}M{f(-L * .95)},{f(-d * 1.3)}Q{f(-L * 1.12)},0 {f(-L * .95)},{f(d * 1.3)}", d * .28, "metal"],
+            ["p", rect(-L * .5, -d * 1.05, L * .5, d * 2.1, 8), couleur], ["p", rect(-L * .5, d * 1.05, L * .52, d * .7, d * .3), "clair"], ["p", rect(-L * .72, -d * 1.5, L * .28, d * 3, 14), couleur],
+            ["n", rect(-L * .66, -d * .62, L * .15, d * 1.24, 8), "clair"], ["p", cercle(-L * .16, 0, d * .75), couleur], ["+l", cercle(-L * .16, 0, d * .45)]]
+
+
+@piece("interieur.moteur", "Moteur en ligne ou en V", "Accroche : bas gauche du bloc. Collecteur d'échappement rouge vers l'arrière.", "moteur diesel essence cylindre v12", "1916-", w=(1000, "longueur"), h=(820, "hauteur"), cylindres=(6, "cylindres visibles"), couleur=("moteur", "bloc"), collecteur=("chaud", "échappement"))
+def _(w, h, cylindres, couleur, collecteur):
+    q = w / cylindres
+    o = [["p", arrondi([(w * .06, 0), (0, -h * .34), (w, -h * .34), (w * .94, 0)], 40), ["ton", couleur, .82]], ["p", rect(0, -h * .72, w, h * .4, 14), couleur]]
+    o += [["p", rect(q * i + q * .1, -h * .9, q * .8, h * .22, 12), ["ton", couleur, 1.25]] for i in range(cylindres)] + [["p", rect(-15, -h, w + 30, h * .12, 22), ["ton", couleur, .8]]]
+    o += [["t", f"M{f(q * (i + .5))},{f(-h * .62)}V{f(-h * .5)}", q * .3, collecteur] for i in range(cylindres)] + [["t", f"M{f(w - q * .3)},{f(-h * .48)}H-60", h * .1, collecteur]]
+    return o + [boulons([(q * (i + .5), -h * .37) for i in range(cylindres)], 13), ["p", cercle(w * .8, -h * .17, h * .1), "metal"]]
+
+
+@piece("interieur.ventilateur", "Volant et ventilateur", "Accroche : axe. Roue vue par la tranche.", "refroidissement embrayage volant", "1916-", r=(380, "rayon"), e=(110, "épaisseur"), couleur=("ventilateur", "roue"))
+def _(r, e, couleur):
+    return [["p", rect(-e / 2, -r, e, 2 * r, 20), couleur], ["+l", "".join(f"M{f(-e * .4)},{f(-r + r * .2 * i + 20)}L{f(e * .4)},{f(-r + r * .2 * i + 80)}" for i in range(10))], ["p", rect(-e * .8, -r * .22, e * 1.6, r * .44, 12), "metal"]]
+
+
+@piece("interieur.boite", "Boîte de vitesses", "Accroche : centre. Carter nervuré.", "transmission differentiel pont", "1916-", w=(480, "longueur"), h=(520, "hauteur"), couleur=("transmission", "carter"))
+def _(w, h, couleur):
+    return [["p", arrondi([(-w * .5, -h * .36), (-w * .34, -h * .5), (w * .5, -h * .5), (w * .5, h * .5), (-w * .34, h * .5), (-w * .5, h * .36)], 24), couleur, {"l": "".join(f"M{f(w * u)},{f(-h * .5)}V{f(h * .5)}" for u in (-.2, 0, .2, .38)), "+l": f"M{f(-w * .5)},{f(-h * .18)}H{f(w * .5)}M{f(-w * .5)},{f(h * .18)}H{f(w * .5)}"}],
+            boulons([(w * .45, h * v) for v in (-.42, -.2, .2, .42)], 12)]
+
+
+@piece("interieur.arbre", "Arbre de transmission", "Accroche : extrémité gauche, sur l'axe. Tube et deux cardans.", "cardan transmission", "1916-", longueur=(2000, "longueur"), d=(90, "diamètre"), site=(0, "angle"))
+def _(longueur, d, site):
+    L = longueur
+    return [["p", rect(0, -d / 2, L, d), "clair"], *[z for x in (d * .9, L - d * .9) for z in (["p", rect(x - d * .9, -d * .85, d * 1.8, d * 1.7, d * .5), "metal"], ["p", cercle(x, 0, d * .38), "clair"])]]
+
+
+@piece("interieur.commandes", "Leviers et pédales", "Accroche : plancher, au pied des leviers.", "conduite conducteur levier direction pedale", "1916-", h=(560, "hauteur"))
+def _(h):
+    return [["t", f"M0,0L{f(-h * .22)},{f(-h)}", 30, "clair"], ["t", f"M90,0L{f(90 - h * .2)},{f(-h * .92)}", 30, "clair"], ["p", cercle(-h * .22, -h, 34), "poly"], ["p", cercle(90 - h * .2, -h * .92, 34), "poly"], ["p", rect(-70, -40, 240, 50, 8), "metal"],
+            ["t", f"M330,0L{f(400)},{f(-h * .42)}", 28, "metal"], ["p", poly([(355, -h * .5), (400, -h * .53), (470, -h * .34), (425, -h * .31)]), "metal"]]
+
+
+@piece("interieur.volant", "Volant de pointage", "Accroche : axe.", "tireur manivelle tourelle", "1916-", r=(110, "rayon"))
+def _(r):
+    return [["n", anneau(0, 0, r, r * .78), "clair"], ["l", f"M{f(-r * .8)},0H{f(r * .8)}M0,{f(-r * .8)}V{f(r * .8)}", 18, "clair"], ["p", cercle(0, 0, r * .25), "metal"], ["p", cercle(r * .6, -r * .6, 26), "poly"]]
+
+
+@piece("interieur.radio", "Poste de radio", "Accroche : bas gauche.", "transmissions antenne", "1930-", w=(420, "largeur"), h=(280, "hauteur"))
+def _(w, h):
+    return [["p", rect(0, -h, w, h, 10), "poly"], ["n", rect(w * .08, -h * .88, w * .36, h * .3, 6), "verre"], ["+n", "".join(cercle(w * u, -h * .3, h * .1) for u in (.16, .38, .62, .84)), "clair"], ["+l", f"M{f(w * .54)},{f(-h * .84)}H{f(w * .92)}M{f(w * .54)},{f(-h * .72)}H{f(w * .92)}M{f(w * .54)},{f(-h * .6)}H{f(w * .92)}", 0, "clair"]]
+
+
+@piece("interieur.reservoir", "Réservoir de carburant", "Accroche : bas gauche.", "essence gazole", "1916-", w=(600, "largeur"), h=(420, "hauteur"), couleur=("carburant", "tôle"))
+def _(w, h, couleur):
+    return [["p", rect(w * .62, -h - 45, w * .2, 60, 10), "metal"], ["p", rect(0, -h, w, h, 40), couleur, {"l": f"M{f(w * .33)},{f(-h)}V0M{f(w * .67)},{f(-h)}V0"}]]
+
+
+@piece("interieur.radiateur", "Radiateur", "Accroche : bas gauche.", "refroidissement eau", "1916-", w=(160, "largeur"), h=(700, "hauteur"))
+def _(w, h):
+    n = max(4, int(h / 55))
+    return [["p", rect(0, -h, w, h, 14), "metal"], ["l", "".join(f"M20,{f(-h + h * (i + 1) / (n + 1))}H{f(w - 20)}" for i in range(n)), 0]]
+
+
+@piece("interieur.batterie", "Batteries", "Accroche : bas gauche.", "electricite accumulateur", "1920-", n=(2, "nombre"))
+def _(n):
+    return [z for i in range(n) for z in (["p", rect(i * 270, -210, 255, 210, 10), "poly"], ["p", rect(i * 270 + 35, -245, 45, 40, 5), "rouge"], ["p", rect(i * 270 + 175, -245, 45, 40, 5), "clair"])]
+
+
+@piece("interieur.lunette", "Lunette de tir", "Accroche : oculaire, vers l'avant.", "tireur viseur optique", "1916-", longueur=(700, "longueur"), site=(0, "angle"))
+def _(longueur, site):
+    return [["p", rect(0, -26, longueur, 52, 8), "poly"], ["p", rect(-60, -42, 90, 84, 14), "sombre"], ["p", rect(longueur * .5, -36, 70, 72, 6), "metal"]]

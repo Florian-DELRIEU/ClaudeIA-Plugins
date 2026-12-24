@@ -51,6 +51,24 @@ class Vehicules(unittest.TestCase):
             if d["famille"] != "roues":
                 self.assertTrue(d.get("armes"), f.name)
 
+    def test_coupe(self):
+        char = SKILL / "exemples" / "char_moyen_1943.json"
+        d = json.loads(char.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as t:
+            self.ok(char, "--coupe", "-o", f"{t}/a.svg")
+            svg = (Path(t) / "a.svg").read_text(encoding="utf-8").replace("\u00a0", " ")
+            for r in d["coupe"]["reperes"]:
+                self.assertTrue(r[2].split(",")[0] in svg, r[2])
+            self.assertIn("Équipage", svg)
+            self.assertNotEqual(lancer(SKILL / "exemples" / "vci_8x8.json", "--coupe", "-o", f"{t}/b.svg").returncode, 0)
+            f = Path(t) / "f.json"
+            for coupe in ({"pieces": [{"du_profil": ["absent"]}]}, {**d["coupe"], "reperes": [[0, 0, "x", "cuisine", "haut"]]}, {"pieces": [{"id": "coupe.blindage", "epaisseurs": [10]}]}):
+                f.write_text(json.dumps({**d, "coupe": coupe}), encoding="utf-8")
+                self.assertIn("Erreur", lancer(f, "--coupe", "-o", f"{t}/a.svg").stderr)
+            f.write_text(json.dumps({**d, "estime": True}), encoding="utf-8")
+            self.ok(f, "-o", f"{t}/a.svg")
+            self.assertIn("≈ 6,72 m", (Path(t) / "a.svg").read_text(encoding="utf-8"))
+
     def test_catalogue(self):
         with tempfile.TemporaryDirectory() as t:
             self.ok("--apercu", "-o", f"{t}/a.svg")

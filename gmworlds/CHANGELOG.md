@@ -1,5 +1,9 @@
 # Changelog — gmworlds
 
+## 0.33.0 — 24/12/2026
+- `gm-vehicules` 0.5.0 : **vue en coupe** sur demande (`--coupe`), dans le même style : parois coupées, intérieur simplifié, repères numérotés et légende par système. 17 nouvelles pièces ; exemple sur le char moyen de 1943.
+- Clé `estime` : « ≈ » devant les mesures d'un véhicule relevé sur une image.
+
 ## 0.32.0 — 24/12/2026
 - Nouveau skill `gm-vehicules` (0.4.0) : planches de véhicules militaires de profil, cotées en millimètres réels, avec repères, détail agrandi, caractéristiques et taille face à un homme.
 - Catalogue de pièces à ID (roues, trains de chenilles, bouches à feu, équipements, marquages) et 12 camouflages, avec recherche en langage courant.

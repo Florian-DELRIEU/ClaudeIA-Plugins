@@ -2,6 +2,7 @@
 """Schémas de véhicules militaires : fiche JSON (millimètres réels) -> planche de profil, à l'échelle.
   vehicules.py fiche.json -o planche.png [--variante NOM] [--habillage NOM]   planche complète
   vehicules.py fiche.json --vue detail|simple|silhouette -o a.png             le véhicule seul, fond transparent
+  vehicules.py fiche.json --coupe -o coupe.png                                vue en coupe légendée (clé « coupe » de la fiche)
   vehicules.py --comparer a.json b.json … -o c.png [--vue silhouette]         tous à la même échelle, avec un soldat
   vehicules.py --chercher "roue de camion"                                    pièces, camouflages et véhicules de départ
   vehicules.py --index [roue|train|canon|equipement|camo|vehicule]            liste courte des ID
@@ -20,7 +21,7 @@ import unicodedata
 from camouflage import CAMOS
 from dessin.base import NOIR, Ctx, Erreur, G, L, O
 from dessin.rendu import ajuste, coupe, larg, png, svgdoc, texte
-from fiche import ICI, Dessin, armes, controle, etendue, lire, superpose, trouver
+from fiche import ICI, SYSTEMES, Dessin, armes, controle, etendue, lire, superpose, trouver
 from pieces import PIECES
 
 W, PAPIER, GRIS, SOL = 2048, "#e9e6de", "#6a655c", "#8d8778"
@@ -92,7 +93,12 @@ def pastille(x, y, n, r=17):
     return O(round(x), round(y), r, "#d9822b", 2.6) + texte(x, y + r * .5, str(n), round(r * 1.4), c="#fff")
 
 
-def bande_armes(l, y):
+def approx(f):
+    """« ≈ » devant les mesures d'un véhicule relevé sur une image (clé « estime »)."""
+    return "≈ " if f.get("estime") else ""
+
+
+def bande_armes(l, y, pre=""):
     """Une carte par arme : cercle au diamètre du calibre, même échelle sur toutes les planches."""
     n, par = len(l), min(len(l), 3)
     s, lc, h = texte(60, y, "Armement", 32, "start"), (W - 120 - 24 * (max(par, 2) - 1)) / max(par, 2), 158
@@ -102,7 +108,7 @@ def bande_armes(l, y):
         s += f'<rect x="{x:.0f}" y="{yc}" width="{lc:.0f}" height="{h}" rx="10" fill="{PAPIER}" stroke="{NOIR}" stroke-width="2.4"/>'
         s += pastille(x + 32, yc + 32, i + 1) + O(round(x + 118), yc + h // 2, R, "#3b3f43", 2) + (O(round(x + 118), yc + h // 2, R * .72, "none", 1.4, st="#8b9095") if R > 12 else "")
         tx, w = x + 208, lc - 224
-        s += texte(tx, yc + 46, (f"{a['nombre']} × " if a.get("nombre", 1) > 1 else "") + mm(a["calibre"]), 36, "start")
+        s += texte(tx, yc + 46, (f"{a['nombre']} × " if a.get("nombre", 1) > 1 else "") + pre + mm(a["calibre"]), 36, "start")
         for j, (c, coul) in enumerate(((a["nom"], NOIR), (a.get("place"), GRIS), (a.get("munition"), GRIS))):
             if c:
                 t, q = ajuste(c, w, 30, 25 if not j else 21, 13)
@@ -110,15 +116,15 @@ def bande_armes(l, y):
     return s, y + 24 + ((n - 1) // 3 + 1) * (h + 20) + 36
 
 
-def cotes(x0, x1, y0, y1, long, haut):
+def cotes(x0, x1, y0, y1, long, haut, pre=""):
     """Lignes de cote : longueur sous le sol, hauteur à droite."""
     y, x = y1 + 42, x1 + 40
     s = L(f"M{x0:.0f},{y1 + 14:.0f}V{y + 10:.0f}M{x1:.0f},{y1 + 14:.0f}V{y + 10:.0f}M{x0:.0f},{y:.0f}H{x1:.0f}M{x0 + 12:.0f},{y - 6:.0f}L{x0:.0f},{y:.0f}L{x0 + 12:.0f},{y + 6:.0f}M{x1 - 12:.0f},{y - 6:.0f}L{x1:.0f},{y:.0f}L{x1 - 12:.0f},{y + 6:.0f}", 1.8, GRIS)
-    m, g = (x0 + x1) / 2, larg(metres(long), 26) / 2 + 12
-    s += f'<rect x="{m - g:.0f}" y="{y - 16:.0f}" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(m, y + 9, metres(long), 26, c=GRIS)
+    m, g = (x0 + x1) / 2, larg(pre + metres(long), 26) / 2 + 12
+    s += f'<rect x="{m - g:.0f}" y="{y - 16:.0f}" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(m, y + 9, pre + metres(long), 26, c=GRIS)
     s += L(f"M{x - 10:.0f},{y0:.0f}H{x + 10:.0f}M{x:.0f},{y0:.0f}V{y1:.0f}M{x - 6:.0f},{y0 + 12:.0f}L{x:.0f},{y0:.0f}L{x + 6:.0f},{y0 + 12:.0f}M{x - 6:.0f},{y1 - 12:.0f}L{x:.0f},{y1:.0f}L{x + 6:.0f},{y1 - 12:.0f}", 1.8, GRIS)
     m = (y0 + y1) / 2
-    return s + G(f'<rect x="{-g:.0f}" y="-16" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(0, 9, metres(haut), 26, c=GRIS), f"translate({x:.0f} {m:.0f}) rotate(-90)")
+    return s + G(f'<rect x="{-g:.0f}" y="-16" width="{2 * g:.0f}" height="32" fill="{PAPIER}"/>' + texte(0, 9, pre + metres(haut), 26, c=GRIS), f"translate({x:.0f} {m:.0f}) rotate(-90)")
 
 
 # ---------------------------------------------------------------- planche
@@ -140,12 +146,12 @@ def planche(f, origine=None):
     ox = W / 2 - 22 - (e[0] + e[1]) / 2 * k
     s += sol(70, W - 70, ys) + G(Dessin(ctx, f, True, k).joue().svg(), f"translate({ox:.1f} {ys:.1f}) scale({k:.5f})")
     s += etiquettes(ann, lambda x: ox + x * k, lambda y: ys + y * k, (top + 46, top + h - 52))
-    s += cotes(ox + e[0] * k, ox + e[1] * k, ys + e[2] * k, ys, f["longueur"], f["hauteur"])
+    s += cotes(ox + e[0] * k, ox + e[1] * k, ys + e[2] * k, ys, f["longueur"], f["hauteur"], approx(f))
     tir = armes(f)
     s += "".join(pastille(ox + x * k, ys + y * k, i + 1) for i, a in enumerate(tir) for x, y in a.get("reperes") or [])
     b = top + h + 50
     if tir:
-        t, b = bande_armes(tir, b)
+        t, b = bande_armes(tir, b, approx(f))
         s += t
     # --- détail agrandi
     bas = b
@@ -202,6 +208,64 @@ def planche(f, origine=None):
     return svgdoc(ctx, s, W, round(y + 20))
 
 
+def planche_coupe(f):
+    """Vue en coupe : intérieur simplifié, pastilles numérotées, légende rangée par système."""
+    if not f.get("coupe"):
+        raise Erreur(f"{f['id']} : pas de vue en coupe dans la fiche (clé « coupe », voir references/coupe.md)")
+    ctx, c = Ctx(), f["coupe"]
+    e = etendue(Dessin(ctx, f, True, 1, vue="coupe").ops)
+    k = min(1800 / (e[1] - e[0]), 720 / -e[2])
+    s = texte(W / 2, 108, ajuste(f["nom"], W - 120, 100, 88, 40)[1][0], ajuste(f["nom"], W - 120, 100, 88, 40)[0])
+    s += texte(W / 2, 164, "  ·  ".join(["vue en coupe"] + [str(f[q]) for q in ("nation", "epoque") if f.get(q)]), 36, c="#4b4b4b")
+    top, R = 200, 25
+    ys = top + 150 + -e[2] * k
+    h, ox = ys - top + 130, W / 2 - (e[0] + e[1]) / 2 * k
+    s += f'<rect x="28" y="{top}" width="{W - 56}" height="{h:.0f}" rx="10" fill="{PAPIER}" stroke="{NOIR}" stroke-width="3"/>' + sol(70, W - 70, ys)
+    s += G(Dessin(ctx, f, True, k, vue="coupe").joue().svg(), f"translate({ox:.1f} {ys:.1f}) scale({k:.5f})")
+    # pastilles : en haut de gauche à droite, puis en bas de droite à gauche
+    rep = c.get("reperes") or []
+    haut, bas = (sorted((r for r in rep if r[4] == q), key=lambda r: r[0]) for q in ("haut", "bas"))
+    ordre, pos = haut + bas[::-1], {}
+    for l, y in ((haut, top + 48), (bas, top + h - 48)):
+        xs, m = [ox + r[0] * k for r in l], 2 * R + 26
+        for _ in range(500):
+            for i in range(len(l) - 1):
+                d = m - (xs[i + 1] - xs[i])
+                if d > 0:
+                    xs[i] -= d / 2
+                    xs[i + 1] += d / 2
+            xs = [min(max(x, 80), W - 80) for x in xs]
+        pos.update({id(r): (x, y) for r, x in zip(l, xs)})
+    traits = ronds = ""
+    for n, r in enumerate(ordre, 1):
+        x, y = pos[id(r)]
+        d = f"M{x:.0f},{y:.0f}L{ox + r[0] * k:.0f},{ys + r[1] * k:.0f}"
+        traits += L(d, 5.4, PAPIER) + L(d, 2.2, "#1c1c1c") + O(round(ox + r[0] * k), round(ys + r[1] * k), 5, "#1c1c1c", 1.6, st=PAPIER)
+        ronds += O(round(x), y, R, SYSTEMES[r[3]][1], 3) + texte(x, y + 10, str(n), 28, c="#fff")
+    s += traits + ronds
+    # légende en trois colonnes équilibrées, un bloc par système
+    blocs = [(SYSTEMES[q][0], SYSTEMES[q][1], [(n, r[2]) for n, r in enumerate(ordre, 1) if r[3] == q]) for q in SYSTEMES if any(r[3] == q for r in ordre)]
+    y0, lc, cols = top + h + 52, (W - 120) / 3, [0, 0, 0]
+    for nom, col, l in sorted(blocs, key=lambda b: -len(b[2])):
+        lignes = [couper(t, 24, lc - 90) for _, t in l]
+        i = cols.index(min(cols))
+        x, y = 60 + i * lc, y0 + cols[i]
+        s += texte(x, y, nom, 28, "start", col)
+        for (n, _), li in zip(l, lignes):
+            y += 42
+            s += O(round(x + 17), round(y - 9), 16, col, 2) + texte(x + 17, y - 2, str(n), 19, c="#fff")
+            for j, t in enumerate(li):
+                y += 30 if j else 0
+                s += texte(x + 46, y, t, 24, "start")
+        cols[i] = y - y0 + 66
+    y = y0 + max(cols)
+    if c.get("texte"):
+        for t in couper(c["texte"], 24, W - 120):
+            s += texte(60, y, t, 24, "start", GRIS)
+            y += 32
+    return svgdoc(ctx, s, W, round(y + 6))
+
+
 def seul(f, mode, largeur=1900):
     ctx = Ctx()
     x0, x1, y0, y1 = etendue(Dessin(ctx, f, False, 1).ops)
@@ -234,7 +298,7 @@ def comparer(fiches, mode, titre=None):
             s += G(Dessin(ctx, f, mode == "detail", k, mode == "silhouette").joue().svg(), f"translate({cx - (q[0] + q[1]) / 2 * k:.1f} {y + h:.1f}) scale({k:.5f})")
             t, l = ajuste(f["nom"], w - 20, 64, 27, 17)
             s += "".join(texte(cx, y + h + 46 + j * t * 1.15, m, t) for j, m in enumerate(l))
-            s += texte(cx, y + h + 50 + len(l) * t * 1.15, " · ".join(q for q in (f.get("epoque"), metres(f["longueur"]), mm(armes(f)[0]["calibre"]) if armes(f) else "") if q), 22, c=GRIS)
+            s += texte(cx, y + h + 50 + len(l) * t * 1.15, " · ".join(q for q in (f.get("epoque"), approx(f) + metres(f["longueur"]), approx(f) + mm(armes(f)[0]["calibre"]) if armes(f) else "") if q), 22, c=GRIS)
             x += w
         y += h + 165
     s += L(f"M60,{y - 20:.0f}v16M60,{y - 12:.0f}h{1000 * k:.1f}m0,-8v16", 3) + texte(74 + 1000 * k, y - 3, "1 m", 24, "start")
@@ -315,7 +379,7 @@ def main(argv):
     p.add_argument("--habillage")
     p.add_argument("--titre")
     p.add_argument("--vue", choices=("detail", "simple", "silhouette"))
-    for q in ("--comparer", "--verifier"):
+    for q in ("--comparer", "--verifier", "--coupe"):
         p.add_argument(q, action="store_true")
     p.add_argument("--chercher")
     p.add_argument("--fiche")
@@ -345,7 +409,7 @@ def main(argv):
         for f in fs:
             for m in controle(f):
                 print(f"⚠ {f['id']} : {m}", file=sys.stderr)
-        svg = comparer(fs, a.vue or "detail", a.titre) if a.comparer else seul(fs[0], a.vue) if a.vue else planche(fs[0], lire(a.fiches[0]))
+        svg = comparer(fs, a.vue or "detail", a.titre) if a.comparer else planche_coupe(fs[0]) if a.coupe else seul(fs[0], a.vue) if a.vue else planche(fs[0], lire(a.fiches[0]))
         print(png(svg, a.sortie or f"{fs[0]['id']}.png"))
     return 0
 

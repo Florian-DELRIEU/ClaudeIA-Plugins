@@ -40,6 +40,7 @@ Plugin Claude **en cours de construction** (version 0.X, bêta). Il lit une cart
 | 0.27.0 | Skills de dessin renommés `gm-planche-uniformes`, `gm-drapeaux` et `gm-armurerie` |
 | 0.28.0 | Skills du moteur renommés de `gmworlds-…` en `gm-…` (`gm-moteur`, `gm-politique`…) |
 | 0.32.0 | Skill `gm-vehicules` : schémas de véhicules et d'artillerie, de profil et à l'échelle |
+| 0.33.0 | `gm-vehicules` : vue en coupe légendée sur demande |
 
 Une génération complète se lance avec `gm-moteur` ; chaque domaine se décide avec son skill.
 

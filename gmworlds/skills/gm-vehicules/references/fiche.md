@@ -19,6 +19,8 @@ Sommaire : repère · clés · pièces · méthode · variantes et couleurs · v
 | `couleurs` | noms → couleur, `camo.…` ou `{"camo": […], "style": "…", "taille": 1}`. `caisse` colore tout ce qui est peint |
 | `groupes` | groupes visibles par défaut |
 | `profil` | `pieces`, `annotations`, `loupe` `[x, y, rayon]`, `loupe_titre` |
+| `coupe` | vue en coupe facultative, voir `coupe.md` |
+| `estime` | `true` : mesures lues sur une image, affichées avec « ≈ » |
 | `face`, `dessus` | réservés aux futures vues, même structure que `profil` |
 | `armes` | bande « Armement », une carte par arme : `{"nom", "calibre" (mm), "nombre", "place", "munition", "reperes": [[x, y]], "groupe"}`. Ne pas répéter l'armement dans `specs` |
 | `specs`, `texte` | caractéristiques `[["Masse", "31 t"]]` et 1 ou 2 phrases |
