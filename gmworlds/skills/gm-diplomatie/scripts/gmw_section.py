@@ -39,7 +39,7 @@ for _chemin in (_ICI, _ICI.parent / "lib"):   # skill livré : scripts/gmw ; dé
 from gmw import chemins, corrections, dependances, faits as _faits, io, moteur, schema, sections, tableaux, verif  # noqa: E402
 from gmw import regles as _regles  # noqa: E402
 
-FORMAT_ETAT = "gmworlds-etat/1.3"
+FORMAT_ETAT = "gmworlds-etat/1.4"
 
 
 class Erreur(Exception):

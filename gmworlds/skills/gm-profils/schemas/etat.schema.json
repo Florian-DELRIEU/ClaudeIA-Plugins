@@ -3,7 +3,7 @@
   "title": "Fiche d'un État (moteur/etats/<id>-<slug>.json)",
   "x-gmworlds": {
     "type": "etat",
-    "version": "1.3"
+    "version": "1.4"
   },
   "type": "object",
   "required": [
@@ -1211,6 +1211,189 @@
             "minLength": 1
           },
           "description": "menaces que l'armée doit couvrir, tirées des guerres et voisins de la carte (1.1)"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "2 ou 3 traits signature, propres à cette armée, chacun avec son origine (1.4)"
+        },
+        "influences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "ce qu'elle partage avec d'autres armées et pourquoi : culture, passé, alliance, rivalité, époque (1.4)"
+        },
+        "doctrineDetail": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "doctrine par milieu (1.4)",
+          "properties": {
+            "terre": {
+              "type": "string",
+              "minLength": 1,
+              "description": "guerre sur terre"
+            },
+            "mer": {
+              "type": "string",
+              "minLength": 1,
+              "description": "guerre sur mer"
+            },
+            "air": {
+              "type": "string",
+              "minLength": 1,
+              "description": "guerre dans les airs, si l'époque le permet"
+            }
+          }
+        },
+        "armement": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "familles d'armes (1.4)",
+          "properties": {
+            "infanterie": {
+              "type": "string",
+              "minLength": 1,
+              "description": "armes du fantassin"
+            },
+            "mobile": {
+              "type": "string",
+              "minLength": 1,
+              "description": "cavalerie ou véhicules"
+            },
+            "artillerie": {
+              "type": "string",
+              "minLength": 1,
+              "description": "pièces d'appui"
+            },
+            "naval": {
+              "type": "string",
+              "minLength": 1,
+              "description": "navires et armes de bord"
+            },
+            "aerien": {
+              "type": "string",
+              "minLength": 1,
+              "description": "appareils"
+            }
+          }
+        },
+        "modeles": {
+          "type": "array",
+          "description": "modèles précis d'armes, seulement sur demande (1.4)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "un modèle",
+            "properties": {
+              "nom": {
+                "type": "string",
+                "minLength": 1,
+                "description": "nom du modèle"
+              },
+              "famille": {
+                "type": "string",
+                "minLength": 1,
+                "description": "famille d'arme"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ce qui le distingue"
+              }
+            },
+            "required": [
+              "nom",
+              "description"
+            ]
+          }
+        },
+        "esthetique": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "aspect de l'armée, en texte (1.4)",
+          "properties": {
+            "uniformes": {
+              "type": "string",
+              "minLength": 1,
+              "description": "coupe et tenue"
+            },
+            "couleurs": {
+              "type": "string",
+              "minLength": 1,
+              "description": "teintes et leur sens"
+            },
+            "coiffes": {
+              "type": "string",
+              "minLength": 1,
+              "description": "casques et coiffures"
+            },
+            "insignes": {
+              "type": "string",
+              "minLength": 1,
+              "description": "emblèmes et grades"
+            },
+            "materiel": {
+              "type": "string",
+              "minLength": 1,
+              "description": "allure du matériel"
+            }
+          }
+        },
+        "traditions": {
+          "type": "string",
+          "minLength": 1,
+          "description": "coutumes et rites de l'armée (1.4)"
+        },
+        "devise": {
+          "type": "string",
+          "minLength": 1,
+          "description": "devise de l'armée (1.4)"
+        },
+        "unitesEmblematiques": {
+          "type": "array",
+          "description": "1 à 3 unités nommées, sans effectif (1.4)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "une unité",
+            "properties": {
+              "nom": {
+                "type": "string",
+                "minLength": 1,
+                "description": "nom"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "rôle, réputation, signe distinctif"
+              }
+            },
+            "required": [
+              "nom",
+              "description"
+            ]
+          }
+        },
+        "atouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "points forts de l'armée (1.4)"
+        },
+        "faiblesses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "points faibles de l'armée (1.4)"
         }
       }
     },

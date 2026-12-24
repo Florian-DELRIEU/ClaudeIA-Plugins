@@ -1,4 +1,4 @@
-# Azgaars 1.15.1
+# Azgaars 1.16.0
 
 Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (FMG), format **1.163.0** (57 blocs).
 
@@ -20,7 +20,7 @@ Plugin Claude pour les sauvegardes `.map` d'**Azgaar's Fantasy Map Generator** (
 
 ## Installation
 
-- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.15.1.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
+- **Claude (application ou site)** : ajoute l'archive `Azgaars-1.16.0.zip` comme plugin (Paramètres → Capacités, ou glisser l'archive dans une conversation). Renommer l'archive en `.plugin` est accepté aussi.
 - **Claude Code** : copie le dossier `azgaars/` dans un dépôt de plugins (marketplace), puis installe-le avec `/plugin`.
 
 Les scripts n'utilisent que la bibliothèque standard de Python (3.10 ou plus récent).
@@ -39,6 +39,7 @@ Format documenté d'après le code de FMG au commit `6724489453d619e035779b131d6
 
 ## Historique
 
+- **1.16.0** — Les notes d'État tirées de gmworlds affichent l'identité de l'armée (fiche 1.4 : traits, armement, aspect, unités emblématiques…).
 - **1.15.1** — Renvois mis à jour vers les skills renommés du plugin jdr (`jdr-worlds`, `jdr-caractere`, `jdr-obscure-maps`). Aucun changement de fonction.
 - **1.15.0** — **Prise en charge de FMG 1.163.0 et lecture des anciennes cartes.** Biomes et bases de noms lus dans les réglages (leurs anciens blocs 3 et 31 sont vides) ; climats de Köppen à la place des biomes pour les biens (`koppenOutput`, `koppen(…)`, `minPrec`, `maxPrec`), les types d'unités et les groupes de villes ; noms porteurs de sens (renommer fait un nom propre, comme FMG) ; `set_culture_base` par identifiant ; guerres, alliances et vassalités modifiables en cours ; adjectifs d'États identiques à ceux de FMG. **Les cartes de la 1.108 à la 1.162 se lisent** avec toutes les commandes de lecture, par une conversion en mémoire (`fmg/legacy.py`) ; elles restent en lecture seule. Nouvelles familles `biomes` et `name_bases` de `fmg_extract.py`. Wiki 1.163.0 (pages *Climate* et *Names* en plus). Un changement de capitale est refusé quand le groupe d'une des deux villes dépend du climat, absent du fichier. 60 éditions sur 61 comparées à FMG sont identiques à l'octet ; la 61ᵉ ne diffère que par l'ordre de clés que FMG change de lui-même sur cette carte.
 - **1.13.0** — **Matrices générées dans `moteur/tableaux/`.** gmworlds 0.9.0 range tous ses CSV générés (finances, puissance, relations, attitudes) dans `moteur/tableaux/`. `docs_relations.py` (`azgaars-lire`) prend le même ordre que gmworlds : `moteur/banque/` s'il a une matrice, sinon `docs/`, sinon `moteur/banque/` avec matrices lues dans `moteur/tableaux/`. `banque-docs.md` et les 5 copies de `rappel-banque.md` (identiques) le disent. Mêmes réponses qu'en 1.12.0 sur une banque `docs/` ou copiée.

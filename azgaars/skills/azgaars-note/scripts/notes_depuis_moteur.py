@@ -207,6 +207,28 @@ def autres(section: dict | None) -> str:
                               [[esc(joli(k)), valeur_html(v)] for k, v in a.items()], ["30%", None])
 
 
+# Identité d'une armée (gmworlds, fiche 1.4) : champ → libellé, dans l'ordre d'affichage.
+ARMEE = (("traits", "Traits"), ("influences", "Influences"), ("doctrineDetail", "Doctrine par milieu"),
+         ("armement", "Armement"), ("modeles", "Modèles"), ("esthetique", "Aspect"), ("traditions", "Traditions"),
+         ("devise", "Devise"), ("unitesEmblematiques", "Unités emblématiques"), ("atouts", "Atouts"),
+         ("faiblesses", "Faiblesses"))
+MILIEUX = {"mobile": "Cavalerie et véhicules", "aerien": "Aérien", "materiel": "Matériel"}
+
+
+def identite_armee(mil: dict) -> str:
+    """Tableau de l'identité d'une armée ; vide pour une fiche antérieure à 1.4."""
+    def valeur(v) -> str:
+        if isinstance(v, dict):
+            return "<br>".join(f"<strong>{esc(MILIEUX.get(k, joli(k)))}</strong> : {esc(x)}" for k, x in v.items())
+        if isinstance(v, list):
+            return "<br>".join(f"<strong>{esc(x['nom'])}</strong> : {esc(x.get('description', ''))}"
+                               if isinstance(x, dict) else esc(x) for x in v)
+        return esc(v)
+
+    lignes = [[libelle, valeur(mil[cle])] for cle, libelle in ARMEE if mil.get(cle)]
+    return espace() + tableau([["Armée", "Détail"]] + lignes, ["22%", None]) if lignes else ""
+
+
 def rang(n) -> str:
     return f"{n}{'er' if n == 1 else 'e'}"
 
@@ -497,7 +519,7 @@ def construire(fiche: dict, index: dict | None = None, lois_profil: dict | None 
         p.append(autres(fin))
 
     # Forces armées (Conjoncture)
-    if forc or mil.get("doctrine"):
+    if forc or mil.get("doctrine") or identite_armee(mil):
         p.append(titre("Forces armées"))
         morceaux = []
         if forc.get("effectif") is not None:
@@ -520,6 +542,7 @@ def construire(fiche: dict, index: dict | None = None, lois_profil: dict | None 
             lignes.append(f"<strong>Doctrine :</strong> {esc(mil['doctrine'])}")
         if lignes:
             p.append("<p>" + "<br>".join(lignes) + "</p>")
+        p.append(identite_armee(mil))
         p.append(autres(forc))
         p.append(autres(mil))
 

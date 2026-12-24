@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Affiche les notes (lore) d'une carte FMG qui concernent un État, en texte simple. N'écrit rien.
+"""Affiche les voisins d'un État et les notes (lore) de la carte qui le concernent, en texte. N'écrit rien.
 
 Usage :
     python gmw_notes.py CARTE.map --etat 24
@@ -91,6 +91,14 @@ def notes_de_l_etat(m, etat: int) -> tuple[list[dict], list[dict]]:
     return siennes, autres
 
 
+def voisins(m, etat: int) -> list[str]:
+    """« numéro nom » des États limitrophes, tels que la carte les enregistre."""
+    from fmg import entities
+
+    par_id = {s["i"]: s for s in entities.living(m.get("states"))}
+    return [f"{i} {par_id[i].get('name')}" for i in par_id.get(etat, {}).get("neighbors") or [] if i in par_id]
+
+
 def _afficher(titre: str, notes: list[dict]) -> None:
     print(f"=== {titre} ({len(notes)}) ===")
     for n in notes:
@@ -116,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERREUR : {e}")
         return 1
     siennes, autres = notes_de_l_etat(carte.fmg, args.etat)
+    print(f"Voisins : {', '.join(voisins(carte.fmg, args.etat)) or 'aucun'}\n")
     _afficher("Notes de l'État", siennes)
     _afficher("Reste de la carte", autres)
     return 0

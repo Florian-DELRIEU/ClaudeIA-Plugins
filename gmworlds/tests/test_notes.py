@@ -35,6 +35,10 @@ class Notes(unittest.TestCase):
         self.assertEqual(sorted(n["name"] for n in siennes), ["Foi", "Ici", "Un"])
         self.assertEqual([n["name"] for n in autres], ["Ruine"])
 
+    def test_voisins(self):
+        m = Carte({"states": [0, {"i": 1, "name": "Un", "neighbors": [0, 2]}, {"i": 2, "name": "Deux"}]})
+        self.assertEqual(gmw_notes.voisins(m, 1), ["2 Deux"])
+
 
 if __name__ == "__main__":
     unittest.main()

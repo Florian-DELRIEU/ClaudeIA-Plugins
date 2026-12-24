@@ -1,6 +1,6 @@
 # Format du dossier `moteur/` — contrat gmworlds ↔ Azgaars
 
-Version du contrat : **1.0** (gmworlds 0.2.0) ; fiche d'État en **1.3** depuis gmworlds 0.15.0 (1.1 : gmworlds 0.11.0 (champs facultatifs ajoutés, une fiche 1.0 reste valide ; 1.2 : partis et mouvements ; 1.3 : valeurs calculées écrites dans la fiche, voir ci-dessous ; une fiche plus ancienne reste valide, un lecteur plus ancien tolère les champs nouveaux). Ce document fait foi avec les schémas de `schemas/`.
+Version du contrat : **1.0** (gmworlds 0.2.0) ; fiche d'État en **1.4** depuis gmworlds 0.30.0 (1.4 : identité des armées dans `militaire` ; 1.3 depuis 0.15.0 (1.1 : gmworlds 0.11.0 (champs facultatifs ajoutés, une fiche 1.0 reste valide ; 1.2 : partis et mouvements ; 1.3 : valeurs calculées écrites dans la fiche, voir ci-dessous ; une fiche plus ancienne reste valide, un lecteur plus ancien tolère les champs nouveaux). Ce document fait foi avec les schémas de `schemas/`.
 
 Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire les notes HTML, sans jamais appeler le moteur. Le moteur ne modifie jamais la carte.
 
@@ -47,7 +47,7 @@ Le moteur gmworlds écrit ces fichiers ; le plugin Azgaars les lit pour écrire 
 
 **Valeurs calculées (1.3, gmworlds 0.15.0).** Un lecteur (Azgaars) ne calcule rien : il lit. La fiche porte donc elle-même le `niveau` de chaque groupe de la scène, le `poids` et le `niveau` de chaque parti. Le script `gmw_section.py` les écrit (et les remet à jour après une correction ou un glissement de poids) ; le vérificateur V26 les contrôle.
 
-## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.3`)
+## 4. Fiche d'État — `etats/<id>-<slug>.json` (`gmworlds-etat/1.4`)
 
 Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections facultatives (une fiche en cours de génération est valide) ; `autres`.
 
@@ -62,7 +62,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 | `economie` | Structure | jugement | `orientation`, `secteurs [{id, nom*, note, acteurs, tendance}]`, `atoutDurable`, `ressources [texte]`, `echanges`, `infrastructures` |
 | `finances` | Conjoncture | carte + règle | `recettes`, `rangRecettes`, `solde`, `rangSolde`, `corruptionPct`, `detourne`, `taxeVentes`, `capitation`, `depenses [{poste*, montant*, part}]`, `dette {texte*, source*}` |
 | `culture` | Structure | jugement | `arts`, `sciences`, `traditions`, `langues`, `valeurs`, `education`, `rayonnement {niveau*, tendance, note}` |
-| `militaire` | Structure | jugement | `recrutement`, `recrutementId`, `doctrine`, `commandement`, `equipement`, `marine`, `moral`, `menaces [texte]` |
+| `militaire` | Structure | jugement | `recrutement`, `recrutementId`, `doctrine`, `commandement`, `equipement`, `marine`, `moral`, `menaces [texte]` ; depuis 1.4 : `traits [texte]`, `influences [texte]`, `doctrineDetail {terre, mer, air}`, `armement {infanterie, mobile, artillerie, naval, aerien}`, `modeles [{nom*, famille, description*}]`, `esthetique {uniformes, couleurs, coiffes, insignes, materiel}`, `traditions`, `devise`, `unitesEmblematiques [{nom*, description*}]`, `atouts [texte]`, `faiblesses [texte]` |
 | `forces` | Conjoncture | carte + règle | `effectif`, `partPopulation`, `rang`, `regiments`, `formationsNavales`, `partDepenses`, `emploi` |
 | `diplomatie` | Conjoncture | carte + banque | `strategie`, `relations*` `[{etat*, nom, statutFMG*, relation, attitude, mesureCommerciale, enjeu}]` |
 | `personnages` | Structure | banque | `fiches*` `[{nom*, role}]` : noms des fiches de `banque/personnages.md` |
