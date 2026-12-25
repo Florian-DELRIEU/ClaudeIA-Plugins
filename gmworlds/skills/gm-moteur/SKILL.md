@@ -23,7 +23,7 @@ python3 scripts/gmw_moteur.py preparer "<carte>.map" --profil <id> [<id>…]
   - carte changée → **actualisation** : génération archivée dans `archives/<n>-<date>/`, chiffres de la carte recalculés dans toutes les fiches (finances, forces, statuts diplomatiques, puissance, parts), domaines à revoir listés pour les États touchés (diplomatie, scène, synthèse), avec des **indices** (nouvelle guerre, vassalité, forme…).
 - `--etats 5 16 24` limite à quelques États (essai).
 - **Ligne « Version : … »** : des fiches ont été créées par une version du plugin qui ignorait une source (avant la 0.29.0 : les notes de la carte). Une actualisation ne les corrige pas, la Structure étant gardée. Le dire à Florian et proposer de recréer ; **ne jamais le lancer seul**.
-- `--recreer` (accord de Florian) : nouvelle création, tous les domaines. Les anciennes fiches sont archivées, puis retirées de `etats/` ; `corrections.json` et la banque restent. Les personnages déjà dans `banque/personnages.md` font toujours foi : demander à Florian s'il veut aussi les refaire. Essayer d'abord sur un ou deux États avec `--etats`.
+- `--recreer` (accord de Florian) : nouvelle création, tous les domaines. Les anciennes fiches sont archivées, puis retirées de `etats/` ; `corrections.json` et la banque restent. Les personnages déjà dans `banque/personnages.md` font toujours foi : demander à Florian s'il veut aussi les refaire. Un État n'a plus de fiche jusqu'à l'écriture de sa première section : ne pas le jouer pendant ce temps. Essayer d'abord sur un ou deux États avec `--etats`.
 
 ## 2. Boucle de travail (État par État)
 

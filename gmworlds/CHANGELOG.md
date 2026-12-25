@@ -8,6 +8,7 @@
 - `gm-incarnation`, **un seul journal** par État : `journal --reporter` y ajoute, sans doublon, les entrées écrites ailleurs.
 - `gm-incarnation`, **dépêches** : un État qui a sa propre discussion n'est jamais joué par une autre ; la liste (`incarnations/discussions.md`) est en tête des dossiers.
 - `gm-incarnation`, **calendrier** : une ligne `Calendrier : …` de la chronique fixe la date jouée ; absente, le dossier demande de poser la question à Florian.
+- `gm-incarnation`, **dossiers allégés** : vue publique complète des seuls États proches (voisins, alliés, ennemis en guerre, suzerain, vassaux), une ligne pour les autres ; commande `public` pour le détail.
 - **Homonymes** : règle V27 (avertissement), un même nom de personnage dans plusieurs États.
 
 ## 0.40.0 — 24/12/2026

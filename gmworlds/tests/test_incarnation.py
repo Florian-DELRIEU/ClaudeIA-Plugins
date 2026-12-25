@@ -243,12 +243,29 @@ HORS-FICHE
         self.contient(t, "calendrier de la partie non fixé", "gmworlds 0.28.0", "notes de la carte non jointes")
         chronique = self.monde / "incarnations" / "chronique.md"
         chronique.write_text("# Chronique\n**Calendrier** : 1848 (an 532)\n- CHRONIQUE\n", encoding="utf-8")
-        (self.monde / "incarnations" / "discussions.md").write_text("# Discussions\n- Tseia (3)\n", encoding="utf-8")
+        (self.monde / "incarnations" / "discussions.md").write_text("# Discussions\n- Tseia (3) : « Incarner Tseia »\n- Mshiris (24) : « Incarner MOI-MEME »\n", encoding="utf-8")
         for t in (self.lancer("etat", "24"), self.lancer("acteur", "24", "clerge")):
             self.contient(t, "Calendrier de la partie : 1848 (an 532)", "jamais les jouer", "- Tseia (3)")
-            self.cache(t, "calendrier de la partie non fixé")
+            self.cache(t, "calendrier de la partie non fixé", "MOI-MEME")
         chronique.write_text("Calendrier :\n- CHRONIQUE\n", encoding="utf-8")
         self.contient(self.lancer("etat", "24"), "calendrier de la partie non fixé")
+
+    def test_etats_lointains_en_une_ligne(self):
+        """Vue publique complète pour un proche (statut ou frontière), une ligne sinon, jamais de secret."""
+        chemin = self.moteur / "etats" / "24-mshiris.json"
+        fiche = json.loads(chemin.read_text(encoding="utf-8"))
+        for r in fiche["diplomatie"]["relations"]:
+            r["statutFMG"] = "Neutral"
+        chemin.write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+        t = self.lancer("etat", "24")
+        self.contient(t, "## Plus lointains", "- **Tseia** (3) : ")
+        self.cache(t, "## Tseia (3)", "STRATEGIE-T", "ATTITUDE-T")
+        (self.monde / "atlas").mkdir()
+        (self.monde / "atlas" / "atlas.json").write_text('{"etats": [{"id": 24, "voisins": [3]}]}', encoding="utf-8")
+        self.contient(self.lancer("etat", "24"), "## Tseia (3)")
+        t = self.lancer("public", "Tseia")
+        self.contient(t, "## Tseia (3)")
+        self.cache(t, "STRATEGIE-T", "ATTITUDE-T", "FAIBLESSE-T", "FRAGILITE-T", "98765", "NOUVEAU-T", "CHAMP-FUTUR")
 
     def test_reporter_un_journal(self):
         """Les entrées qui manquent sont ajoutées une fois ; le passé n'est pas réécrit."""

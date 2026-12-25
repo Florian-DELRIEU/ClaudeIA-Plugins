@@ -185,7 +185,8 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
     rapport = verif.verifier(m.dossier)
     rel = f"etats/{cible.name}"
     erreurs = [c.texte() for c in rapport.erreurs if c.fichier == rel]
-    compte["avertissements"] += [c.texte() for c in rapport.avertissements if c.fichier == rel]
+    compte["avertissements"] += [c.texte() for c in rapport.avertissements if c.fichier == rel
+                                and not (c.regle == "V13" and avant is None)]     # fiche neuve : l'index suit juste après
     if erreurs:                                        # remettre l'état d'avant
         cible.unlink()
         if avant is not None:

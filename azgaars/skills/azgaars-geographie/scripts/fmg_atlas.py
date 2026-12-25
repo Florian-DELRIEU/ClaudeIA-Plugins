@@ -339,7 +339,7 @@ class Atlas:
             return None
         via = self.traverses(trace, {a["etat"], b["etat"]})
         part = "" if total - dehors < 1 else f" dont {self._nombre(dehors)} sans route"
-        return (f"hors route, estimé : {self._nombre(total)}{part}" + (f" via {', '.join(via)}" if via else "")
+        return (f"hors route, estimé : {self._nombre(total)}{part}" + (f" via {', '.join(via)} (déduit)" if via else "")
                 + self._durees(equivalent, (("armée", "armee"), ("courrier", "courrier"))))
 
     def chemins_mixtes(self, depart: int, arrivee: int | None = None):
@@ -650,7 +650,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Aucun atlas dans {dossier}.")
                 return 1
             ancien = json.loads((dossier / "atlas.json").read_text(encoding="utf-8"))
-            bon = ancien.get("format") == FORMAT and ancien["empreinte"] == construire(charger_carte(a.source))["empreinte"]
+            bon = ancien["empreinte"] == construire(charger_carte(a.source))["empreinte"]
+            if bon and ancien.get("format") != FORMAT:
+                print("Atlas juste, mais d'un ancien format, sans trajets hors route. Relancer « atlas » pour les ajouter.")
+                return 1
             print("Atlas à jour." if bon else "Atlas périmé : frontières, villes ou routes ont changé. Relancer « atlas ».")
             return 0 if bon else 1
         atlas = ouvrir(a.source, lire_allures(a.allure))
