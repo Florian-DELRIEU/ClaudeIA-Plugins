@@ -40,6 +40,7 @@ Format documenté d'après le code de FMG au commit `6724489453d619e035779b131d6
 
 ## Historique
 
+- **1.19.0** — `azgaars-geographie` : trajets **hors route**, estimés, deux fois plus lents, jamais à travers la mer ni un lac, donnés s'ils font gagner du temps (atlas 1.1 : refaire les atlas existants, encore lisibles). `azgaars-maj` : `fmg_coherence.py` accepte **une seule carte** et repère les notes d'État dont l'effectif est déjà faux. Premiers tests dans `azgaars/tests/`.
 - **1.18.0** — Nouveau skill **`azgaars-geographie`** : `fmg_atlas.py` calcule, pour toute carte, un atlas à côté du fichier (une fiche courte par État : position, mers, voisins, distances, trajets par terre et par mer, durées, provinces), et répond aux questions de trajet. Trajets en mer calculés sur l'océan, car les `searoutes` de FMG imposent de grands détours. Lecture seule ; `gm-incarnation` (gmworlds) s'en sert.
 - **1.17.0** — Les notes d'État tirées de gmworlds affichent les troupes régionales et coloniales, les adaptations de l'armée à une crise et les points à surveiller (fiche 1.5).
 - **1.16.0** — Les notes d'État tirées de gmworlds affichent l'identité de l'armée (fiche 1.4 : traits, armement, aspect, unités emblématiques…).

@@ -9,7 +9,10 @@ Le coordinateur est la seule discussion qui voit plusieurs camps. Il fait circul
 3. `preparer` pour chacun : dossier et journal dans `incarnations/<id>-<slug>/`. Avec `--acteurs` pour y ajouter un dossier par faction ou personnage.
 4. Donner à Florian, pour chaque État, la phrase d'ouverture de sa discussion :
    `/gm-incarnation Tu es Mshiris (24). Ton dossier : incarnations/24-mshiris/dossier.md. N'ouvre rien d'autre du monde.`
-5. Tenir la table de correspondance État ↔ discussion.
+5. Tenir `incarnations/discussions.md` : une ligne par État joué (`- Mshiris (24) : « titre de la discussion »`). `preparer` la recopie en tête des dossiers ; la compléter **avant** de préparer, sinon relancer avec `--remplacer`.
+6. Faire fixer le calendrier par Florian : ligne `Calendrier : …` en tête de `chronique.md` (année jouée et, si la carte en a une autre, l'équivalence). Ne pas trancher à sa place.
+
+**Dossiers obligatoires** : aucune discussion d'État ne démarre sans son `dossier.md`. Une discussion qui a accès à tout le dossier du monde finit par y lire les secrets des autres.
 
 Un État sans discussion : le coordinateur donne une réaction brève depuis son dossier, en l'annonçant.
 

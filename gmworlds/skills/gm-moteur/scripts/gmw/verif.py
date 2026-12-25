@@ -608,6 +608,24 @@ def _regle_corrections(rapport, nom, fiche, corr: dict | None) -> None:
                                                 f"Florian a fixé {attendu!r}.")
 
 
+def _regle_homonymes(rapport, fiches: dict[str, dict]) -> None:
+    """V27 (avertissement) : un personnage ou un chef porte le même nom dans plusieurs États."""
+    porteurs: dict[str, dict[str, str]] = {}
+    for rel, fiche in fiches.items():
+        noms = [p.get("nom") for p in (fiche.get("personnages") or {}).get("fiches") or []]
+        for section, liste in (("scene", "groupes"), ("partis", "partis"), ("mouvements", "mouvements")):
+            noms += [e.get("chef") for e in (fiche.get(section) or {}).get(liste) or []]
+        for nom in noms:
+            if nom:
+                porteurs.setdefault(chemins.slug(nom), {}).setdefault(rel, nom)
+    for rel in fiches:
+        doubles = [f"{p[rel]} ({', '.join(str(fiches[r].get('nom')) for r in p if r != rel)})"
+                   for p in porteurs.values() if rel in p and len(p) > 1]
+        if doubles:
+            rapport.ajouter("V27", AVERTISSEMENT, rel, f"nom(s) déjà porté(s) dans un autre État : {' ; '.join(doubles)}. "
+                                                       "En changer un, sauf si c'est la même personne.")
+
+
 # --- Point d'entrée -------------------------------------------------------------------------------
 
 def _regle_tableaux(rapport, dossier: Path) -> None:
@@ -666,6 +684,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
     # Fiches
     fichiers = sorted(m.etats.glob("*.json")) if m.etats.is_dir() else []
     listes = {}
+    lues: dict[str, dict] = {}
     if index:
         listes = {e.get("fichier"): e for e in index.get("etats", [])}
         for rel in listes:
@@ -677,6 +696,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
         fiche = _lire_json(chemin, rapport, "etat")
         if not isinstance(fiche, dict):
             continue
+        lues[rel] = fiche
         ident = fiche.get("id")
         if not chemin.name.startswith(f"{ident}-"):
             rapport.ajouter("V02", ERREUR, rel, f"le nom du fichier ne commence pas par le numéro de l'État ({ident}-…).")
@@ -699,6 +719,7 @@ def verifier(dossier: str | Path, carte=None, regles: dict | None = None) -> Rap
         _regle_depenses_triees(rapport, rel, fiche)
         _regle_catalogue(rapport, rel, fiche, cat)
         _regle_corrections(rapport, rel, fiche, corr)
+    _regle_homonymes(rapport, lues)
     _regle_tableaux(rapport, dossier)
     if corr:
         connus = {json.loads(p.read_text(encoding="utf-8-sig")).get("id") for p in fichiers}

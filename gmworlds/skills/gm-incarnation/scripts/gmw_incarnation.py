@@ -8,6 +8,7 @@ Usage :
     python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer] [--acteurs]
     python gmw_incarnation.py carte    MOTEUR 24 ["Kayode Ajayi"] [--ecrire carte.md]
     python gmw_incarnation.py carnet   MOTEUR 24 [--arbitre]
+    python gmw_incarnation.py journal  MOTEUR 24 --reporter AUTRE.md
 
 - `etat` : la fiche complète de l'État, et la vue publique des autres.
 - `acteur` : un groupe, parti, mouvement ou personnage de cet État, avec ce que lui seul sait en plus du public.
@@ -19,7 +20,10 @@ Usage :
 - `carnet` : carnet des secrets de l'État, créé vide s'il manque ; affiche son chemin, jamais son contenu, sauf avec
   `--arbitre`.
 
-Seuls `preparer`, `carte --ecrire` et `carnet` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
+- `journal --reporter` : ajoute au journal de l'État les entrées d'une autre copie qui n'y sont pas encore ; un même
+  titre avec un autre texte n'est pas recopié mais signalé.
+
+Seuls `preparer`, `carte --ecrire`, `carnet` et `journal` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
 
 Le filtre est une liste de champs AUTORISÉS : un champ inconnu ou ajouté plus tard reste caché.
 Codes de sortie : 0 bon · 1 lecture ou écriture impossible · 2 État ou acteur introuvable ou ambigu.
@@ -37,7 +41,7 @@ from pathlib import Path
 _ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(_ICI))
 
-from gmw import chemins, io  # noqa: E402
+from gmw import chemins, io, moteur as _moteur  # noqa: E402
 
 # --- Ce que tout le monde voit ---------------------------------------------------------------------
 # section → champs publics ; pour une liste d'objets : (champ, [sous-champs])
@@ -181,6 +185,12 @@ class Monde:
                 sortie.append("génération du moteur inachevée : la fiche peut être incomplète (gm-moteur).")
             if carte and self.index.get("carte", {}).get("empreinte") != io.empreinte_fichier(carte):
                 sortie.append("la carte a changé depuis la dernière génération : actualiser avec gm-moteur.")
+            sortie += _moteur.avis_version(self.m, self.index, etat=fiche["id"])
+            if (self.index.get("carte") or {}).get("annee") and not self.calendrier():
+                sortie.append("calendrier de la partie non fixé : demander à Florian quelle année on joue "
+                              "(ligne « Calendrier : … » de chronique.md).")
+        if not carte:
+            sortie.append("notes de la carte non jointes (--carte) : elles passent avant la fiche.")
         manquantes = [s for s in ("politique", "scene", "diplomatie", "personnages", "culture", "societe") if s not in fiche]
         if not self.geographie(fiche):
             sortie.append("pas d'atlas à côté de moteur/ : positions et distances inconnues, ne pas les deviner "
@@ -188,6 +198,11 @@ class Monde:
         if manquantes:
             sortie.append("sections absentes de la fiche : " + ", ".join(manquantes) + ".")
         return sortie
+
+    def calendrier(self) -> str:
+        """Ligne « Calendrier : … » de la chronique : la date jouée, fixée par Florian pour toutes les discussions."""
+        trouve = re.search(r"^[^\w\n]*calendrier[^\w\n]*:[^\w\n]*(\w.*)$", lire(self.incarnations / "chronique.md"), re.I | re.M)
+        return trouve.group(1).strip() if trouve else ""
 
     def geographie(self, fiche: dict) -> str:
         """Fiche de l'atlas (azgaars-geographie), à côté de moteur/. Publique : la géographie est connue de tous."""
@@ -297,6 +312,36 @@ def filtrer_journal(texte: str, noms: list[str], pouvoir: bool) -> str:
     return "\n".join(sortie).strip()
 
 
+def entrees_journal(texte: str) -> list[tuple[str, str]]:
+    """(titre, corps) de chaque entrée « ## … »."""
+    morceaux = re.split(r"^##\s+(.+)$", texte, flags=re.M)
+    return [(t.strip(), c.strip()) for t, c in zip(morceaux[1::2], morceaux[2::2])]
+
+
+def reporter_journal(monde: Monde, fiche: dict, source: str) -> str:
+    """Ajoute au journal qui fait foi les entrées d'une autre copie. Le passé n'est jamais réécrit."""
+    cible = monde.dossier_etat(fiche) / "journal.md"
+    actuel = lire(cible) or f"# Journal de {fiche['nom']}"
+    cle = lambda texte: " ".join(texte.split())  # noqa: E731
+    connues = {(cle(t), cle(c)) for t, c in entrees_journal(actuel)}
+    titres = {t for t, _ in connues}
+    nouvelles, conflits = [], []
+    for titre, corps in entrees_journal(Path(source).read_text(encoding="utf-8-sig")):
+        if (cle(titre), cle(corps)) in connues:
+            continue
+        if cle(titre) in titres:
+            conflits.append(titre)
+            continue
+        nouvelles.append(f"## {titre}\n{corps}")
+        connues.add((cle(titre), cle(corps)))
+        titres.add(cle(titre))
+    if nouvelles:
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text("\n\n".join([actuel, *nouvelles]) + "\n", encoding="utf-8")
+    return "\n".join([f"{len(nouvelles)} entrée(s) ajoutée(s) à {cible}"]
+                     + [f"Non recopiée, même titre mais autre texte, à trancher : {t}" for t in conflits])
+
+
 def lire(chemin: Path) -> str:
     return chemin.read_text(encoding="utf-8-sig").strip() if chemin.is_file() else ""
 
@@ -342,7 +387,9 @@ def notes_carte(carte: str | None, etat: int, public: bool) -> list[str]:
         texte = gmw_notes.texte_brut(n["note"])
         if texte:
             lignes += ["", f"## {gmw_notes.GENRES.get(n['kind'], n['kind'])} : {n['name'] or n['id']}", texte]
-    return ["", "# Notes de la carte", *lignes] if lignes else []
+    regle = ("> La carte fait loi : en cas de contradiction, ses chiffres d'abord, puis ces notes, puis la fiche. "
+             "Une note qui donne un autre chiffre que la carte est périmée sur ce point.")
+    return ["", "# Notes de la carte", regle, *lignes] if lignes else []
 
 
 def entete(monde: Monde, titre: str, fiche: dict, carte: str | None) -> list[str]:
@@ -350,6 +397,12 @@ def entete(monde: Monde, titre: str, fiche: dict, carte: str | None) -> list[str
     index = (monde.index or {}).get("carte") or {}
     if index.get("annee"):
         lignes.append(f"Année {index['annee']} {index.get('ere') or ''}".rstrip() + f" · génération {fiche.get('generation')}")
+    if monde.calendrier():
+        lignes.append(f"Calendrier de la partie : {monde.calendrier()}")
+    joues = lire(monde.incarnations / "discussions.md")
+    if joues:
+        lignes += ["", "## États joués par leur propre discussion (leur écrire une dépêche, ne jamais les jouer)",
+                   re.sub(r"^# .*\n?", "", joues).strip(), ""]
     return lignes + [f"> Attention : {a}" for a in monde.avertissements(fiche, carte)]
 
 
@@ -618,7 +671,7 @@ def main(argv: list[str] | None = None) -> int:
     chemins.amorcer()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parser.add_subparsers(dest="commande", required=True)
-    for nom in ("lister", "etat", "acteur", "preparer", "carte", "carnet"):
+    for nom in ("lister", "etat", "acteur", "preparer", "carte", "carnet", "journal"):
         p = sous.add_parser(nom)
         p.add_argument("moteur", help="dossier moteur/ du monde")
         if nom == "lister":
@@ -630,6 +683,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--acces", choices=("pouvoir", "dehors"), help="impose l'accès aux dossiers du gouvernement")
         if nom == "carnet":
             p.add_argument("--arbitre", action="store_true", help="afficher le contenu (seulement si Florian le demande)")
+            continue
+        if nom == "journal":
+            p.add_argument("--reporter", metavar="AUTRE.md", required=True, help="copie dont les entrées manquent ici")
             continue
         if nom == "carte":
             p.add_argument("nom", nargs="?", help="acteur ; sans nom : état de toutes les cartes de jeu")
@@ -650,6 +706,8 @@ def main(argv: list[str] | None = None) -> int:
             print(dossier_acteur(monde, monde.etat(a.etat), a.nom, a.carte, a.acces), end="")
         elif a.commande == "carnet":
             print(carnet(monde, monde.etat(a.etat), a.arbitre))
+        elif a.commande == "journal":
+            print(reporter_journal(monde, monde.etat(a.etat), a.reporter))
         elif a.commande == "carte":
             fiche = monde.etat(a.etat)
             if a.ecrire and not a.nom:

@@ -47,6 +47,7 @@ Par défaut, celles des transports de FMG : armée 24 km par jour, courrier 120,
 
 - **À vol d'oiseau** : entre capitales. **Direction** : d'un centre de pays à l'autre.
 - **Par terre** : par les routes et chemins de la carte, **via** les États traversés dans l'ordre. Traverser un État demande son accord ou une guerre.
+- **Hors route, estimé** : trajet qui coupe par les terres, en partie ou en entier, là où la carte ne dessine pas de route ou impose un détour. Donné seulement s'il fait gagner au moins un dixième du temps ; on y avance **deux fois moins vite** (convention du plugin), et les durées en tiennent compte. Jamais à travers la mer ni un lac. Toujours dire « estimé ».
 - **Par mer** : entre les deux ports de mer les plus proches, quels que soient les pays. Les mers gelées sont évitées.
 - **Villes les plus proches** : point de contact probable d'une frontière.
 - **Qui touche qui** : seulement sur la même grande terre.
@@ -64,5 +65,6 @@ Par défaut, celles des transports de FMG : armée 24 km par jour, courrier 120,
 
 - Durées approximatives : ni saison, ni relief, ni ravitaillement, ni chemin de fer.
 - Carte traitée comme plane : pas de tour du monde par l'autre bord.
+- Hors route : précision d'une case de la grille (quelques dizaines de kilomètres) ; rivières, montagnes et marais ne sont pas comptés, et les États traversés sont déduits du point de route le plus proche. Un atlas d'avant la 1.19.0 n'a pas ces trajets : le refaire.
 - Une ville sans chemin sur la carte est rattachée en ligne droite au réseau ; les petits détroits sont supposés navigables.
 - La longueur d'une frontière et la hauteur d'un col ne sont pas dans le fichier : ne pas les inventer.

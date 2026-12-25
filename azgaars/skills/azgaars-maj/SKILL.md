@@ -24,6 +24,10 @@ Convention de nommage des campagnes (voir `azgaars-note`, section 0) : la carte 
 - Pas de `sauvegarde/`, FMG ouvert avec le connecteur, nombre de blocs ou version différents :
   lis la section A (lignes 5–18) de `references/details-maj.md`.
 
+- **Une seule carte**, sans rien à comparer (« mes notes sont-elles justes ? ») : `fmg_coherence.py CARTE`. Il
+  repère les notes d'État dont l'effectif ne correspond plus aux régiments, même si elles étaient déjà fausses dans
+  la référence. Lance-le aussi après une comparaison : elle ne voit que ce qui a changé. Les temps 2 et 3 restent les mêmes.
+
 ## 1. Outils
 
 Dans `scripts/` (Python 3.10 ou plus récent, bibliothèque standard ; `python` sous Windows ;
@@ -32,6 +36,7 @@ chemins entre guillemets).
 | But | Commande |
 |---|---|
 | Constats (lecture seule) | `fmg_coherence.py REFERENCE ACTUELLE` (`--json`, `--seuil 0.05`, `--out constats.json`) |
+| Notes déjà fausses, une seule carte (lecture seule) | `fmg_coherence.py CARTE` (mêmes options) |
 | Lire les notes actuelles | `fmg_extract.py CARTE notes --out notes.json` ; une famille : `fmg_extract.py CARTE states` (champ `note`) |
 | Détail brut d'un écart | `fmg_diff.py REFERENCE ACTUELLE --max 200` |
 | Appliquer un lot (fichier) | `fmg_edit.py CARTE --ops lot.json --dry-run`, puis `--out NOUVELLE.map` |
