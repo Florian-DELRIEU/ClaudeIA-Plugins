@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import interactions  # noqa: E402
+import traductions as T  # noqa: E402
 from rimworld_history import Calendrier, Sauvegarde, norm, parse_xml, strip_thing, to_int, txt  # noqa: E402
 
 FORMAT = 1
@@ -180,7 +181,7 @@ def lire_evenements(dossier):
         if lieu:
             n = re.findall(r"-?\d+", lieu[0])
             pos, carte = [int(n[0]), int(n[-2])], n[-1]
-        evs.append({"tick": t, "date": e.get("date"), "titre": txt(e, "titre") or "", "texte": txt(e, "texte") or "",
+        evs.append({"tick": t, "date": e.get("date"), "titre": txt(e, "resume") or txt(e, "titre") or "", "texte": txt(e, "texte") or "",
                     "pos": pos, "carte": carte, "categorie": e.get("categorie"), "type": e.get("type")})
     return r.get("partie"), evs
 
@@ -199,8 +200,12 @@ def suspects(evs, a, b):
 
 # ------------------------------------------------------------------ rapport
 def compte(elements):
-    return ", ".join(f"{n} × {d}" + (f" ({m})" if m else "") for (d, m), n in
+    return ", ".join(f"{n} × {T.objet(d)}" + (f" ({T.objet(m)})" if m else "") for (d, m), n in
                      Counter((e[1]["def"], e[1]["mat"]) for e in elements).most_common())
+
+
+def nomme(x):
+    return T.objet(x["def"]) + (f" ({T.objet(x['mat'])})" if x["mat"] else "")
 
 
 def lieu(groupe):
@@ -229,7 +234,7 @@ def section(a, b, evs, zone=None):
         if dis:
             L.append(f"  - Disparus : {compte(dis)}")
         if abi:
-            L.append("  - Abîmés : " + ", ".join(f"{x['def']} {x['pv']} → {y['pv']} PV" for _, x, y in abi[:12])
+            L.append("  - Abîmés : " + ", ".join(f"{T.objet(x['def'])} {x['pv']} → {y['pv']} PV" for _, x, y in abi[:12])
                      + (f" et {len(abi) - 12} autres" if len(abi) > 12 else ""))
         pres = [e for e in sus if e["pos"] and e["carte"] == g[0][1]["carte"] and distance(e["pos"], g) <= RAYON]
         if pres:
@@ -241,13 +246,13 @@ def section(a, b, evs, zone=None):
             L.append("  - Cause inconnue : détruit ou démonté par le joueur")
     if d["remplaces"]:
         L.append("- 🔁 **Remplacés au même endroit** : " + ", ".join(
-            f"{n} × {t}" for t, n in Counter(f"{x['def']} ({x['mat']}) → {y['def']} ({y['mat']})"
+            f"{n} × {t}" for t, n in Counter(f"{nomme(x)} → {nomme(y)}"
                                              for _, x, y in d["remplaces"]).most_common()))
     if d["partis"]:
         L.append(f"- 🚀 **Sur une carte quittée entre-temps** : {compte(d['partis'])}")
     if d["ranges"]:
         L.append("- 📦 **Démontés et rangés (non détruits)** : " + ", ".join(
-            x["def"] + (f" (abîmé : {x['pv']} → {y['pv']} PV)" if None not in (x["pv"], y["pv"]) and y["pv"] < x["pv"] else "")
+            T.objet(x["def"]) + (f" (abîmé : {x['pv']} → {y['pv']} PV)" if None not in (x["pv"], y["pv"]) and y["pv"] < x["pv"] else "")
             for _, x, y in d["ranges"]))
     if d["remis"]:
         L.append(f"- 📤 **Remis en place** : {compte(d['remis'])}")
@@ -266,18 +271,18 @@ def section(a, b, evs, zone=None):
         L.append(f"- 🔧 **Réparés** : {compte(d['repares'])}")
     if not zone:
         for c in d["colons"]:
-            L.append(f"- 👤 {c}")
+            L.append(f"- 👤 {re.sub(r'[A-Za-z]+(?:_[A-Za-z0-9]+)+', lambda m: T.objet(m.group(0)), c)}")
         for c, s in d["stocks"].items():
             gros = sorted(s.items(), key=lambda x: (-abs(x[1]), x[0]))[:10]
             if gros:
-                L.append(f"- 🎒 **Stocks de {b['cartes'].get(c)}** : " + ", ".join(f"{k} {v:+d}" for k, v in gros))
+                L.append(f"- 🎒 **Stocks de {b['cartes'].get(c)}** : " + ", ".join(f"{T.objet(k)} {v:+d}" for k, v in gros))
     if len(L) == nb:
         L.append("- Aucun changement relevé" + (" dans cette zone." if zone else "."))
     return "\n".join(L) + "\n"
 
 
 ENTETE = """Chaque section compare deux sauvegardes qui se suivent. Les causes sont des **rapprochements** avec la chronique, \
-pas des certitudes : une sauvegarde ne dit pas pourquoi un objet a disparu. Les noms d'objets sont les noms internes du jeu.
+pas des certitudes : une sauvegarde ne dit pas pourquoi un objet a disparu. Un nom d'objet sans traduction connue reste le nom interne du jeu.
 
 Légende : 🧱 pertes et dégâts · 🔁 remplacé · 🚀 carte quittée · 📦 rangé · 📤 remis en place · ✖️ emplacement retiré · ↔️ déplacé · 🏗️ construit · 🔧 réparé · \
 👤 colon · 🎒 stocks (10 plus gros écarts)
@@ -309,6 +314,7 @@ def main(argv=None):
         return 0
     if not a.out:
         ap.error("--out est obligatoire")
+    T.charger(a.out)
     partie, evs = lire_evenements(a.out)
     releves = charger_releves(a.out)
     partie = partie or (releves[0]["partie"] if releves else None)
@@ -352,9 +358,15 @@ def main(argv=None):
         return 0
     corps = [f"# Modifications — {releves[-1]['colonie']}\n",
              f"Partie `{partie}` · {len(releves)} relevés, du {releves[0]['date']} au {releves[-1]['date']}\n", ENTETE]
+    corps.append("## Résumé\n\n| Période | Disparus ou abîmés | Construits | Déplacés ou rangés |\n|---|---|---|---|")
+    for x, y in paires:
+        d = comparer(x, y)
+        corps[-1] += (f"\n| {x['date']} → {y['date']} | {len(d['disparus']) + len(d['abimes'])} | {len(d['apparus'])} "
+                      f"| {len(d['deplaces']) + len(d['ranges'])} |")
+    corps.append("\n# Détail\n")
     corps += [section(x, y, evs) for x, y in paires]
     with open(os.path.join(a.out, "modifications.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(corps))
+        f.write(re.sub(r"\b(Aprimay|Jugust|Septober|Decembary)\b", lambda m: T.QUADRUMS[m.group(1)], "\n".join(corps)))
     print(f"{len(releves)} relevés, {len(paires)} comparaisons écrites dans modifications.md")
     for r in releves:
         print(f"  {r['date']:26} {len(r['batiments']):4} bâtiments  {r['fichier']}")

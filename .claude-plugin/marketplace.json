@@ -36,7 +36,7 @@
       "name": "rimworld",
       "source": "./rimworld",
       "description": "RimWorld : chronique d'une colonie extraite de ses sauvegardes (/rimworld-history) et description des colons par 8 aspects (niveau, répartition, sommet, potentiel, mental, rendement, corps, disponibilité), mods compris (/rimworld-profil).",
-      "version": "0.3.1"
+      "version": "0.4.0"
     },
     {
       "name": "lore-perso",

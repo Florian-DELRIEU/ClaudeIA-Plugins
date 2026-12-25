@@ -13,18 +13,12 @@ import argparse, csv, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rimworld_history as R  # noqa: E402
+import traductions as T  # noqa: E402
 
 LIMITE_JEU = 150
 COLONNES = ["date", "type", "de", "faction_de", "a", "faction_a", "texte", "type_interne",
-            "id_de", "id_a", "log", "tick", "partie", "vu_dans"]
-TYPES = {"Chitchat": "bavardage", "Conversation": "début de conversation", "EndConversation": "conversation",
-         "DeepTalk": "discussion profonde", "KindWords": "mots gentils", "Slight": "affront", "Insult": "insulte",
-         "RR_ScienceTalk": "discussion scientifique", "VSIE_Teaching": "enseignement", "Nuzzle": "câlin d'un animal",
-         "AnimalChat": "parle à un animal", "SnapOut_CalmDownInteraction": "tentative d'apaisement",
-         "InhumanRambling": "propos inhumains", "RomanceAttempt": "tentative de séduction",
-         "VRE_FlirtingAttempt": "flirt", "MarriageProposal": "demande en mariage", "Breakup": "rupture",
-         "ReduceWill": "affaiblit la volonté d'un prisonnier", "EnslaveAttempt": "tentative d'asservissement",
-         "RecruitAttempt": "tentative de recrutement", "ConvertIdeoAttempt": "tentative de conversion", "BuildRapport": "gagne la confiance d'un prisonnier"}
+            "id_de", "id_a", "log", "tick", "partie", "vu_dans", "tri", "role_de", "role_a"]
+TYPES = T.INTERACTIONS
 
 
 def _cle(l):
@@ -46,6 +40,20 @@ def _couverture(dossier):
         with open(f, encoding="utf-8") as h:
             return json.load(h)
     return {"periodes": []}
+
+
+def _role(sv, pid):
+    el = sv.pions.get(pid)
+    if el is None:
+        return ""
+    humain = el.find("story") is not None and el.find("skills") is not None
+    if R.txt(el, "guest/slaveFaction") == sv.joueur_id:
+        return "esclave"
+    if R.txt(el, "faction") == sv.joueur_id:
+        return "colon" if humain else "animal de la colonie"
+    if R.txt(el, "guest/hostFaction") == sv.joueur_id:
+        return "prisonnier"
+    return "étranger" if humain else "animal"
 
 
 def _depuis_sauvegarde(sv, nom):
@@ -82,7 +90,7 @@ def _depuis_chronique(dossier):
     f = os.path.join(dossier, "chronique.xml")
     if not os.path.exists(f):
         return []
-    r = R.parse_xml(f)
+    r = R.lire_chronique(dossier)
     fac = {p.get("id"): p.get("factionNom") or "" for p in r.findall("annuaire/pion")}
     out = []
     for ev in r.findall("evenements/evenement"):
@@ -118,6 +126,14 @@ def enregistrer(sv, nom, dossier):
             nouv += 1
         elif not vieux["texte"] and l["texte"]:
             vieux["texte"] = l["texte"]
+    T.charger(dossier)
+    import vues
+    for l in tout.values():
+        l["tri"] = vues.cle_tri(l["date"])
+        l["type"] = TYPES.get(l["type_interne"], l["type"])
+        for c in ("de", "a"):
+            if not l.get("role_" + c):
+                l["role_" + c] = _role(sv, l["id_" + c])
     f = os.path.join(dossier, "interactions.csv")
     with open(f + ".tmp", "w", encoding="utf-8-sig", newline="") as h:  # BOM et « ; » : s'ouvre dans Excel
         w = csv.DictWriter(h, COLONNES, delimiter=";")

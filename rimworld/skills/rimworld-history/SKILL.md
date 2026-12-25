@@ -1,22 +1,26 @@
 ---
 name: "rimworld-history"
-description: Extrait et conserve l'histoire d'une colonie RimWorld depuis ses sauvegardes .rws (journaux du jeu, Colony History, RimLore, RimStory) dans un dossier choisi par Florian, en XML cumulatif + Markdown lisible. Déclencher dès que Florian tape /rimworld-history, demande d'extraire, sauvegarder, archiver, mettre à jour ou relire l'histoire, la chronique ou le lore d'une colonie RimWorld, ou pose une question sur ce qui s'est passé dans sa partie (qui est mort, quand, avec qui, quels raids) ou ce qui a été construit, détruit ou volé entre deux sauvegardes, ou pour montrer l'évolution de la colonie avec les images du mod Progress Renderer.
+description: Extrait et conserve l'histoire d'une colonie RimWorld depuis ses sauvegardes .rws (journaux du jeu, Colony History, RimLore, RimStory) dans un dossier choisi par Florian, en XML cumulatif + fichiers lisibles (Markdown) et filtrables (CSV). Déclencher dès que Florian tape /rimworld-history, demande d'extraire, sauvegarder, archiver, mettre à jour ou relire l'histoire, la chronique ou le lore d'une colonie RimWorld, ou pose une question sur ce qui s'est passé dans sa partie (qui est mort, quand, avec qui, quels raids) ou ce qui a été construit, détruit ou volé entre deux sauvegardes, ou pour montrer l'évolution de la colonie avec les images du mod Progress Renderer.
 metadata:
-  version: "0.1.7"
+  version: "0.2.0"
 ---
 
 # /rimworld-history — chronique d'une colonie RimWorld
 
-Version 0.1.7 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
+Version 0.2.0 — testée sur la partie « Avant poste PO-803 » (RimWorld 1.7.5041, 9 sauvegardes).
 
-Journal : 0.1.7 — images : recadrage correct quand la zone photographiée par Progress Renderer change en cours de partie. 0.1.6 — images du mod Progress Renderer (`scripts/images_rendu.py`). 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
+Journal : 0.2.0 — sorties lisibles (heures, phrases, textes des lettres), chronologie par quadrum, fiches des colons, `evenements.csv`, type commun, importance et rôles, noms français, consultation ciblée, XML format 3 avec annexes. 0.1.7 — images : recadrage correct quand la zone photographiée par Progress Renderer change en cours de partie. 0.1.6 — images du mod Progress Renderer (`scripts/images_rendu.py`). 0.1.5 — dossier de sortie proposé par défaut dans le dossier Rimworld de OneDrive, un dossier par partie. 0.1.4 — registre des interactions sociales (`interactions.csv`), périodes couvertes, règle des simples passants. 0.1.3 — comparaison des cartes entre sauvegardes (autosaves comprises), relevés conservés, lieu des lettres. 0.1.2 — faux événements écartés, éléments cachés ignorés, ordre cause → conséquence, fusion des doublons prouvés, statut des colons en caravane, règles de récit. 0.1.1 — doublons RimLore corrigés (date vide ou 0) ; plusieurs sauvegardes traitées une à une en mémoire. 0.1.0 — première version.
 
 Le skill lit une sauvegarde `.rws` (un gros fichier XML) avec `scripts/rimworld_history.py` et écrit, dans un dossier de sortie, ces fichiers :
 
 | Fichier | Rôle |
 |---|---|
-| `chronique.xml` | Toutes les données, **cumulées** d'une extraction à l'autre : rien n'est jamais supprimé, sauf un élément que le jeu cache au joueur |
-| `chronique.md` | La chronologie lisible, jour par jour, avec la fiche des colons |
+| `chronique.xml` | Tous les faits, **cumulés** d'une extraction à l'autre : rien n'est jamais supprimé, sauf un élément que le jeu cache au joueur |
+| `chronique-sources.xml`, `chronique-fiches.xml` | **Annexes indispensables** du XML : entrées d'origine des faits réunis, historique des fiches |
+| `chronique.md` | Index court : colons, périodes, faits majeurs |
+| `chronologie/` | Le récit complet, un fichier par quadrum : heures, phrases, textes des lettres |
+| `colons/` | Une fiche par colon, ancien colon et prisonnier |
+| `evenements.csv` | **Tous** les faits, un par ligne, filtrables dans Excel (colonne `masque` : pourquoi un fait n'est pas dans les fichiers lisibles) |
 | `rapport-extraction.txt` | Le contrôle de la dernière extraction : comptes par source, écarts |
 | `modifications.md` | Ce qui a changé sur la carte d'une sauvegarde à la suivante (`scripts/comparer_cartes.py`) |
 | `interactions.csv` | Toutes les interactions sociales vues dans les sauvegardes, une par ligne, **cumulées** (s'ouvre dans Excel) |
@@ -53,7 +57,7 @@ Le jeu ne garde que 150 interactions **par sauvegarde**. Chaque sauvegarde lue a
    - La partie a déjà un dossier : c'est celui dont le `chronique.xml` porte le même identifiant (attribut `partie` de la racine). Le proposer, quel que soit son nom. Pour la partie « Avant poste PO-803 » (`eaef07906444`), c'est `Héritage 3`.
    - Sinon, proposer un nouveau sous-dossier au nom de la colonie ; Florian peut choisir un autre nom.
    - Ne jamais mettre deux parties dans le même dossier, ni écrire les chroniques directement à la racine de `Rimworld`.
-4. **Copier les fichiers dans l'espace de travail** avec `device_stage_files` : la ou les `.rws` (une par appel si elles dépassent 200 Mo), le `chronicle-data.js` de RimLore correspondant, et le `chronique.xml` existant du dossier de sortie s'il y en a un. Placer ce dernier dans un dossier de travail, par exemple `~/rwh-sortie/chronique.xml`, pour que la fusion le reprenne. Copier de la même façon `interactions.csv`, et le contenu de `releves/` dans `~/rwh-sortie/releves/`. Une sauvegarde peut être réécrite sous le même nom : avant de la recopier, mettre l'ancienne copie de côté.
+4. **Copier les fichiers dans l'espace de travail** avec `device_stage_files` : la ou les `.rws` (une par appel si elles dépassent 200 Mo), le `chronicle-data.js` de RimLore correspondant, et, s'ils existent dans le dossier de sortie, `chronique.xml` **avec** `chronique-sources.xml`, `chronique-fiches.xml` et `traductions.json` (le script refuse de continuer si une annexe manque). Placer ce dernier dans un dossier de travail, par exemple `~/rwh-sortie/chronique.xml`, pour que la fusion le reprenne. Copier de la même façon `interactions.csv`, et le contenu de `releves/` dans `~/rwh-sortie/releves/`. Une sauvegarde peut être réécrite sous le même nom : avant de la recopier, mettre l'ancienne copie de côté.
 5. **Lancer l'extraction :**
    ```bash
    python3 -I <dossier du skill>/scripts/rimworld_history.py "SAUVEGARDE.rws" [AUTRE.rws ...] \
@@ -66,22 +70,45 @@ Le jeu ne garde que 150 interactions **par sauvegarde**. Chaque sauvegarde lue a
 6. **Vérifier le rapport** (affiché et écrit dans `rapport-extraction.txt`) :
    - Chaque ligne doit être `[OK]` : tout ce que la source contient a été extrait. Un `[ÉCART]` doit être expliqué à Florian.
    - Signaler les mods d'historique détectés mais non lus par le script.
+   - La ligne `VERDICT`, en tête, résume le contrôle.
    - Une relance sur la même sauvegarde doit donner « 0 nouvel événement ».
+   - Première extraction sur une chronique d'avant la 0.2.0 : elle est convertie, et l'ancien fichier est gardé sous `chronique.v2.xml`.
 7. **Comparer les cartes**, après l'extraction (les causes viennent de `chronique.xml`) :
    ```bash
    python3 -I <dossier du skill>/scripts/comparer_cartes.py *.rws --out ~/rwh-sortie
    ```
    Le script ignore les autres parties, trie par date de jeu et compare chaque sauvegarde à la suivante. Avec une seule sauvegarde et aucun relevé, il garde le relevé pour la prochaine fois.
-8. **Écrire le résultat sur le PC** : charger `device_commit_files` avec ToolSearch, puis écrire tous les fichiers produits, `releves/` compris, dans le dossier de sortie de Florian.
+8. **Écrire le résultat sur le PC** : charger `device_commit_files` avec ToolSearch, puis écrire tous les fichiers produits, `releves/`, `chronologie/` et `colons/` compris, dans le dossier de sortie de Florian.
 9. **Compte rendu court** : sauvegarde(s) lue(s), nombre de nouveaux événements, écarts éventuels, dossier d'écriture.
 
 ## Répondre à une question sur la colonie
 
 Quand Florian pose une question sur l'histoire d'une partie déjà extraite :
-- Lire `chronique.md` pour une vue d'ensemble, et `chronique.xml` pour un détail (texte d'une lettre, relations, évolution des compétences dans `pions/pion/etats`).
+- **Ne pas lire `chronique.xml` en entier.** Vue d'ensemble : `chronique.md`, puis la période voulue dans `chronologie/` ou la fiche dans `colons/`.
+- Une question précise (un jour, un colon, un type de fait) : `consulter.py` (ci-dessous).
 - Un fait vu par plusieurs sources n'a qu'une entrée ; le détail par source est dans `<sources>`. Ignorer les entrées marquées `doublonProbableDe`.
 - Si la question porte sur des faits récents, proposer d'abord une nouvelle extraction.
 - Distinguer ce que disent les données de ce que tu en déduis.
+
+## Consulter sans tout lire
+
+```bash
+python3 -I .../scripts/consulter.py DOSSIER --jour "9 juilloût 5500" --presents
+python3 -I .../scripts/consulter.py DOSSIER --pion Megumi --importance 2
+python3 -I .../scripts/consulter.py DOSSIER --nature mort --de "1 septobre 5500" --a "15 septobre 5500"
+```
+
+`--presents` ajoute humeur, santé et lieu des personnages de la colonie cités (dernière fiche RimLore connue, datée). `--tout` montre aussi les faits masqués. Pour régénérer les fichiers lisibles sans sauvegarde : `vues.py DOSSIER`.
+
+## Noms français
+
+La sauvegarde contient surtout des noms internes. Pour les traduire, construire une fois `traductions.json` depuis les fichiers de langue : demander en **lecture seule** le dossier `Data` du jeu (et le dossier des mods), copier les archives `French*.tar` et les dossiers `Languages/French*`, puis :
+
+```bash
+python3 -I .../scripts/traductions.py DOSSIER_COPIÉ --out DOSSIER_DE_LA_PARTIE
+```
+
+Puis relancer `vues.py`. Un nom sans traduction reste le nom interne : le dire, ne pas l'inventer.
 
 ## Enquêter sur un événement ou un lieu
 

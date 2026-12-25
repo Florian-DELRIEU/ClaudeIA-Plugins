@@ -4,7 +4,9 @@
 Lit une ou plusieurs sauvegardes .rws d'une même partie (et, en option, le fichier
 chronicle-data.js de RimLore), puis écrit ou complète, dans un dossier de sortie :
   - chronique.xml          : toutes les données, cumulées d'une extraction à l'autre
-  - chronique.md           : la même chronique en version lisible
+  - chronique-sources.xml  : annexe, entrées d'origine des faits réunis
+  - chronique-fiches.xml   : annexe, historique des fiches des personnages
+  - chronique.md, chronologie/, colons/, evenements.csv : versions lisibles (vues.py)
   - rapport-extraction.txt : le contrôle de la dernière extraction (comptes par source)
 
 Usage :
@@ -18,7 +20,7 @@ Sources lues dans la sauvegarde :
   mods      : Colony History (Cruesoe), RimLore (Cavan), RimStory (Continued)
 Rien n'est jamais supprimé de chronique.xml : ce que le jeu a jeté entre deux extractions reste.
 """
-import argparse, base64, datetime, hashlib, json, os, re, struct, sys, zlib
+import argparse, base64, datetime, hashlib, json, os, re, shutil, struct, sys, zlib
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 
@@ -29,7 +31,10 @@ except ImportError:  # repli : bibliothèque standard
     import xml.etree.ElementTree as ET
     _LXML = False
 
-FORMAT_VERSION = "2"
+FORMAT_VERSION = "3"
+# Annexes : (fichier, balise déplacée, chemin des éléments qui la portent)
+ANNEXES = (("chronique-sources.xml", "sources", "evenements/evenement"),
+           ("chronique-fiches.xml", "etats", "pions/pion"))
 TICKS_JOUR = 60000
 TICKS_HEURE = 2500
 QUADRUMS = ["Aprimay", "Jugust", "Septober", "Decembary"]
@@ -39,8 +44,6 @@ PRIORITE = ["rimlore", "rimlore-combat", "colonyhistory", "jeu-lettre", "jeu-dia
 TOLERANCE_TICKS = 2500  # 1 heure de jeu
 # Faits écrits par les mods sans que le joueur les ait forcément vécus
 CATEGORIES_A_VERIFIER = {"relationship", "death", "arrival", "joined"}
-# Détails ajoutés aux lignes de chronique.md
-DETAILS_MD = {"arme": "arme", "weather": "météo", "temperature": "température", "roomRole": "pièce"}
 
 
 # ----------------------------------------------------------------- utilitaires
@@ -57,6 +60,33 @@ def iter_tags(el, *tags):
         for x in el.iter():
             if x.tag in tags:
                 yield x
+
+
+def lire_chronique(dossier):
+    """chronique.xml avec ses annexes remises en place (le format 2 les contenait déjà)."""
+    racine = parse_xml(os.path.join(dossier, "chronique.xml"))
+    if racine.get("format") == "2":
+        return racine
+    for fichier, balise, chemin in ANNEXES:
+        f = os.path.join(dossier, fichier)
+        if not os.path.exists(f):
+            raise SystemExit(f"! {fichier} manque à côté de chronique.xml : le copier dans {dossier} avant de continuer "
+                             "(sans lui, des données de la chronique seraient perdues)")
+        annexe = {e.get("id"): e for e in parse_xml(f)}
+        for el in racine.findall(chemin):
+            x = annexe.get(el.get("id"))
+            if x is not None and x.find(balise) is not None:
+                el.append(x.find(balise))
+    return racine
+
+
+def ecrire_arbre(racine, fichier):
+    arbre = ET.ElementTree(racine)
+    if _LXML:
+        arbre.write(fichier, encoding="utf-8", xml_declaration=True, pretty_print=True)
+    else:
+        ET.indent(arbre)
+        arbre.write(fichier, encoding="utf-8", xml_declaration=True)
 
 
 def txt(el, path, default=None):
@@ -278,6 +308,8 @@ class Extraction:
                 "court": court or f"{txt(el, 'def')} {pid}", "complet": complet,
                 "race": txt(el, "def"), "faction": fac,
                 "factionNom": txt(sv.factions.get(fac), "name") if fac else None,
+                # le jeu n'écrit pas le genre masculin
+                "genre": (txt(el, "gender") or "Male") if el.find("story") is not None else txt(el, "gender"),
                 "mort": pid in sv.morts_ids or txt(el, "healthTracker/healthState") == "Dead",
                 "vu": "non" if pid in sv.jamais_vus else "oui",
             }
@@ -900,7 +932,7 @@ class Chronique:
             self._charger()
 
     def _charger(self):
-        r = parse_xml(self.fichier)
+        r = lire_chronique(self.dossier)
         self.partie_id = r.get("partie")
         self.colonie = r.get("colonie")
         for x in r.findall("extractions/extraction"):
@@ -911,7 +943,7 @@ class Chronique:
                 d = self._lire_entree(e)
                 self.events[d["id"]] = d
         for p in r.findall("annuaire/pion"):
-            self.annuaire[p.get("id")] = {k: p.get(k) for k in ("court", "complet", "race", "factionNom", "vu")}
+            self.annuaire[p.get("id")] = {k: p.get(k) for k in ("court", "complet", "race", "factionNom", "vu", "genre")}
         for p in r.findall("pions/pion"):
             self.pions[p.get("id")] = p  # élément brut, remplacé si le pion est revu
             for et in p.findall("etats/etat"):
@@ -989,8 +1021,9 @@ class Chronique:
             self.events[e["id"]] = e
         for pid, a in ext.annuaire.items():
             deja = (self.annuaire.get(pid) or {}).get("vu")
+            genre = a.get("genre") or (self.annuaire.get(pid) or {}).get("genre")
             self.annuaire[pid] = {"court": a["court"], "complet": a["complet"], "race": a["race"],
-                                  "factionNom": a["factionNom"],
+                                  "factionNom": a["factionNom"], "genre": genre,
                                   "vu": "oui" if deja == "oui" else a.get("vu") or deja}  # vu un jour = vu
         # une sauvegarde plus ancienne que la dernière extraction n'écrase pas les fiches à jour
         plus_recente = max([to_int(x.get("ticksJeu")) or 0 for x in self.extractions] + [-1])
@@ -1072,16 +1105,37 @@ class Chronique:
                 ss = ET.SubElement(el, "sources")
                 for x in [e] + autres:
                     self._ecrire_entree(ss, "source", x)
-        arbre = ET.ElementTree(racine)
-        tmp = self.fichier + ".tmp"
-        if _LXML:
-            arbre.write(tmp, encoding="utf-8", xml_declaration=True, pretty_print=True)
-        else:
-            ET.indent(arbre)
-            arbre.write(tmp, encoding="utf-8", xml_declaration=True)
-        os.replace(tmp, self.fichier)
+        import vues  # ici et non en tête : vues importe ce fichier
+        import traductions
+        traductions.charger(self.dossier)
+        vues.annoter(racine)
+        vues.generer(self.dossier, racine)
+        self._enregistrer(racine)
         self.evs_tries = evs
         return evs
+
+    def _enregistrer(self, racine):
+        """Écrit chronique.xml et ses annexes ; garde une copie de l'ancien format avant de le remplacer."""
+        if os.path.exists(self.fichier):
+            ancien = parse_xml(self.fichier).get("format")
+            copie = os.path.join(self.dossier, f"chronique.v{ancien}.xml")
+            if ancien != FORMAT_VERSION and not os.path.exists(copie):
+                shutil.copy2(self.fichier, copie)
+        a_remplacer = []
+        for fichier, balise, chemin in ANNEXES:
+            annexe = ET.Element("annexe", {"partie": self.partie_id or "", "contenu": balise})
+            for el in racine.findall(chemin):
+                x = el.find(balise)
+                if x is not None:
+                    el.remove(x)
+                    porteur = ET.SubElement(annexe, "element", {"id": el.get("id")})
+                    porteur.append(x)
+            cible = os.path.join(self.dossier, fichier)
+            ecrire_arbre(annexe, cible + ".tmp")
+            a_remplacer.append(cible)
+        ecrire_arbre(racine, self.fichier + ".tmp")
+        for cible in a_remplacer + [self.fichier]:
+            os.replace(cible + ".tmp", cible)
 
     def _ecrire_globales(self, racine):
         g = self.globales
@@ -1188,71 +1242,6 @@ class Chronique:
                     dernier_sauv = x
                 json_vers_xml(x, "donnees", st["data"])
 
-    # ---- écriture Markdown
-    def ecrire_md(self):
-        evs = [e for e in self.evs_tries if not e.get("doublonProbableDe") and e.get("narratif") != "hors-recit"]
-        L = []
-        derniere = self.extractions[-1] if self.extractions else {}
-        L.append(f"# Chronique — {self.colonie}\n")
-        L.append(f"Partie `{self.partie_id}` · {len(self.extractions)} extraction(s) · "
-                 f"dernière : {derniere.get('sauvegarde')} ({derniere.get('dateJeu')}), le {derniere.get('date')}\n")
-        L.append("Dates de jeu calculées depuis les ticks, à ±1 jour près (quadrums : Aprimay = avrimai, "
-                 "Jugust = juilloût, Septober, Decembary).\n")
-        pions = {k: v for k, v in getattr(self, "ext_pions", {}).items()
-                 if (self.annuaire.get(k) or {}).get("vu") == "oui" and not v["statut"].startswith("candidat")}
-        if pions:
-            L.append("## Membres et proches de la colonie\n")
-            L.append("| Nom | Nom complet | Statut | Âge | Xénotype | Traits (noms internes) | Lieu |")
-            L.append("|---|---|---|---|---|---|---|")
-            for p in sorted(pions.values(), key=lambda p: (p["statut"], p["court"] or "")):
-                L.append(f"| {p['court']} | {p['complet'] or ''} | {p['statut']} | {p['ageBio'] or ''} | {p['xenotype'] or ''} | "
-                         f"{', '.join(d for d, _ in p['traits'] if d)} | {p['lieu']} |")
-            L.append("")
-        ico = {"lettre": "📜", "letter": "📜", "message": "✉️", "dialogue": "🗨️", "recit": "📖", "tale": "📖",
-               "social": "💬", "combat": "⚔️", "mort": "☠️", "death": "☠️", "quete": "🎯", "research": "🔬",
-               "arrival": "👤", "joined": "👤", "relationship": "❤️", "milestone": "🏆", "era": "🏛️",
-               "rimstory": "📕", "note": "📝", "archive": "🗂️"}
-        L.append("## Chronologie\n")
-        L.append("Légende : " + " · ".join(f"{v} {k}" for k, v in [
-            ("lettre", "📜"), ("message", "✉️"), ("dialogue", "🗨️"), ("récit", "📖"), ("social", "💬"),
-            ("combat", "⚔️"), ("mort", "☠️"), ("quête", "🎯"), ("recherche", "🔬"), ("arrivée", "👤"),
-            ("relation", "❤️"), ("palier", "🏆"), ("ère", "🏛️"), ("RimStory", "📕"), ("note", "📝"), ("archive", "🗂️")]) + "\n")
-        jour_cour = "§"
-        sans_date = []
-        for e in evs:
-            t = e["tick"] if e["tick"] is not None else e.get("_tickEmprunte")
-            if t is None:
-                sans_date.append(e)
-                continue
-            j = self.cal.jour(t)
-            if j != jour_cour:
-                L.append(f"\n### {j}\n")
-                jour_cour = j
-            L.append(self._ligne_md(e, ico))
-        if sans_date:
-            L.append("\n### Date inconnue (reconstruit ou non daté)\n")
-            for e in sans_date:
-                L.append(self._ligne_md(e, ico))
-        with open(os.path.join(self.dossier, "chronique.md"), "w", encoding="utf-8") as f:
-            f.write("\n".join(L) + "\n")
-
-    @staticmethod
-    def _ligne_md(e, ico):
-        i = ico.get((e["categorie"] or "").lower(), "•")
-        t = (e["titre"] or "").replace("\n", " ")
-        if len(t) > 220:
-            t = t[:217] + "…"
-        extra = " *(reconstruit)*" if e["reconstruit"] else ""
-        if e.get("narratif") == "retour":
-            extra += " *(retour : déjà membre de la colonie)*"
-        details = []
-        for k, v, _ in e["_fait"]["infos"]:
-            if k in DETAILS_MD and v not in ("None", "null"):
-                details.append(f"{DETAILS_MD[k]} : " + (f"{float(v):.0f} °C" if k == "temperature" else v))
-        if details:
-            extra += f" *({' ; '.join(details)})*"
-        return f"- {i} {t}{extra}"
-
 
 # ----------------------------------------------------------------- rapport
 def rapport(chron, exts, nouveaux_total, dossier):
@@ -1279,6 +1268,10 @@ def rapport(chron, exts, nouveaux_total, dossier):
     hors = [e for e in evs if e.get("narratif") == "hors-recit"]
     L.append(f"  hors récit (personnages jamais vus) : {len(hors)} ; "
              f"retours de membres : {sum(1 for e in evs if e.get('narratif') == 'retour')}")
+    ecarts = [f"{nom} : {src} {pris}/{dispo}" for ext, nom, _ in exts for src, dispo, pris, _ in ext.controle
+              if dispo != pris]
+    L.insert(1, "VERDICT : " + ("ÉCARTS à expliquer — " + " ; ".join(ecarts) if ecarts
+                                else "tout est OK, rien ne manque"))
     texte = "\n".join(L)
     with open(os.path.join(dossier, "rapport-extraction.txt"), "w", encoding="utf-8") as f:
         f.write(texte + "\n")
@@ -1332,7 +1325,6 @@ def main(argv=None):
         print("Aucune sauvegarde extraite.", file=sys.stderr)
         return 2
     chron.ecrire()
-    chron.ecrire_md()
     print(rapport(chron, exts, total, a.out))
     couv = social.texte_couverture(a.out)
     print(couv)

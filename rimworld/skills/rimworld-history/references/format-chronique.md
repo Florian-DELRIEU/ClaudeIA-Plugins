@@ -1,4 +1,16 @@
-# Format de `chronique.xml` (format 2)
+# Format de `chronique.xml` (format 3)
+
+Différences avec le format 2 :
+- `<sources>` est dans l'annexe `chronique-sources.xml`, `<etats>` dans `chronique-fiches.xml` (`<annexe><element id><sources|etats/></element></annexe>`, même `id` que l'événement ou le pion). Les scripts les remettent en place à la lecture (`lire_chronique`).
+- Chaque `<evenement>` a `nature` (mort, a_terre, blessure, combat, raid, crise, arrivee, depart, capture, relation, conversation, social, quete, recherche, palier, lettre, message, recit, technique), `importance` (3 majeur, 2 notable, 1 décor) et `<resume>` (phrase en français). Ses `<pion>` ont `role` et `sexe`.
+- `nature`, `importance`, `resume`, `role`, `sexe` sont recalculés à chaque extraction ; `titre` et `texte` gardent l'original.
+- L'`annuaire` a `genre`.
+
+## `evenements.csv`
+
+Séparateur `;`, UTF-8 avec BOM. Colonnes : `tri` (date triable), `date`, `heure`, `nature`, `importance`, `resume`, `texte`, `personnages`, `roles`, `masque`, `titre_origine`, `source`, `type_interne`, `id`, `tick`. Toutes les entrées y sont. `masque` vide = présente dans les fichiers lisibles ; sinon : bruit technique, doublon probable, hors récit, début de conversation, sans personnage de la colonie, redite d'une ligne de combat.
+
+## Structure
 
 ```xml
 <chroniqueRimWorld format="2" partie="eaef07906444" colonie="Avant poste PO-803">
@@ -85,7 +97,7 @@ Un objet garde son id quand il est déplacé, rangé, remis en place ou donné :
 
 ## Interactions sociales (`interactions.csv`)
 
-Écrit par `interactions.py`. Séparateur `;`, UTF-8 avec BOM, trié par tick. Une ligne par interaction :
+Écrit par `interactions.py`. Séparateur `;`, UTF-8 avec BOM, trié par tick. Une ligne par interaction (s'y ajoutent `tri`, `role_de`, `role_a`) :
 
 `date` · `type` (en français) · `de`, `faction_de` · `a`, `faction_a` · `texte` (seulement si un mod l'écrit) · `type_interne` · `id_de`, `id_a` · `log` · `tick` · `partie` · `vu_dans` (première sauvegarde où elle a été vue)
 
