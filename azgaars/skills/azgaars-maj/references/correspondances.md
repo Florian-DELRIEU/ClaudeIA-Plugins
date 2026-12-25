@@ -24,6 +24,7 @@ montre un cas manquant (et le script avec).
 | Provinces ou villes gagnées ou perdues, population au-delà du seuil | Territoire et population ; correction si la note cite l'ancien chiffre | réécriture | azgaars-note |
 | Provinces transférées d'un état à un autre | Territoire des deux états (liste des provinces) ; note de chaque province qui en a une | réécriture | azgaars-note |
 | Formations créées ou dissoutes, effectif total au-delà du seuil | Armée de la fiche nation ; correction si la note cite l'ancien effectif | réécriture (à relire si seul l'effectif change) | azgaars-militaire, azgaars-note |
+| **Une seule carte** : aucun effectif cité par la note d'État n'est à moins du seuil du total des régiments (notes de formation exclues : effectifs théoriques) | Armée de la fiche nation | correction (à relire si la note cite plusieurs effectifs) | azgaars-note, azgaars-militaire |
 | Alerte de guerre modifiée | Armée | à relire | azgaars-note |
 | Taxes, capitation, budget, ajustements, tarifs et embargos (réglages à la main) | Économie et finances | correction | azgaars-economie, azgaars-note |
 | Trésor (recalcul de FMG) | Chiffres datés des finances | à relire | azgaars-economie |

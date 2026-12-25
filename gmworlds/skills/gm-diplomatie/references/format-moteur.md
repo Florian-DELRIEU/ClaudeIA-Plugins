@@ -82,7 +82,7 @@ Racine : `format`, `id` (≥ 1), `nom`, `generation` obligatoires ; sections fac
 - Tendance (partout) : `↑++` `↑+` `↑` `↑−` `→` `↓−` `↓` `↓+` `↓++`. Le signe moins est `−` (U+2212), pas le tiret `-`.
 - `finances.dette.source` : une valeur de `meta.source` (en pratique `lore` : FMG ne stocke ni réserve ni dette ; son « trésor » est un solde, nommé `solde`).
 
-Les règles de cohérence (poids de la scène qui totalisent environ 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V26 (V19 à V25 : partis, mouvements et approbation, gmworlds 0.13.0 ; V26 : valeurs calculées, gmworlds 0.15.0) de `references/regles.md`).
+Les règles de cohérence (poids de la scène qui totalisent environ 100, chiffres égaux à la carte, rangs…) ne sont pas dans le schéma : elles relèvent du vérificateur (`gmw_verifier.py`, règles V01 à V27 (V19 à V25 : partis, mouvements et approbation, gmworlds 0.13.0 ; V26 : valeurs calculées, gmworlds 0.15.0 ; V27 : homonymes, gmworlds 0.41.0) de `references/regles.md`).
 
 ### Exemple (extrait)
 

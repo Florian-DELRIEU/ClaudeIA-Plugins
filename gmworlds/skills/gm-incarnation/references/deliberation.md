@@ -40,7 +40,18 @@ Ne pas calculer un score : ces repères servent au jugement. Vote d'une assembl�
 | Junte, conseil, collège | Consensus ou scission ; l'absent a toujours tort |
 | Vassal, protectorat | Le suzerain est consulté, craint ou contourné |
 
-## 4. Trancher
+## 4. Faire vivre le débat
+
+- **Ouverture** : celui qui porte l'affaire l'expose, avec son intérêt déjà visible.
+- **Échanges** : chaque réplique répond à une autre (la contredit, la retourne, l'esquive, lui arrache une concession). Trois à six phrases en général ; une phrase sèche est permise si elle vient du caractère.
+- **Voix** : registre, tic, images et sujets de sa fiche. Sans les noms, on doit encore savoir qui parle.
+- **Mouvement** : au moins un acteur bouge, se découvre, négocie ou se braque. Un fait précis du dossier (chiffre, lieu, grief) toutes les deux ou trois répliques.
+- **Silences** : qui se tait, qui sort, qui regarde qui ; une courte notation suffit.
+- **Arrêt** : quand celui qui a le droit de décider en sait assez. Pas de tour de table où tous répètent leur position, pas de discours.
+
+Développé ne veut pas dire bavard : 6 à 12 répliques pour une affaire importante.
+
+## 5. Trancher
 
 Issues possibles, au-delà de oui et non : accepter sous condition, contre-proposer, demander un délai, répondre à côté, promettre sans intention de tenir, se diviser sans décider. **L'absence de décision est une décision** ; elle a ses suites.
 
@@ -62,9 +73,20 @@ Vérifier avant d'écrire :
 **Affaire** : Tseia, en guerre contre nous, demande le passage d'un convoi de vivres.
 
 **Au conseil**
-- **Kayode Ajayi, chancelier** : « Du blé aujourd'hui, des fusils sous le blé demain. » *(contre, vital : il gouverne par la guerre)*
-- **Un grand prêtre d'Afin** : « On n'affame pas des fidèles, même du mauvais côté de la frontière. » *(pour, important : même foi)*
-- **Un négociant des ports** : « Et si le passage se paie ? » *(sous condition : rouvrir une route)*
+
+**Kayode Ajayi, chancelier** *(sans lever les yeux de la dépêche)* : « Un convoi de blé. Tseia nous fait la guerre depuis des mois, et la voilà charitable. Du blé aujourd'hui, des fusils sous le blé demain ; et après-demain, ses officiers connaîtront chaque pont de la route. »
+
+**Un grand prêtre d'Afin** : « Vous comptez les ponts, chancelier, je compte les bouches. Ceux d'Amaia prient comme nous. Si nos villages apprennent que nous avons laissé pourrir ce blé à la frontière, qui leur dira que cette guerre est juste ? Moi, je ne le pourrai pas. »
+
+**Kayode Ajayi** : « Vous le pourrez, comme au printemps, quand il fallait des levées. »
+
+**Le grand prêtre** : « Au printemps, on ne me demandait pas d'affamer des fidèles. »
+
+**Un négociant des ports** *(après un silence)* : « Et si le passage se payait ? Un port, un seul, le nôtre. Nos hommes ouvrent chaque sac, Tseia règle le droit d'entrée, et la route rouvre pour nous aussi. Son Excellence garde ses ponts, Sa Sainteté garde ses fidèles. »
+
+**Kayode Ajayi** : « Et vous gardez la recette. Soit : inspecté, dans un port, à nos conditions. Mais par écrit, ce sera un refus. Qu'ils viennent demander le reste. »
+
+*Positions* : le chancelier, contre puis sous condition (vital : il gouverne par la guerre) · le grand prêtre, pour (important : même foi) · le négociant, sous condition (rouvrir une route).
 
 **Rapport de force** : le chancelier décide avec le conseil de guerre ; la Diète suit. Le clergé ne peut pas bloquer, mais il parle chaque semaine aux villages qui fournissent les levées.
 

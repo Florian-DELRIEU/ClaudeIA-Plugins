@@ -9,6 +9,9 @@ Trois modes (format-moteur.md, §5) :
 
 Carte inchangée et génération terminée : rien n'est écrit (« aucun changement »).
 
+Sur demande de Florian, `recreer` refait les fiches de zéro (Structure comprise) : les anciennes sont archivées, puis
+retirées de `etats/`. `avis_version` signale les fiches créées par une version du plugin qui ignorait une source.
+
 L'avancement vit dans `index.json` → `autres.aFaire` (`{"<id>": [domaines restants]}`) : une coupure
 se reprend là où elle s'est arrêtée. `gmw_section.py` retire un domaine de la liste après chaque écriture.
 """
@@ -30,6 +33,11 @@ STRUCTURE, DYNAMIQUE, CONJONCTURE, EVENEMENTS = "structure", "dynamique", "conjo
 SECTIONS_CARTE = ("identite", "societe", "finances", "forces", "diplomatie", "synthese")
 #: Domaines que Claude revoit pour un État dont les faits ont changé (actualisation).
 DOMAINES_A_REVOIR = ("diplomatie", "scene", "partis", "synthese")
+
+
+#: Versions qui ont changé ce que lit une création. Une fiche plus ancienne n'en profite qu'en étant recréée :
+#: l'actualisation garde la Structure.
+JALONS = (("0.29.0", "les notes de la carte n'étaient pas lues"),)
 
 
 class ErreurMoteur(Exception):
@@ -100,6 +108,47 @@ def noter_fait(m: chemins.Moteur, etat: int, domaine: str) -> None:
         ecrire_index(m, index)
 
 
+def _version(plugin: str | None) -> tuple[int, ...] | None:
+    """« gmworlds 0.28.0 » → (0, 28, 0) ; None si la version est inconnue."""
+    trouve = re.search(r"(\d+)\.(\d+)\.(\d+)", plugin or "")
+    version = tuple(int(x) for x in trouve.groups()) if trouve else None
+    return version if version and any(version) else None
+
+
+def versions_creation(m: chemins.Moteur, index: dict) -> dict[str, str]:
+    """{"<id>": plugin qui a créé la fiche}. `index.plugin` ne suffit pas : une actualisation le remplace sans refaire
+    la Structure. Index d'avant la 0.41.0 : la plus ancienne génération archivée fait foi."""
+    notees = (index.get("autres") or {}).get("creePar") or {}
+    premier = index
+    for chemin in m.archives.glob("*/index.json") if m.archives.is_dir() else []:
+        ancien = io.lire_json(chemin)
+        if ancien.get("generation", 0) < premier.get("generation", 0):
+            premier = ancien
+    return {str(e["id"]): notees.get(str(e["id"])) or premier.get("plugin") or "" for e in index.get("etats", [])}
+
+
+def avis_version(m: chemins.Moteur, index: dict | None, plugin: str | None = None, etat: int | None = None) -> list[str]:
+    """Fiches créées par une version trop ancienne du plugin. Informe seulement : recréer se demande à Florian."""
+    if not index:
+        return []
+    par_version: dict[tuple[int, ...], int] = {}
+    for ident, cree in versions_creation(m, index).items():
+        version = _version(cree)
+        if version and (etat is None or ident == str(etat)):
+            par_version[version] = par_version.get(version, 0) + 1
+    avis, actuelle = [], _version(plugin)
+    for version, nombre in sorted(par_version.items()):
+        texte = ".".join(map(str, version))
+        manques = [f"avant la {j}, {quoi}" for j, quoi in JALONS if version < _version(j)]
+        if manques:
+            avis.append(f"{nombre} fiche(s) créée(s) par gmworlds {texte} : {' ; '.join(manques)}. Une actualisation garde "
+                        "la Structure : proposer à Florian de recréer les fiches (`preparer … --recreer`).")
+        elif actuelle and version < actuelle:
+            avis.append(f"{nombre} fiche(s) créée(s) par gmworlds {texte}, plugin en {'.'.join(map(str, actuelle))} : "
+                        "rien d'obligatoire.")
+    return avis
+
+
 def avancement(index: dict) -> dict:
     autres = index.get("autres") or {}
     total = autres.get("total") or 0
@@ -135,6 +184,19 @@ def archiver(m: chemins.Moteur, index: dict) -> Path:
         if fichier.is_file():
             shutil.copy2(fichier, cible / fichier.name)
     return cible
+
+
+def retirer_archivees(m: chemins.Moteur, archive: Path, ids: list[int]) -> None:
+    """Retire de `etats/` les fiches à recréer, chacune seulement si sa copie d'archive est identique.
+    Une ancienne section laissée en place contredirait les nouvelles et ferait refuser leur écriture."""
+    for ident in ids:
+        chemin = m.trouver_etat(ident)
+        if chemin is None:
+            continue
+        copie = archive / "etats" / chemin.name
+        if not copie.is_file() or copie.read_bytes() != chemin.read_bytes():
+            raise ErreurMoteur(f"{chemin.name} : copie d'archive absente ou différente, fiche gardée.")
+        chemin.unlink()
 
 
 # --- Comparaison des faits (actualisation) ----------------------------------------------------------
@@ -222,8 +284,11 @@ def rafraichir_fiche(fiche: dict, f: dict, generation: int, economie: bool, banq
 # --- Préparation d'une génération ------------------------------------------------------------------
 
 def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | None = None,
-             plugin: str = "gmworlds", etats: list[int] | None = None, forcer: bool = False) -> dict:
+             plugin: str = "gmworlds", etats: list[int] | None = None, forcer: bool = False,
+             recreer: bool = False) -> dict:
     """Choisit le mode, archive si besoin, écrit faits.json, profil.json et index.json.
+
+    `recreer` : nouvelle création, même si la carte n'a pas changé (tous les domaines, Structure comprise).
 
     Rend un compte rendu {mode, generation, rien, aFaire, indices, avertissements, archive}.
     """
@@ -234,7 +299,13 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
     compte = {"mode": None, "generation": None, "rien": False, "aFaire": {}, "indices": {}, "avertissements": [],
               "archive": None}
 
-    if index and index["carte"]["empreinte"] == carte.empreinte and not forcer:
+    meme_carte = bool(index) and index["carte"]["empreinte"] == carte.empreinte
+    if recreer and index and etats and not meme_carte:
+        raise ErreurMoteur("la carte a changé : lancer d'abord `preparer` sans --recreer, sinon les autres fiches "
+                           "garderaient d'anciens chiffres.")
+    if recreer and index and etats and a_faire(index):
+        raise ErreurMoteur("génération inachevée : la finir avant de recréer quelques États.")
+    if meme_carte and not forcer and not recreer:
         compte.update(mode=index["mode"], generation=index["generation"], aFaire=a_faire(index))
         if not a_faire(index) and (index.get("autres") or {}).get("termine"):
             compte["rien"] = True                     # 2e passage sans changement : aucun fichier touché
@@ -259,7 +330,13 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
 
     ids = [e["id"] for e in nouveaux["etats"] if not etats or e["id"] in etats]
     domaines = [d["id"] for d in dependances.charger(m.dossier)]
-    if not index:
+    cree_par = versions_creation(m, index) if index else {}
+    if index and recreer:
+        mode, generation = "creation", index["generation"] + 1
+        travail = {str(i): list(domaines) for i in ids}
+        retirer_archivees(m, Path(compte["archive"]), ids)
+        cree_par.update({str(i): plugin for i in ids})
+    elif not index:
         mode, generation = "creation", 1
         travail = {str(i): list(domaines) for i in ids}
         # fiches déjà commencées (reprise d'un essai) : seuls les domaines absents restent à faire
@@ -282,6 +359,7 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
             chemin = m.trouver_etat(i)
             if not chemin:
                 travail[str(i)] = list(domaines)       # État nouveau : création complète
+                cree_par[str(i)] = plugin
                 continue
             fiche = io.lire_json(chemin)
             fiche, avs = rafraichir_fiche(fiche, par_id[i], generation, economie, banque)
@@ -302,6 +380,7 @@ def preparer(carte_chemin: str | Path, m: chemins.Moteur, profils: list[str] | N
         "profils": list(pile), "etats": [],
         "avertissements": list(dict.fromkeys(nouveaux.get("avertissements", []) + carte.avertissements)),
         "autres": {"aFaire": travail, "total": sum(len(v) for v in travail.values()), "termine": False,
+                   "creePar": cree_par or {str(i): plugin for i in ids},
                    **({"indices": {str(k): v for k, v in compte["indices"].items()}} if compte["indices"] else {})},
     }
     if index and index.get("banque"):
@@ -376,7 +455,8 @@ def recalculer(m: chemins.Moteur) -> dict:
         if refaire:
             travail[str(fiche["id"])] = refaire
     index.update(generation=generation, genere=maintenant(), mode="recalcul")
-    index["autres"] = {"aFaire": travail, "total": sum(len(v) for v in travail.values()), "termine": False}
+    index["autres"] = {"aFaire": travail, "total": sum(len(v) for v in travail.values()), "termine": False,
+                       "creePar": versions_creation(m, index)}
     index["autres"]["avancement"] = avancement(index)
     ecrire_index(m, index)
     avertissements: list[str] = []

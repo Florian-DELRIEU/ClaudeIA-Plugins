@@ -16,7 +16,7 @@ Ce que fait le script, dans l'ordre :
 1. complète chaque section avec les chiffres de la carte (la carte gagne toujours) et `meta` ;
 2. applique moteur/corrections.json (les corrections de Florian gagnent), puis écrit les valeurs
    calculées : niveau de chaque groupe, poids et niveau de chaque parti (format 1.3) ;
-3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V26) ;
+3. valide la fiche (schéma etat), l'écrit, la contrôle avec le vérificateur (V01 à V27) ;
    en cas d'erreur, la fiche précédente est remise et le code de sortie vaut 1 ;
 4. affiche les avertissements et, si une correction a changé un champ, les domaines à refaire ;
 5. hors création (index.json en actualisation ou recalcul) : une section Structure déjà écrite ne
@@ -185,7 +185,8 @@ def ecrire(m: chemins.Moteur, etat: str, domaine: str, entree: dict, essai: bool
     rapport = verif.verifier(m.dossier)
     rel = f"etats/{cible.name}"
     erreurs = [c.texte() for c in rapport.erreurs if c.fichier == rel]
-    compte["avertissements"] += [c.texte() for c in rapport.avertissements if c.fichier == rel]
+    compte["avertissements"] += [c.texte() for c in rapport.avertissements if c.fichier == rel
+                                and not (c.regle == "V13" and avant is None)]     # fiche neuve : l'index suit juste après
     if erreurs:                                        # remettre l'état d'avant
         cible.unlink()
         if avant is not None:

@@ -4,6 +4,7 @@
 Usage :
     python fmg_coherence.py "Référence.map" "Actuelle.map"
     python fmg_coherence.py "Référence.map" "Actuelle.map" --seuil 0.05 --json --out constats.json
+    python fmg_coherence.py "Actuelle.map"            une seule carte : notes d'État contre effectifs réels
 
 Compare deux sauvegardes entité par entité (par numéro `i`, jamais par nom), traduit chaque
 changement en sections de notes à revoir (table de `references/correspondances.md`), puis
@@ -13,6 +14,9 @@ renommées. Rend une liste de constats numérotés C-001, C-002… : décisions 
 
 Types de constat : correction (nom ou réglage à reporter), réécriture (passage à reformuler),
 décision (point de canon à trancher), à relire (le script ne peut pas juger le texte).
+
+Avec une seule carte, contrôle ce qui est DÉJÀ faux : l'effectif cité par la note de chaque État, contre la somme de
+ses régiments. Les notes de formation sont laissées de côté : elles donnent des effectifs théoriques, c'est voulu.
 
 Ne juge pas le sens d'une phrase : il signale où regarder. Le bruit (blocs 0 et 5, géométrie,
 voisins, recalculs de surface) est écarté ; une variation de chiffre sous le seuil est ignorée.
@@ -464,11 +468,47 @@ def stale_mentions(before, after, f: Findings, only_current: bool = False):
 
 
 # ---------------------------------------------------------------------------------------------
+# Une seule carte : ce que la note affirme contre ce que la carte contient
+# ---------------------------------------------------------------------------------------------
 
-def render(items: list[dict], ref: str, cur: str) -> str:
-    lines = [f"Constats : {ref} → {cur}", ""]
+_NOMBRE = r"(?<![\d.,])(\d{1,3}(?:[ .,]\d{3})+|\d+)(?![\d.,]*\d)"
+_EFFECTIF = re.compile(rf"{_NOMBRE} (?:hommes|soldats|militaires|combattants)\b"
+                       rf"|\beffectifs?(?: total| totaux| actuels?)?(?: est| sont)?(?: de| :)? ?{_NOMBRE}(?! ?%)", re.I)
+MIN_EFFECTIF = 100  # en dessous, le chiffre parle d'une garde ou d'une unité, pas de l'armée
+
+
+def cited_troops(note: str) -> list[int]:
+    """Effectifs cités par une note (« 4 538 soldats », « effectif total : 4 538 »), sans doublon."""
+    values = [int(re.sub(r"\D", "", a or b)) for a, b in _EFFECTIF.findall(plain(note))]
+    return list(dict.fromkeys(v for v in values if v >= MIN_EFFECTIF))
+
+
+def check_single(snap: dict, f: Findings, seuil) -> tuple[int, int]:
+    """Signale une note d'État dont aucun effectif cité n'approche le total réel. Rend (notes contrôlées, notes d'État)."""
+    noted = checked = 0
+    for i, s in snap["state"].items():
+        if not s["note"]:
+            continue
+        noted += 1
+        cited = cited_troops(s["note"])
+        if not cited:
+            continue
+        checked += 1
+        if any(not moved(v, s["troops"], seuil) for v in cited):
+            continue
+        f.add("state", i, s["name"], "armée",
+              f"la note cite {', '.join(fmt(v) for v in cited[:4])} h ; les régiments de la carte en totalisent "
+              f"{fmt(s['troops'])}", "correction" if len(cited) == 1 else "à relire",
+              ["azgaars-note", "azgaars-militaire"], extra={"cited": cited, "actual": s["troops"]})
+    return checked, noted
+
+
+# ---------------------------------------------------------------------------------------------
+
+def render(items: list[dict], title: str, nothing: str = "Aucun changement qui touche les notes.") -> str:
+    lines = [f"Constats : {title}", ""]
     if not items:
-        return "\n".join(lines + ["Aucun changement qui touche les notes."])
+        return "\n".join(lines + [nothing])
     counts = {t: sum(1 for i in items if i["type"] == t) for t in TYPES}
     lines.append(" · ".join(f"{t} : {n}" for t, n in counts.items() if n))
     lines.append("")
@@ -481,14 +521,15 @@ def render(items: list[dict], ref: str, cur: str) -> str:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Repère les notes à mettre à jour entre deux sauvegardes FMG.")
-    parser.add_argument("reference", help="carte de référence (avant)")
-    parser.add_argument("actuelle", help="carte actuelle (après)")
+    parser.add_argument("reference", help="carte de référence (avant), ou la seule carte à contrôler")
+    parser.add_argument("actuelle", nargs="?", help="carte actuelle (après) ; absente : contrôle d'une seule carte")
     parser.add_argument("--seuil", type=float, default=0.05, help="variation relative ignorée en dessous (0.05 = 5 %%)")
     parser.add_argument("--json", action="store_true", help="sortie JSON")
     parser.add_argument("--out", type=Path, help="écrit la sortie dans un NOUVEAU fichier .json ou .txt")
     args = parser.parse_args(argv)
     try:
-        ma, mb = FmgMap.load(args.reference), FmgMap.load(args.actuelle)
+        ma = FmgMap.load(args.reference)
+        mb = FmgMap.load(args.actuelle) if args.actuelle else ma
         for carte in (ma, mb):
             if not carte.readable:
                 raise MapError(carte.read_only_reason or "carte illisible.")
@@ -496,11 +537,17 @@ def main(argv: list[str]) -> int:
             raise MapError(f"les cartes sont en {ma.version_text} et {mb.version_text} : avant la 1.159, l'histoire n'avait "
                            "pas la même forme et chaque guerre passerait pour un changement. Ré-enregistre la plus "
                            "ancienne dans FMG.")
-        before, after = snapshot(ma), snapshot(mb)
+        after = snapshot(mb)
+        before = snapshot(ma) if args.actuelle else after
     except MapError as error:
         print(f"ERREUR : {error}", file=sys.stderr)
         return 2
     f = Findings()
+    if not args.actuelle:
+        checked, noted = check_single(after, f, args.seuil)
+        scope = f"{checked} note(s) d'État sur {noted} citent un effectif"
+        return output(f.numbered(), f"{Path(args.reference).name}, seule ({scope})",
+                      "Ces effectifs correspondent aux régiments de la carte." if checked else "Rien à contrôler.", args)
     compare_states(before, after, f, args.seuil)
     compare_diplomacy(before, after, f)
     compare_provinces_and_burgs(before, after, f, args.seuil)
@@ -512,9 +559,12 @@ def main(argv: list[str]) -> int:
     compare_regiments(before, after, f, args.seuil)
     compare_events(before, after, f)
     stale_mentions(before, after, f)
-    items = f.numbered()
-    text = json.dumps(items, ensure_ascii=False, indent=1, default=str) if args.json else render(
-        items, Path(args.reference).name, Path(args.actuelle).name)
+    return output(f.numbered(), f"{Path(args.reference).name} → {Path(args.actuelle).name}",
+                  "Aucun changement qui touche les notes.", args)
+
+
+def output(items: list[dict], title: str, nothing: str, args) -> int:
+    text = json.dumps(items, ensure_ascii=False, indent=1, default=str) if args.json else render(items, title, nothing)
     if args.out:
         if args.out.suffix.lower() not in (".json", ".txt"):
             print("REFUS : la sortie s'écrit en .json ou .txt.", file=sys.stderr)

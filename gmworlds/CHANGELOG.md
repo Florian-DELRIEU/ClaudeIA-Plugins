@@ -1,5 +1,16 @@
 # Changelog — gmworlds
 
+## 0.41.0 — 25/12/2026
+- **Fiches périmées** : `gmw_moteur.py` signale les fiches créées par une version du plugin qui ignorait une source (avant la 0.29.0 : les notes de la carte), même après une actualisation. Nouvelle option `preparer --recreer`, sur accord de Florian : tout est redécidé, les anciennes fiches sont archivées.
+- **La carte fait loi** : corrections de Florian, puis chiffres de la carte, puis ses notes, puis la fiche (la fiche passait avant les notes). Écrit aussi dans `gm-incarnation` et en tête des notes jointes aux dossiers.
+- `gm-incarnation`, **secrets** : dossier filtré obligatoire ; interdiction de parcourir `moteur/` ou la banque, même pour retrouver ses propres personnages.
+- `gm-incarnation`, **débats développés** par défaut : répliques de plusieurs phrases qui se répondent ; débat court sur demande.
+- `gm-incarnation`, **un seul journal** par État : `journal --reporter` y ajoute, sans doublon, les entrées écrites ailleurs.
+- `gm-incarnation`, **dépêches** : un État qui a sa propre discussion n'est jamais joué par une autre ; la liste (`incarnations/discussions.md`) est en tête des dossiers.
+- `gm-incarnation`, **calendrier** : une ligne `Calendrier : …` de la chronique fixe la date jouée ; absente, le dossier demande de poser la question à Florian.
+- `gm-incarnation`, **dossiers allégés** : vue publique complète des seuls États proches (voisins, alliés, ennemis en guerre, suzerain, vassaux), une ligne pour les autres ; commande `public` pour le détail.
+- **Homonymes** : règle V27 (avertissement), un même nom de personnage dans plusieurs États.
+
 ## 0.40.0 — 24/12/2026
 - `gm-incarnation` connaît la **géographie** : la fiche de l'atlas (`atlas/`, écrit par `azgaars-geographie`) est jointe aux dossiers d'État et d'acteur. Sans atlas, un avertissement demande de ne rien deviner.
 - Règles de dialogue : vérifier les frontières, pas d'invasion sans frontière commune, passage ou flotte ; délai des nouvelles et des dépêches.

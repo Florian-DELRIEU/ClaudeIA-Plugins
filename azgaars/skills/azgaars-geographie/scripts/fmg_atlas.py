@@ -13,6 +13,8 @@ La carte n'est jamais modifiée. Le même script sert à toutes les cartes : rie
 - frontières : `states[].neighbors`, calculé par FMG ;
 - positions : villes (`burgs`) et centres (`pole`) ; les cellules n'ont pas de coordonnées dans le fichier ;
 - à terre : plus court chemin sur les routes et chemins de la carte, donc avec les États traversés ;
+- hors route : cases de terre de la grille, combinées aux routes, deux fois plus lentes ; toujours « estimé », et
+  donné seulement s'il fait gagner du temps. Jamais à travers la mer ni un lac ;
 - en mer : plus court chemin sur les cases d'océan de la grille, hors mers gelées, d'un port de mer à l'autre.
   Les `searoutes` de FMG ne servent pas : elles relient les ports voisins et imposent d'énormes détours.
 
@@ -37,7 +39,15 @@ bootstrap()
 
 from fmg.mapfile import FmgMap, MapError  # noqa: E402
 
-FORMAT = "azgaars-atlas/1.0"
+FORMAT = "azgaars-atlas/1.1"
+#: Encore lisible, sans trajet hors route.
+FORMATS_LUS = (FORMAT, "azgaars-atlas/1.0")
+#: Hors route, une distance compte double : on avance deux fois moins vite. Convention du plugin.
+LENTEUR_HORS_ROUTE = 2
+#: Un trajet hors route n'est donné que s'il prend au plus cette part du temps par les routes.
+GAIN_HORS_ROUTE = 0.9
+#: Décalage des numéros de cases de terre, pour ne pas les confondre avec les cellules des routes.
+CASE_TERRE = 10 ** 9
 
 #: Kilomètres par jour, d'après les transports par défaut de FMG (à pied chargé, cheval de relais, voilier).
 ALLURES = {"armee": 24, "courrier": 120, "navire": 240}
@@ -106,6 +116,7 @@ def construire(m) -> dict:
     oceans = {i for i, f in enumerate(traits_grille) if isinstance(f, dict) and f.get("type") == "ocean"}
     mer = {str(i): grille["points"][i] for i, (f, t) in enumerate(zip(m.get("grid_f"), m.get("grid_temp")))
            if f in oceans and t >= MER_GELEE}
+    terre = _hors_route(grille, m.get("grid_f"), noeuds, cellule_etat)
 
     provinces = {}
     for p in _vivants(m.get("provinces")):
@@ -150,7 +161,57 @@ def construire(m) -> dict:
                     "cellule": v["cell"], "terre": v.get("feature"), "eau": v.get("port") or 0,
                     "population": v.get("population") or 0} for v in villes],
         "noeuds": {str(c): [x, y, cellule_etat[c]] for c, (x, y, _) in noeuds.items()},
-        "aretes": sorted(aretes), "mer": {"colonnes": grille["cellsX"], "pas": grille["spacing"], "cases": mer}}
+        "aretes": sorted(aretes), "mer": {"colonnes": grille["cellsX"], "pas": grille["spacing"], "cases": mer},
+        "terre": terre}
+
+
+def _voisines(i: int, cases, colonnes: int) -> list[int]:
+    """Cases voisines (8 directions) ; pas de diagonale entre deux cases absentes, qui se touchent."""
+    sortie = []
+    for dx, dy in ((1, 0), (0, 1), (1, 1), (-1, 1), (-1, 0), (0, -1), (-1, -1), (1, -1)):
+        j = i + dx + dy * colonnes
+        if j in cases and 0 <= i % colonnes + dx < colonnes and not (
+                dx and dy and i + dx not in cases and i + dy * colonnes not in cases):
+            sortie.append(j)
+    return sortie
+
+
+def _case(x: float, y: float, colonnes: int, pas: float) -> int:
+    """Case de la grille qui contient ce point (chaque point de FMG reste dans son carré)."""
+    return int(y // pas) * colonnes + min(int(x // pas), colonnes - 1)
+
+
+def _hors_route(grille, grid_f, noeuds, cellule_etat) -> dict:
+    """Cases de terre et accès depuis le réseau. Le fichier ne donne pas l'État d'une case : c'est celui du point de
+    route ou de la ville le plus proche en marchant (donc une estimation)."""
+    iles = {i for i, f in enumerate(grille["features"]) if isinstance(f, dict) and f.get("type") == "island"}
+    colonnes, points, pas = grille["cellsX"], grille["points"], grille["spacing"]
+    cases = {i: points[i] for i, f in enumerate(grid_f) if f in iles}
+    chez = {c: _case(x, y, colonnes, pas) for c, (x, y, t) in noeuds.items() if t is not None}
+    # une terre n'a pas le même numéro dans la grille et sur la carte : celle dont le plus de points tombent dessus
+    voix: dict[int, dict[int, int]] = {}
+    for c, i in chez.items():
+        if i in cases:
+            compte = voix.setdefault(grid_f[i], {})
+            compte[noeuds[c][2]] = compte.get(noeuds[c][2], 0) + 1
+    terre_de = {ile: max(compte, key=compte.get) for ile, compte in voix.items()}
+    acces = []
+    for c, i in sorted(chez.items()):
+        autour = [i] if i in cases else _voisines(i, cases, colonnes)      # point de côte : la case voisine de sa terre
+        autour = [j for j in autour if terre_de.get(grid_f[j]) == noeuds[c][2]]
+        if autour:
+            acces.append([c, min(autour, key=lambda j: math.dist(cases[j], noeuds[c][:2]))])
+    etat = {}
+    for c, i in acces:
+        etat.setdefault(i, cellule_etat[c])
+    file = list(etat)
+    for i in file:                                   # la liste s'allonge pendant le parcours
+        for j in _voisines(i, cases, colonnes):
+            if j not in etat:
+                etat[j] = etat[i]
+                file.append(j)
+    return {"colonnes": colonnes, "pas": pas, "acces": acces,
+            "cases": {str(i): [*cases[i], e] for i, e in sorted(etat.items())}}
 
 
 def _nom_biome(biomes, i: int) -> str:
@@ -206,7 +267,7 @@ def _relier(noeuds, aretes) -> None:
 
 class Atlas:
     def __init__(self, donnees: dict, allures: dict | None = None):
-        if donnees.get("format") != FORMAT:
+        if donnees.get("format") not in FORMATS_LUS:
             raise ValueError(f"atlas de format inconnu ({donnees.get('format')}) : le refaire.")
         self.d = donnees
         self.allures = {**ALLURES, **(allures or {})}
@@ -218,12 +279,83 @@ class Atlas:
         self.liens: dict[int, list] = {}
         for a, b in donnees["aretes"]:
             self._lier(a, b, False)
+        self._terre()
         self._mer()
 
     def _lier(self, a: int, b: int, mer: bool) -> None:
         d = self.distance(self.noeuds[a], self.noeuds[b])
         self.liens.setdefault(a, []).append((b, d, mer))
         self.liens.setdefault(b, []).append((a, d, mer))
+
+    def _terre(self) -> None:
+        """Réseau mixte : routes, et cases de terre où une distance compte `LENTEUR_HORS_ROUTE` fois."""
+        terre = self.d.get("terre") or {"cases": {}, "acces": [], "colonnes": 1}
+        cases = {int(i): c for i, c in terre["cases"].items()}
+        self.cases_terre = cases
+        self.mixte = {c: [(v, d) for v, d, _ in liens] for c, liens in self.liens.items()}
+        if not cases:
+            return
+        for i, c in cases.items():
+            self.noeuds[CASE_TERRE + i] = c
+        paires = [(CASE_TERRE + i, CASE_TERRE + j) for i in cases for j in _voisines(i, cases, terre["colonnes"]) if i < j]
+        for a, b in paires + [(c, CASE_TERRE + i) for c, i in terre["acces"]]:
+            d = self.distance(self.noeuds[a], self.noeuds[b]) * LENTEUR_HORS_ROUTE
+            self.mixte.setdefault(a, []).append((b, d))
+            self.mixte.setdefault(b, []).append((a, d))
+
+    def _ligne_droite(self, a: dict, b: dict) -> list[int] | None:
+        """Cases traversées en ligne droite entre deux villes d'une même terre ; None si la ligne passe sur l'eau.
+        Une ville de côte touche forcément la mer : la demi-case autour des deux villes n'est pas contrôlée."""
+        if not self.cases_terre or a["terre"] != b["terre"]:
+            return None
+        pas, colonnes = self.d["terre"]["pas"], self.d["terre"]["colonnes"]
+        longueur = math.dist((a["x"], a["y"]), (b["x"], b["y"]))
+        n, cases = max(1, math.ceil(longueur / (pas / 4))), []
+        for k in range(n + 1):
+            if min(k, n - k) * longueur / n < pas / 2:
+                continue
+            i = _case(a["x"] + (b["x"] - a["x"]) * k / n, a["y"] + (b["y"] - a["y"]) * k / n, colonnes, pas)
+            if i not in self.cases_terre:
+                return None
+            cases.append(CASE_TERRE + i)
+        return cases
+
+    def hors_route(self, a: dict, b: dict, par_route: float | None, reseau=None) -> str | None:
+        """Trajet qui quitte les routes, s'il fait gagner du temps ; None sinon. Une estimation, toujours dite."""
+        couts, avant = reseau or self.chemins_mixtes(a["cellule"], b["cellule"])
+        droit = self.distance((a["x"], a["y"]), (b["x"], b["y"]))
+        equivalent = couts.get(b["cellule"], math.inf)
+        limite = math.inf if par_route is None else par_route * GAIN_HORS_ROUTE
+        trace = self._ligne_droite(a, b) if droit * LENTEUR_HORS_ROUTE < min(equivalent, limite) else None
+        if trace is not None:
+            equivalent, total, dehors = droit * LENTEUR_HORS_ROUTE, droit, droit
+        elif equivalent < math.inf and equivalent <= limite:
+            trace = self._trace(avant, b["cellule"])
+            etapes = [(self.distance(self.noeuds[x], self.noeuds[y]), max(x, y) >= CASE_TERRE) for x, y in zip(trace, trace[1:])]
+            total, dehors = sum(d for d, _ in etapes), sum(d for d, hors in etapes if hors)
+            if not dehors:
+                return None
+        else:
+            return None
+        via = self.traverses(trace, {a["etat"], b["etat"]})
+        part = "" if total - dehors < 1 else f" dont {self._nombre(dehors)} sans route"
+        return (f"hors route, estimé : {self._nombre(total)}{part}" + (f" via {', '.join(via)} (déduit)" if via else "")
+                + self._durees(equivalent, (("armée", "armee"), ("courrier", "courrier"))))
+
+    def chemins_mixtes(self, depart: int, arrivee: int | None = None):
+        """(coûts, prédécesseurs) sur le réseau mixte ; un coût est une distance équivalente par la route."""
+        couts, avant, tas = {depart: 0.0}, {}, [(0.0, depart)]
+        while tas:
+            cout, c = heapq.heappop(tas)
+            if c == arrivee:
+                break
+            if cout > couts[c]:
+                continue
+            for v, d in self.mixte.get(c, []):
+                if cout + d < couts.get(v, math.inf):
+                    couts[v], avant[v] = cout + d, c
+                    heapq.heappush(tas, (cout + d, v))
+        return couts, avant
 
     def _mer(self) -> None:
         """Cases d'océan : nœuds négatifs, reliés à leurs 8 voisines ; chaque port de mer rejoint la plus proche."""
@@ -329,6 +461,8 @@ class Atlas:
         """Trajets entre deux villes : à terre, puis par mer (à terre seulement chez les deux États concernés)."""
         terre = self.par_terre(a, b)
         textes = [terre[1]] if terre else []
+        if (hors := self.hors_route(a, b, terre[0] if terre else None)):
+            textes.append(hors)
         couts, avant = self.chemins([a["cellule"]], mer=True, permis={a["etat"], b["etat"]}, arrivee=b["cellule"])
         if b["cellule"] in couts:
             trace = self._trace(avant, b["cellule"])
@@ -392,7 +526,7 @@ class Atlas:
             lignes.append("- **Milieux** : " + ", ".join(f"{n} ({p:.0%})" for n, p in e["biomes"]) + ".")
 
         cadres = {"Voisins (frontière terrestre)": [], "Même terre, sans frontière commune": [], "Au-delà des mers": []}
-        terre = self.chemins([cap["cellule"]], mer=False)
+        terre, mixte = self.chemins([cap["cellule"]], mer=False), self.chemins_mixtes(cap["cellule"])
         mer = self.chemins([v["cellule"] for v in self.ports.get(ident, [])], mer=True)
         for autre in self.etats.values():
             la = self.villes.get(autre["capitale"])
@@ -406,6 +540,8 @@ class Atlas:
             a_terre = self.par_terre(cap, la, *terre)
             if a_terre:
                 texte += f" ; {a_terre[1]}"
+            if (hors := self.hors_route(cap, la, a_terre[0] if a_terre else None, mixte)):
+                texte += f" ; {hors}"
             havres = [v for v in self.ports.get(autre["id"], []) if v["cellule"] in mer[0]]
             if havres:
                 v = min(havres, key=lambda v: mer[0][v["cellule"]])
@@ -514,7 +650,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Aucun atlas dans {dossier}.")
                 return 1
             ancien = json.loads((dossier / "atlas.json").read_text(encoding="utf-8"))
-            bon = ancien.get("format") == FORMAT and ancien["empreinte"] == construire(charger_carte(a.source))["empreinte"]
+            bon = ancien["empreinte"] == construire(charger_carte(a.source))["empreinte"]
+            if bon and ancien.get("format") != FORMAT:
+                print("Atlas juste, mais d'un ancien format, sans trajets hors route. Relancer « atlas » pour les ajouter.")
+                return 1
             print("Atlas à jour." if bon else "Atlas périmé : frontières, villes ou routes ont changé. Relancer « atlas ».")
             return 0 if bon else 1
         atlas = ouvrir(a.source, lire_allures(a.allure))

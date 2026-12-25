@@ -105,6 +105,7 @@ Code de sortie 1 s'il y a au moins une erreur. Les faits viennent de la carte si
 | V24 | Radicalisme élevé (`protestataire`, `emeutier`) sans écart entre les lois en vigueur et les demandes du mouvement (ni loi refusée par son type) | avertissement |
 | V25 | Approbation : un groupe `radical` au pouvoir absent de la synthèse ; un groupe `loyal` alors que le mouvement qui le porte (`groupeAssocie` de son type) conteste une loi en vigueur (les revendications d'un groupe sont du texte libre : on compare les demandes structurées du mouvement) | avertissement |
 | V26 | Valeurs calculées écrites dans la fiche : `niveau` de chaque groupe de la scène, `poids` et `niveau` de chaque parti, justes d'après les poids (le script `gmw_section.py` les écrit ; un lecteur ne recalcule rien) | erreur en format 1.3 ou plus, avertissement pour une fiche plus ancienne |
+| V27 | Un personnage ou un chef (groupe, parti, mouvement) porte le même nom dans plusieurs États : en changer un, sauf si c'est la même personne | avertissement |
 | V16 (ajout) | Nombre de mouvements de la fiche dans la fourchette `mouvementsMin` à `mouvementsMax` de la taille de l'État | avertissement |
 | V11 (ajout) | `legislatif.id` et `organes[].id` connus de `profil.legislatifs`, si le profil en a | avertissement |
 

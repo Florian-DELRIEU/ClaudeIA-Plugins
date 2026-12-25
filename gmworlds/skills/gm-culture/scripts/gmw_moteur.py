@@ -2,7 +2,7 @@
 """Orchestre une génération du moteur gmworlds : modes, archives, avancement, propositions, fin.
 
 Usage :
-    python gmw_moteur.py preparer CARTE.map [--profil ID …] [--moteur DOSSIER] [--etats 5 16 24]
+    python gmw_moteur.py preparer CARTE.map [--profil ID …] [--moteur DOSSIER] [--etats 5 16 24] [--recreer]
     python gmw_moteur.py etat MOTEUR             avancement, prochain travail, indices d'actualisation
     python gmw_moteur.py suivant MOTEUR          prochain (État, domaine) à traiter, une ligne
     python gmw_moteur.py terminer MOTEUR [--carte CARTE.map]   banque, tableaux, README, vérification, index final
@@ -14,6 +14,7 @@ Usage :
 `preparer` choisit le mode : pas d'index → création ; carte changée (empreinte) → actualisation
 (archive de la génération précédente, chiffres recalculés, domaines à revoir listés) ; carte inchangée
 et génération terminée → « aucun changement », rien n'est écrit ; génération inachevée → reprise.
+`--recreer` refait les fiches de zéro (anciennes archivées) : seulement si Florian l'a demandé.
 Codes de sortie : 0 succès · 1 erreur · 3 génération inachevée (terminer).
 """
 from __future__ import annotations
@@ -59,6 +60,8 @@ def afficher_etat(m: chemins.Moteur) -> None:
         print(f"Prochain : État {s[0]}, domaine {s[1]}")
     for cle, indices in (autres.get("indices") or {}).items():
         print(f"Indices (État {cle}) : {' ; '.join(indices)}")
+    for avis in moteur.avis_version(m, index, version_plugin()):
+        print(f"Version : {avis}")
     attente = [p for p in moteur.lire_propositions(m) if p["statut"] == "en attente"]
     if attente:
         print(f"{len(attente)} proposition(s) en attente dans propositions.md.")
@@ -73,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--profil", nargs="+", help="profils à empiler (création ou changement de profil)")
     p.add_argument("--moteur", help="dossier moteur/ (défaut : à côté de la carte)")
     p.add_argument("--etats", nargs="+", type=int, help="limiter la génération à ces États (essai)")
+    p.add_argument("--recreer", action="store_true",
+                   help="refaire les fiches de zéro, anciennes archivées (accord de Florian obligatoire)")
     for nom in ("etat", "suivant", "recalculer", "propositions"):
         sous.add_parser(nom).add_argument("moteur")
     t = sous.add_parser("terminer")
@@ -87,9 +92,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.commande == "preparer":
             m = chemins.Moteur(args.moteur) if args.moteur else chemins.Moteur.pour_carte(args.carte)
-            c = moteur.preparer(args.carte, m, args.profil, version_plugin(), args.etats)
+            c = moteur.preparer(args.carte, m, args.profil, version_plugin(), args.etats, recreer=args.recreer)
             if c["rien"]:
                 print(f"Carte inchangée et génération {c['generation']} terminée : aucun changement, rien n'est écrit.")
+                for avis in moteur.avis_version(m, moteur.lire_index(m), version_plugin()):
+                    print(f"Version : {avis}")
                 return 0
             if c["archive"]:
                 print(f"Génération précédente archivée : {c['archive']}")

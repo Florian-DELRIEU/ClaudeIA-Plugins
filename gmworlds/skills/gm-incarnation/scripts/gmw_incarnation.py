@@ -8,6 +8,8 @@ Usage :
     python gmw_incarnation.py preparer MOTEUR 24 [--carte CARTE.map] [--remplacer] [--acteurs]
     python gmw_incarnation.py carte    MOTEUR 24 ["Kayode Ajayi"] [--ecrire carte.md]
     python gmw_incarnation.py carnet   MOTEUR 24 [--arbitre]
+    python gmw_incarnation.py public   MOTEUR 9
+    python gmw_incarnation.py journal  MOTEUR 24 --reporter AUTRE.md
 
 - `etat` : la fiche complète de l'État, et la vue publique des autres.
 - `acteur` : un groupe, parti, mouvement ou personnage de cet État, avec ce que lui seul sait en plus du public.
@@ -19,7 +21,11 @@ Usage :
 - `carnet` : carnet des secrets de l'État, créé vide s'il manque ; affiche son chemin, jamais son contenu, sauf avec
   `--arbitre`.
 
-Seuls `preparer`, `carte --ecrire` et `carnet` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
+- `public` : ce que tout le monde sait d'un État, rien d'autre ; à demander pour un État que le dossier résume.
+- `journal --reporter` : ajoute au journal de l'État les entrées d'une autre copie qui n'y sont pas encore ; un même
+  titre avec un autre texte n'est pas recopié mais signalé.
+
+Seuls `preparer`, `carte --ecrire`, `carnet` et `journal` écrivent, et seulement dans `incarnations/` ; jamais dans `moteur/` ni la carte FMG.
 
 Le filtre est une liste de champs AUTORISÉS : un champ inconnu ou ajouté plus tard reste caché.
 Codes de sortie : 0 bon · 1 lecture ou écriture impossible · 2 État ou acteur introuvable ou ambigu.
@@ -37,7 +43,7 @@ from pathlib import Path
 _ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(_ICI))
 
-from gmw import chemins, io  # noqa: E402
+from gmw import chemins, io, moteur as _moteur  # noqa: E402
 
 # --- Ce que tout le monde voit ---------------------------------------------------------------------
 # section → champs publics ; pour une liste d'objets : (champ, [sous-champs])
@@ -181,6 +187,12 @@ class Monde:
                 sortie.append("génération du moteur inachevée : la fiche peut être incomplète (gm-moteur).")
             if carte and self.index.get("carte", {}).get("empreinte") != io.empreinte_fichier(carte):
                 sortie.append("la carte a changé depuis la dernière génération : actualiser avec gm-moteur.")
+            sortie += _moteur.avis_version(self.m, self.index, etat=fiche["id"])
+            if (self.index.get("carte") or {}).get("annee") and not self.calendrier():
+                sortie.append("calendrier de la partie non fixé : demander à Florian quelle année on joue "
+                              "(ligne « Calendrier : … » de chronique.md).")
+        if not carte:
+            sortie.append("notes de la carte non jointes (--carte) : elles passent avant la fiche.")
         manquantes = [s for s in ("politique", "scene", "diplomatie", "personnages", "culture", "societe") if s not in fiche]
         if not self.geographie(fiche):
             sortie.append("pas d'atlas à côté de moteur/ : positions et distances inconnues, ne pas les deviner "
@@ -188,6 +200,17 @@ class Monde:
         if manquantes:
             sortie.append("sections absentes de la fiche : " + ", ".join(manquantes) + ".")
         return sortie
+
+    def voisins(self, fiche: dict) -> set[int]:
+        """États à frontière commune, d'après l'atlas ; vide sans atlas."""
+        chemin = self.m.dossier.parent / "atlas" / "atlas.json"
+        etats = io.lire_json(chemin).get("etats", []) if chemin.is_file() else []
+        return next((set(e.get("voisins") or []) for e in etats if e.get("id") == fiche["id"]), set())
+
+    def calendrier(self) -> str:
+        """Ligne « Calendrier : … » de la chronique : la date jouée, fixée par Florian pour toutes les discussions."""
+        trouve = re.search(r"^[^\w\n]*calendrier[^\w\n]*:[^\w\n]*(\w.*)$", lire(self.incarnations / "chronique.md"), re.I | re.M)
+        return trouve.group(1).strip() if trouve else ""
 
     def geographie(self, fiche: dict) -> str:
         """Fiche de l'atlas (azgaars-geographie), à côté de moteur/. Publique : la géographie est connue de tous."""
@@ -297,6 +320,36 @@ def filtrer_journal(texte: str, noms: list[str], pouvoir: bool) -> str:
     return "\n".join(sortie).strip()
 
 
+def entrees_journal(texte: str) -> list[tuple[str, str]]:
+    """(titre, corps) de chaque entrée « ## … »."""
+    morceaux = re.split(r"^##\s+(.+)$", texte, flags=re.M)
+    return [(t.strip(), c.strip()) for t, c in zip(morceaux[1::2], morceaux[2::2])]
+
+
+def reporter_journal(monde: Monde, fiche: dict, source: str) -> str:
+    """Ajoute au journal qui fait foi les entrées d'une autre copie. Le passé n'est jamais réécrit."""
+    cible = monde.dossier_etat(fiche) / "journal.md"
+    actuel = lire(cible) or f"# Journal de {fiche['nom']}"
+    cle = lambda texte: " ".join(texte.split())  # noqa: E731
+    connues = {(cle(t), cle(c)) for t, c in entrees_journal(actuel)}
+    titres = {t for t, _ in connues}
+    nouvelles, conflits = [], []
+    for titre, corps in entrees_journal(Path(source).read_text(encoding="utf-8-sig")):
+        if (cle(titre), cle(corps)) in connues:
+            continue
+        if cle(titre) in titres:
+            conflits.append(titre)
+            continue
+        nouvelles.append(f"## {titre}\n{corps}")
+        connues.add((cle(titre), cle(corps)))
+        titres.add(cle(titre))
+    if nouvelles:
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text("\n\n".join([actuel, *nouvelles]) + "\n", encoding="utf-8")
+    return "\n".join([f"{len(nouvelles)} entrée(s) ajoutée(s) à {cible}"]
+                     + [f"Non recopiée, même titre mais autre texte, à trancher : {t}" for t in conflits])
+
+
 def lire(chemin: Path) -> str:
     return chemin.read_text(encoding="utf-8-sig").strip() if chemin.is_file() else ""
 
@@ -311,19 +364,44 @@ def vue_publique(fiche: dict) -> dict:
     return {k: v for k, v in vue.items() if v}
 
 
+#: Statuts FMG qui méritent la vue publique complète, comme une frontière commune (Enemy : en guerre).
+STATUTS_PROCHES = {"Enemy", "Ally", "Suzerain", "Vassal"}
+
+
+def texte_public(fiche: dict) -> list[str]:
+    lignes = [f"## {fiche['nom']} ({fiche['id']})"]
+    for section, valeur in vue_publique(fiche).items():
+        lignes += [f"- **{LIBELLES.get(section, section)}** :", *en_texte(valeur, 1)]
+    return lignes
+
+
+def resume_public(fiche: dict, relation: dict) -> str:
+    """Un État lointain en une ligne, tirée de sa vue publique."""
+    vue = vue_publique(fiche)
+    reputation = vue.get("reputation") or {}
+    details = [("", (vue.get("identite") or {}).get("forme")), ("souverain : ", (vue.get("politique") or {}).get("souverain")),
+               ("puissance : ", reputation.get("puissance")), ("", reputation.get("statut")),
+               ("avec nous : ", relation.get("relation") or relation.get("statutFMG"))]
+    return f"- **{fiche['nom']}** ({fiche['id']}) : " + " · ".join(f"{t}{v}" for t, v in details if v)
+
+
 def autres_etats(monde: Monde, fiche: dict) -> list[str]:
-    """Vue publique des États liés ; les autres en une ligne."""
-    lies = {r.get("etat") for r in (fiche.get("diplomatie") or {}).get("relations") or []}
+    """Vue publique complète des voisins, alliés, ennemis en guerre, suzerain et vassaux ; une ligne pour les autres."""
+    relations = {r.get("etat"): r for r in (fiche.get("diplomatie") or {}).get("relations") or []}
+    proches = monde.voisins(fiche) | {i for i, r in relations.items() if r.get("statutFMG") in STATUTS_PROCHES}
+    lointains = []
     lignes, reste = ["", "# Les autres États, vus de l'extérieur"], []
     for i, f in sorted(monde.fiches.items()):
         if i == fiche["id"]:
             continue
-        if i in lies:
-            lignes += ["", f"## {f['nom']} ({i})"]
-            for section, valeur in vue_publique(f).items():
-                lignes += [f"- **{LIBELLES.get(section, section)}** :", *en_texte(valeur, 1)]
+        if i in proches:
+            lignes += ["", *texte_public(f)]
+        elif i in relations:
+            lointains.append(resume_public(f, relations[i]))
         else:
             reste.append(f"{f['nom']} ({(f.get('identite') or {}).get('forme') or 'forme inconnue'})")
+    if lointains:
+        lignes += ["", "## Plus lointains (détail public : commande « public »)", *lointains]
     if reste:
         lignes += ["", "## Sans lien connu", "- " + ", ".join(reste)]
     return lignes if len(lignes) > 2 else []
@@ -342,7 +420,9 @@ def notes_carte(carte: str | None, etat: int, public: bool) -> list[str]:
         texte = gmw_notes.texte_brut(n["note"])
         if texte:
             lignes += ["", f"## {gmw_notes.GENRES.get(n['kind'], n['kind'])} : {n['name'] or n['id']}", texte]
-    return ["", "# Notes de la carte", *lignes] if lignes else []
+    regle = ("> La carte fait loi : en cas de contradiction, ses chiffres d'abord, puis ces notes, puis la fiche. "
+             "Une note qui donne un autre chiffre que la carte est périmée sur ce point.")
+    return ["", "# Notes de la carte", regle, *lignes] if lignes else []
 
 
 def entete(monde: Monde, titre: str, fiche: dict, carte: str | None) -> list[str]:
@@ -350,6 +430,13 @@ def entete(monde: Monde, titre: str, fiche: dict, carte: str | None) -> list[str
     index = (monde.index or {}).get("carte") or {}
     if index.get("annee"):
         lignes.append(f"Année {index['annee']} {index.get('ere') or ''}".rstrip() + f" · génération {fiche.get('generation')}")
+    if monde.calendrier():
+        lignes.append(f"Calendrier de la partie : {monde.calendrier()}")
+    joues = "\n".join(ligne for ligne in re.sub(r"^# .*\n?", "", lire(monde.incarnations / "discussions.md")).splitlines()
+                      if not contient(ligne.split(":")[0], fiche["nom"]))       # lui-même n'est pas « joué ailleurs »
+    if joues.strip():
+        lignes += ["", "## États joués par leur propre discussion (leur écrire une dépêche, ne jamais les jouer)",
+                   joues.strip(), ""]
     return lignes + [f"> Attention : {a}" for a in monde.avertissements(fiche, carte)]
 
 
@@ -618,7 +705,7 @@ def main(argv: list[str] | None = None) -> int:
     chemins.amorcer()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parser.add_subparsers(dest="commande", required=True)
-    for nom in ("lister", "etat", "acteur", "preparer", "carte", "carnet"):
+    for nom in ("lister", "etat", "acteur", "preparer", "carte", "carnet", "journal", "public"):
         p = sous.add_parser(nom)
         p.add_argument("moteur", help="dossier moteur/ du monde")
         if nom == "lister":
@@ -630,6 +717,11 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--acces", choices=("pouvoir", "dehors"), help="impose l'accès aux dossiers du gouvernement")
         if nom == "carnet":
             p.add_argument("--arbitre", action="store_true", help="afficher le contenu (seulement si Florian le demande)")
+            continue
+        if nom == "public":
+            continue
+        if nom == "journal":
+            p.add_argument("--reporter", metavar="AUTRE.md", required=True, help="copie dont les entrées manquent ici")
             continue
         if nom == "carte":
             p.add_argument("nom", nargs="?", help="acteur ; sans nom : état de toutes les cartes de jeu")
@@ -650,6 +742,10 @@ def main(argv: list[str] | None = None) -> int:
             print(dossier_acteur(monde, monde.etat(a.etat), a.nom, a.carte, a.acces), end="")
         elif a.commande == "carnet":
             print(carnet(monde, monde.etat(a.etat), a.arbitre))
+        elif a.commande == "public":
+            print("\n".join(texte_public(monde.etat(a.etat))))
+        elif a.commande == "journal":
+            print(reporter_journal(monde, monde.etat(a.etat), a.reporter))
         elif a.commande == "carte":
             fiche = monde.etat(a.etat)
             if a.ecrire and not a.nom:

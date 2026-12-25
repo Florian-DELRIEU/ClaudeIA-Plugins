@@ -234,6 +234,55 @@ HORS-FICHE
             self.contient(t, "ATLAS-MSHIRIS")
             self.cache(t, "ATLAS-TSEIA", "pas d'atlas")
 
+    def test_calendrier_et_discussions(self):
+        """La date jouée et les États joués ailleurs sont en tête de tous les dossiers."""
+        index = {"carte": {"annee": 532, "ere": "Ere", "empreinte": "x"}, "plugin": "gmworlds 0.28.0", "generation": 1,
+                 "etats": [{"id": 24, "nom": "Mshiris"}, {"id": 3, "nom": "Tseia"}]}
+        (self.moteur / "index.json").write_text(json.dumps(index), encoding="utf-8")
+        t = self.lancer("etat", "24")
+        self.contient(t, "calendrier de la partie non fixé", "gmworlds 0.28.0", "notes de la carte non jointes")
+        chronique = self.monde / "incarnations" / "chronique.md"
+        chronique.write_text("# Chronique\n**Calendrier** : 1848 (an 532)\n- CHRONIQUE\n", encoding="utf-8")
+        (self.monde / "incarnations" / "discussions.md").write_text("# Discussions\n- Tseia (3) : « Incarner Tseia »\n- Mshiris (24) : « Incarner MOI-MEME »\n", encoding="utf-8")
+        for t in (self.lancer("etat", "24"), self.lancer("acteur", "24", "clerge")):
+            self.contient(t, "Calendrier de la partie : 1848 (an 532)", "jamais les jouer", "- Tseia (3)")
+            self.cache(t, "calendrier de la partie non fixé", "MOI-MEME")
+        chronique.write_text("Calendrier :\n- CHRONIQUE\n", encoding="utf-8")
+        self.contient(self.lancer("etat", "24"), "calendrier de la partie non fixé")
+
+    def test_etats_lointains_en_une_ligne(self):
+        """Vue publique complète pour un proche (statut ou frontière), une ligne sinon, jamais de secret."""
+        chemin = self.moteur / "etats" / "24-mshiris.json"
+        fiche = json.loads(chemin.read_text(encoding="utf-8"))
+        for r in fiche["diplomatie"]["relations"]:
+            r["statutFMG"] = "Neutral"
+        chemin.write_text(json.dumps(fiche, ensure_ascii=False), encoding="utf-8")
+        t = self.lancer("etat", "24")
+        self.contient(t, "## Plus lointains", "- **Tseia** (3) : ")
+        self.cache(t, "## Tseia (3)", "STRATEGIE-T", "ATTITUDE-T")
+        (self.monde / "atlas").mkdir()
+        (self.monde / "atlas" / "atlas.json").write_text('{"etats": [{"id": 24, "voisins": [3]}]}', encoding="utf-8")
+        self.contient(self.lancer("etat", "24"), "## Tseia (3)")
+        t = self.lancer("public", "Tseia")
+        self.contient(t, "## Tseia (3)")
+        self.cache(t, "STRATEGIE-T", "ATTITUDE-T", "FAIBLESSE-T", "FRAGILITE-T", "98765", "NOUVEAU-T", "CHAMP-FUTUR")
+
+    def test_reporter_un_journal(self):
+        """Les entrées qui manquent sont ajoutées une fois ; le passé n'est pas réécrit."""
+        avant = empreintes(self.moteur)
+        autre = self.monde / "copie.md"
+        autre.write_text(JOURNAL + "\n## 1848-04-01 — NOUVELLE\n- Interne : AJOUT\n", encoding="utf-8")
+        journal = self.monde / "incarnations" / "24-mshiris" / "journal.md"
+        self.contient(self.lancer("journal", "24", "--reporter", str(autre)), "1 entrée(s) ajoutée(s)")
+        self.contient(self.lancer("journal", "24", "--reporter", str(autre)), "0 entrée(s) ajoutée(s)")
+        texte = journal.read_text(encoding="utf-8")
+        self.assertTrue(texte.startswith(JOURNAL.strip()))
+        self.assertEqual((texte.count("AJOUT"), texte.count("FAIT-SECRET")), (1, 1))
+        autre.write_text("## 1848-04-01 — NOUVELLE\n- Interne : AUTRE-VERSION\n", encoding="utf-8")
+        self.contient(self.lancer("journal", "24", "--reporter", str(autre)), "à trancher : 1848-04-01 — NOUVELLE")
+        self.assertEqual(journal.read_text(encoding="utf-8"), texte)
+        self.assertEqual(avant, empreintes(self.moteur))
+
     def test_carnet_secret(self):
         """Le carnet n'apparaît dans aucun dossier ni aucune sortie, sauf pour l'arbitre ; jamais écrasé."""
         avant = empreintes(self.moteur)
