@@ -66,6 +66,8 @@ gros mods de la liste (`"<nom>" "Combat Extended"`).
 
 - Dater chaque retour. Un retour antérieur à la version actuelle du jeu ou à la dernière mise à
   jour du mod compte peu.
+- La copie de page Steam renvoyée par la recherche web peut afficher de faux bandeaux « removed » ou
+  « incompatible » (texte caché de la page) : ne jamais les rapporter sans les voir dans le navigateur.
 - Si la copie de page renvoyée est ancienne ou incomplète, ouvrir la page avec le navigateur du PC
   et le dire si ce n'est pas possible.
 - Distinguer un problème répété par plusieurs joueurs d'un signalement isolé.
