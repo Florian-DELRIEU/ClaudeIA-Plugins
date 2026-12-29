@@ -1,11 +1,11 @@
 ---
 name: azgaars-version
-description: "Met à jour le plugin Azgaars quand Azgaar's Fantasy Map Generator (FMG) sort une nouvelle version : changements du format des sauvegardes et de l'éditeur depuis la 1.163.0, table des blocs, paliers de migration, tests, banc, bibliothèque, docs, wiki, rapport ; carte plus récente en lecture seule. Pour « Azgaar est passé en 1.160 », « mets à jour le plugin », « est-il encore bon ? », « ma carte est en 1.160 et le plugin dit 1.159 », « le format a-t-il changé ? ». Notes d'un monde à remettre à jour : azgaars-maj ; usage de FMG : azgaars-guide ; lire, modifier ou réparer une carte : azgaars-lire, azgaars-editer, azgaars-reparer."
+description: "Met à jour le plugin Azgaars quand Azgaar's Fantasy Map Generator (FMG) sort une nouvelle version : changements du format des sauvegardes et de l'éditeur depuis la 1.164.0, table des blocs, paliers de migration, tests, banc, bibliothèque, docs, wiki, rapport ; carte plus récente en lecture seule. Pour « Azgaar est passé en 1.165 », « mets à jour le plugin », « est-il encore bon ? », « ma carte est en 1.160 et le plugin dit 1.159 », « le format a-t-il changé ? ». Notes d'un monde à remettre à jour : azgaars-maj ; usage de FMG : azgaars-guide ; lire, modifier ou réparer une carte : azgaars-lire, azgaars-editer, azgaars-reparer."
 ---
 
 # Azgaars — mettre le plugin à jour pour une nouvelle version de FMG
 
-FMG sort une version à peu près chaque semaine. Le plugin vise **une** version (1.163.0) : une carte plus récente n'est éditée qu'après confirmation, et le sens d'un champ a pu changer. Ce skill établit **ce qui a changé** et déroule la mise à jour.
+FMG sort une version à peu près chaque semaine. Le plugin vise **une** version (1.164.0) : une carte plus récente n'est éditée qu'après confirmation, et le sens d'un champ a pu changer. Ce skill établit **ce qui a changé** et déroule la mise à jour.
 
 Les commandes exactes sont dans `references/procedures-version.md` (sections A, B, C, lignes citées plus bas) : lis seulement la section de la procédure suivie, avec Read (`offset`, `limit`).
 

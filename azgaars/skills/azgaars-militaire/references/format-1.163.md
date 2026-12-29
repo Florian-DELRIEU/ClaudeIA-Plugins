@@ -4,6 +4,16 @@ Référence : Azgaar's Fantasy Map Generator au commit `6724489453d619e035779b13
 
 Hiérarchie des sources : code de FMG > wiki > changelog > mémoire.
 
+## 0 ter. Ce qui change en 1.164.0 (prime sur la suite de ce fichier)
+
+Commit FMG `2d77578cf10b91b6abd47253885c4448afc5dca3` (étiquette `v1.164.0`).
+
+- Bloc 5 (image SVG) : toujours vide. Le nombre de blocs (57) ne change pas.
+- Calque `debug` renommé `controls` (calque permanent).
+- 1.163.2 : courbe de côte (`coastline.curve`) dans les réglages et les traits géographiques.
+- Biens : `biome` de retour dans `multipliers` et dans `distribution` (`biome(…)`) ; `biomeOutput` reste abandonné.
+- Une carte 1.163 est une ancienne carte : lue par conversion (`legacy.py`), jamais écrite.
+
 ## 0. Ce qui change entre la 1.159.0 et la 1.163.0
 
 **Le format change, à nombre de blocs égal (57)** : les **biomes** (bloc 3) et les **bases de noms** (bloc 31) sont maintenant dans les réglages (bloc 1, `biomes` et `nameBases`) ; leurs anciens blocs sont vides. Le climat est refait, et ce qui dépendait d'un numéro de biome dépend d'une **classe de Köppen** (« Cfb », « BWh »…). Migrations : `src/services/migrations/map-update.ts` et `options-update.ts`, qui remplacent `auto-update.ts`.

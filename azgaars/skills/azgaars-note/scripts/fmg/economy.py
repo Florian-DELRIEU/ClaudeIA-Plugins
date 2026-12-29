@@ -167,7 +167,7 @@ DEMAND_PRIORITY = ("food", "utilities", "construction", "military", "luxury")  #
 # goods-generator.ts:147 (getMethods) : les seules fonctions qu'une distribution peut appeler
 DISTRIBUTION_METHODS = ("random", "nth", "minPop", "maxPop", "minHabitability", "habitability", "elevation", "koppen",
                         "minHeight", "maxHeight", "minTemp", "maxTemp", "minPrec", "maxPrec", "shore", "type",
-                        "river")  # koppen (au lieu de biome), minPrec, maxPrec : 1.163
+                        "river", "biome")  # koppen, minPrec, maxPrec : 1.163 ; biome de retour : 1.164
 _HATCH_FILL = re.compile(r"^url\(#(hatch\d+)(?:-([\da-f]{6}))?(?:-s([5-9]\d|1\d\d|200))?\)$")  # color-utils.ts:36
 _DISTRIBUTION_TOKEN = re.compile(r"""[ \t]*(?:(?P<name>[A-Za-z_][A-Za-z0-9_]*)|(?P<number>-?[0-9]+(?:\.[0-9]+)?)|(?P<string>"[A-Za-z_ -]*"|'[A-Za-z_ -]*')|(?P<op>&&|\|\||!|\(|\)|,))""")
 
@@ -361,8 +361,8 @@ def set_good_tags(m, good_id: int, tags: list) -> None:
     _good(m, good_id)["tags"] = parse_tags(tags)
 
 
-_NO_BIOME = ("Depuis FMG 1.163.0, un bien suit les climats de Köppen, plus les biomes : écris koppenOutput "
-             "({\"Cfb\": 0.05}) et le multiplicateur koppen.")
+_NO_BIOME_OUTPUT = ("Depuis FMG 1.163.0, la production d'un bien suit les climats de Köppen : écris koppenOutput "
+                    "({\"Cfb\": 0.05}). Les biomes restent permis en multiplicateur et en distribution.")
 
 
 def _check_production(m, rules: dict, own_id: int | None) -> dict:
@@ -415,17 +415,15 @@ def _check_production(m, rules: dict, own_id: int | None) -> dict:
         elif key == "koppenOutput":
             record(value, "La production par climat (Köppen)", is_koppen)
         elif key == "biomeOutput":
-            raise EditError(_NO_BIOME)
+            raise EditError(_NO_BIOME_OUTPUT)
         elif key == "demandCoverage":
             record(value, "La couverture des besoins", lambda k: k in DEMAND_PRIORITY)
         elif key == "multipliers":
             if not isinstance(value, dict):
                 raise EditError("Les multiplicateurs sont un objet.")
             dimensions = {"cultureType": lambda k: k in CULTURE_TYPES, "culture": is_id, "state": is_id,
-                          "religion": is_id, "koppen": is_koppen, "zone": is_id}
+                          "religion": is_id, "koppen": is_koppen, "biome": is_id, "zone": is_id}
             for dimension, factors in value.items():
-                if dimension == "biome":
-                    raise EditError(_NO_BIOME)
                 if dimension not in dimensions:
                     raise EditError(f"Multiplicateur inconnu : {dimension} ; connus : {', '.join(dimensions)}.")
                 record(factors, f"Le multiplicateur {dimension}", dimensions[dimension])
@@ -519,8 +517,6 @@ def check_distribution(code: str) -> str:
         if not peek("name"):
             fail("une fonction (koppen(…), random(…)…) ou une parenthèse")
         name = take("name")
-        if name == "biome":
-            raise EditError(_NO_BIOME + " Dans une distribution : koppen(\"Cfb\", \"D\").")
         if name not in DISTRIBUTION_METHODS:
             raise EditError(f"Fonction de distribution inconnue : {name}.")
         take("op", "(")
@@ -581,7 +577,7 @@ def add_good(m, definition: dict) -> int:
     if not isinstance(definition, dict):
         raise EditError("Un bien est un objet {name, icon, color, value, carriage…}.")
     if "biomeOutput" in definition:
-        raise EditError(_NO_BIOME)
+        raise EditError(_NO_BIOME_OUTPUT)
     unknown = set(definition) - set(_GOOD_ORDER)
     if unknown:
         raise EditError(f"Champs inconnus pour un bien : {', '.join(sorted(unknown))}.")

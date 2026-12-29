@@ -1,6 +1,6 @@
 ---
 name: azgaars-lire
-description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (jdr-worlds)."
+description: "Lit une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.164) sans la modifier : résumé, santé, listes (états, villes, provinces, cultures, religions, régiments, marqueurs, zones, marchés), extraction, analyse stratégique, comparaison de deux cartes, banque du monde moteur/banque/ ou docs/ (relations, attitudes, fiches et liens des personnages). Déclencher pour la consulter : « résume ma carte », « qui est en guerre ? », « quelles relations entre X et Y ? », et même sans demande explicite avant une scène, négociation ou événement entre États ou dirigeants. Diagnostic seul : pour réparer, azgaars-reparer ; pour écrire une note, azgaars-note ; pas pour une campagne de JDR (jdr-worlds)."
 ---
 
 # Azgaars — lire une carte FMG

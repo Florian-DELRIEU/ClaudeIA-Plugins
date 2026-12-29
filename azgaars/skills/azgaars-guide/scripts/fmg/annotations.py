@@ -118,7 +118,7 @@ MARKER_PINS = ("bubble", "pin", "square", "squarish", "diamond", "hex", "hexy", 
 _APPEARANCE = {"size": (1, 500), "px": (1, 50), "dx": (0, 100), "dy": (0, 100), "pin": MARKER_PINS,
                "fill": "color", "stroke": "color", "iconFill": "color", "iconStroke": "color"}
 # renderers/layers.ts : calques permanents, jamais enregistrés comme actifs
-PERMANENT_LAYERS = ("ocean", "landmass", "coastline", "fogging", "debug", "legend")
+PERMANENT_LAYERS = ("ocean", "landmass", "coastline", "fogging", "controls", "legend")
 MEASURER_TYPES = ("Ruler", "Opisometer", "RouteOpisometer", "Planimeter")  # measurers-generator.ts:3
 
 

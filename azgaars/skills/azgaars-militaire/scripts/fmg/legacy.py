@@ -523,6 +523,15 @@ def _history(entities: dict, settings: dict) -> list[dict]:
 
 # --- Conversion ---------------------------------------------------------------------------------
 
+def _koppen_under_landmass(layers: dict) -> None:
+    """1.163.1 : le calque Köppen passe sous les biomes s'il était resté sous les terres."""
+    order = layers.get("order") or []
+    if all(name in order for name in ("biomes", "koppen", "landmass")) and \
+            order.index("koppen") < order.index("landmass"):
+        order.remove("koppen")
+        order.insert(order.index("biomes"), "koppen")
+
+
 def convert(blocks: list[bytes], version: tuple[int, ...]) -> tuple[list[bytes], list[str]]:
     """Les 57 blocs de la forme actuelle, et ce qui manque ou n'a pas été converti, en phrases.
 
@@ -566,6 +575,17 @@ def convert(blocks: list[bytes], version: tuple[int, ...]) -> tuple[list[bytes],
                     base = culture["base"]
                     culture["base"] = ids[base] if 0 <= base < len(ids) else climate_data.NAME_BASE_IDS[0]
         _update_settings(settings, older)
+        if older((1, 163, 1)):
+            _koppen_under_landmass(entities[50])
+        if older((1, 163, 2)):
+            for feature in _objects(entities[12]):
+                if isinstance(feature.get("coastline"), dict):
+                    feature["coastline"].setdefault("curve", "default")
+            if isinstance(settings.get("coastline"), dict):
+                settings["coastline"].setdefault("curve", "default")
+        if older((1, 164, 0)):
+            entities[50]["order"] = ["controls" if layer == "debug" else layer
+                                     for layer in entities[50].get("order") or []]
 
         if older((1, 109, 0)) and not _burg_groups_from_svg(entities, settings, data[5]):
             remarks.append("les groupes de villes, écrits dans le dessin, n'ont pas pu être relus")

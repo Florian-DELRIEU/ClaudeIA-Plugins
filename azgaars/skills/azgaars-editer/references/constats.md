@@ -138,3 +138,7 @@ Ne sont pas confrontées à une vraie carte les versions intermédiaires sans ca
 - La classe de Köppen d'une cellule n'est pas dans le fichier : FMG la tire du climat de chaque mois, qu'il recalcule au chargement. Le fichier ne garde que la température et la pluie de l'année (blocs 8 et 11).
 - Les versions 1.108.12 et 1.134.0 n'ont pas d'étiquette : commits `538cc34` et `4b89b39`.
 - `isSafeHtml` (contrôle des notes) est identique à la 1.159.0.
+
+## Passage à la 1.164.0 (2026-12-29)
+
+Carte générée par FMG 1.164.0 (graine 424242) : 57 blocs, contrôles sans erreur, blocs JSON réécrits à l'octet. Huit cas comparés à FMG lancé en local (aucune édition, renommer une ville et un État, population, bâtiment, note, relation, multiplicateur de biome) : aucun écart hors en-tête, avant comme après rechargement, `FMG.MapIntegrity.check()` vide. Les autres éditions n'ont pas été refaites au banc ; le wiki embarqué reste celui de la 1.163.0.
