@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Marketplace personnelle de plug-ins Claude de Florian",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "plugins": [
     {
@@ -43,6 +43,12 @@
       "source": "./lore-perso",
       "description": "Registre de lore personnel de Florian, tous jeux et univers confondus (hors Warhammer 40K) : fiches d'entités et chronologies par univers, et concepts pas encore rattachés à un univers (armes dessinées, idées).",
       "version": "0.1.3"
+    },
+    {
+      "name": "bilan-contexte",
+      "source": "./bilan-contexte",
+      "description": "Bilan du contexte d'une discussion (/bilan-contexte) : notes de taille, pertinence et dispersion, verdict et résumé de reprise.",
+      "version": "0.1.0"
     }
   ]
 }

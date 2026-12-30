@@ -1,0 +1,8 @@
+{
+  "name": "bilan-contexte",
+  "version": "0.1.0",
+  "description": "Bilan du contexte d'une discussion (/bilan-contexte) : notes de taille, pertinence et dispersion, verdict et résumé de reprise.",
+  "author": {
+    "name": "Florian"
+  }
+}
