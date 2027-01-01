@@ -53,7 +53,8 @@ Ne jamais supprimer ni renommer une note sans demande explicite. Si le push éch
 `Lore/<Univers>/` contient `Univers <Univers>.md`, `Timelines/`, `Événements/`, `Entités/<catégorie>/`, `Notes de lore/`.
 
 - L'**univers** est le monde où le fait se passe. La **timeline** est une version de son histoire : un univers peut en avoir plusieurs, qui se contredisent.
-- Un fait réel a `univers: "monde réel"`, mais la note reste dans le dossier de l'univers de sa timeline. Si un fait mêle réel et fiction, demander.
+- Un fait réel a `univers: "monde réel"`, la timeline `[[Historique]]` (notre réalité) et se range dans `Lore/Monde réel/`. S'il est aussi repris tel quel dans une fiction, ajouter les timelines concernées.
+- **Fiction inspirée d'un fait réel** (modifié ou complété pour un lore) : deux notes. La note réelle ne garde que les faits vérifiés, avec leur `source`. La note de fiction garde son univers et ses timelines, porte la propriété `inspiré_de: ["[[note réelle]]"]` et un lien cliquable dans son texte vers la note réelle.
 - Reprendre les sous-dossiers existants (Personnages, Factions, Lieux, Unités...).
 - Concept : `Lore/Concepts/`, avec une ligne dans `Concepts.md`.
 
