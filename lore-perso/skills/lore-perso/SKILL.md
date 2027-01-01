@@ -44,7 +44,7 @@ Ne jamais supprimer ni renommer une note sans demande explicite. Si le push éch
 
 Tri des notes : daté ou arrivé à un moment donné → **événement** ; personne ou chose nommée → **entité** ; idée sans univers → **concept** ; le reste, qui explique comment le monde fonctionne → **note de lore**.
 
-Noms de fichiers : événement `<date> Titre.md` si la date est au format standard (suivre l'usage de l'univers), sinon `Titre.md` ; timeline `<Univers ou jeu>-<Nom>.md` ; le reste, le nom de la chose.
+Noms de fichiers : événement `<date> Titre.md` si la date est connue (suivre l'usage de l'univers), sinon `Titre.md` ; timeline `<Univers ou jeu>-<Nom>.md` ; le reste, le nom de la chose.
 
 ## 5. Propriétés et formats
 
@@ -61,9 +61,10 @@ source:        # fichier, partie, dictée ; renvoie si possible à une source de
 statut:        # rempli par Florian seul
 aliases: []
 tags: []       # "lore/<univers>", puis au besoin "nature/<nature>", "style/<style>"
+ajoutée:       # "AAAA-MM-JJ", jour de création de la note, jamais modifiée ensuite
 ```
 
-Les notes de travail (accueil, incohérences, notes de cohérence) n'ont que `type_note: "note"` et `univers`.
+Pour les notes existantes, `ajoutée` reste vide jusqu'à décision de Florian. Les notes de travail (accueil, incohérences, notes de cohérence) n'ont que `type_note: "note"` et `univers`.
 
 ### Valeurs
 
@@ -75,16 +76,20 @@ Socle, plus :
 
 ```yaml
 titre:
-date:          # propriété unique, texte libre
+date:          # texte entre guillemets, chiffres seulement
 date_fin:      # seulement pour une période, sinon absente
-ordre:         # entier, obligatoire : clé de tri
+ordre:         # entier : départage
 categorie:     # Fondation, Fait d'armes, Campagne, Contexte...
 entites: []
-ere:           # seulement si différente de celle de la timeline
+ere:           # toujours remplie : celle de la timeline, sauf exception
 ```
 
-- `date` : la plus précise connue (`1978-05-01`, `1978-05`, `1978`). Si elle est vague ou hors calendrier, du texte (`vers 1800`, date en millénaire).
-- `ordre` : numéro de place dans la chronologie, par dizaines (10, 20, 30) pour pouvoir intercaler (15). C'est lui qui trie les tableaux, car du texte libre ne se trie pas correctement.
+- `date` : du plus grand au plus précis, séparé par des tirets, aussi précise que la source le permet : `"1830-01-01"`, `"1830-01"`, `"1830"`. Aucun « vers » ni commentaire : la nuance va dans le corps.
+- Toujours entre guillemets, avec des zéros pour garder la même largeur (`"0950"`, `"01"`), sinon le tri est faux.
+- Calendrier propre à un univers : même principe. Warhammer 40K : le millénaire va dans `ere` (`"M41"`), puis année (3 chiffres) et fraction d'année (3 chiffres), `"999-123"`. La date impériale écrite à l'envers (`0.123.999.M41`) reste dans le corps.
+- Date inconnue : `date` vide.
+- Tri des tableaux : `ere`, puis `date`, puis `ordre`.
+- `ordre` : départage deux événements de même date ou place ceux sans date, par dizaines (10, 20, 30) pour pouvoir intercaler.
 
 Corps : `# <Titre>`, une ligne `> **<date telle que la source la donne>** · <categorie>`, la ligne `**Timeline** : [[...]]`, le récit avec liens, puis `**Unités et entités** : ...`.
 
