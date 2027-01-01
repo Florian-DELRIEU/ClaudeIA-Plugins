@@ -46,6 +46,12 @@ Tri des notes : daté ou arrivé à un moment donné → **événement** ; perso
 
 Noms de fichiers : événement `<date> Titre.md` si la date est connue (suivre l'usage de l'univers), sinon `Titre.md` ; timeline `<Univers ou jeu>-<Nom>.md` ; le reste, le nom de la chose.
 
+### Homonymes
+
+- Deux notes d'univers différents portant le même nom : ajouter l'univers entre parenthèses au nom de fichier, `Nom (Univers)`, et garder le nom court dans `aliases`. Les liens existants doivent continuer à pointer vers la bonne note ; renommer la note existante demande l'accord de Florian.
+- Même univers et même timeline : préciser au cas par cas (grade, époque...), en demandant à Florian.
+- Pas d'identifiant alphanumérique.
+
 ## 5. Propriétés et formats
 
 ### Socle commun
@@ -147,6 +153,7 @@ Explique comment fonctionne le monde. **Aucune propriété de date** : si c'est 
 
 Socle, sans lore propre : une courte présentation et une **réserve de sources**.
 
+- Le format de date de l'univers, s'il diffère du format standard : le lire avant d'écrire une date.
 - Sites web, fichiers, dossiers du PC (`` `D:\chemin\du\dossier` ``), avec ce que chaque source couvre ou non.
 - Dans le coffre : des liens ou de petits fichiers seulement, pas de gros PDF.
 - Un chemin du PC ne se lit que PC allumé et connecté, après accord d'accès au dossier, en lecture seule sauf demande. S'il est inaccessible, le dire.
@@ -169,7 +176,8 @@ Supprimer cette section une fois le coffre converti.
 - **Aucun événement perdu** : chaque ligne d'une liste fournie donne un événement, même incomplet.
 - Une note = un événement daté. Les sous-phases très rapprochées (même objectif, unité et lieu) vont dans la même note. Ne jamais fusionner deux événements que la source nomme séparément. Dans le doute, découper.
 - **Détail manquant** : enregistrer l'événement avec `[à compléter]` et poser la question. Un texte inventé faute de réponse est signalé « Inventé, à valider ».
-- **Cohérence** : deux notes qui partagent une timeline doivent s'accorder. Signaler une contradiction, ne pas la trancher.
+- **Compléter** : un ajout qui ne contredit rien s'écrit à la suite dans la note existante, sans réécrire l'ancien texte.
+- **Contradiction** avec une note de la même timeline : la signaler et demander à Florian de choisir. S'il ne tranche pas, garder les deux versions dans la même note, clairement séparées et avec leur source, et ajouter une ligne dans `Incohérences à trancher.md`. Ne jamais écraser en silence. Entre timelines différentes, ce n'est pas une contradiction.
 - **Source incohérente** : la transcrire telle quelle et noter le problème dans les notes de cohérence de l'univers. Seules les coquilles évidentes sont corrigées.
 - **Source fournie** : noter sur la page de l'univers le fichier, la période couverte et les trous assumés.
 - **HUNT** : chaque élément porte sa source, `jeu`, `mon lore` (dit ou validé par Florian) ou `ajout personnel` (tout le reste, et en cas de doute). Ne pas corriger de mémoire une valeur du compendium.

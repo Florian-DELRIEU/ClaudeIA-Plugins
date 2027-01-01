@@ -42,7 +42,7 @@
       "name": "lore-perso",
       "source": "./lore-perso",
       "description": "Règles de lecture et d'écriture du lore personnel de Florian dans son coffre Obsidian (dépôt GitHub privé ZV-lore-perso) : formats des notes, rangement et garde-fous.",
-      "version": "0.4.0"
+      "version": "0.5.0"
     },
     {
       "name": "bilan-contexte",
