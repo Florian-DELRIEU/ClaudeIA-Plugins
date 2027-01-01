@@ -1,6 +1,6 @@
 ---
 name: azgaars-economie
-description: "Explique et modifie (dans un nouveau fichier) l'économie d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.163) : dette d'une ville ou d'un État, peut-il payer ou financer la guerre, d'où vient un prix, production d'une région ; taxes, corruption, budget, licence de marché, tarifs, embargos, ajustements de revenu ; biens (ajout, prix, transport, unité, production), gisements, nom et couleur d'un marché. Ex. « monte les taxes à 10 % » ou « embargo sur le fer ». Pour lever ou dissoudre un régiment, laisse la main à azgaars-militaire ; liste de chiffres, azgaars-lire ; villes, États, diplomatie, azgaars-editer."
+description: "Explique et modifie (dans un nouveau fichier) l'économie d'une carte .map d'Azgaar's Fantasy Map Generator (FMG 1.164) : dette d'une ville ou d'un État, peut-il payer ou financer la guerre, d'où vient un prix, production d'une région ; taxes, corruption, budget, licence de marché, tarifs, embargos, ajustements de revenu ; biens (ajout, prix, transport, unité, production), gisements, nom et couleur d'un marché. Ex. « monte les taxes à 10 % » ou « embargo sur le fer ». Pour lever ou dissoudre un régiment, laisse la main à azgaars-militaire ; liste de chiffres, azgaars-lire ; villes, États, diplomatie, azgaars-editer."
 ---
 
 # Azgaars — comprendre et modifier l'économie d'une carte FMG

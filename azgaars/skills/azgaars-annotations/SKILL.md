@@ -1,6 +1,6 @@
 ---
 name: azgaars-annotations
-description: "Modifie les annotations d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.163), toujours dans un nouveau fichier : marqueurs (poser sur un lieu connu, renommer, icône, apparence, déplacer, supprimer), zones et voyages (nom, type, couleur, masquer, supprimer), étiquettes posées sur la carte, règles de mesure, légendes, calques affichés. Déclencher pour « ajoute un marqueur sur Birton », « renomme le voyage », « ajoute une légende », « affiche le calque des routes ». Pour le texte d'une note, laisse la main à azgaars-note ; villes, états, diplomatie : azgaars-editer ; « comment faire dans l'éditeur » : azgaars-guide."
+description: "Modifie les annotations d'une sauvegarde .map d'Azgaar's Fantasy Map Generator (FMG 1.164), toujours dans un nouveau fichier : marqueurs (poser sur un lieu connu, renommer, icône, apparence, déplacer, supprimer), zones et voyages (nom, type, couleur, masquer, supprimer), étiquettes posées sur la carte, règles de mesure, légendes, calques affichés. Déclencher pour « ajoute un marqueur sur Birton », « renomme le voyage », « ajoute une légende », « affiche le calque des routes ». Pour le texte d'une note, laisse la main à azgaars-note ; villes, états, diplomatie : azgaars-editer ; « comment faire dans l'éditeur » : azgaars-guide."
 ---
 
 # Azgaars — modifier les annotations d'une carte FMG

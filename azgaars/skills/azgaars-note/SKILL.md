@@ -1,6 +1,6 @@
 ---
 name: "azgaars-note"
-description: "Écrit, modifie et met en page le lore d'un monde Azgaar's Fantasy Map Generator (FMG 1.163) : notes HTML riches de la carte (états, villes, provinces, cultures, religions, marqueurs, zones, voyages, régiments, événements de la Chronique), dont la composition d'une formation militaire et la note d'un État tirée du dossier moteur/ de gmworlds ; fichiers Markdown du dossier du monde (événements, chronologie, tableau de bord, instantanés). Déclencher pour « détaille la note de Ferevilia », « écris le lore de cette nation », « enregistre cet événement », « mets à jour la chronologie ». Pour seulement consulter une note ou la banque du monde, laisse la main à azgaars-lire ; notes périmées : azgaars-maj ; tours de jeu : jdr-worlds."
+description: "Écrit, modifie et met en page le lore d'un monde Azgaar's Fantasy Map Generator (FMG 1.164) : notes HTML riches de la carte (états, villes, provinces, cultures, religions, marqueurs, zones, voyages, régiments, événements de la Chronique), dont la composition d'une formation militaire et la note d'un État tirée du dossier moteur/ de gmworlds ; fichiers Markdown du dossier du monde (événements, chronologie, tableau de bord, instantanés). Déclencher pour « détaille la note de Ferevilia », « écris le lore de cette nation », « enregistre cet événement », « mets à jour la chronologie ». Pour seulement consulter une note ou la banque du monde, laisse la main à azgaars-lire ; notes périmées : azgaars-maj ; tours de jeu : jdr-worlds."
 ---
 
 # Azgaars — notes et lore d'un monde FMG

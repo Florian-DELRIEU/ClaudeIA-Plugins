@@ -1,6 +1,6 @@
 ---
 name: azgaars-bataille
-description: "Batailles d'Azgaar's Fantasy Map Generator (FMG 1.163) : simulateur (terrain, bataillons, généraux, tactiques, sièges, débarquements, embuscades, météo, jour et nuit, ordres, fortune, rediffusion) et batailles de la Chronique. Rapport de force, genre de bataille probable, conseils, lire ou raconter une bataille livrée, jouée en direct par le connecteur ou inscrite à la main. Ex. « fais combattre X contre Y », « qui gagnerait ? », « quelle tactique ? », « prépare la bataille de Velca », « comment marche le simulateur ? ». Pour composer ou lever des troupes (effectifs, types d'unités), laisse la main à azgaars-militaire ; payer la guerre, azgaars-economie ; récit long, azgaars-note."
+description: "Batailles d'Azgaar's Fantasy Map Generator (FMG 1.164) : simulateur (terrain, bataillons, généraux, tactiques, sièges, débarquements, embuscades, météo, jour et nuit, ordres, fortune, rediffusion) et batailles de la Chronique. Rapport de force, genre de bataille probable, conseils, lire ou raconter une bataille livrée, jouée en direct par le connecteur ou inscrite à la main. Ex. « fais combattre X contre Y », « qui gagnerait ? », « quelle tactique ? », « prépare la bataille de Velca », « comment marche le simulateur ? ». Pour composer ou lever des troupes (effectifs, types d'unités), laisse la main à azgaars-militaire ; payer la guerre, azgaars-economie ; récit long, azgaars-note."
 ---
 
 # Azgaars — batailles et simulateur de FMG 1.163

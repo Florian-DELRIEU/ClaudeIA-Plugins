@@ -107,7 +107,7 @@ def _split_lf(content: bytes) -> list[bytes] | None:
     if len(lines) < layout.BLOCK_COUNT:
         return None
     svg = b"\n".join(lines[5:len(lines) - after])
-    if not (svg.startswith(b"<svg") and svg.endswith(b"</svg>")):
+    if svg and not (svg.startswith(b"<svg") and svg.endswith(b"</svg>")):
         return None  # le dessin ne tombe pas à sa place : un bloc manque ou est en trop
     return lines[:5] + [svg] + lines[len(lines) - after:]
 
