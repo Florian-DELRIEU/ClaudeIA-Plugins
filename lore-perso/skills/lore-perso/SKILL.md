@@ -72,9 +72,24 @@ ajoutée:       # "AAAA-MM-JJ", jour de création de la note, jamais modifiée e
 
 Pour les notes existantes, `ajoutée` reste vide jusqu'à décision de Florian. Les notes de travail (accueil, incohérences, notes de cohérence) n'ont que `type_note: "note"` et `univers`.
 
-### Valeurs
+### Valeurs et vocabulaire
 
-Toutes les listes de valeurs sont **extensibles**. Avant d'écrire, relever les valeurs déjà utilisées dans le coffre et reprendre à l'identique celle qui convient (orthographe, accents, casse). N'en créer une que si aucune ne convient, et le signaler. Minuscules par défaut, sauf noms propres. Pas de suffixe `(R)` ou `(Fi)` : c'est le rôle de `univers`.
+Toutes les listes de valeurs et de tags sont **extensibles**. Leur liste est tenue dans le coffre, jamais dans ce skill : `Lore/Vocabulaire.md` (`type_note: "note"`, `univers: "tous"`).
+
+- Une section par propriété à valeurs, plus une section `Tags`. Chaque entrée : la valeur, un mot d'explication, les équivalents à ne pas créer (« political » → `politique`).
+- Avant d'écrire une note, lire le vocabulaire et reprendre à l'identique la valeur qui convient (orthographe, accents, casse).
+- Nouvelle valeur de propriété : seulement si aucune ne convient, la signaler, et l'ajouter au vocabulaire dans le même commit.
+- Si la note n'existe pas, la construire à partir des en-têtes réels du coffre. La recouper de temps en temps avec eux (modifications faites à la main dans Obsidian) et signaler les variantes, sans les corriger sans accord.
+- Minuscules par défaut, sauf noms propres. Pas de suffixe `(R)` ou `(Fi)` : c'est le rôle de `univers`.
+
+Catégories d'événement de départ : fondation, réorganisation, fait d'armes, campagne, politique, diplomatie, économie, société, contexte. La catégorie reste courte : une précision va en tag (`précision/coup-d-état`), pas dans la catégorie.
+
+### Tags
+
+- En français, en minuscules, **sans espace ni apostrophe** (Obsidian les refuse) : tirets à la place.
+- Pas de plafond par note : ajouter tous ceux qui aident à la retrouver, et enrichir les notes au fil du temps.
+- Vérifier d'abord qu'un tag existant ne couvre pas déjà l'idée.
+- Nouveau tag : l'annoncer à Florian avec sa justification et attendre son accord. Il peut ne concerner qu'une note au départ.
 
 ### Événement
 
@@ -85,7 +100,7 @@ titre:
 date:          # texte entre guillemets, chiffres seulement
 date_fin:      # seulement pour une période, sinon absente
 ordre:         # entier : départage
-categorie:     # Fondation, Fait d'armes, Campagne, Contexte...
+categorie:     # fondation, fait d'armes, campagne, contexte... (voir vocabulaire)
 entites: []
 ere:           # toujours remplie : celle de la timeline, sauf exception
 ```
