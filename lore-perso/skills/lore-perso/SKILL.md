@@ -11,7 +11,7 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 
 - Dépôt GitHub **privé** `Florian-DELRIEU/ZV-lore-perso`, branche `main`.
 - Racine du lore : `ZV Bibliothèque/Lore/`.
-- `Accueil lore.md` (à la racine du lore) liste les sujets, les timelines et le rangement. **Le lire en premier.** S'il contredit ce skill, suivre l'Accueil et le signaler à Florian.
+- `Accueil lore.md` (à la racine du lore) liste les univers, les timelines et le rangement. **Le lire en premier.** S'il contredit ce skill, le signaler à Florian (voir 5 bis).
 - `ZV Bibliothèque/Lore perso/` est l'ancienne copie : ne pas y lire ni écrire.
 
 ## 2. Lire
@@ -27,141 +27,135 @@ Une demande d'ajout ou de modification vaut accord pour écrire dans le coffre.
 
 1. `git pull` avant toute écriture.
 2. Chercher si la note existe déjà (nom et `aliases`) : la compléter plutôt que créer un doublon.
-3. Partir d'une note existante du même type et du même sujet.
-4. Vérifier (section 6), commit `lore <sujet> : <changement>`, push sur `main`. Jamais de push forcé.
+3. Partir d'une note existante du même type et du même univers.
+4. Vérifier (section 6), commit `lore <univers> : <changement>`, push sur `main`. Jamais de push forcé.
 5. Dire quelles notes ont été créées ou modifiées, et que Florian les verra après un pull.
 
 Ne jamais supprimer ni renommer une note sans demande explicite. Si le push échoue, le dire et donner le texte.
 
 ## 4. Rangement
 
-`Lore/<Sujet>/` contient `Univers <Sujet>.md`, `Timelines/`, `Événements/`, `Entités/<catégorie>/`.
+`Lore/<Univers>/` contient `Univers <Univers>.md`, `Timelines/`, `Événements/`, `Entités/<catégorie>/`, `Notes de lore/`.
 
-- Un **sujet** (BCFB, Arma...) est un dossier. Un **univers** est une timeline : deux sujets qui partagent une timeline sont dans le même univers.
-- Reprendre les sous-dossiers existants du sujet (Personnages, Factions, Lieux, Unités, Concepts, Objets, Boss...).
-- Idée sans sujet : `Lore/Concepts/`, sans timeline, avec une ligne dans `Concepts.md`.
+- L'**univers** est le monde où le fait se passe. La **timeline** est une version de son histoire : un univers peut en avoir plusieurs, qui se contredisent.
+- Un fait réel a `univers: "monde réel"`, mais la note reste dans le dossier de l'univers de sa timeline. Si un fait mêle réel et fiction, demander.
+- Reprendre les sous-dossiers existants (Personnages, Factions, Lieux, Unités...).
+- Concept : `Lore/Concepts/`, avec une ligne dans `Concepts.md`.
 
-Noms de fichiers :
+Tri des notes : daté ou arrivé à un moment donné → **événement** ; personne ou chose nommée → **entité** ; idée sans univers → **concept** ; le reste, qui explique comment le monde fonctionne → **note de lore**.
 
-| Type | Nom |
-|---|---|
-| Événement daté | `AAAA-MM-JJ Titre.md`, `AAAA-MM Titre.md` ou `AAAA Titre.md` selon la précision (suivre l'usage du sujet) |
-| Événement sans date | `Titre.md` |
-| Entité | le nom de l'entité |
-| Timeline | `<Sujet ou jeu>-<Nom>.md` |
+Noms de fichiers : événement `<date> Titre.md` si la date est au format standard (suivre l'usage de l'univers), sinon `Titre.md` ; timeline `<Univers ou jeu>-<Nom>.md` ; le reste, le nom de la chose.
 
-## 5. Formats
+## 5. Propriétés et formats
 
-Les valeurs texte sont entre guillemets, les liens s'écrivent `"[[Note]]"`. Tag de sujet : recopier celui des notes du sujet.
+### Socle commun
+
+Événements, entités, timelines, concepts, notes de lore et pages d'univers ont ces propriétés, laissées vides quand elles n'ont pas lieu d'être :
+
+```yaml
+type_note:     # événement | entité | timeline | concept | note de lore | univers
+univers:
+timelines: []  # liens "[[Timeline]]"
+supports: []   # jeux ou supports d'origine
+source:        # fichier, partie, dictée ; renvoie si possible à une source de la page d'univers
+statut:        # rempli par Florian seul
+aliases: []
+tags: []       # "lore/<univers>", puis au besoin "nature/<nature>", "style/<style>"
+```
+
+Les notes de travail (accueil, incohérences, notes de cohérence) n'ont que `type_note: "note"` et `univers`.
+
+### Valeurs
+
+Toutes les listes de valeurs sont **extensibles**. Avant d'écrire, relever les valeurs déjà utilisées dans le coffre et reprendre à l'identique celle qui convient (orthographe, accents, casse). N'en créer une que si aucune ne convient, et le signaler. Minuscules par défaut, sauf noms propres. Pas de suffixe `(R)` ou `(Fi)` : c'est le rôle de `univers`.
 
 ### Événement
 
-```markdown
----
-type_note: "événement"
-sujet: "<Sujet>"
-date_texte: "<date telle que donnée>"
-date_tri: AAAA-MM-JJ
-date_precision: "jour | mois | année | approximative"
-ordre: <entier>
-titre: "<Titre>"
-categorie: "<Fondation, Fait d'armes, Contexte, Campagne, Diplomatie...>"
-support: "<jeu ou Lore>"
-entites:
-  - "[[Entité]]"
-timelines:
-  - "[[Timeline]]"
-section: "<section utilisée par les notes voisines>"
-tags:
-  - "lore/<sujet>"
-  - "événement"
----
-# <Titre>
+Socle, plus :
 
-> **<date_texte>** · <categorie> · <support>
-
-**Timeline** : [[Timeline]] ([[Univers <Sujet>]])
-
-<Récit. Les noms qui ont une note sont liés.>
-
-**Unités et entités** : [[Entité]]
+```yaml
+titre:
+date:          # propriété unique, texte libre
+date_fin:      # seulement pour une période, sinon absente
+ordre:         # entier, obligatoire : clé de tri
+categorie:     # Fondation, Fait d'armes, Campagne, Contexte...
+entites: []
+ere:           # seulement si différente de celle de la timeline
 ```
 
-- `date_texte` fait foi. `date_tri` ne sert qu'au tri : ne jamais la présenter comme du lore.
-- `ordre` départage une même date : laisser des écarts de 10.
-- `support` et `section` : seulement si le sujet les utilise.
+- `date` : la plus précise connue (`1978-05-01`, `1978-05`, `1978`). Si elle est vague ou hors calendrier, du texte (`vers 1800`, date en millénaire).
+- `ordre` : numéro de place dans la chronologie, par dizaines (10, 20, 30) pour pouvoir intercaler (15). C'est lui qui trie les tableaux, car du texte libre ne se trie pas correctement.
+
+Corps : `# <Titre>`, une ligne `> **<date telle que la source la donne>** · <categorie>`, la ligne `**Timeline** : [[...]]`, le récit avec liens, puis `**Unités et entités** : ...`.
 
 ### Entité
 
-```markdown
----
-type_note: "entité"
-sujet: "<Sujet>"
-timelines:
-  - "[[Timeline]]"
-nature: "personnage | faction | unité | groupe d'unités | lieu | objet | concept | créature | profil | contrat | arme"
-factions:            # unités seulement
-  - "<Faction>"
-type_source: "<type détaillé>"
-section: "<section utilisée par les notes voisines>"
-statut:
-supports:
-  - "<jeu>"
-aliases: []
-tags:
-  - "lore/<sujet>"
-  - "nature/<nature>"
----
-# <Nom>
+Socle, plus :
 
-**Timeline** : [[Timeline]]
-
-<Description>
-
-**Voir aussi** : [[Note liée]]
+```yaml
+nature:        # personnage, faction, unité, groupe d'unités, lieu, objet, créature, concept, profil, contrat...
+factions: []   # unités seulement
+titre:         # facultatif, si le nom du fichier ne suffit pas
 ```
 
-- `statut` reste vide sauf dictée de Florian.
+Corps : `# <Nom>`, la ligne `**Timeline** : [[...]]`, la description, `**Voir aussi** : ...`.
+
 - Une nouvelle faction demande une nouvelle vue dans `Unités par faction.base`.
-- Entités mineures (une ou deux informations) : les réunir dans une fiche collective. Les sortir en fiche autonome quand elles prennent de l'importance.
+- Entités mineures : fiche collective, puis fiche autonome quand elles prennent de l'importance.
 
-### Timeline (uniquement à la demande de Florian)
+### Timeline (à la demande de Florian)
 
-```markdown
----
-type_note: "timeline"
-sujet: "<Sujet>"
-periode: "<période>"
-tags:
-  - "lore/<sujet>"
-  - "timeline"
-origine: "orpheline | [[Timeline mère]] | à définir"
-evenement_origine: "<événement de départ, si timeline mère>"
----
-# <Nom>
+Socle, plus :
 
-<Présentation>
-
-**Période couverte** : <période>
-
-**Origine** : <origine>
-
-**Sujet** : [[Univers <Sujet>]]
-
-## Chronologie
-
-![[ZV Bibliothèque/Lore/Événements liés.base]]
-
-## Entités
-
-![[ZV Bibliothèque/Lore/Entités liées.base]]
+```yaml
+origine:           # "orpheline" | "[[Timeline d'origine]]" | "à définir"
+evenement_origine: # événement d'où part l'embranchement
+ere:               # "ap. J.-C.", "M41", ère d'une carte FMG...
 ```
 
-Ajouter la timeline dans `Accueil lore.md` et dans la page du sujet.
+Deux timelines peuvent partir de la même origine à des événements différents. Pas de période couverte. Une timeline n'est jamais figée.
 
-### Nouveau sujet (uniquement à la demande de Florian)
+Corps : présentation, puis `## Chronologie` avec `![[ZV Bibliothèque/Lore/Événements liés.base]]` et `## Entités` avec `![[ZV Bibliothèque/Lore/Entités liées.base]]`. L'ajouter à `Accueil lore.md`.
 
-Créer le dossier et `Univers <Sujet>.md` (copier la structure d'une page existante et adapter le filtre de sa chronologie), puis l'ajouter à `Accueil lore.md`.
+### Concept
+
+Socle (`univers` et `timelines` vides), plus :
+
+```yaml
+nature:   # arme, tenue, faction, créature, idée...
+epoque:   # texte libre et vague : "XIXe siècle", "années 1930"
+```
+
+Le style (steampunk, solarpunk, gothique) va en tag `style/...`.
+
+### Note de lore
+
+Socle, plus :
+
+```yaml
+theme:    # religion, doctrine militaire, économie...
+```
+
+Explique comment fonctionne le monde. **Aucune propriété de date** : si c'est daté, c'est un événement. Les récits en font partie.
+
+### Page d'univers (nouvel univers à la demande de Florian)
+
+Socle, sans lore propre : une courte présentation et une **réserve de sources**.
+
+- Sites web, fichiers, dossiers du PC (`` `D:\chemin\du\dossier` ``), avec ce que chaque source couvre ou non.
+- Dans le coffre : des liens ou de petits fichiers seulement, pas de gros PDF.
+- Un chemin du PC ne se lit que PC allumé et connecté, après accord d'accès au dossier, en lecture seule sauf demande. S'il est inaccessible, le dire.
+
+## 5 bis. Transition (tant que le coffre n'est pas converti)
+
+Les notes existantes et les tableaux du coffre utilisent encore `sujet`, `support`, `date_texte`, `date_tri`, `date_precision`, `section`, `type_source` et `periode`.
+
+- **Lecture** : accepter les deux formats (`sujet` = dossier, `date_texte` = `date`).
+- **Nouvelles notes** : format ci-dessus, plus `sujet` (nom du dossier) et, si la date est connue, `date_tri` (AAAA-MM-JJ), pour qu'elles apparaissent dans les tableaux.
+- **Notes existantes** : ne pas convertir leurs en-têtes sans demande de Florian.
+- Pendant cette période, ce skill prime sur `Accueil lore.md` pour les propriétés.
+
+Supprimer cette section une fois le coffre converti.
 
 ## 6. Garde-fous
 
@@ -171,10 +165,10 @@ Créer le dossier et `Univers <Sujet>.md` (copier la structure d'une page exista
 - Une note = un événement daté. Les sous-phases très rapprochées (même objectif, unité et lieu) vont dans la même note. Ne jamais fusionner deux événements que la source nomme séparément. Dans le doute, découper.
 - **Détail manquant** : enregistrer l'événement avec `[à compléter]` et poser la question. Un texte inventé faute de réponse est signalé « Inventé, à valider ».
 - **Cohérence** : deux notes qui partagent une timeline doivent s'accorder. Signaler une contradiction, ne pas la trancher.
-- **Source incohérente** : la transcrire telle quelle et noter le problème dans les notes de cohérence du sujet. Seules les coquilles évidentes sont corrigées.
-- **Source fournie** : noter sur la page du sujet le fichier, la période couverte et les trous assumés.
+- **Source incohérente** : la transcrire telle quelle et noter le problème dans les notes de cohérence de l'univers. Seules les coquilles évidentes sont corrigées.
+- **Source fournie** : noter sur la page de l'univers le fichier, la période couverte et les trous assumés.
 - **HUNT** : chaque élément porte sa source, `jeu`, `mon lore` (dit ou validé par Florian) ou `ajout personnel` (tout le reste, et en cas de doute). Ne pas corriger de mémoire une valeur du compendium.
-- **Concepts** : jamais rattachés à un sujet sans demande de Florian ; le concept d'origine est conservé.
+- **Concepts** : jamais rattachés à un univers sans demande de Florian ; le concept d'origine est conservé.
 
 Avant le commit : en-tête YAML lisible, liens vers des notes existantes, timeline présente, `git diff` limité à ce qui était demandé.
 
