@@ -1,7 +1,7 @@
 {
   "name": "lore-perso",
-  "version": "0.1.3",
-  "description": "Registre de lore personnel de Florian, tous jeux et univers confondus (hors Warhammer 40K) : fiches d'entités et chronologies par univers, et concepts pas encore rattachés à un univers (armes dessinées, idées).",
+  "version": "0.2.0",
+  "description": "Règles de lecture et d'écriture du lore personnel de Florian dans son coffre Obsidian (dépôt GitHub privé ZV-lore-perso) : formats des notes, rangement et garde-fous.",
   "author": {
     "name": "Florian"
   },
