@@ -17,8 +17,13 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 ## 2. Lire
 
 - Toujours depuis GitHub, jamais de mémoire. Attacher le dépôt (`add_repo`), cloner, ou `git pull` s'il est déjà là.
-- Chercher par nom de fichier, `aliases`, puis texte. Ne lire que les notes utiles.
-- Répondre en synthèse. Préciser la timeline quand des versions se contredisent, et la source pour HUNT.
+- Le coffre compte des centaines de notes : filtrer d'abord par propriété (univers, timelines, nature) et par nom de fichier ou `aliases`, chercher dans le texte, puis lire en entier les notes utiles.
+- **Toujours dire de quelle timeline vient chaque information.** Ne jamais mélanger deux timelines sans le signaler ; si la question ne précise pas laquelle et que les versions diffèrent, les présenter séparément ou demander.
+- Vérifier la propriété `timelines` de chaque note avant de s'en servir.
+- Ne rien inventer : si le coffre ne contient rien, le dire.
+- Ne pas présenter un fait comme « canon » si `statut` ne le dit pas : il est « écrit dans la timeline ».
+- Si une entrée de `Incohérences à trancher.md` ou des notes de cohérence touche la question, la signaler.
+- Répondre en synthèse. Préciser la source pour HUNT.
 - Sans accès au dépôt : le dire, ne rien reconstituer.
 
 ## 3. Écrire
