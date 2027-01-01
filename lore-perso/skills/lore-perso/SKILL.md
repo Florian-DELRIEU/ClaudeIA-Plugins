@@ -23,6 +23,9 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 - Ne rien inventer : si le coffre ne contient rien, le dire.
 - Ne pas présenter un fait comme « canon » si `statut` ne le dit pas : il est « écrit dans la timeline ».
 - Si une entrée de `Incohérences à trancher.md` ou des notes de cohérence touche la question, la signaler.
+- **Embranchements** : pour une timeline qui a une origine, lire aussi la timeline d'origine, mais seulement jusqu'à `evenement_origine`. La suite de l'origine ne compte pas pour la branche. Si l'événement de départ est « à définir », le dire.
+- Distinguer ce qui est écrit dans les notes de ce qui en est déduit, et signaler les passages « Inventé, à valider » ou « [à compléter] ».
+- Citer le nom des notes utilisées.
 - Répondre en synthèse. Préciser la source pour HUNT.
 - Sans accès au dépôt : le dire, ne rien reconstituer.
 
@@ -37,6 +40,13 @@ Une demande d'ajout ou de modification vaut accord pour écrire dans le coffre.
 5. Dire quelles notes ont été créées ou modifiées, et que Florian les verra après un pull.
 
 Ne jamais supprimer ni renommer une note sans demande explicite. Si le push échoue, le dire et donner le texte.
+
+## 3 bis. Copie du PC et GitHub
+
+- **GitHub fait foi.** La copie du PC (`D:\Documents D\Obsidian Records`) peut être en retard ou contenir des changements non envoyés.
+- Quand le PC est connecté et le dossier autorisé (lecture seule), comparer sa version à GitHub (dernier commit dans `.git`, dates des fichiers) et **dire à Florian** s'il n'est pas à jour ou si des versions divergent. Si la comparaison est impossible ou partielle, le dire.
+- En cas de conflit, partir de la version GitHub. Ne jamais écraser ni supprimer les changements du PC : les signaler, Florian décide.
+- Un envoi (commit) séparé par demande, pour pouvoir revenir en arrière.
 
 ## 4. Rangement
 
