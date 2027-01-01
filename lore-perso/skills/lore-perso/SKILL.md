@@ -10,7 +10,7 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 ## 1. Où est le lore
 
 - Dépôt GitHub **privé** `Florian-DELRIEU/ZV-lore-perso`.
-- **Branche de travail : `ZV/V2`**, la nouvelle version du coffre, pas encore fusionnée dans `main`. Lire et écrire sur `ZV/V2` ; `main` est l'ancienne version. **Ne jamais fusionner sans l'accord de Florian.** Si `ZV/V2` n'existe plus ou est entièrement contenue dans `main`, travailler sur `main` et le signaler.
+- **Branche de travail : `main`.** Lire et écrire sur `main` (la V2 du coffre y est fusionnée). La branche `ZV/V2` n'est plus utilisée.
 - Racine du lore : `ZV Bibliothèque/Lore/`.
 - `Accueil lore.md` (à la racine du lore) liste les univers, les timelines et le rangement. **Le lire en premier.** S'il contredit ce skill, le signaler à Florian.
 - `ZV Bibliothèque/Lore perso/` est l'ancienne copie : ne pas y lire ni écrire.
