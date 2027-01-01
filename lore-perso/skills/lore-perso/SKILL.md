@@ -9,14 +9,15 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 
 ## 1. Où est le lore
 
-- Dépôt GitHub **privé** `Florian-DELRIEU/ZV-lore-perso`, branche `main`.
+- Dépôt GitHub **privé** `Florian-DELRIEU/ZV-lore-perso`.
+- **Branche de travail : `ZV/V2`**, la nouvelle version du coffre, pas encore fusionnée dans `main`. Lire et écrire sur `ZV/V2` ; `main` est l'ancienne version. **Ne jamais fusionner sans l'accord de Florian.** Si `ZV/V2` n'existe plus ou est entièrement contenue dans `main`, travailler sur `main` et le signaler.
 - Racine du lore : `ZV Bibliothèque/Lore/`.
-- `Accueil lore.md` (à la racine du lore) liste les univers, les timelines et le rangement. **Le lire en premier.** S'il contredit ce skill, le signaler à Florian (voir 5 bis).
+- `Accueil lore.md` (à la racine du lore) liste les univers, les timelines et le rangement. **Le lire en premier.** S'il contredit ce skill, le signaler à Florian.
 - `ZV Bibliothèque/Lore perso/` est l'ancienne copie : ne pas y lire ni écrire.
 
 ## 2. Lire
 
-- Toujours depuis GitHub, jamais de mémoire. Attacher le dépôt (`add_repo`), cloner, ou `git pull` s'il est déjà là.
+- Toujours depuis GitHub, jamais de mémoire. Attacher le dépôt (`add_repo`), cloner, ou `git pull` s'il est déjà là, puis se placer sur la branche de travail (section 1).
 - Le coffre compte des centaines de notes : filtrer d'abord par propriété (univers, timelines, nature) et par nom de fichier ou `aliases`, chercher dans le texte, puis lire en entier les notes utiles.
 - **Toujours dire de quelle timeline vient chaque information.** Ne jamais mélanger deux timelines sans le signaler ; si la question ne précise pas laquelle et que les versions diffèrent, les présenter séparément ou demander.
 - Vérifier la propriété `timelines` de chaque note avant de s'en servir.
@@ -33,18 +34,18 @@ Ce skill ne contient **aucun lore** : seulement les règles. Le lore est dans le
 
 Une demande d'ajout ou de modification vaut accord pour écrire dans le coffre.
 
-1. `git pull` avant toute écriture.
+1. Se placer sur la branche de travail (section 1) et `git pull` avant toute écriture.
 2. Chercher si la note existe déjà (nom et `aliases`) : la compléter plutôt que créer un doublon.
 3. Partir d'une note existante du même type et du même univers.
-4. Vérifier (section 6), commit `lore <univers> : <changement>`, push sur `main`. Jamais de push forcé.
+4. Vérifier (section 6), commit `lore <univers> : <changement>`, push sur la branche de travail. Jamais de push forcé.
 5. Dire quelles notes ont été créées ou modifiées, et que Florian les verra après un pull.
 
 Ne jamais supprimer ni renommer une note sans demande explicite. Si le push échoue, le dire et donner le texte.
 
 ## 3 bis. Copie du PC et GitHub
 
-- **GitHub fait foi.** La copie du PC (`D:\Documents D\Obsidian Records`) peut être en retard ou contenir des changements non envoyés.
-- Quand le PC est connecté et le dossier autorisé (lecture seule), comparer sa version à GitHub (dernier commit dans `.git`, dates des fichiers) et **dire à Florian** s'il n'est pas à jour ou si des versions divergent. Si la comparaison est impossible ou partielle, le dire.
+- **GitHub fait foi.** La copie du PC (`E:\Github Local\ZV-lore-perso`) peut être en retard ou contenir des changements non envoyés.
+- Quand le PC est connecté et le dossier autorisé (lecture seule), comparer sa version à la branche de travail sur GitHub (branche active et dernier commit dans `.git`, dates des fichiers) et **dire à Florian** s'il n'est pas à jour ou si des versions divergent. Si la comparaison est impossible ou partielle, le dire.
 - En cas de conflit, partir de la version GitHub. Ne jamais écraser ni supprimer les changements du PC : les signaler, Florian décide.
 - Un envoi (commit) séparé par demande, pour pouvoir revenir en arrière.
 
@@ -195,17 +196,6 @@ Socle, sans lore propre : une courte présentation et une **réserve de sources*
 
 - `date` et `date_fin` sont stockées en année-mois-jour et typées `text` (`.obsidian/types.json`).
 - Dans les tableaux (`.base` et blocs intégrés), les afficher en JJ/MM/AAAA ou MM/AAAA par une colonne calculée (`formulas`), et trier sur `ere`, `date`, `ordre`, jamais sur la colonne calculée. Reprendre les formules d'un tableau existant.
-
-## 5 bis. Transition (tant que le coffre n'est pas converti)
-
-Les notes existantes et les tableaux du coffre utilisent encore `sujet`, `support`, `date_texte`, `date_tri`, `date_precision`, `section`, `type_source` et `periode`.
-
-- **Lecture** : accepter les deux formats (`sujet` = dossier, `date_texte` = `date`).
-- **Nouvelles notes** : format ci-dessus, plus `sujet` (nom du dossier) et, si la date est connue, `date_tri` (AAAA-MM-JJ), pour qu'elles apparaissent dans les tableaux.
-- **Notes existantes** : ne pas convertir leurs en-têtes sans demande de Florian.
-- Pendant cette période, ce skill prime sur `Accueil lore.md` pour les propriétés.
-
-Supprimer cette section une fois le coffre converti.
 
 ## 6. Garde-fous
 
