@@ -191,6 +191,11 @@ Socle, sans lore propre : une courte présentation et une **réserve de sources*
 - Dans le coffre : des liens ou de petits fichiers seulement, pas de gros PDF.
 - Un chemin du PC ne se lit que PC allumé et connecté, après accord d'accès au dossier, en lecture seule sauf demande. S'il est inaccessible, le dire.
 
+### Affichage des dates
+
+- `date` et `date_fin` sont stockées en année-mois-jour et typées `text` (`.obsidian/types.json`).
+- Dans les tableaux (`.base` et blocs intégrés), les afficher en JJ/MM/AAAA ou MM/AAAA par une colonne calculée (`formulas`), et trier sur `ere`, `date`, `ordre`, jamais sur la colonne calculée. Reprendre les formules d'un tableau existant.
+
 ## 5 bis. Transition (tant que le coffre n'est pas converti)
 
 Les notes existantes et les tableaux du coffre utilisent encore `sujet`, `support`, `date_texte`, `date_tri`, `date_precision`, `section`, `type_source` et `periode`.
